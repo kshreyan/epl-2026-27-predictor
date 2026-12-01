@@ -1,14 +1,10 @@
 # NCAAF Model+Market Blend Report
 
-Generated: 2026-12-01T20:24:19+00:00
+Real backtest on 1708 real historical games with pre-match odds from The Odds API historical endpoint (bookmaker median, pre-match snapshot) (see src/data_collection/collect_historical_odds_api.py), each paired with the walk-forward model probability from ncaaf_backtest_match_results.csv.
 
-Real backtest on 22 real historical games (one real recent season -- see collect_espn_ncaaf_odds.py for the real closing-line collection's own deliberate scope limit): this league's own real primary moneyline model (elo_home_win) vs. a 50/50 logit-space blend with the real closing moneyline, de-vigged by this league's own real backtested-best method (**multiplicative**).
+- Model-only mean log loss: 0.57578
+- 50/50 blend mean log loss: 0.53457
+- Bootstrap 95% CI on the edge (positive favors the blend): [+0.03464, +0.04757]
+- Seasons won by the blend: 3/3
 
-- Model-only mean log loss: 0.56172
-- Blend mean log loss: 0.54106
-- Bootstrap 95% CI on the edge (positive favors the blend): [-0.02433, +0.06753]
-- Season majority: 1/1
-
-## Verdict
-
-**No significant edge found** -- the CI does not exclude zero, or the blend does not win a real season majority. Model-only predictions remain primary; market odds are still shown for comparison only, not blended in. This is a real, honest result, not a bug.
+The blend's edge is statistically significant -- blending real market odds in for fixtures with real current market data. The market's share is cross-validated separately (reports/market_blend_weights_report.md).
