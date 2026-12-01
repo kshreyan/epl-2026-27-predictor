@@ -91,6 +91,8 @@ from src.models.scoreline_models import (  # noqa: E402
 from src.leagues import league_path, load_league_config  # noqa: E402
 from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
 from src.models.prediction_freeze import source_from_timestamps  # noqa: E402
+from src.models.xg_model import load_xg, team_ratings, xg_adopted  # noqa: E402
+from src.models.xg_model import match_probabilities as xg_match_probabilities  # noqa: E402
 from src.models.promoted_team_adjustment import derive_promoted_teams  # noqa: E402
 from src.utils.versioning import (  # noqa: E402
     DATA_VERSION,
@@ -331,6 +333,10 @@ def predict_fixtures(
     # Market's share of the 1X2 blend, cross-validated per league (see
     # src/models/blend_weight.py; 0.5 when no fitted weight was adopted).
     market_weight = load_market_weight(league_id)
+    # Expected-goals ratings (src/models/xg_model.py), pooled 50/50 into
+    # the model-only probability -- only if that model passed its own
+    # walk-forward test (xg_model_comparison.csv); otherwise unused.
+    xg_ratings = team_ratings(load_xg(league_id), pd.Timestamp.now()) if xg_adopted() else None
     league_display_name = load_league_config(league_id).display_name
     strength_file_name = league_path(league_id, "2026_27_dynamic_team_strength.csv")
     pred_rows, expl_rows = [], []
@@ -373,6 +379,11 @@ def predict_fixtures(
                 "draw": float(ens_probs_arr[class_to_idx["draw"]]),
                 "away_win": float(ens_probs_arr[class_to_idx["away_win"]]),
             }
+
+        if xg_ratings is not None and home in xg_ratings["teams"] and away in xg_ratings["teams"]:
+            xg_probs, _, _ = xg_match_probabilities(xg_ratings, home, away)
+            ph, pd_, pa = pool_one((calibrated["home_win"], calibrated["draw"], calibrated["away_win"]), xg_probs, 0.5)
+            calibrated = {"home_win": ph, "draw": pd_, "away_win": pa}
 
         market_blend_applied = False
         blended = None

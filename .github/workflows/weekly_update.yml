@@ -110,6 +110,23 @@ jobs:
             echo "REFRESH_FAILURES=${REFRESH_FAILURES:-}$failed" >> "$GITHUB_ENV"
           fi
 
+      # Shot-level expected goals for newly finished soccer matches
+      # (PitchAPI free plan; incremental -- only matches not already in
+      # data/raw/{league}_xg_pitchapi.csv are fetched). Used by
+      # src/models/xg_model.py when that model has passed its test.
+      - name: Collect expected goals
+        env:
+          PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
+        run: |
+          failed=""
+          for league in epl la_liga serie_a bundesliga ligue_1 ucl; do
+            python -m src.data_collection.collect_pitchapi_xg --league "$league" || failed="$failed xg:$league"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::xG collection failed for:$failed -- keeping their previous xG data"
+            echo "REFRESH_FAILURES=${REFRESH_FAILURES:-}$failed" >> "$GITHUB_ENV"
+          fi
+
       - name: Refresh live match odds
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
