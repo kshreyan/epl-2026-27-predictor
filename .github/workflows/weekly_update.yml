@@ -21,24 +21,16 @@ name: Weekly auto-update after each gameweek
 # explicitly dispatches deploy.yml itself as its last step whenever it
 # committed something, rather than relying on the push trigger to do it.
 #
-# Also refreshes live match odds (ODDS_API_KEY repo secret) -- but only
-# once a week per league, ahead of its matches: the 5 domestic leagues
-# and the 4 US sports on Fridays (UTC, before the weekend's soccer, NCAA
-# Football Saturday and NFL Sunday), the Champions League on Mondays
-# (UTC, before its Tuesday/Wednesday matchdays). A refresh of all 10
-# leagues costs ~90 credits, so a daily refresh (~2,700/month) blows
-# through the free tier's 500/month, while weekly (~390/month) fits.
-# Every other day reuses each league's last real odds on disk. A
-# manual run can force a refresh of all 10 with the "refresh_odds" input.
+# Also refreshes live match odds for all 10 leagues every run
+# (ODDS_API_KEY repo secret, paid plan, 20,000 credits/month; ~90
+# credits per full refresh, ~2,700/month), then re-blends every
+# not-yet-started domestic prediction with them (UCL and US sports
+# re-predict below anyway). .github/workflows/near_kickoff_odds.yml
+# refreshes odds again every two hours for leagues about to kick off.
 on:
   schedule:
     - cron: "0 6 * * *" # daily, 06:00 UTC -- safe because most days are a no-op
   workflow_dispatch:
-    inputs:
-      refresh_odds:
-        description: "Refresh odds for all 10 leagues regardless of weekday (uses ~90 Odds API credits)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -118,28 +110,7 @@ jobs:
             echo "REFRESH_FAILURES=${REFRESH_FAILURES:-}$failed" >> "$GITHUB_ENV"
           fi
 
-      # Domestic leagues and US sports on Fridays, UCL on Mondays (see the note at the
-      # top) -- GitHub often starts the 06:00 UTC schedule hours late, but
-      # never late enough to slip into the next day, so the UTC weekday
-      # of the actual run is what gates this.
-      - name: Pick which leagues' odds to refresh today
-        id: odds_day
-        run: |
-          weekday="$(date -u +%u)"  # 1 = Monday ... 5 = Friday
-          if [ "${{ inputs.refresh_odds }}" = "true" ]; then
-            leagues="epl la_liga serie_a bundesliga ligue_1 ucl nfl nba ncaaf ncaab"
-          elif [ "$weekday" = "5" ]; then
-            leagues="epl la_liga serie_a bundesliga ligue_1 nfl nba ncaaf ncaab"
-          elif [ "$weekday" = "1" ]; then
-            leagues="ucl"
-          else
-            leagues=""
-            echo "Not Friday or Monday (UTC) -- keeping every league's last real odds on disk."
-          fi
-          echo "leagues=$leagues" >> "$GITHUB_OUTPUT"
-
       - name: Refresh live match odds
-        if: steps.odds_day.outputs.leagues != ''
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         # A league whose refresh fails is isolated, not fatal: collect_odds
@@ -150,7 +121,7 @@ jobs:
         # at the end so a dead key can't go unnoticed again.
         run: |
           failed=""
-          for league in ${{ steps.odds_day.outputs.leagues }}; do
+          for league in epl la_liga serie_a bundesliga ligue_1 ucl nfl nba ncaaf ncaab; do
             python -m src.data_collection.collect_odds --league "$league" || failed="$failed odds:$league"
           done
           if [ -n "$failed" ]; then
@@ -162,6 +133,16 @@ jobs:
         run: |
           for league in epl la_liga serie_a bundesliga ligue_1; do
             python -m src.weekly_auto_update --league "$league"
+          done
+
+      # The weekly auto-update only re-predicts on a gameweek lock, so
+      # without this a domestic prediction's odds could be days old.
+      # Re-blends not-yet-started predictions with today's odds (no
+      # refit) -- see src/models/reblend_with_latest_odds.py.
+      - name: Re-blend domestic predictions with today's odds
+        run: |
+          for league in epl la_liga serie_a bundesliga ligue_1; do
+            python -m src.models.reblend_with_latest_odds --league "$league"
           done
 
       # UCL (see predict_continental_cup_matches.py): no matchweek-lock/

@@ -1,0 +1,119 @@
+name: Near-kickoff odds refresh
+
+# Odds sharpen as kickoff approaches, so the daily run's odds can be up
+# to a day old by the time a match starts. Every two hours this fetches
+# fresh odds ONLY for leagues with a match kicking off in the next three
+# hours (src/data_collection/leagues_kicking_off_soon.py), re-blends
+# those leagues' not-yet-started predictions with them
+# (src/models/reblend_with_latest_odds.py -- no model refit), and
+# publishes. Each league fetch costs 9 Odds API credits (3 regions x 3
+# markets); with the daily full refresh this stays well inside the
+# paid plan's 20,000/month, and it stops itself below a reserve.
+on:
+  schedule:
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# Same group as the daily update: the two never run at once, so neither
+# pushes on top of the other mid-run.
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+env:
+  CREDIT_RESERVE: "3000"
+  WINDOW_HOURS: "3"
+
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pick leagues kicking off soon
+        id: pick
+        run: |
+          leagues="$(python -m src.data_collection.leagues_kicking_off_soon --hours "$WINDOW_HOURS")"
+          echo "leagues=$leagues" >> "$GITHUB_OUTPUT"
+          echo "Leagues with a kickoff in the next ${WINDOW_HOURS}h: ${leagues:-none}"
+
+      # GET /v4/sports costs no credits and reports the remaining quota.
+      - name: Check Odds API credit reserve
+        id: credits
+        if: steps.pick.outputs.leagues != ''
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          remaining="$(curl -s -o /dev/null -D - "https://api.the-odds-api.com/v4/sports?apiKey=${ODDS_API_KEY}" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-requests-remaining"{print $2}')"
+          echo "Odds API credits remaining: ${remaining:-unknown}"
+          if [ -z "$remaining" ] || [ "$remaining" -lt "$CREDIT_RESERVE" ]; then
+            echo "::warning::Skipping the near-kickoff refresh: ${remaining:-unknown} credits left (reserve ${CREDIT_RESERVE}) -- the daily run still refreshes odds."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Refresh odds and re-blend
+        if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          failed=""
+          for league in ${{ steps.pick.outputs.leagues }}; do
+            if python -m src.data_collection.collect_odds --league "$league"; then
+              python -m src.models.reblend_with_latest_odds --league "$league"
+            else
+              failed="$failed $league"
+            fi
+          done
+          if [ -n "$failed" ]; then
+            echo "::warning::Odds refresh failed for:$failed -- kept their previous odds"
+          fi
+
+      # The same leakage/label guards the daily run's test suite applies,
+      # run against the re-blended files before anything is published.
+      - name: Check predictions before publishing
+        if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
+        run: python -m pytest -q tests/test_no_future_leakage.py tests/test_market_label_consistency.py tests/test_team_sport_prediction_freeze.py
+
+      # Only the refreshed leagues' JSON (plus the shared league manifest
+      # and +2 boards that build_dashboard_json always rebuilds).
+      - name: Rebuild dashboard JSON
+        if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
+        run: |
+          for league in ${{ steps.pick.outputs.leagues }}; do
+            python -m src.dashboard.build_dashboard_json --league "$league"
+          done
+
+      - name: Commit and push if anything changed
+        id: commit
+        if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Near-kickoff odds refresh: ${{ steps.pick.outputs.leagues }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger dashboard deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml

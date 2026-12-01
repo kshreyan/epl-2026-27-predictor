@@ -72,3 +72,11 @@ def frozen_row(existing: dict, columns: list[str], *, status: str, actual_home_g
     if not row.get("prediction_source"):
         row["prediction_source"] = source_from_timestamps(row.get("generated_at", ""), row.get("kickoff_utc", ""))
     return row
+
+
+def write_csv_like_original(df: pd.DataFrame, path: Path) -> None:
+    """Rewrites `path` from `df` keeping the file's existing line ending
+    (csv-module writers use CRLF, pandas LF) so an edit to a few rows
+    doesn't show up as a whole-file diff."""
+    crlf = path.exists() and b"\r\n" in path.open("rb").read(4096)
+    df.to_csv(path, index=False, lineterminator="\r\n" if crlf else "\n")
