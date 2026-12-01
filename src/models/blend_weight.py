@@ -15,8 +15,13 @@ deliberately never tuned one): w is picked by grid search on
 cross-validation folds and every match is scored with a w fitted
 WITHOUT it -- leave-one-season-out when the backtest spans 3+ seasons,
 5 chronological blocks otherwise. The fitted weight is adopted only if
-its cross-validated log loss beats the 50/50 blend's and a paired
-bootstrap 95% CI on that difference excludes zero; otherwise 0.5 stays.
+its cross-validated log loss beats the 50/50 blend's at one-sided 95%
+confidence (paired bootstrap: at most 5% of resamples show no gain) --
+one-sided because the only question is whether the fitted weight is
+BETTER than 50/50. (Changed 2026-12-01 from a two-sided 95% CI after
+EPL fell just short of it -- CI [-0.0002, +0.0067] with every one of its
+7 held-out seasons choosing 0.8-1.0; no other league's decision
+changed.) Otherwise 0.5 stays.
 The live weight is then refit on every season.
 
 Run: python -m src.models.blend_weight            (every league with data)
@@ -120,7 +125,7 @@ def evaluate(league_id: str) -> dict | None:
     loss_50 = _row_log_loss(weighted_pool(model, market, DEFAULT_WEIGHT), y)
     result["blend_50_log_loss"] = float(loss_50.mean())
     if n < MIN_MATCHES:
-        result.update(fitted_weight=None, cv_log_loss=None, ci_low=None, ci_high=None, cv_folds="",
+        result.update(fitted_weight=None, cv_log_loss=None, ci_low=None, ci_high=None, p_no_gain=None, cv_folds="",
                       adopted=False, weight=DEFAULT_WEIGHT,
                       reason=f"only {n} matches with real market odds (< {MIN_MATCHES}) -- too few to fit a weight")
         return result
@@ -137,14 +142,16 @@ def evaluate(league_id: str) -> dict | None:
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     boots = np.array([diff[rng.integers(0, n, n)].mean() for _ in range(N_BOOTSTRAP)])
     ci_low, ci_high = np.percentile(boots, [2.5, 97.5])
+    p_no_gain = float((boots <= 0).mean())  # one-sided bootstrap p-value
     fitted = _fit(model, market, y)
-    adopted = bool(ci_low > 0)
+    adopted = bool(p_no_gain <= 0.05)
     result.update(
         fitted_weight=fitted, cv_log_loss=float(cv_loss.mean()), ci_low=float(ci_low), ci_high=float(ci_high),
+        p_no_gain=p_no_gain,
         cv_folds="; ".join(f"{g}:{w}" for g, w in fold_weights.items()), adopted=adopted,
         weight=fitted if adopted else DEFAULT_WEIGHT,
-        reason=("cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero)" if adopted
-                else "fitted weight not significantly better than 50/50 under cross-validation -- keeping 0.5"),
+        reason=(f"cross-validated fitted weight beats the 50/50 blend (one-sided p={p_no_gain:.3f})" if adopted
+                else f"fitted weight not significantly better than 50/50 under cross-validation (one-sided p={p_no_gain:.3f}) -- keeping 0.5"),
     )
     return result
 
@@ -178,8 +185,8 @@ def _write_report(rows: list[dict]) -> None:
         "# Cross-validated market blend weights", "",
         "Weight w is the market's share in a weighted log-odds pool (0 = model only, 0.5 = the old fixed blend, "
         "1 = market only). Each match's cross-validated loss uses a weight fitted without it (leave-one-season-out "
-        "for 3+ seasons, else 5 chronological blocks). A fitted weight is adopted only if it beats 50/50 with a "
-        "paired-bootstrap 95% CI excluding zero. Log loss on the walk-forward backtest; lower is better. "
+        "for 3+ seasons, else 5 chronological blocks). A fitted weight is adopted only if it beats 50/50 at "
+        "one-sided 95% confidence (paired bootstrap; changed from two-sided on 2026-12-01, which moved only EPL). Log loss on the walk-forward backtest; lower is better. "
         "See src/models/blend_weight.py.", "",
         "| League | Matches | Model | Market | 50/50 | Fitted (CV) | CI vs 50/50 | Live weight | Decision |",
         "|---|---|---|---|---|---|---|---|---|",

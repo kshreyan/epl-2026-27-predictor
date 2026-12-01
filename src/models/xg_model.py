@@ -1,0 +1,152 @@
+"""Expected-goals (xG) team ratings and match probabilities, and the
+walk-forward test that decides whether they improve the domestic
+model-only prediction.
+
+Data: PitchAPI shot-level xG (src/data_collection/collect_pitchapi_xg.py),
+2025/26 onward on the free plan.
+
+Ratings (all choices fixed before testing, none tuned on the test):
+- each team's attack = exponentially weighted xG for, defence = xG
+  against, per match, relative to the league average (90-day half-life);
+- shrunk toward the league average as if every team had also played
+  SHRINK_MATCHES average matches, so early-season ratings stay sane;
+- expected goals for a fixture: league home/away xG average x home attack
+  x away defence (and the mirror), then an independent Poisson score grid.
+
+Candidate: an untuned 50/50 log-odds pool of the existing Dixon-Coles
+probability and the xG probability. Promotion bar, the same one every
+model change in this project clears: paired-bootstrap 95% CI on the
+log-loss gain excludes zero AND the candidate wins a majority of the
+leagues tested.
+
+Run: python -m src.models.xg_model      (writes the comparison + report)
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import poisson
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+from src.features.build_market_features import log_odds_average  # noqa: E402
+from src.leagues import league_path  # noqa: E402
+from src.models.final_stacked_model import paired_bootstrap_significance  # noqa: E402
+from src.utils.versioning import now_utc_iso  # noqa: E402
+
+HALF_LIFE_DAYS = 90.0
+SHRINK_MATCHES = 4.0
+MAX_GOALS = 10
+TEST_FROM = "2025-10-15"  # 2025/26 matches from here on are scored (earlier ones only build ratings)
+DOMESTIC = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1"]
+OUT = REPO_ROOT / "data" / "outputs"
+
+
+def load_xg(league_id: str) -> pd.DataFrame:
+    path = REPO_ROOT / "data" / "raw" / league_path(league_id, "xg_pitchapi.csv")
+    if not path.exists():
+        return pd.DataFrame()
+    df = pd.read_csv(path, parse_dates=["date"])
+    return df.dropna(subset=["home_xg", "away_xg"])
+
+
+def team_ratings(xg: pd.DataFrame, as_of: pd.Timestamp) -> dict:
+    """{"teams": {team: (attack, defence)}, "home_avg", "away_avg"} from
+    matches strictly before `as_of`."""
+    past = xg[xg["date"] < as_of]
+    if past.empty:
+        return {"teams": {}, "home_avg": 1.45, "away_avg": 1.2}
+    w = 0.5 ** ((as_of - past["date"]).dt.days / HALF_LIFE_DAYS)
+    home_avg = max(float(np.average(past["home_xg"], weights=w)), 0.05)  # floor: guards a degenerate (all-zero) sample
+    away_avg = max(float(np.average(past["away_xg"], weights=w)), 0.05)
+    league_avg = (home_avg + away_avg) / 2
+    acc: dict[str, list[float]] = {}
+    for (h, a, hx, ax), wi in zip(past[["home_team", "away_team", "home_xg", "away_xg"]].itertuples(index=False), w):
+        # Attack/defence measured relative to what an average side would
+        # produce/concede at that venue.
+        for team, xg_for, xg_against, exp_for, exp_against in ((h, hx, ax, home_avg, away_avg), (a, ax, hx, away_avg, home_avg)):
+            s = acc.setdefault(team, [0.0, 0.0, 0.0])
+            s[0] += wi * xg_for / exp_for
+            s[1] += wi * xg_against / exp_against
+            s[2] += wi
+    teams = {t: ((s[0] + SHRINK_MATCHES) / (s[2] + SHRINK_MATCHES), (s[1] + SHRINK_MATCHES) / (s[2] + SHRINK_MATCHES))
+             for t, s in acc.items()}
+    return {"teams": teams, "home_avg": home_avg, "away_avg": away_avg, "league_avg": league_avg}
+
+
+def match_probabilities(ratings: dict, home: str, away: str) -> tuple[tuple[float, float, float], float, float]:
+    ha, hd = ratings["teams"].get(home, (1.0, 1.0))
+    aa, ad = ratings["teams"].get(away, (1.0, 1.0))
+    lam = ratings["home_avg"] * ha * ad
+    mu = ratings["away_avg"] * aa * hd
+    goals = np.arange(MAX_GOALS + 1)
+    grid = np.outer(poisson.pmf(goals, lam), poisson.pmf(goals, mu))
+    grid /= grid.sum()
+    home_win, draw, away_win = float(np.tril(grid, -1).sum()), float(np.trace(grid)), float(np.triu(grid, 1).sum())
+    return (home_win, draw, away_win), lam, mu
+
+
+def backtest_league(league_id: str) -> pd.DataFrame:
+    xg = load_xg(league_id)
+    bt = pd.read_csv(OUT / league_path(league_id, "backtest_match_results.csv"), parse_dates=["date"])
+    test = bt[(bt["date"] >= TEST_FROM) & (bt["date"] < "2026-07-01")].copy()
+    if xg.empty or test.empty:
+        return pd.DataFrame()
+    rows = []
+    for date, day in test.groupby("date"):
+        ratings = team_ratings(xg, date)
+        for _, m in day.iterrows():
+            if m["home_team"] not in ratings["teams"] or m["away_team"] not in ratings["teams"]:
+                continue
+            xg_probs, _, _ = match_probabilities(ratings, m["home_team"], m["away_team"])
+            dc = (m["dc_home_win"], m["dc_draw"], m["dc_away_win"])
+            pooled = log_odds_average([dc, xg_probs])
+            y = {"home_win": 0, "draw": 1, "away_win": 2}[m["actual_result"]]
+            rows.append({"league_id": league_id, "date": date.strftime("%Y-%m-%d"), "home_team": m["home_team"],
+                         "away_team": m["away_team"], "actual_result": m["actual_result"],
+                         "dc_loss": -np.log(max(dc[y], 1e-12)), "xg_loss": -np.log(max(xg_probs[y], 1e-12)),
+                         "pool_loss": -np.log(max(pooled[y], 1e-12))})
+    return pd.DataFrame(rows)
+
+
+def evaluate() -> dict:
+    detail = pd.concat([backtest_league(lg) for lg in DOMESTIC], ignore_index=True)
+    if detail.empty:
+        raise RuntimeError("no xG backtest rows -- collect xG first (collect_pitchapi_xg.py)")
+    sig = paired_bootstrap_significance(detail["dc_loss"].to_numpy(), detail["pool_loss"].to_numpy(), detail["league_id"].to_numpy())
+    per_league = detail.groupby("league_id")[["dc_loss", "xg_loss", "pool_loss"]].mean()
+    adopted = bool(sig["ensemble_significant"])
+    detail.to_csv(OUT / "xg_model_backtest.csv", index=False)
+    pd.DataFrame([{"n_matches": len(detail), "dc_log_loss": detail["dc_loss"].mean(), "xg_log_loss": detail["xg_loss"].mean(),
+                   "pool_log_loss": detail["pool_loss"].mean(), "ci_low": sig["ci_low"], "ci_high": sig["ci_high"],
+                   "leagues_won": sig["season_wins"], "n_leagues": sig["n_seasons"], "adopted": adopted,
+                   "generated_at": now_utc_iso()}]).to_csv(OUT / "xg_model_comparison.csv", index=False)
+    lines = ["# Expected-goals model test", "",
+             f"Walk-forward on 2025/26 domestic matches from {TEST_FROM} (ratings use only earlier matches; PitchAPI "
+             "free plan covers 2025/26 onward). Candidate: untuned 50/50 log-odds pool of Dixon-Coles and the xG model "
+             "(src/models/xg_model.py). Log loss, lower is better.", "",
+             "| League | Matches | Dixon-Coles | xG model | 50/50 pool |", "|---|---|---|---|---|"]
+    for lg, r in per_league.iterrows():
+        lines.append(f"| {lg} | {int((detail.league_id == lg).sum())} | {r.dc_loss:.4f} | {r.xg_loss:.4f} | {r.pool_loss:.4f} |")
+    lines += ["", f"All leagues: Dixon-Coles {detail.dc_loss.mean():.4f}, xG {detail.xg_loss.mean():.4f}, pool "
+              f"{detail.pool_loss.mean():.4f}; paired-bootstrap 95% CI on the pool's gain [{sig['ci_low']:+.4f}, "
+              f"{sig['ci_high']:+.4f}], pool better in {sig['season_wins']}/{sig['n_seasons']} leagues.", "",
+              ("**Adopted**: live domestic model-only probabilities are pooled with the xG model." if adopted else
+               "**Not adopted**: the pool does not clear the bar; Dixon-Coles alone stays.")]
+    (REPO_ROOT / "reports" / "xg_model_report.md").write_text("\n".join(lines) + "\n")
+    return {"adopted": adopted, "sig": sig, "per_league": per_league, "n": len(detail)}
+
+
+def xg_adopted() -> bool:
+    path = OUT / "xg_model_comparison.csv"
+    return path.exists() and bool(pd.read_csv(path).iloc[0]["adopted"])
+
+
+if __name__ == "__main__":
+    r = evaluate()
+    print(r["per_league"].round(4).to_string())
+    s = r["sig"]
+    print(f"n={r['n']}  CI [{s['ci_low']:+.4f}, {s['ci_high']:+.4f}]  leagues won {s['season_wins']}/{s['n_seasons']}  adopted={r['adopted']}")
