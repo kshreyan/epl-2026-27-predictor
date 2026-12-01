@@ -24,7 +24,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 from src.leagues import all_league_ids, league_path  # noqa: E402
-from src.models.prediction_freeze import relabel  # noqa: E402
+from src.models.prediction_freeze import relabel, write_csv_like_original  # noqa: E402
 
 
 def main() -> None:
@@ -40,7 +40,7 @@ def main() -> None:
         df["prediction_source"] = [relabel(s, g, k) for s, g, k in zip(before, df["generated_at"], df["kickoff_utc"])]
         changed = int((before.values != df["prediction_source"].values).sum())
         if changed and not args.dry_run:
-            df.to_csv(path, index=False)
+            write_csv_like_original(df, path)
         print(f"{league_id}: {changed} label(s) {'would change' if args.dry_run else 'changed'}; {df['prediction_source'].value_counts().to_dict()}")
 
 

@@ -46,7 +46,7 @@ import requests
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.leagues import league_path, load_league_config  # noqa: E402
-from src.models.prediction_freeze import relabel  # noqa: E402
+from src.models.prediction_freeze import relabel, write_csv_like_original  # noqa: E402
 from src.utils.team_names import normalize_team_name  # noqa: E402
 from src.utils.versioning import now_utc_iso  # noqa: E402
 
@@ -127,14 +127,14 @@ def main(league_id: str) -> None:
     if missing:
         print(f"WARNING: {len(missing)} {league_id} fixture(s) not in the live feed, left unchanged: {missing[:5]}")
     if moved:
-        fixtures.to_csv(fixtures_path, index=False)
+        write_csv_like_original(fixtures, fixtures_path)
     print(f"{league_id}: {len(moved)} kickoff time(s) re-synced from fixturedownload.com")
 
     if predictions_path.exists():
         predictions = pd.read_csv(predictions_path, dtype=str, keep_default_na=False)
         predictions, changed = sync_predictions(predictions, fixtures)
         if changed:
-            predictions.to_csv(predictions_path, index=False)
+            write_csv_like_original(predictions, predictions_path)
         n_after = int((predictions["prediction_source"] == "after_kickoff").sum())
         print(f"{league_id}: {changed} prediction row(s) updated; {n_after} labeled after_kickoff")
 
