@@ -75,6 +75,8 @@ from src.models.scoreline_models import (  # noqa: E402
     totals_pick,
 )
 from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
+from src.models.xg_model import load_xg, team_ratings, xg_adopted  # noqa: E402
+from src.models.xg_model import match_probabilities as xg_match_probabilities  # noqa: E402
 from src.models.prediction_freeze import AFTER_KICKOFF, PRE_KICKOFF, frozen_row, has_kicked_off, load_existing_rows  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, log_experiment, make_run_metadata, now_utc_iso  # noqa: E402
 
@@ -269,6 +271,10 @@ def main(league_id: str) -> None:
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
     market_weight = load_market_weight(league_id)  # see src/models/blend_weight.py
+    # Expected-goals ratings from UCL matches, pooled 50/50 into the
+    # model-only probability -- only if that passed its own walk-forward
+    # test (ucl_xg_model_comparison.csv, src/models/xg_model.py).
+    xg_ratings = team_ratings(load_xg(league_id), pd.Timestamp.now()) if xg_adopted(league_id) else None
     # Frozen at kickoff (see src/models/prediction_freeze.py): a match
     # that has kicked off keeps its published row and only gets its real
     # result. Before 2026-12-01 every run re-predicted finished matches
@@ -306,6 +312,9 @@ def main(league_id: str) -> None:
             lam, mu = simple_poisson_baseline(h_gf, h_ga, a_gf, a_ga, league_avg_goals)
             matrix = score_matrix(lam, mu, rho=0.0)
 
+        if xg_ratings is not None and home in xg_ratings["teams"] and away in xg_ratings["teams"]:
+            xg_probs, _, _ = xg_match_probabilities(xg_ratings, home, away)
+            home_win, draw, away_win = pool_one((home_win, draw, away_win), xg_probs, 0.5)
         model_home_win, model_draw, model_away_win = home_win, draw, away_win
         odds = market_odds.get(fx["match_id"])
         market_blend_applied = False

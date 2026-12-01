@@ -26,10 +26,15 @@ name: Weekly auto-update after each gameweek
 # credits per full refresh, ~2,700/month), then re-blends every
 # not-yet-started domestic prediction with them (UCL and US sports
 # re-predict below anyway). .github/workflows/near_kickoff_odds.yml
-# refreshes odds again every two hours for leagues about to kick off.
+# refreshes odds again (each league about every two hours) for leagues
+# about to kick off.
 on:
   schedule:
-    - cron: "0 6 * * *" # daily, 06:00 UTC -- safe because most days are a no-op
+    # Three slots, off the congested top of the hour; the guard job below
+    # lets only the first one that succeeds each UTC day do the work.
+    - cron: "37 5 * * *"
+    - cron: "37 11 * * *"
+    - cron: "37 17 * * *"
   workflow_dispatch:
     inputs:
       repredict_domestic:
@@ -46,7 +51,38 @@ concurrency:
   cancel-in-progress: false # never cancel a run mid-way through locking a matchweek
 
 jobs:
+  # GitHub runs scheduled workflows best-effort and skips some slots
+  # (observed 2026-11-30 to 12-01: daily and near-kickoff slots missed
+  # entirely), so this workflow has several cron slots and this guard
+  # lets only the first successful scheduled run per UTC day through.
+  # Manual (workflow_dispatch) runs always go ahead.
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          since="$(date -u +%Y-%m-%d)"
+          n="$(gh api "repos/${{ github.repository }}/actions/workflows/weekly_update.yml/runs?event=schedule&status=success&branch=main&created=>=${since}" \
+                --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')"
+          if [ "$n" -gt 0 ]; then
+            echo "A scheduled run already succeeded since ${since} -- skipping this slot."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   update:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       # fetch-depth: 0 (full history, all tags) -- NOT the actions/checkout

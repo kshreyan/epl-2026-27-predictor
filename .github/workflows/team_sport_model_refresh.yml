@@ -27,7 +27,10 @@ name: Weekly team-sport model refresh (NFL/NBA/NCAA Football/NCAA Basketball)
 # duplicate the dashboard-JSON-rebuild/deploy-trigger steps itself.
 on:
   schedule:
-    - cron: "0 9 * * 0" # weekly, Sunday 09:00 UTC
+    # Sunday, with two later backup slots; the guard job lets one through.
+    - cron: "17 9 * * 0"
+    - cron: "17 15 * * 0"
+    - cron: "17 21 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -38,7 +41,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # GitHub runs scheduled workflows best-effort and skips some slots
+  # (observed 2026-11-30 to 12-01: daily and near-kickoff slots missed
+  # entirely), so this workflow has several cron slots and this guard
+  # lets only the first successful scheduled run per week through.
+  # Manual (workflow_dispatch) runs always go ahead.
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          since="$(date -u -d '-3 days' +%Y-%m-%d)"
+          n="$(gh api "repos/${{ github.repository }}/actions/workflows/team_sport_model_refresh.yml/runs?event=schedule&status=success&branch=main&created=>=${since}" \
+                --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')"
+          if [ "$n" -gt 0 ]; then
+            echo "A scheduled run already succeeded since ${since} -- skipping this slot."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   refresh:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

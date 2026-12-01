@@ -1,7 +1,8 @@
 name: Near-kickoff odds refresh
 
 # Odds sharpen as kickoff approaches, so the daily run's odds can be up
-# to a day old by the time a match starts. Every two hours this fetches
+# to a day old by the time a match starts. Every hour (each league at most
+# every ~2 hours -- see MIN_ODDS_AGE_MINUTES) this fetches
 # fresh odds ONLY for leagues with a match kicking off in the next three
 # hours (src/data_collection/leagues_kicking_off_soon.py), re-blends
 # those leagues' not-yet-started predictions with them
@@ -11,7 +12,9 @@ name: Near-kickoff odds refresh
 # paid plan's 20,000/month, and it stops itself below a reserve.
 on:
   schedule:
-    - cron: "15 */2 * * *"
+    # Hourly for redundancy (GitHub skips some scheduled slots); each
+    # league is still only refreshed when its odds are 100+ minutes old.
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,7 @@ concurrency:
 env:
   CREDIT_RESERVE: "3000"
   WINDOW_HOURS: "3"
+  MIN_ODDS_AGE_MINUTES: "100"
 
 jobs:
   odds:
@@ -45,7 +49,7 @@ jobs:
       - name: Pick leagues kicking off soon
         id: pick
         run: |
-          leagues="$(python -m src.data_collection.leagues_kicking_off_soon --hours "$WINDOW_HOURS")"
+          leagues="$(python -m src.data_collection.leagues_kicking_off_soon --hours "$WINDOW_HOURS" --min-odds-age-minutes "$MIN_ODDS_AGE_MINUTES")"
           echo "leagues=$leagues" >> "$GITHUB_OUTPUT"
           echo "Leagues with a kickoff in the next ${WINDOW_HOURS}h: ${leagues:-none}"
 
