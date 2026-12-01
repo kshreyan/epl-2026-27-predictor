@@ -23,9 +23,13 @@ What it changes, and nothing else:
    src/models/prediction_freeze.py) -- a row generated after the real
    kickoff becomes "after_kickoff" even if it predated the stale one.
 
-Matches are keyed by (home team, away team) -- unique in a double
-round-robin -- after the same canonical name normalization the collector
-uses. A fixture missing from the feed is left alone and reported.
+Matches are keyed by match_id, built exactly as collect_fixtures.py
+builds it (round number, the feed's match number, canonical team names),
+NOT by (home, away): a real schedule can repeat a pairing -- Ligue 1
+2026-27 has Stade Rennais FC v Paris Saint-Germain in rounds 1 and 23 --
+and the results matcher (fetch_live_results.py) tells such repeats apart
+by date, so giving both the same date breaks it. A fixture missing from
+the feed is left alone and reported.
 
 Run: python -m src.data_collection.refresh_fixture_times --league epl
 """
@@ -49,9 +53,9 @@ from src.utils.versioning import now_utc_iso  # noqa: E402
 DOMESTIC_LEAGUE_IDS = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1"]
 
 
-def fetch_feed_kickoffs(league_id: str) -> dict[tuple[str, str], dict]:
-    """{(home, away): {"kickoff_utc", "kickoff_local", "date"}} from the
-    live feed, formatted exactly as collect_fixtures.py writes them."""
+def fetch_feed_kickoffs(league_id: str) -> dict[str, dict]:
+    """{match_id: {"kickoff_utc", "kickoff_local", "date"}} from the live
+    feed, formatted exactly as collect_fixtures.py writes them."""
     cfg = load_league_config(league_id)
     local_tz = ZoneInfo(cfg.timezone)
     url = f"https://fixturedownload.com/feed/json/{cfg.fixturedownload_slug}-2026"
@@ -63,13 +67,16 @@ def fetch_feed_kickoffs(league_id: str) -> dict[tuple[str, str], dict]:
         away = normalize_team_name(fx["AwayTeam"], league_id=league_id)
         dt_utc = datetime.strptime(fx["DateUtc"], "%Y-%m-%d %H:%M:%SZ").replace(tzinfo=timezone.utc)
         dt_local = dt_utc.astimezone(local_tz)
-        out[(home, away)] = {
+        match_id = f"{cfg.match_id_prefix}2627_MW{fx['RoundNumber']:02d}_{fx['MatchNumber']:03d}_{home.replace(' ', '')}_{away.replace(' ', '')}"
+        if match_id in out:
+            raise ValueError(f"Duplicate match_id {match_id} in the live {league_id} feed -- refusing to guess which time applies.")
+        out[match_id] = {
             "kickoff_utc": dt_utc.isoformat(), "kickoff_local": dt_local.isoformat(), "date": dt_local.strftime("%Y-%m-%d"),
         }
     return out
 
 
-def apply_kickoffs(fixtures: pd.DataFrame, kickoffs: dict[tuple[str, str], dict], synced_at: str) -> tuple[pd.DataFrame, list[str], list[str]]:
+def apply_kickoffs(fixtures: pd.DataFrame, kickoffs: dict[str, dict], synced_at: str) -> tuple[pd.DataFrame, list[str], list[str]]:
     """Returns (updated fixtures, match_ids whose kickoff moved, match_ids
     missing from the feed). Only kickoff_utc/kickoff_local/date change."""
     fixtures = fixtures.copy()
@@ -77,7 +84,7 @@ def apply_kickoffs(fixtures: pd.DataFrame, kickoffs: dict[tuple[str, str], dict]
         fixtures["kickoff_synced_at"] = ""
     moved, missing = [], []
     for idx, row in fixtures.iterrows():
-        live = kickoffs.get((row["home_team"], row["away_team"]))
+        live = kickoffs.get(row["match_id"])
         if live is None:
             missing.append(row["match_id"])
             continue

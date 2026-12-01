@@ -35,8 +35,8 @@ def _fixtures() -> pd.DataFrame:
 
 
 FEED = {
-    ("Athletic Club", "Espanyol"): {"kickoff_utc": REAL, "kickoff_local": "2026-11-20T21:00:00+01:00", "date": "2026-11-20"},
-    ("Getafe", "Sevilla"): {"kickoff_utc": "2026-12-06T15:00:00+00:00", "kickoff_local": "2026-12-06T16:00:00+01:00", "date": "2026-12-06"},
+    "M1": {"kickoff_utc": REAL, "kickoff_local": "2026-11-20T21:00:00+01:00", "date": "2026-11-20"},
+    "M2": {"kickoff_utc": "2026-12-06T15:00:00+00:00", "kickoff_local": "2026-12-06T16:00:00+01:00", "date": "2026-12-06"},
 }
 
 
@@ -89,3 +89,19 @@ def test_shared_frozen_row_keeps_prediction_and_labels_it():
     assert row["home_win_prob_model_only"] == "0.7"
     assert (row["status"], row["actual_result"]) == ("completed", "home_win")
     assert row["prediction_source"] == AFTER_KICKOFF
+
+
+def test_apply_kickoffs_keeps_a_repeated_pairing_apart():
+    """Ligue 1 2026-27 plays Stade Rennais FC v Paris Saint-Germain in
+    rounds 1 and 23; keying by team pair gave both the same date and
+    broke the results matcher's date tie-break."""
+    fixtures = pd.DataFrame([
+        {"match_id": "L1_MW01", "home_team": "Rennes", "away_team": "PSG", "kickoff_utc": "2026-08-23T18:45:00+00:00", "date": "2026-08-23"},
+        {"match_id": "L1_MW23", "home_team": "Rennes", "away_team": "PSG", "kickoff_utc": "2027-03-05T23:00:00+00:00", "date": "2027-03-06"},
+    ])
+    feed = {"L1_MW23": {"kickoff_utc": "2027-03-06T20:00:00+00:00", "kickoff_local": "2027-03-06T21:00:00+01:00", "date": "2027-03-06"},
+            "L1_MW01": {"kickoff_utc": "2026-08-23T18:45:00+00:00", "kickoff_local": "2026-08-23T20:45:00+02:00", "date": "2026-08-23"}}
+    out, moved, _ = apply_kickoffs(fixtures, feed, "2026-12-01T18:00:00+00:00")
+    assert moved == ["L1_MW23"]
+    assert out["date"].tolist() == ["2026-08-23", "2027-03-06"]
+    assert out["kickoff_utc"].tolist() == ["2026-08-23T18:45:00+00:00", "2027-03-06T20:00:00+00:00"]
