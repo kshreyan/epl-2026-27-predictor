@@ -1,9 +1,9 @@
 {
   "league": "bundesliga",
-  "generated_at": "2026-12-01T18:46:20+00:00",
+  "generated_at": "2026-12-01T20:08:55+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
-  "record_count": 38,
+  "record_count": 43,
   "status": "real",
   "note": "model_* is the raw (uncalibrated) Dixon-Coles probability; market_* is the real, de-vigged market-consensus probability. Sorted by max_class_disagreement descending.",
   "data": [
@@ -32,16 +32,28 @@
       "max_class_disagreement": 0.2191
     },
     {
+      "match_id": "BUNDESLIGA2627_MW13_112_HamburgerSV_FCSchalke04",
+      "home_team": "Hamburger SV",
+      "away_team": "FC Schalke 04",
+      "model_home_win_prob": 0.6131,
+      "model_draw_prob": 0.2671,
+      "model_away_win_prob": 0.1198,
+      "market_home_win_prob": 0.4217,
+      "market_draw_prob": 0.2675,
+      "market_away_win_prob": 0.3108,
+      "max_class_disagreement": 0.1914
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW12_101_FCSchalke04_BorussiaDortmund",
       "home_team": "FC Schalke 04",
       "away_team": "Borussia Dortmund",
       "model_home_win_prob": 0.0647,
       "model_draw_prob": 0.1944,
       "model_away_win_prob": 0.7409,
-      "market_home_win_prob": 0.2178,
-      "market_draw_prob": 0.2347,
-      "market_away_win_prob": 0.5475,
-      "max_class_disagreement": 0.1934
+      "market_home_win_prob": 0.1975,
+      "market_draw_prob": 0.2249,
+      "market_away_win_prob": 0.5776,
+      "max_class_disagreement": 0.1633
     },
     {
       "match_id": "BUNDESLIGA2627_MW10_083_FCSchalke04_VfBStuttgart",
@@ -78,6 +90,18 @@
       "market_draw_prob": 0.2481,
       "market_away_win_prob": 0.3614,
       "max_class_disagreement": 0.0896
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW13_115_TSGHoffenheim_FCBayernM\u00fcnchen",
+      "home_team": "TSG Hoffenheim",
+      "away_team": "FC Bayern M\u00fcnchen",
+      "model_home_win_prob": 0.1323,
+      "model_draw_prob": 0.1539,
+      "model_away_win_prob": 0.7138,
+      "market_home_win_prob": 0.1876,
+      "market_draw_prob": 0.1879,
+      "market_away_win_prob": 0.6245,
+      "max_class_disagreement": 0.0893
     },
     {
       "match_id": "BUNDESLIGA2627_MW09_078_TSGHoffenheim_FCSchalke04",
@@ -140,6 +164,18 @@
       "max_class_disagreement": 0.0714
     },
     {
+      "match_id": "BUNDESLIGA2627_MW12_100_SVElversberg_VfBStuttgart",
+      "home_team": "SV Elversberg",
+      "away_team": "VfB Stuttgart",
+      "model_home_win_prob": 0.2201,
+      "model_draw_prob": 0.1994,
+      "model_away_win_prob": 0.5805,
+      "market_home_win_prob": 0.2657,
+      "market_draw_prob": 0.2225,
+      "market_away_win_prob": 0.5118,
+      "max_class_disagreement": 0.0687
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW04_035_VfBStuttgart_BorussiaDortmund",
       "home_team": "VfB Stuttgart",
       "away_team": "Borussia Dortmund",
@@ -164,18 +200,6 @@
       "max_class_disagreement": 0.0659
     },
     {
-      "match_id": "BUNDESLIGA2627_MW12_100_SVElversberg_VfBStuttgart",
-      "home_team": "SV Elversberg",
-      "away_team": "VfB Stuttgart",
-      "model_home_win_prob": 0.2201,
-      "model_draw_prob": 0.1994,
-      "model_away_win_prob": 0.5805,
-      "market_home_win_prob": 0.2638,
-      "market_draw_prob": 0.2208,
-      "market_away_win_prob": 0.5155,
-      "max_class_disagreement": 0.065
-    },
-    {
       "match_id": "BUNDESLIGA2627_MW08_072_FCBayernM\u00fcnchen_BorussiaDortmund",
       "home_team": "FC Bayern M\u00fcnchen",
       "away_team": "Borussia Dortmund",
@@ -194,10 +218,10 @@
       "model_home_win_prob": 0.5095,
       "model_draw_prob": 0.227,
       "model_away_win_prob": 0.2634,
-      "market_home_win_prob": 0.4538,
-      "market_draw_prob": 0.2388,
-      "market_away_win_prob": 0.3074,
-      "max_class_disagreement": 0.0557
+      "market_home_win_prob": 0.4523,
+      "market_draw_prob": 0.2411,
+      "market_away_win_prob": 0.3065,
+      "max_class_disagreement": 0.0572
     },
     {
       "match_id": "BUNDESLIGA2627_MW07_063_BorussiaDortmund_EintrachtFrankfurt",
@@ -210,18 +234,6 @@
       "market_draw_prob": 0.1877,
       "market_away_win_prob": 0.1643,
       "max_class_disagreement": 0.0548
-    },
-    {
-      "match_id": "BUNDESLIGA2627_MW12_103_FCAugsburg_1.FCK\u00f6ln",
-      "home_team": "FC Augsburg",
-      "away_team": "1. FC K\u00f6ln",
-      "model_home_win_prob": 0.5018,
-      "model_draw_prob": 0.2411,
-      "model_away_win_prob": 0.2571,
-      "market_home_win_prob": 0.4471,
-      "market_draw_prob": 0.2434,
-      "market_away_win_prob": 0.3095,
-      "max_class_disagreement": 0.0547
     },
     {
       "match_id": "BUNDESLIGA2627_MW08_068_1.FCUnionBerlin_1.FCK\u00f6ln",
@@ -272,18 +284,6 @@
       "max_class_disagreement": 0.0506
     },
     {
-      "match_id": "BUNDESLIGA2627_MW12_102_1.FCUnionBerlin_HamburgerSV",
-      "home_team": "1. FC Union Berlin",
-      "away_team": "Hamburger SV",
-      "model_home_win_prob": 0.4131,
-      "model_draw_prob": 0.2873,
-      "model_away_win_prob": 0.2996,
-      "market_home_win_prob": 0.3825,
-      "market_draw_prob": 0.2696,
-      "market_away_win_prob": 0.3478,
-      "max_class_disagreement": 0.0482
-    },
-    {
       "match_id": "BUNDESLIGA2627_MW07_062_RBLeipzig_SVElversberg",
       "home_team": "RB Leipzig",
       "away_team": "SV Elversberg",
@@ -308,6 +308,30 @@
       "max_class_disagreement": 0.0458
     },
     {
+      "match_id": "BUNDESLIGA2627_MW12_103_FCAugsburg_1.FCK\u00f6ln",
+      "home_team": "FC Augsburg",
+      "away_team": "1. FC K\u00f6ln",
+      "model_home_win_prob": 0.5018,
+      "model_draw_prob": 0.2411,
+      "model_away_win_prob": 0.2571,
+      "market_home_win_prob": 0.4608,
+      "market_draw_prob": 0.2405,
+      "market_away_win_prob": 0.2987,
+      "max_class_disagreement": 0.0416
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW13_117_BorussiaDortmund_FCAugsburg",
+      "home_team": "Borussia Dortmund",
+      "away_team": "FC Augsburg",
+      "model_home_win_prob": 0.6837,
+      "model_draw_prob": 0.1905,
+      "model_away_win_prob": 0.1258,
+      "market_home_win_prob": 0.6532,
+      "market_draw_prob": 0.1845,
+      "market_away_win_prob": 0.1623,
+      "max_class_disagreement": 0.0365
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW06_051_1.FCUnionBerlin_BorussiaDortmund",
       "home_team": "1. FC Union Berlin",
       "away_team": "Borussia Dortmund",
@@ -330,6 +354,18 @@
       "market_draw_prob": 0.2453,
       "market_away_win_prob": 0.3419,
       "max_class_disagreement": 0.0318
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW12_102_1.FCUnionBerlin_HamburgerSV",
+      "home_team": "1. FC Union Berlin",
+      "away_team": "Hamburger SV",
+      "model_home_win_prob": 0.4131,
+      "model_draw_prob": 0.2873,
+      "model_away_win_prob": 0.2996,
+      "market_home_win_prob": 0.3931,
+      "market_draw_prob": 0.2756,
+      "market_away_win_prob": 0.3313,
+      "max_class_disagreement": 0.0317
     },
     {
       "match_id": "BUNDESLIGA2627_MW07_058_FCAugsburg_1.FCUnionBerlin",
@@ -428,6 +464,18 @@
       "max_class_disagreement": 0.0172
     },
     {
+      "match_id": "BUNDESLIGA2627_MW13_116_VfBStuttgart_1.FCUnionBerlin",
+      "home_team": "VfB Stuttgart",
+      "away_team": "1. FC Union Berlin",
+      "model_home_win_prob": 0.7062,
+      "model_draw_prob": 0.1795,
+      "model_away_win_prob": 0.1144,
+      "market_home_win_prob": 0.7076,
+      "market_draw_prob": 0.1627,
+      "market_away_win_prob": 0.1297,
+      "max_class_disagreement": 0.0168
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW09_079_VfBStuttgart_SVWerderBremen",
       "home_team": "VfB Stuttgart",
       "away_team": "SV Werder Bremen",
@@ -462,6 +510,18 @@
       "market_draw_prob": 0.2166,
       "market_away_win_prob": 0.2106,
       "max_class_disagreement": 0.0072
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW13_111_1.FCK\u00f6ln_RBLeipzig",
+      "home_team": "1. FC K\u00f6ln",
+      "away_team": "RB Leipzig",
+      "model_home_win_prob": 0.2624,
+      "model_draw_prob": 0.232,
+      "model_away_win_prob": 0.5056,
+      "market_home_win_prob": 0.2627,
+      "market_draw_prob": 0.2258,
+      "market_away_win_prob": 0.5115,
+      "max_class_disagreement": 0.0062
     }
   ]
 }
