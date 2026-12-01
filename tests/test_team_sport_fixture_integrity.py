@@ -62,7 +62,8 @@ def test_real_fixtures_status_and_result_consistency(league_id):
     if reason:
         pytest.skip(reason)
     df = pd.read_csv(_fixtures_path_for(league_id))
-    # collect_espn_schedule.py always writes status="scheduled" (real
-    # results live in a separate {league}_2026_27_real_results.csv
-    # ledger, same convention every other league in this project uses).
-    assert (df["status"] == "scheduled").all()
+    # Fixtures are never "completed" (real results live in a separate
+    # {league}_2026_27_real_results.csv ledger, same convention every
+    # other league in this project uses); ESPN-postponed/cancelled
+    # games carry that status instead of "scheduled".
+    assert df["status"].isin(["scheduled", "postponed", "cancelled"]).all()

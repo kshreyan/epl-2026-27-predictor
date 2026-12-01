@@ -26,6 +26,7 @@ import json
 import sqlite3
 import sys
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -180,6 +181,31 @@ def verify_chain(league_id: str) -> ChainVerificationResult:
         expected_prev = stored_row_hash
 
     return ChainVerificationResult(ok=True, n_rows=len(rows), first_break_id=None, detail="chain intact")
+
+
+
+def latest_pre_kickoff_predictions(league_id: str) -> dict[str, dict]:
+    """Read-only: for every match_id, the last ledger row whose
+    prediction_timestamp is at or before that row's own kickoff_utc --
+    the most recent prediction that was genuinely made before the game.
+    Values are returned exactly as stored (strings, or None for NULL).
+    Never writes; a missing ledger returns {}."""
+    db_path = _db_path(league_id)
+    if not db_path.exists():
+        return {}
+    conn = sqlite3.connect(db_path)
+    try:
+        cur = conn.execute(f"SELECT {', '.join(ROW_FIELDS)} FROM predictions ORDER BY id ASC")
+        latest: dict[str, dict] = {}
+        for values in cur:
+            row = dict(zip(ROW_FIELDS, values))
+            if not row["prediction_timestamp"] or not row["kickoff_utc"]:
+                continue
+            if datetime.fromisoformat(row["prediction_timestamp"]) <= datetime.fromisoformat(row["kickoff_utc"]):
+                latest[row["match_id"]] = row
+    finally:
+        conn.close()
+    return latest
 
 
 if __name__ == "__main__":

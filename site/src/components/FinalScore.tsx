@@ -11,6 +11,13 @@ export function FinalScore({
   actualHomeGoals: number | null
   actualAwayGoals: number | null
 }) {
+  if (status === 'postponed' || status === 'cancelled') {
+    return (
+      <span className="block text-[10px] font-normal uppercase tracking-wide text-[var(--color-text-faint)]">
+        {status === 'postponed' ? 'Postponed' : 'Cancelled'}
+      </span>
+    )
+  }
   if (status !== 'completed' || actualHomeGoals === null || actualAwayGoals === null) return null
   return (
     <span className="tnum block text-[10px] font-normal text-[var(--color-positive)]">
