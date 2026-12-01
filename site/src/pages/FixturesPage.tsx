@@ -33,9 +33,9 @@ function PickChip({ label, value }: { label: string; value: string }) {
   )
 }
 
-// Only US-sport rows carry prediction_source. A row computed after
-// kickoff has no pre-game prediction on record and may reflect the
-// result, so it is labeled rather than passed off as a real forecast.
+// A row computed after kickoff has no pre-game prediction on record and
+// may reflect the result, so it is labeled rather than passed off as a
+// real forecast (see src/models/prediction_freeze.py).
 function PredictionSourceNote({ source }: { source?: string }) {
   if (source === 'after_kickoff') {
     return (

@@ -6,6 +6,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
+from src.models.prediction_freeze import AFTER_KICKOFF, PREDICTION_SOURCES  # noqa: E402
 
 HISTORICAL_PATH = REPO_ROOT / "data" / "raw" / "epl_historical_matches.csv"
 FIXTURES_PATH = REPO_ROOT / "data" / "raw" / "epl_2026_27_fixtures.csv"
@@ -22,12 +23,27 @@ def test_fixture_source_timestamp_precedes_kickoff():
     assert (df["source_timestamp"] <= df["kickoff_utc"]).all()
 
 
-@pytest.mark.skipif(not PREDICTIONS_PATH.exists(), reason="run the prediction pipeline first")
-def test_predictions_generated_before_kickoff():
-    df = pd.read_csv(PREDICTIONS_PATH, parse_dates=["generated_at", "kickoff_utc"], date_format="ISO8601")
-    assert (df["generated_at"] <= df["kickoff_utc"]).all(), (
-        "A prediction's generated_at timestamp must never be after that match's kickoff -- "
-        "this is the core leakage-safety check for preseason_mode predictions."
+# Every league, not just EPL (extended 2026-12-01): a published row is
+# either an honest pre-kickoff prediction or explicitly labeled
+# "after_kickoff" (see src/models/prediction_freeze.py) -- never an
+# unlabeled post-kickoff row passed off as a forecast. kickoff_utc is
+# the real, daily re-synced time (refresh_fixture_times.py), so a match
+# moved earlier than its prediction fails here instead of slipping by.
+ALL_PREDICTION_PATHS = sorted((REPO_ROOT / "data" / "outputs").glob("*_2026_27_match_predictions.csv"))
+
+
+@pytest.mark.skipif(not ALL_PREDICTION_PATHS, reason="run the prediction pipeline first")
+@pytest.mark.parametrize("path", ALL_PREDICTION_PATHS, ids=lambda p: p.name.split("_2026_27")[0])
+def test_predictions_generated_before_kickoff_unless_labeled(path):
+    df = pd.read_csv(path, low_memory=False)
+    assert "prediction_source" in df.columns, f"{path.name} has no prediction_source column"
+    assert df["prediction_source"].isin(PREDICTION_SOURCES).all(), df["prediction_source"].unique()
+    generated = pd.to_datetime(df["generated_at"], utc=True, format="ISO8601")
+    kickoff = pd.to_datetime(df["kickoff_utc"], utc=True, format="ISO8601")
+    unlabeled_after = df.loc[(generated > kickoff) & (df["prediction_source"] != AFTER_KICKOFF), "match_id"]
+    assert unlabeled_after.empty, (
+        "A prediction generated after its match's kickoff must be labeled after_kickoff -- this is the core "
+        f"leakage-safety check: {list(unlabeled_after)[:5]}"
     )
 
 

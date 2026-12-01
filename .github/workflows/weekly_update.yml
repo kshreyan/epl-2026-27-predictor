@@ -101,6 +101,23 @@ jobs:
             echo "REFRESH_FAILURES=$failed" >> "$GITHUB_ENV"
           fi
 
+      # Soccer kickoff times move all season (TV picks, reschedules,
+      # 00:00 UTC placeholder slots), and every leakage guard trusts
+      # kickoff_utc -- so re-sync them before anything predicts. Only
+      # times/dates change; locked "completed" statuses are untouched.
+      # See src/data_collection/refresh_fixture_times.py. Isolated per
+      # league like the fixture refresh above.
+      - name: Refresh soccer kickoff times
+        run: |
+          failed=""
+          for league in epl la_liga serie_a bundesliga ligue_1; do
+            python -m src.data_collection.refresh_fixture_times --league "$league" || failed="$failed kickoffs:$league"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::Kickoff-time refresh failed for:$failed -- keeping their previous times"
+            echo "REFRESH_FAILURES=${REFRESH_FAILURES:-}$failed" >> "$GITHUB_ENV"
+          fi
+
       # Domestic leagues and US sports on Fridays, UCL on Mondays (see the note at the
       # top) -- GitHub often starts the 06:00 UTC schedule hours late, but
       # never late enough to slip into the next day, so the UTC weekday

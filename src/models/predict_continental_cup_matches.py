@@ -74,6 +74,7 @@ from src.models.scoreline_models import (  # noqa: E402
     total_goals_probabilities,
     totals_pick,
 )
+from src.models.prediction_freeze import AFTER_KICKOFF, PRE_KICKOFF, frozen_row, has_kicked_off, load_existing_rows  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, log_experiment, make_run_metadata, now_utc_iso  # noqa: E402
 
 DEFAULT_TOTAL_GOALS_LINE = 2.5
@@ -106,7 +107,7 @@ OUTPUT_COLUMNS = [
     "home_elo", "away_elo", "confidence", "upset_risk", "data_quality_score",
     "market_home_odds", "market_draw_odds", "market_away_odds",
     "moneyline_model_source", "derived_markets_model_source",
-    "run_id", "model_version", "generated_at",
+    "run_id", "model_version", "generated_at", "prediction_source",
 ]
 
 # Thin-sample, uncalibrated, no squad/injury/lineup feed -- same honest
@@ -266,9 +267,27 @@ def main(league_id: str) -> None:
 
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
+    # Frozen at kickoff (see src/models/prediction_freeze.py): a match
+    # that has kicked off keeps its published row and only gets its real
+    # result. Before 2026-12-01 every run re-predicted finished matches
+    # with ratings already updated on their own results.
+    existing_rows = load_existing_rows(out_path)
     rows = []
+    n_frozen = 0
     for _, fx in fixtures.iterrows():
         home, away = fx["home_team"], fx["away_team"]
+        kicked_off = has_kicked_off(fx["kickoff_utc"], generated_at)
+        if kicked_off and fx["match_id"] in existing_rows:
+            rr = real_results.get(fx["match_id"])
+            rows.append(frozen_row(
+                existing_rows[fx["match_id"]], OUTPUT_COLUMNS,
+                status="completed" if rr else fx["status"],
+                actual_home_goals=rr["home_goals"] if rr else "",
+                actual_away_goals=rr["away_goals"] if rr else "",
+                actual_result=rr["result"] if rr else "",
+            ))
+            n_frozen += 1
+            continue
         r_home = ratings.get(home, 1500.0)
         r_away = ratings.get(away, 1500.0)
 
@@ -347,6 +366,7 @@ def main(league_id: str) -> None:
             "market_away_odds": odds["away"] if odds else "",
             "moneyline_model_source": moneyline_source_note, "derived_markets_model_source": derived_markets_source_note,
             "run_id": meta.run_id, "model_version": MODEL_VERSION, "generated_at": generated_at,
+            "prediction_source": AFTER_KICKOFF if kicked_off else PRE_KICKOFF,
         })
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -355,9 +375,10 @@ def main(league_id: str) -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-    n_with_market = sum(1 for r in rows if r["market_available"])
-    print(f"Wrote {len(rows)} predictions to {out_path} ({n_with_market} with real current market odds)")
-    n_blended = sum(1 for r in rows if r["market_blend_applied"])
+    n_with_market = sum(1 for r in rows if r["market_available"] in (True, "True"))
+    print(f"Wrote {len(rows)} predictions to {out_path} ({n_with_market} with real current market odds, "
+          f"{n_frozen} kicked-off matches kept frozen at their published prediction)")
+    n_blended = sum(1 for r in rows if r["market_blend_applied"] in (True, "True"))
     log_experiment(
         meta, stage=f"predict_{league_id}_matches",
         notes=f"{len(rows)} fixtures, moneyline={'dixon_coles' if use_dc else 'elo_only'}, "

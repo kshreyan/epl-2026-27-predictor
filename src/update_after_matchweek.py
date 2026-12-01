@@ -57,6 +57,7 @@ from src.leagues import league_path  # noqa: E402
 from src.models.promoted_team_adjustment import derive_promoted_teams  # noqa: E402
 from src.features.build_schedule_congestion_features import build_schedule_congestion_features  # noqa: E402
 from src.simulation.simulate_full_season import run_monte_carlo  # noqa: E402
+from src.models.prediction_freeze import relabel  # noqa: E402
 from src.utils.versioning import log_experiment, make_run_metadata, now_utc_iso  # noqa: E402
 
 REQUIRED_RESULT_COLUMNS = ["match_id", "home_goals", "away_goals", "source_name", "source_timestamp"]
@@ -357,6 +358,15 @@ def run_update(
             print(f"Kept the existing pre-kickoff prediction for {len(frozen_ids)} kicked-off fixture(s) still awaiting a result: "
                   f"{sorted(frozen_ids)}")
     final_predictions = pd.concat([kept_existing, frozen_existing, fresh_predictions], ignore_index=True)
+    # Every row carries an honest prediction_source for its current
+    # kickoff (see src/models/prediction_freeze.py) -- rows from before
+    # the column existed get one here.
+    if "prediction_source" not in final_predictions.columns:
+        final_predictions["prediction_source"] = ""
+    final_predictions["prediction_source"] = [
+        relabel("" if pd.isna(src) else src, gen, ko)
+        for src, gen, ko in zip(final_predictions["prediction_source"], final_predictions["generated_at"], final_predictions["kickoff_utc"])
+    ]
     final_predictions = final_predictions.sort_values(["matchweek", "kickoff_utc"]).reset_index(drop=True)
     paths.predictions.parent.mkdir(parents=True, exist_ok=True)
     final_predictions.to_csv(paths.predictions, index=False)

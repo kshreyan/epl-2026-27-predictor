@@ -89,6 +89,7 @@ from src.models.scoreline_models import (  # noqa: E402
     totals_pick,
 )
 from src.leagues import league_path, load_league_config  # noqa: E402
+from src.models.prediction_freeze import source_from_timestamps  # noqa: E402
 from src.models.promoted_team_adjustment import derive_promoted_teams  # noqa: E402
 from src.utils.versioning import (  # noqa: E402
     DATA_VERSION,
@@ -143,6 +144,7 @@ PREDICTION_COLUMNS = [
     "home_expected_lineup_strength", "away_expected_lineup_strength",
     "rest_day_diff", "congestion_diff", "model_market_disagreement", "confidence", "upset_risk",
     "data_quality_score", "run_id", "data_version", "feature_version", "model_version", "generated_at",
+    "prediction_source",
 ]
 
 # Documented data-quality scoring: start at 1.0, subtract a fixed penalty
@@ -490,6 +492,8 @@ def predict_fixtures(
             "data_quality_score": DATA_QUALITY_SCORE,
             "run_id": run_id, "data_version": DATA_VERSION, "feature_version": FEATURE_VERSION,
             "model_version": MODEL_VERSION, "generated_at": generated_at,
+            # See src/models/prediction_freeze.py.
+            "prediction_source": source_from_timestamps(generated_at, fx["kickoff_utc"]),
         })
 
         home_is_promoted = home in promoted_teams
