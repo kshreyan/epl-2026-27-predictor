@@ -55,6 +55,7 @@ def main(league_id: str = "nfl") -> None:
 
     model_loss, blend_loss = [], []
     blend_home_probs = []
+    model_home_probs, market_home_probs, home_won_flags = [], [], []
     for _, r in merged.iterrows():
         decimal_odds = (american_to_decimal(r["home_moneyline"]), american_to_decimal(r["away_moneyline"]))
         market_home, market_away = devig_fn(decimal_odds)
@@ -64,6 +65,7 @@ def main(league_id: str = "nfl") -> None:
         blend_home_probs.append(blend_home)
 
         home_won = r["actual_result"] == "home_win"
+        model_home_probs.append(model_home); market_home_probs.append(market_home); home_won_flags.append(bool(home_won))
         p_model = max(model_home if home_won else 1 - model_home, 1e-12)
         p_blend = max(blend_home if home_won else 1 - blend_home, 1e-12)
         model_loss.append(-np.log(p_model))
@@ -92,6 +94,17 @@ def main(league_id: str = "nfl") -> None:
         "generated_at": now_utc_iso(),
     }]).to_csv(out_path, index=False)
     print(f"Wrote {out_path}")
+
+    # Per-game detail for src/models/blend_weight.py's cross-validated
+    # market-weight fit (model and de-vigged closing-market probability
+    # of a home win, the real outcome, and the CV grouping columns).
+    detail_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_market_blend_backtest.csv"
+    pd.DataFrame({
+        "season": merged["season"].to_numpy(), "date": pd.to_datetime(merged["date"]).dt.strftime("%Y-%m-%d").to_numpy(),
+        "model_home_win": model_home_probs, "market_home_win": market_home_probs, "home_won": home_won_flags,
+    }).to_csv(detail_path, index=False)
+    print(f"Wrote {detail_path}")
+
 
     report_path = REPO_ROOT / "reports" / f"{league_id}_market_blend_report.md"
     with open(report_path, "w") as f:

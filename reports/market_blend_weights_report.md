@@ -1,0 +1,16 @@
+# Cross-validated market blend weights
+
+Weight w is the market's share in a weighted log-odds pool (0 = model only, 0.5 = the old fixed blend, 1 = market only). Each match's cross-validated loss uses a weight fitted without it (leave-one-season-out for 3+ seasons, else 5 chronological blocks). A fitted weight is adopted only if it beats 50/50 with a paired-bootstrap 95% CI excluding zero. Log loss on the walk-forward backtest; lower is better. See src/models/blend_weight.py.
+
+| League | Matches | Model | Market | 50/50 | Fitted (CV) | CI vs 50/50 | Live weight | Decision |
+|---|---|---|---|---|---|---|---|---|
+| epl | 2660 | 0.9865 | 0.9677 | 0.9717 | 0.9685 | [-0.0002, +0.0067] | 0.5 | fitted weight not significantly better than 50/50 under cross-validation -- keeping 0.5 |
+| la_liga | 2660 | 0.9941 | 0.9717 | 0.9791 | 0.9717 | [+0.0039, +0.0110] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| serie_a | 2659 | 0.9926 | 0.9647 | 0.9727 | 0.9647 | [+0.0034, +0.0126] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| bundesliga | 2142 | 1.0026 | 0.9760 | 0.9852 | 0.9760 | [+0.0051, +0.0132] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| ligue_1 | 2337 | 1.0108 | 0.9869 | 0.9943 | 0.9869 | [+0.0034, +0.0115] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| ucl | 54 | 0.9527 | 0.9108 | 0.9180 | – | – | 0.5 | only 54 matches with real market odds (< 200) -- too few to fit a weight |
+| nfl | 1314 | 0.6839 | 0.6099 | 0.6259 | 0.6109 | [+0.0057, +0.0242] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| nba | 973 | 0.6135 | 0.5698 | 0.5821 | 0.5698 | [+0.0036, +0.0212] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| ncaaf | 22 | 0.5457 | 0.5353 | 0.5285 | – | – | 0.5 | only 22 matches with real market odds (< 200) -- too few to fit a weight |
+| ncaab | 4519 | 0.5936 | 0.5505 | 0.5621 | 0.5505 | [+0.0077, +0.0153] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |

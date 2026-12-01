@@ -100,6 +100,7 @@ def main(league_id: str = "nba") -> None:
     winning_devig = DEVIG_METHODS[winner["method"]]
     model_loss, blend_loss = [], []
     clv_rows = []
+    model_home_probs, market_home_probs, home_won_flags = [], [], []
     for _, r in blend_input.iterrows():
         close_odds = (american_to_decimal(r["home_moneyline_close"]), american_to_decimal(r["away_moneyline_close"]))
         open_odds = (american_to_decimal(r["home_moneyline_open"]), american_to_decimal(r["away_moneyline_open"]))
@@ -109,6 +110,7 @@ def main(league_id: str = "nba") -> None:
         blend_home = log_odds_average_binary([model_home, fair_home_close])
 
         home_won = r["actual_home_score"] > r["actual_away_score"]
+        model_home_probs.append(model_home); market_home_probs.append(fair_home_close); home_won_flags.append(bool(home_won))
         p_model = max(model_home if home_won else 1 - model_home, 1e-12)
         p_blend = max(blend_home if home_won else 1 - blend_home, 1e-12)
         model_loss.append(-np.log(p_model))
@@ -125,6 +127,16 @@ def main(league_id: str = "nba") -> None:
     print(f"  Bootstrap 95% CI on the edge: [{significance['ci_low']:+.5f}, {significance['ci_high']:+.5f}] "
           f"({significance['season_wins']}/{significance['n_seasons']} seasons)")
     print(f"  Blend significant: {significance['ensemble_significant']}")
+
+    # Per-game detail for src/models/blend_weight.py's cross-validated
+    # market-weight fit (model and de-vigged closing-market probability
+    # of a home win, the real outcome, and the CV grouping columns).
+    detail_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_market_blend_backtest.csv"
+    pd.DataFrame({
+        "season": blend_input["season"].to_numpy(), "date": pd.to_datetime(blend_input["date"]).dt.strftime("%Y-%m-%d").to_numpy(),
+        "model_home_win": model_home_probs, "market_home_win": market_home_probs, "home_won": home_won_flags,
+    }).to_csv(detail_path, index=False)
+    print(f"Wrote {detail_path}")
 
     blend_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_market_blend_comparison.csv"
     pd.DataFrame([{
