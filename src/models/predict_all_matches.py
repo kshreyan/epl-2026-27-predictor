@@ -55,7 +55,7 @@ from src.evaluation.prediction_ledger import (  # noqa: E402
     load_live_spread_totals_odds,
 )
 from src.evaluation.recalibration_gate import apply_challenger, load_active_calibrators  # noqa: E402
-from src.features.build_market_features import log_odds_average, log_odds_average_binary  # noqa: E402
+from src.features.build_market_features import log_odds_average_binary  # noqa: E402
 from src.features.build_schedule_congestion_features import build_schedule_congestion_features  # noqa: E402
 from src.models.baselines import (  # noqa: E402
     elo_only_probabilities,
@@ -89,6 +89,7 @@ from src.models.scoreline_models import (  # noqa: E402
     totals_pick,
 )
 from src.leagues import league_path, load_league_config  # noqa: E402
+from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
 from src.models.prediction_freeze import source_from_timestamps  # noqa: E402
 from src.models.promoted_team_adjustment import derive_promoted_teams  # noqa: E402
 from src.utils.versioning import (  # noqa: E402
@@ -327,6 +328,9 @@ def predict_fixtures(
     spread_totals_odds_by_id = spread_totals_odds_by_id or {}
     promoted_teams = promoted_teams if promoted_teams is not None else ["Coventry City", "Ipswich Town", "Hull City"]
     league_id = ctx.get("league_id", "epl")
+    # Market's share of the 1X2 blend, cross-validated per league (see
+    # src/models/blend_weight.py; 0.5 when no fitted weight was adopted).
+    market_weight = load_market_weight(league_id)
     league_display_name = load_league_config(league_id).display_name
     strength_file_name = league_path(league_id, "2026_27_dynamic_team_strength.csv")
     pred_rows, expl_rows = [], []
@@ -380,7 +384,7 @@ def predict_fixtures(
                 fixture_odds["draw_implied_probability_no_vig"],
                 fixture_odds["away_implied_probability_no_vig"],
             )
-            bh, bd, ba = log_odds_average([model_tuple, market_tuple])
+            bh, bd, ba = pool_one(model_tuple, market_tuple, market_weight)
             blended = {"home_win": bh, "draw": bd, "away_win": ba}
             market_blend_applied = True
         # Never overwrite `calibrated` itself -- it's the real model-only

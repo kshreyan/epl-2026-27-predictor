@@ -55,7 +55,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.evaluation.backtest import team_rolling_goal_avgs  # noqa: E402
 from src.evaluation.backtest_continental_cup import ELO_HOME_ADVANTAGE, ELO_K_FACTOR, HALF_LIFE_DAYS, L2_REG  # noqa: E402
-from src.features.build_market_features import log_odds_average, remove_overround  # noqa: E402
+from src.features.build_market_features import remove_overround  # noqa: E402
 from src.leagues import league_path, load_league_config  # noqa: E402
 from src.models.baselines import elo_only_probabilities, simple_poisson_baseline  # noqa: E402
 from src.models.cross_competition_elo import cross_competition_seed_ratings, should_use_domestic_seed  # noqa: E402
@@ -74,6 +74,7 @@ from src.models.scoreline_models import (  # noqa: E402
     total_goals_probabilities,
     totals_pick,
 )
+from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
 from src.models.prediction_freeze import AFTER_KICKOFF, PRE_KICKOFF, frozen_row, has_kicked_off, load_existing_rows  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, log_experiment, make_run_metadata, now_utc_iso  # noqa: E402
 
@@ -267,6 +268,7 @@ def main(league_id: str) -> None:
 
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
+    market_weight = load_market_weight(league_id)  # see src/models/blend_weight.py
     # Frozen at kickoff (see src/models/prediction_freeze.py): a match
     # that has kicked off keeps its published row and only gets its real
     # result. Before 2026-12-01 every run re-predicted finished matches
@@ -309,7 +311,7 @@ def main(league_id: str) -> None:
         market_blend_applied = False
         if apply_market_blend and odds is not None:
             market_no_vig = remove_overround((odds["home"], odds["draw"], odds["away"]))
-            home_win, draw, away_win = log_odds_average([(model_home_win, model_draw, model_away_win), market_no_vig])
+            home_win, draw, away_win = pool_one((model_home_win, model_draw, model_away_win), market_no_vig, market_weight)
             market_blend_applied = True
 
         pred_ij = max(((i, j) for i in range(matrix.shape[0]) for j in range(matrix.shape[1])), key=lambda ij: matrix[ij[0], ij[1]])

@@ -63,6 +63,7 @@ from src.leagues import league_path, load_league_config  # noqa: E402
 from src.models.baselines import elo_only_probabilities  # noqa: E402
 from src.models.compute_margin_survival_team_sport import cover_probability_at_line  # noqa: E402
 from src.models.nfl_qb_rating import fit_qb_elo, qb_adjustment, shrink_qb_ratings  # noqa: E402
+from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
 from src.models.prediction_freeze import (  # noqa: E402
     AFTER_KICKOFF,
     LEDGER_PRE_KICKOFF,  # noqa: F401 -- re-exported for scripts/tests
@@ -314,6 +315,7 @@ def main(league_id: str) -> None:
 
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
+    market_weight = load_market_weight(league_id)  # see src/models/blend_weight.py
     existing_rows = load_existing_rows(out_path)
     rows = []
     n_frozen = 0
@@ -388,7 +390,7 @@ def main(league_id: str) -> None:
             # still accounts for its own share of the final 3 probabilities.
             two_way_total = home_win + away_win
             model_home_2way = home_win / two_way_total if two_way_total > 0 else 0.5
-            blended_home_2way = log_odds_average_binary([model_home_2way, odds["home_fair_prob"]])
+            blended_home_2way = pool_one((model_home_2way, 1 - model_home_2way), (odds["home_fair_prob"], 1 - odds["home_fair_prob"]), market_weight)[0]
             blend_home_win = round(blended_home_2way * (1 - draw), 4)
             blend_away_win = round((1 - blended_home_2way) * (1 - draw), 4)
             blend_draw = round(draw, 4)

@@ -100,6 +100,16 @@ jobs:
       # on automatically (a flagged "significant" drift is for human
       # review, not an automatic retrain -- the same discipline
       # recalibration_gate.py's own gated process already follows).
+      # Cross-validated market weight per league (src/models/blend_weight.py)
+      # from each league's per-game market backtest -- the NFL/NBA ones
+      # were just re-run above; the college ones are re-run here.
+      - name: Re-fit market blend weights
+        run: |
+          for league in ncaaf ncaab; do
+            python -m src.evaluation.backtest_college_market_blend --league "$league"
+          done
+          python -m src.models.blend_weight
+
       - name: Re-run drift detection
         run: |
           for league in nfl nba ncaaf; do
