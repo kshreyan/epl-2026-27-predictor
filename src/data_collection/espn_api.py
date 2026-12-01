@@ -142,7 +142,9 @@ def fetch_real_season_games(league_id: str, season: int) -> list[dict]:
     convention -- see module docstring), deduplicated across all teams'
     schedules. Each returned dict: event_id, date (ISO UTC), home_team,
     away_team, home_score, away_score (None if not yet played),
-    completed (bool), week_number (NFL only, else None), venue."""
+    completed (bool), status_name (ESPN's own status, e.g.
+    "STATUS_SCHEDULED", "STATUS_FINAL", "STATUS_POSTPONED"), week_number
+    (NFL only, else None), venue."""
     cfg = load_league_config(league_id)
     sport_path = ESPN_SPORT_PATH[league_id]
     teams = fetch_real_teams(league_id)
@@ -205,6 +207,7 @@ def fetch_real_season_games(league_id: str, season: int) -> list[dict]:
                 "home_score": _score(home) if status.get("completed") else None,
                 "away_score": _score(away) if status.get("completed") else None,
                 "completed": bool(status.get("completed")),
+                "status_name": status.get("name", ""),
                 "week_number": ev.get("week", {}).get("number"),
                 "venue": comp.get("venue", {}).get("fullName", ""),
             }

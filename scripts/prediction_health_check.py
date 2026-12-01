@@ -157,6 +157,16 @@ def check_freshness(league: str, payload: dict, rows: list[dict], now: datetime)
 
 def check_calibration(league: str, rows: list[dict]) -> None:
     completed = [r for r in rows if r.get("status") == "completed" and r.get("actual_result")]
+    # Team-sport rows computed after kickoff (no pre-kickoff record --
+    # see predict_team_sport_matches.py's prediction_source) may have
+    # seen the result; scoring them would inflate accuracy.
+    after_kickoff = [r for r in completed if r.get("prediction_source") == "after_kickoff"]
+    completed = [r for r in completed if r.get("prediction_source") != "after_kickoff"]
+    if after_kickoff:
+        flag(
+            "3. Calibration / accuracy drift", "INFO", league,
+            f"{len(after_kickoff)} completed match(es) excluded from scoring: computed after kickoff, no pre-kickoff prediction on record",
+        )
     if not completed:
         flag("3. Calibration / accuracy drift", "INFO", league, "no completed matches yet -- nothing to score")
         return

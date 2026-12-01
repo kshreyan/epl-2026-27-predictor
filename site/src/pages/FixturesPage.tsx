@@ -33,6 +33,33 @@ function PickChip({ label, value }: { label: string; value: string }) {
   )
 }
 
+// Only US-sport rows carry prediction_source. A row computed after
+// kickoff has no pre-game prediction on record and may reflect the
+// result, so it is labeled rather than passed off as a real forecast.
+function PredictionSourceNote({ source }: { source?: string }) {
+  if (source === 'after_kickoff') {
+    return (
+      <span
+        className="rounded-sm border border-[var(--color-border)] px-1.5 py-0.5 text-[10px] text-[var(--color-text-faint)]"
+        title="No prediction was recorded before this game started, so these numbers were computed afterwards and may reflect the result. Not a real pre-game forecast; excluded from accuracy checks."
+      >
+        computed after kickoff
+      </span>
+    )
+  }
+  if (source === 'ledger_pre_kickoff') {
+    return (
+      <span
+        className="rounded-sm border border-[var(--color-border)] px-1.5 py-0.5 text-[10px] text-[var(--color-text-faint)]"
+        title="Win probabilities are the last ones recorded before kickoff. The predicted score, spread and total were recomputed after kickoff."
+      >
+        pre-game win %
+      </span>
+    )
+  }
+  return null
+}
+
 function MatchRow({
   match, margin, highlighted,
 }: { match: MatchPredictionRow; margin?: { home?: MarginSurvivalRow; away?: MarginSurvivalRow }; highlighted?: boolean }) {
@@ -85,6 +112,7 @@ function MatchRow({
         <PickChip label="BTTS" value={match.btts_pick} />
         <PickChip label="Spread" value={match.spread_pick} />
         <PickChip label="Total" value={match.totals_pick} />
+        <PredictionSourceNote source={match.prediction_source} />
       </button>
       {open && (
         <div className="grid grid-cols-1 gap-4 border-t border-[var(--color-border)] bg-[var(--color-panel)] px-3 py-3 md:grid-cols-2">
@@ -221,9 +249,11 @@ export function FixturesPage({ leagueId }: { leagueId: string }) {
   // with real, current model+market predictions -- once the season is
   // underway, instead of an already-played week whose rows are frozen
   // at their original pre-kickoff values.
+  // "scheduled" only: a postponed or cancelled game is not upcoming,
+  // and must not pin the default to the week it was originally in.
   const defaultMatchweek = useMemo(() => {
     if (!data) return 1
-    return matchweeks.find((mw) => data.data.some((m) => m.matchweek === mw && m.status !== 'completed')) ?? matchweeks[0] ?? 1
+    return matchweeks.find((mw) => data.data.some((m) => m.matchweek === mw && m.status === 'scheduled')) ?? matchweeks[0] ?? 1
   }, [data, matchweeks])
   const matchweek = pickedMatchweek ?? defaultMatchweek
 
@@ -264,7 +294,7 @@ export function FixturesPage({ leagueId }: { leagueId: string }) {
       setHighlightMatchId(null)
       return
     }
-    const upcoming = found.filter((m) => m.status !== 'completed').sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc))
+    const upcoming = found.filter((m) => m.status === 'scheduled').sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc))
     const target = upcoming[0] ?? [...found].sort((a, b) => b.kickoff_utc.localeCompare(a.kickoff_utc))[0]
     setPickedMatchweek(target.matchweek)
     setHighlightMatchId(target.match_id)

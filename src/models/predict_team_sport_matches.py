@@ -18,8 +18,27 @@ and -against average per team, NOT independently backtested the way
 the moneyline model is -- flagged as less validated, same honesty
 pattern soccer's Simple-Poisson-derived derived markets use.
 
+**Frozen at kickoff**: once a game has kicked off, its published row
+is never recomputed -- every later run keeps the row exactly as the
+last pre-kickoff run wrote it and only fills in the real result. Before
+this (fixed 2026-11-30), every run re-predicted every game, finished
+ones included, with a model already refit on those games' own results,
+so a finished game's displayed probabilities were in-sample and its
+apparent accuracy inflated (e.g. NCAAB Brier 0.273 published vs 0.353
+from the real pre-kickoff ledger). Each row's `prediction_source` says
+how honest it is:
+- "pre_kickoff": the whole row was written before kickoff.
+- "ledger_pre_kickoff": a game re-predicted after kickoff before the
+  freeze existed, whose win probabilities were restored from the
+  hash-chained ledger's last pre-kickoff entry (see
+  scripts/repair_team_sport_post_kickoff_predictions.py); its score,
+  totals and spread columns are still from the after-kickoff rerun.
+- "after_kickoff": no pre-kickoff record exists, so the row was
+  computed after kickoff and may reflect the result -- never score it
+  as a real prediction.
+
 Run: python -m src.models.predict_team_sport_matches --league nfl
-(also accepts nba, ncaaf)
+(also accepts nba, ncaaf, ncaab)
 """
 from __future__ import annotations
 
@@ -77,8 +96,12 @@ OUTPUT_COLUMNS = [
     "home_elo", "away_elo", "confidence", "upset_risk", "data_quality_score",
     "market_home_odds", "market_draw_odds", "market_away_odds",
     "moneyline_model_source", "derived_markets_model_source",
-    "run_id", "model_version", "generated_at",
+    "run_id", "model_version", "generated_at", "prediction_source",
 ]
+
+PRE_KICKOFF = "pre_kickoff"
+LEDGER_PRE_KICKOFF = "ledger_pre_kickoff"
+AFTER_KICKOFF = "after_kickoff"
 
 DATA_QUALITY_SCORE = 0.3  # several real seasons of real data -- a real step up from the UEFA club competitions' 0.2
 
@@ -172,6 +195,37 @@ def load_real_results(path: Path) -> dict[str, dict]:
             hg, ag = int(float(row["home_goals"])), int(float(row["away_goals"]))
             out[row["match_id"]] = {"home_goals": hg, "away_goals": ag}
     return out
+
+
+def has_kicked_off(kickoff_utc: str, as_of_utc: str) -> bool:
+    return pd.Timestamp(kickoff_utc) <= pd.Timestamp(as_of_utc)
+
+
+def load_existing_rows(path: Path) -> dict[str, dict]:
+    """The previously published rows, keyed by match_id, every value
+    kept as its exact CSV string so a frozen row is written back
+    byte-for-byte."""
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {row["match_id"]: row for row in csv.DictReader(f)}
+
+
+def frozen_row(existing: dict, fx: pd.Series, rr: dict | None, allows_ties: bool) -> dict:
+    """A kicked-off game's previously published row, unchanged except
+    for the real status/result (see the module docstring's "Frozen at
+    kickoff"). A row from before prediction_source existed is labeled
+    from its own generated_at vs kickoff, never assumed."""
+    row = {col: existing.get(col, "") for col in OUTPUT_COLUMNS}
+    row["status"] = "completed" if rr else fx["status"]
+    row["actual_home_goals"] = rr["home_goals"] if rr else ""
+    row["actual_away_goals"] = rr["away_goals"] if rr else ""
+    row["actual_result"] = result_from_margin(rr["home_goals"] - rr["away_goals"], allows_ties) if rr else ""
+    if not row["prediction_source"]:
+        kickoff = row["kickoff_utc"] or fx["kickoff_utc"]
+        written_before_kickoff = bool(row["generated_at"]) and pd.Timestamp(row["generated_at"]) <= pd.Timestamp(kickoff)
+        row["prediction_source"] = PRE_KICKOFF if written_before_kickoff else AFTER_KICKOFF
+    return row
 
 
 def main(league_id: str) -> None:
@@ -273,9 +327,16 @@ def main(league_id: str) -> None:
 
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
+    existing_rows = load_existing_rows(out_path)
     rows = []
+    n_frozen = 0
     for _, fx in fixtures.iterrows():
         home, away = fx["home_team"], fx["away_team"]
+        kicked_off = has_kicked_off(fx["kickoff_utc"], generated_at)
+        if kicked_off and fx["match_id"] in existing_rows:
+            rows.append(frozen_row(existing_rows[fx["match_id"]], fx, real_results.get(fx["match_id"]), allows_ties))
+            n_frozen += 1
+            continue
         mean, sigma = predict_margin_distribution(fit, home, away)
 
         if qb_shrunk_ratings:
@@ -386,15 +447,21 @@ def main(league_id: str) -> None:
             "market_away_odds": odds["away"] if odds else "",
             "moneyline_model_source": moneyline_source_note, "derived_markets_model_source": derived_markets_source_note,
             "run_id": meta.run_id, "model_version": MODEL_VERSION, "generated_at": generated_at,
+            # Only reachable for a kicked-off game with no earlier row
+            # (e.g. a fixture first seen after it started).
+            "prediction_source": AFTER_KICKOFF if kicked_off else PRE_KICKOFF,
         })
 
-        # Real audit trail + CLV history: only for a fixture not yet
-        # completed (a pre-kickoff prediction, the only kind that can
+        # Real audit trail + CLV history: only for a fixture that hasn't
+        # kicked off (a pre-kickoff prediction, the only kind that can
         # ever be honestly scored or have real future closing-line
         # history) -- matches prediction_ledger.py's own leak-safe
         # discipline for soccer, generalized here via the new
-        # hash-chained ledger (see hash_chained_ledger.py).
-        if rr is None:
+        # hash-chained ledger (see hash_chained_ledger.py). Gated on
+        # kickoff, not on "no result yet": a game in progress, awaiting
+        # its result, or postponed after its listed time must never get
+        # a ledger entry stamped after kickoff.
+        if not kicked_off:
             append_prediction(league_id, {
                 "match_id": fx["match_id"], "kickoff_utc": fx["kickoff_utc"], "prediction_timestamp": generated_at,
                 "model_version": MODEL_VERSION, "run_id": meta.run_id,
@@ -417,8 +484,9 @@ def main(league_id: str) -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-    n_with_market = sum(1 for r in rows if r["market_available"])
-    print(f"Wrote {len(rows)} predictions to {out_path} ({n_with_market} with real current market odds)")
+    n_with_market = sum(1 for r in rows if r["market_available"] in (True, "True"))
+    print(f"Wrote {len(rows)} predictions to {out_path} ({n_with_market} with real current market odds, "
+          f"{n_frozen} kicked-off games kept frozen at their published prediction)")
     log_experiment(meta, stage=f"predict_{league_id}_matches", notes=f"{len(rows)} fixtures, moneyline={'point_margin' if use_point_margin else 'elo_only'}")
 
 

@@ -184,7 +184,7 @@ def main_seeded_playoff(league_id: str) -> None:
             else:
                 base_wins[home] += 0.5; base_wins[away] += 0.5
             completed_rows.append({"date": pd.Timestamp(fx["date"]), "home_team": home, "away_team": away, "home_score": hg, "away_score": ag})
-        else:
+        elif fx["status"] != "cancelled":  # a postponed game is still expected to be played; a cancelled one isn't
             remaining_fixtures.append((fx["home_team"], fx["away_team"]))
 
     if completed_rows:
@@ -316,7 +316,7 @@ def main_ncaaf_bowl_eligibility() -> None:
                 if same_conf:
                     base_conf_wins[home] += 0.5; base_conf_wins[away] += 0.5
             completed_rows.append({"date": pd.Timestamp(fx["date"]), "home_team": home, "away_team": away, "home_score": hg, "away_score": ag})
-        else:
+        elif fx["status"] != "cancelled":  # a postponed game is still expected to be played; a cancelled one isn't
             remaining_fixtures.append((home, away, same_conf))
 
     if completed_rows:

@@ -6,10 +6,14 @@ second pass needed, unlike the continental-cup leagues' separate
 fetch_continental_cup_live_results.py -- ESPN's schedule endpoint
 already returns real scores inline):
 
-1. `{league}_2026_27_fixtures.csv` -- every real game, `status` always
-   "scheduled" (same convention collect_fixtures.py uses for every
-   domestic league: a separate ledger carries real results, this file
-   is the schedule of record).
+1. `{league}_2026_27_fixtures.csv` -- every real game, `status`
+   "scheduled", or "postponed"/"cancelled" when ESPN itself says so
+   (see ESPN_STATUS_TO_FIXTURE_STATUS). Never "completed": a separate
+   ledger carries real results (same convention collect_fixtures.py
+   uses for every domestic league), this file is the schedule of
+   record. Without the postponed/cancelled mapping, a postponed game
+   sat "scheduled" with a past kickoff forever and looked like a
+   missing result.
 2. `{league}_2026_27_real_results.csv` -- real completed games only
    (match_id, home_goals, away_goals, source_name, source_timestamp),
    same shape fetch_continental_cup_live_results.py already produces,
@@ -83,6 +87,16 @@ FIXTURES_COLUMNS = [
 ]
 REAL_RESULTS_COLUMNS = ["match_id", "home_goals", "away_goals", "source_name", "source_timestamp"]
 
+# ESPN statuses that mean the game will not be played at its listed
+# time. Anything else (scheduled, in progress, final) stays "scheduled"
+# here -- completion is tracked in the real results file, not this one.
+ESPN_STATUS_TO_FIXTURE_STATUS = {
+    "STATUS_POSTPONED": "postponed",
+    "STATUS_CANCELED": "cancelled",
+    "STATUS_CANCELLED": "cancelled",
+    "STATUS_SUSPENDED": "postponed",
+}
+
 
 def main(league_id: str) -> None:
     cfg = load_league_config(league_id)
@@ -126,7 +140,8 @@ def main(league_id: str) -> None:
             "match_id": match_id, "season": SEASON_LABEL, "matchweek": matchweek,
             "date": dt_local.strftime("%Y-%m-%d"), "kickoff_utc": dt_utc.isoformat(), "kickoff_local": dt_local.isoformat(),
             "home_team": home, "away_team": away,
-            "stadium": g["venue"], "city": "", "status": "scheduled",
+            "stadium": g["venue"], "city": "",
+            "status": ESPN_STATUS_TO_FIXTURE_STATUS.get(g.get("status_name", ""), "scheduled"),
             "source_name": SOURCE_NAME, "source_url_or_page_title": f"https://site.api.espn.com/apis/site/v2/sports/.../{league_id}/scoreboard",
             "source_timestamp": fetch_ts, "is_real_data": True, "data_status": "scheduled_provisional",
             "notes": (
