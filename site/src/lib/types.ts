@@ -133,10 +133,10 @@ export interface MatchPredictionRow {
   // only from ESPN-sourced US sports).
   status: string
   prediction_mode: string
-  // US sports only (see predict_team_sport_matches.py): "pre_kickoff",
-  // "ledger_pre_kickoff" (win probabilities restored from the pre-game
-  // ledger) or "after_kickoff" (no pre-game record -- computed after
-  // kickoff, may reflect the result). Absent for every other league.
+  // See src/models/prediction_freeze.py: "pre_kickoff",
+  // "ledger_pre_kickoff" (US sports: win probabilities restored from the
+  // pre-game ledger) or "after_kickoff" (no pre-game record -- computed
+  // after kickoff, may reflect the result).
   prediction_source?: string
   actual_home_goals: number | null
   actual_away_goals: number | null

@@ -63,6 +63,14 @@ from src.leagues import league_path, load_league_config  # noqa: E402
 from src.models.baselines import elo_only_probabilities  # noqa: E402
 from src.models.compute_margin_survival_team_sport import cover_probability_at_line  # noqa: E402
 from src.models.nfl_qb_rating import fit_qb_elo, qb_adjustment, shrink_qb_ratings  # noqa: E402
+from src.models.prediction_freeze import (  # noqa: E402
+    AFTER_KICKOFF,
+    LEDGER_PRE_KICKOFF,  # noqa: F401 -- re-exported for scripts/tests
+    PRE_KICKOFF,
+    has_kicked_off,
+    load_existing_rows,
+)
+from src.models.prediction_freeze import frozen_row as _frozen_row  # noqa: E402
 from src.models.point_margin_model import (  # noqa: E402
     fit_point_margin_model,
     outcome_probabilities,
@@ -99,9 +107,6 @@ OUTPUT_COLUMNS = [
     "run_id", "model_version", "generated_at", "prediction_source",
 ]
 
-PRE_KICKOFF = "pre_kickoff"
-LEDGER_PRE_KICKOFF = "ledger_pre_kickoff"
-AFTER_KICKOFF = "after_kickoff"
 
 DATA_QUALITY_SCORE = 0.3  # several real seasons of real data -- a real step up from the UEFA club competitions' 0.2
 
@@ -197,35 +202,17 @@ def load_real_results(path: Path) -> dict[str, dict]:
     return out
 
 
-def has_kicked_off(kickoff_utc: str, as_of_utc: str) -> bool:
-    return pd.Timestamp(kickoff_utc) <= pd.Timestamp(as_of_utc)
-
-
-def load_existing_rows(path: Path) -> dict[str, dict]:
-    """The previously published rows, keyed by match_id, every value
-    kept as its exact CSV string so a frozen row is written back
-    byte-for-byte."""
-    if not path.exists():
-        return {}
-    with open(path, newline="", encoding="utf-8") as f:
-        return {row["match_id"]: row for row in csv.DictReader(f)}
-
-
 def frozen_row(existing: dict, fx: pd.Series, rr: dict | None, allows_ties: bool) -> dict:
     """A kicked-off game's previously published row, unchanged except
     for the real status/result (see the module docstring's "Frozen at
-    kickoff"). A row from before prediction_source existed is labeled
-    from its own generated_at vs kickoff, never assumed."""
-    row = {col: existing.get(col, "") for col in OUTPUT_COLUMNS}
-    row["status"] = "completed" if rr else fx["status"]
-    row["actual_home_goals"] = rr["home_goals"] if rr else ""
-    row["actual_away_goals"] = rr["away_goals"] if rr else ""
-    row["actual_result"] = result_from_margin(rr["home_goals"] - rr["away_goals"], allows_ties) if rr else ""
-    if not row["prediction_source"]:
-        kickoff = row["kickoff_utc"] or fx["kickoff_utc"]
-        written_before_kickoff = bool(row["generated_at"]) and pd.Timestamp(row["generated_at"]) <= pd.Timestamp(kickoff)
-        row["prediction_source"] = PRE_KICKOFF if written_before_kickoff else AFTER_KICKOFF
-    return row
+    kickoff" and src/models/prediction_freeze.py)."""
+    return _frozen_row(
+        existing, OUTPUT_COLUMNS,
+        status="completed" if rr else fx["status"],
+        actual_home_goals=rr["home_goals"] if rr else "",
+        actual_away_goals=rr["away_goals"] if rr else "",
+        actual_result=result_from_margin(rr["home_goals"] - rr["away_goals"], allows_ties) if rr else "",
+    )
 
 
 def main(league_id: str) -> None:
