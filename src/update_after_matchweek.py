@@ -229,31 +229,16 @@ def team_locked_baseline(completed_df: pd.DataFrame, teams: list[str]) -> dict[s
     return baseline
 
 
-def run_update(
-    matchweek: int, results_path: Path, paths: WeeklyUpdatePaths = DEFAULT_PATHS, skip_scoring: bool = False,
+def refit_and_repredict(
+    fixtures_df: pd.DataFrame, paths: WeeklyUpdatePaths, model_cfg: dict, latest_source_timestamp: str,
+    run_prefix: str = "weekly_update",
 ) -> dict:
-    """Returns a dict of the key in-memory results (fixtures_df,
-    final_predictions, new_expected_table, new_position_dist,
-    probability_changes) so tests can assert on them directly rather
-    than re-reading files.
-
-    `skip_scoring=True` is for onboarding a league mid-season only: a
-    matchweek locked this way genuinely has no honest pre-kickoff
-    prediction to score against (this pipeline wasn't running yet when
-    it was played), which is a fundamentally different situation from
-    an already-onboarded league's operational ledger unexpectedly
-    missing a prediction (a real bug `score_after_matchweek` must keep
-    catching loudly). Never used by the normal weekly-automation path."""
-    with open(paths.model_config) as f:
-        model_cfg = yaml.safe_load(f)
-    with open(paths.sim_config) as f:
-        sim_cfg = yaml.safe_load(f)
-
-    results = load_results(results_path)
-    fixtures_df = pd.read_csv(paths.fixtures)
-    fixtures_df = lock_completed_matches(matchweek, results, fixtures_df, paths)
-    print(f"Locked {len(results)} real result(s) for matchweek {matchweek}.")
-
+    """Refit on every locked result, re-predict every not-completed
+    fixture, append the pre-kickoff ones to the ledger, and merge into
+    the published predictions (completed rows kept, kicked-off rows
+    frozen, every row relabeled -- see the comments below). Shared by
+    run_update (after a lock) and repredict_upcoming (no lock, e.g. to
+    pick up a newly adopted model feature such as expected goals)."""
     historical_df = pd.read_csv(paths.historical, parse_dates=["date"])
     historical_clean = historical_df.dropna(subset=["home_goals", "away_goals"])
     completed_2627 = pd.read_csv(paths.completed_2627, parse_dates=["date"])
@@ -281,8 +266,8 @@ def run_update(
     remaining_fixtures = fixtures_df[fixtures_df["status"] != "completed"].copy()
     generated_at = now_utc_iso()
     meta = make_run_metadata(
-        prefix="weekly_update", season="2026-27",
-        calibration_method=ctx["calibration_method"], latest_source_timestamp_used=str(results["source_timestamp"].max()),
+        prefix=run_prefix, season="2026-27",
+        calibration_method=ctx["calibration_method"], latest_source_timestamp_used=latest_source_timestamp,
     )
     match_odds_by_id = load_combined_match_odds(paths.real_odds, paths.match_odds)
     spread_totals_odds_by_id = load_live_spread_totals_odds(paths.real_odds)
@@ -370,6 +355,36 @@ def run_update(
     final_predictions = final_predictions.sort_values(["matchweek", "kickoff_utc"]).reset_index(drop=True)
     paths.predictions.parent.mkdir(parents=True, exist_ok=True)
     final_predictions.to_csv(paths.predictions, index=False)
+    return {"completed_2627": completed_2627, "ctx": ctx, "final_predictions": final_predictions, "fixtures_df": fixtures_df, "generated_at": generated_at, "meta": meta, "promoted_teams": promoted_teams, "remaining_fixtures": remaining_fixtures, "teams_2627": teams_2627, "weekly_predictions": weekly_predictions}
+
+
+def run_update(
+    matchweek: int, results_path: Path, paths: WeeklyUpdatePaths = DEFAULT_PATHS, skip_scoring: bool = False,
+) -> dict:
+    """Returns a dict of the key in-memory results (fixtures_df,
+    final_predictions, new_expected_table, new_position_dist,
+    probability_changes) so tests can assert on them directly rather
+    than re-reading files.
+
+    `skip_scoring=True` is for onboarding a league mid-season only: a
+    matchweek locked this way genuinely has no honest pre-kickoff
+    prediction to score against (this pipeline wasn't running yet when
+    it was played), which is a fundamentally different situation from
+    an already-onboarded league's operational ledger unexpectedly
+    missing a prediction (a real bug `score_after_matchweek` must keep
+    catching loudly). Never used by the normal weekly-automation path."""
+    with open(paths.model_config) as f:
+        model_cfg = yaml.safe_load(f)
+    with open(paths.sim_config) as f:
+        sim_cfg = yaml.safe_load(f)
+
+    results = load_results(results_path)
+    fixtures_df = pd.read_csv(paths.fixtures)
+    fixtures_df = lock_completed_matches(matchweek, results, fixtures_df, paths)
+    print(f"Locked {len(results)} real result(s) for matchweek {matchweek}.")
+
+    _r = refit_and_repredict(fixtures_df, paths, model_cfg, str(results["source_timestamp"].max()))
+    completed_2627, ctx, final_predictions, fixtures_df, generated_at, meta, promoted_teams, remaining_fixtures, teams_2627, weekly_predictions = (_r["completed_2627"], _r["ctx"], _r["final_predictions"], _r["fixtures_df"], _r["generated_at"], _r["meta"], _r["promoted_teams"], _r["remaining_fixtures"], _r["teams_2627"], _r["weekly_predictions"])
 
     baseline = team_locked_baseline(completed_2627, teams_2627)
     initial_points = {t: baseline[t]["points"] for t in teams_2627}
