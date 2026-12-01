@@ -10,7 +10,7 @@ Weight w is the market's share in a weighted log-odds pool (0 = model only, 0.5 
 | bundesliga | 2142 | 1.0026 | 0.9760 | 0.9852 | 0.9760 | [+0.0051, +0.0132] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
 | ligue_1 | 2337 | 1.0108 | 0.9869 | 0.9943 | 0.9869 | [+0.0034, +0.0115] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
 | ucl | 54 | 0.9527 | 0.9108 | 0.9180 | – | – | 0.5 | only 54 matches with real market odds (< 200) -- too few to fit a weight |
-| nfl | 1314 | 0.6839 | 0.6099 | 0.6259 | 0.6109 | [+0.0057, +0.0242] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
-| nba | 973 | 0.6135 | 0.5698 | 0.5821 | 0.5698 | [+0.0036, +0.0212] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
-| ncaaf | 22 | 0.5457 | 0.5353 | 0.5285 | – | – | 0.5 | only 22 matches with real market odds (< 200) -- too few to fit a weight |
-| ncaab | 4519 | 0.5936 | 0.5505 | 0.5621 | 0.5505 | [+0.0077, +0.0153] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| nfl | 1314 | 0.6462 | 0.6099 | 0.6201 | 0.6099 | [+0.0036, +0.0166] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| nba | 973 | 0.6072 | 0.5698 | 0.5807 | 0.5698 | [+0.0028, +0.0191] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |
+| ncaaf | 22 | 0.5617 | 0.5353 | 0.5411 | – | – | 0.5 | only 22 matches with real market odds (< 200) -- too few to fit a weight |
+| ncaab | 4519 | 0.5784 | 0.5505 | 0.5582 | 0.5505 | [+0.0046, +0.0108] | 1.0 | cross-validated fitted weight beats the 50/50 blend (95% CI excludes zero) |

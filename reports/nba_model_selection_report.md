@@ -6,13 +6,13 @@ Real rolling-origin backtest on 6108 real historical games (2021-10-19 to 2026-0
 
 | model                                        |   n_matches |   log_loss |   brier_score |   ranked_probability_score |
 |:---------------------------------------------|------------:|-----------:|--------------:|---------------------------:|
-| Elo-only win probability                     |        6108 |   0.637491 |      0.445356 |                   0.222678 |
+| Elo-only win probability                     |        6108 |   0.630355 |      0.438984 |                   0.219492 |
 | Point-margin model (Elo + margin regression) |        6108 |   0.662271 |      0.469571 |                   0.234786 |
 | Flat/home-field-only baseline                |        6108 |   0.687817 |      0.494676 |                   0.247338 |
 
 ## Selected model
 
-**Elo-only win probability** has the lowest backtest log loss (0.6375) and is used as the primary model for 2026-27 predictions.
+**Elo-only win probability** has the lowest backtest log loss (0.6304) and is used as the primary model for 2026-27 predictions.
 
 ## Real historical margin-of-victory distribution (absolute, points)
 

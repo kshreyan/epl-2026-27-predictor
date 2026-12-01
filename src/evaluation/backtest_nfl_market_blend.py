@@ -52,6 +52,10 @@ def main(league_id: str = "nfl") -> None:
 
     devig_method = select_devig_method(league_id)
     devig_fn = DEVIG_METHODS[devig_method]
+    # Whichever model won the league's own backtest (see
+    # point_margin_model.should_use_point_margin_model) -- not hardcoded.
+    from src.models.point_margin_model import should_use_point_margin_model
+    model_col = "pm_home_win" if should_use_point_margin_model(league_id) else "elo_home_win"
 
     model_loss, blend_loss = [], []
     blend_home_probs = []
@@ -59,7 +63,7 @@ def main(league_id: str = "nfl") -> None:
     for _, r in merged.iterrows():
         decimal_odds = (american_to_decimal(r["home_moneyline"]), american_to_decimal(r["away_moneyline"]))
         market_home, market_away = devig_fn(decimal_odds)
-        model_home = r["pm_home_win"]
+        model_home = r[model_col]
 
         blend_home = log_odds_average_binary([model_home, market_home])
         blend_home_probs.append(blend_home)

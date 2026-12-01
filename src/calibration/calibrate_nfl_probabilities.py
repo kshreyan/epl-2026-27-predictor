@@ -35,19 +35,28 @@ from src.calibration.calibrate_probabilities import (  # noqa: E402
 from src.utils.versioning import now_utc_iso  # noqa: E402
 
 CLASSES = ["home_win", "away_win"]
-RAW_PREFIX = "pm_"
+
+
+def _raw_prefix(league_id: str) -> str:
+    """Calibrate whichever model won the league's own backtest -- the
+    live predictor calibrates that same model (it was hardcoded to the
+    point-margin model, which lost once Elo got a real home advantage
+    and tie rate on 2026-12-01)."""
+    from src.models.point_margin_model import should_use_point_margin_model
+    return "pm_" if should_use_point_margin_model(league_id) else "elo_"
 
 
 def main(league_id: str = "nfl") -> None:
     backtest_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_backtest_match_results.csv"
     backtest_df = pd.read_csv(backtest_path)
     backtest_df = backtest_df[backtest_df["actual_result"] != "draw"].reset_index(drop=True)
+    RAW_PREFIX = _raw_prefix(league_id)
 
     calibrators = fit_calibrators(backtest_df, classes=CLASSES, raw_col_prefix=RAW_PREFIX)
     method_used = "isotonic" if all(c is not None for c in calibrators.values()) else "raw_fallback_insufficient_samples"
 
     ece = expected_calibration_error(backtest_df, calibrators, classes=CLASSES, raw_col_prefix=RAW_PREFIX)
-    raw_log_loss = backtest_df["pm_log_loss"].mean()
+    raw_log_loss = backtest_df[f"{RAW_PREFIX}log_loss"].mean()
 
     calibrated_losses = []
     for _, row in backtest_df.iterrows():

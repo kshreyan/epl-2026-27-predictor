@@ -1,12 +1,12 @@
 # NFL Model+Market Blend Report
 
-Generated: 2026-11-22T17:14:34+00:00
+Generated: 2026-12-01T20:24:17+00:00
 
 Real backtest on 1314 real historical games: the point-margin model's own real out-of-sample probability vs. a 50/50 logit-space blend with the real closing moneyline, de-vigged by this league's own real backtested-best method (**power** -- see reports/nfl_devig_method_report.md).
 
-- Model-only mean log loss: 0.68394
-- Blend mean log loss: 0.62591
-- Bootstrap 95% CI on the edge (positive favors the blend): [+0.04798, +0.06830]
+- Model-only mean log loss: 0.64619
+- Blend mean log loss: 0.62007
+- Bootstrap 95% CI on the edge (positive favors the blend): [+0.01952, +0.03295]
 - Season majority: 5/5
 
 ## Verdict
