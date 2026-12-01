@@ -45,7 +45,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.evaluation.backtest import brier_row, log_loss_row, rps  # noqa: E402
 from src.leagues import league_path, load_league_config  # noqa: E402
-from src.models.baselines import elo_only_probabilities  # noqa: E402
 from src.models.point_margin_model import fit_point_margin_model, outcome_probabilities  # noqa: E402
 
 CHUNK_SIZE = 15
@@ -57,6 +56,35 @@ ELO_K_FACTOR = 20.0
 # meaningful anyway -- same "too thin to compute" discipline as
 # MIN_HISTORY_MATCHES elsewhere in this project.
 MIN_TRAIN_GAMES = 30
+
+
+def home_advantage_from_history(train: pd.DataFrame) -> float:
+    """Elo home advantage implied by the training games' own home win
+    rate p (among decided games): the rating edge at which two equal
+    teams give the home side probability p, 400*log10(p/(1-p)). Leak-free
+    (training data only) -- added 2026-12-01: Elo-only probabilities
+    were computed with NO home advantage at all, in the backtest and the
+    live predictor, although home teams win 54-64% of these games."""
+    decided = train[train["home_score"] != train["away_score"]]
+    if decided.empty:
+        return 0.0
+    p = float((decided["home_score"] > decided["away_score"]).mean())
+    p = min(max(p, 0.01), 0.99)
+    return 400.0 * float(np.log10(p / (1 - p)))
+
+
+def tie_rate_from_history(train: pd.DataFrame) -> float:
+    return float((train["home_score"] == train["away_score"]).mean())
+
+
+def team_sport_elo_probabilities(r_home: float, r_away: float, home_advantage: float, tie_rate: float) -> tuple[float, float, float]:
+    """(home, tie, away) from an Elo difference plus home advantage. Ties
+    get this sport's own real tie rate (about 0.3% in the NFL, 0 where
+    ties can't happen) -- NOT soccer's 12-30% draw band, which the NFL's
+    Elo-only candidate used to inherit from baselines.elo_only_probabilities
+    and which made it look worse than a home-field-only baseline."""
+    expected_home = 1 / (1 + 10 ** (-(r_home + home_advantage - r_away) / 400))
+    return expected_home * (1 - tie_rate), tie_rate, (1 - expected_home) * (1 - tie_rate)
 
 
 def result_from_margin(margin: float, allows_ties: bool) -> str:
@@ -123,6 +151,8 @@ def main(league_id: str) -> None:
         flat_home_win_rate = float((train_pool["home_score"] > train_pool["away_score"]).mean())
         flat_draw_rate = float((train_pool["home_score"] == train_pool["away_score"]).mean()) if allows_ties else 0.0
         flat_away_win_rate = 1 - flat_home_win_rate - flat_draw_rate
+        elo_hfa = home_advantage_from_history(train_pool)
+        elo_tie_rate = tie_rate_from_history(train_pool) if allows_ties else 0.0
 
         for _, m in chunk.iterrows():
             home, away = m["home_team"], m["away_team"]
@@ -134,14 +164,7 @@ def main(league_id: str) -> None:
             mean = pm_fit.slope * (r_home - r_away) + pm_fit.intercept
             pm_h, pm_d, pm_a = outcome_probabilities(mean, pm_fit.sigma, allows_ties)
 
-            elo_h_raw, elo_d_raw, elo_a_raw = elo_only_probabilities(r_home, r_away, home_advantage=0.0)
-            if allows_ties:
-                # elo_only_probabilities already returns a real draw band
-                # (same formula soccer uses) -- reuse it unchanged.
-                elo_h, elo_d, elo_a = elo_h_raw, elo_d_raw, elo_a_raw
-            else:
-                total = elo_h_raw + elo_a_raw
-                elo_h, elo_d, elo_a = elo_h_raw / total, 0.0, elo_a_raw / total
+            elo_h, elo_d, elo_a = team_sport_elo_probabilities(r_home, r_away, elo_hfa, elo_tie_rate)
 
             pm_probs = {"home_win": pm_h, "draw": pm_d, "away_win": pm_a}
             elo_probs = {"home_win": elo_h, "draw": elo_d, "away_win": elo_a}

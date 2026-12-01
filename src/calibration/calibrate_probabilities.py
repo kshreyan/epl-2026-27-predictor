@@ -69,12 +69,21 @@ def _col_suffix(cls: str) -> str:
     return {"home_win": "home_win", "draw": "draw", "away_win": "away_win"}[cls]
 
 
+# Isotonic regression outputs exactly 0 or 1 in a bin with no (or only)
+# successes, publishing outcomes as impossible/certain -- e.g. an EPL
+# away win at 0.0 -- and making any such upset an infinite log loss.
+# Applied here, at prediction time, so already-pickled calibrators are
+# covered too. 0.5% either side is a floor real upsets justify.
+PROBABILITY_FLOOR = 0.005
+
+
 def apply_calibration(calibrators: dict, raw_probs: dict[str, float], classes: list[str] = CLASSES) -> dict[str, float]:
     calibrated = {}
     for cls in classes:
         cal = calibrators.get(cls)
         raw = raw_probs[cls]
-        calibrated[cls] = float(cal.predict([raw])[0]) if cal is not None else raw
+        value = float(cal.predict([raw])[0]) if cal is not None else raw
+        calibrated[cls] = min(max(value, PROBABILITY_FLOOR), 1 - PROBABILITY_FLOOR)
     total = sum(calibrated.values())
     if total <= 0:
         return {cls: 1 / len(classes) for cls in classes}

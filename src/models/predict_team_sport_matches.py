@@ -54,13 +54,18 @@ from scipy.stats import norm
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.calibration.calibrate_probabilities import apply_calibration, fit_calibrators  # noqa: E402
-from src.evaluation.backtest_team_sport import ALLOWS_TIES, ELO_K_FACTOR  # noqa: E402
+from src.evaluation.backtest_team_sport import (  # noqa: E402
+    ALLOWS_TIES,
+    ELO_K_FACTOR,
+    home_advantage_from_history,
+    team_sport_elo_probabilities,
+    tie_rate_from_history,
+)
 from src.evaluation.closing_line_value import append_odds_snapshot  # noqa: E402
 from src.evaluation.hash_chained_ledger import append_prediction  # noqa: E402
 from src.features.build_market_features import log_odds_average_binary  # noqa: E402
 from src.features.market_devig import DEVIG_METHODS, select_devig_method  # noqa: E402
 from src.leagues import league_path, load_league_config  # noqa: E402
-from src.models.baselines import elo_only_probabilities  # noqa: E402
 from src.models.compute_margin_survival_team_sport import cover_probability_at_line  # noqa: E402
 from src.models.nfl_qb_rating import fit_qb_elo, qb_adjustment, shrink_qb_ratings  # noqa: E402
 from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
@@ -274,6 +279,10 @@ def main(league_id: str) -> None:
         team_group = {t["display_name"]: conf for conf, roster in conferences.items() for t in roster}
 
     fit = fit_point_margin_model(historical, allows_ties=allows_ties, k_factor=ELO_K_FACTOR, team_group=team_group)
+    # Elo-only candidate's home advantage and tie rate, from real history
+    # exactly as backtest_team_sport.py estimates them per window.
+    elo_hfa = home_advantage_from_history(historical)
+    elo_tie_rate = tie_rate_from_history(historical) if allows_ties else 0.0
     league_avg_points = float(pd.concat([historical["home_score"], historical["away_score"]]).mean())
 
     # QB-rating adjustment (see nfl_qb_rating.py/backtest_nfl_qb_adjustment.py)
@@ -338,12 +347,7 @@ def main(league_id: str) -> None:
         else:
             r_home = fit.elo_run.final_ratings.get(home, 1500.0)
             r_away = fit.elo_run.final_ratings.get(away, 1500.0)
-            eh, ed, ea = elo_only_probabilities(r_home, r_away, home_advantage=0.0)
-            if allows_ties:
-                home_win, draw, away_win = eh, ed, ea
-            else:
-                total = eh + ea
-                home_win, draw, away_win = eh / total, 0.0, ea / total
+            home_win, draw, away_win = team_sport_elo_probabilities(r_home, r_away, elo_hfa, elo_tie_rate)
 
         if calibrators:
             two_way_total = home_win + away_win
