@@ -6,9 +6,10 @@ GET /v1/matches/{id}/shots); a team's match xG is the sum over its shots.
 Auth: X-API-KEY header (PITCH_API_KEY repo secret / .env). Its terms
 allow storing and republishing the data.
 
-The key in use is on PitchAPI's FREE plan: seasons 2025/2026 onward
-only (older seasons return 403 PLAN_UPGRADE_REQUIRED; Pro, EUR 4.99/mo,
-opens the archive back to 2021/2022), 15,000 requests/day, 600/min.
+The account is on PitchAPI Pro (upgraded 2026-12-01): the archive back
+to 2021/2022, no daily cap, 1,200 requests/minute. (On the free plan
+only 2025/2026 onward is readable -- older seasons return 403
+PLAN_UPGRADE_REQUIRED.)
 
 Team names are mapped to this project's canonical names (team_names.py)
 first exactly, then by an unambiguous fuzzy match against the league's
@@ -46,8 +47,8 @@ PITCHAPI_LEAGUE_ID = {  # from GET /v1/leagues (names are not unique -- matched 
     "epl": "l_4WFCIZ", "la_liga": "l_0ErfuF", "serie_a": "l_0ALvwF",
     "bundesliga": "l_1Isor4", "ligue_1": "l_3FJFUl", "ucl": "l_0bfbkO",
 }
-SEASONS = ["2025/2026", "2026/2027"]  # free-plan window
-MIN_INTERVAL_S = 0.12  # stays under 600 requests/minute
+SEASONS = ["2021/2022", "2022/2023", "2023/2024", "2024/2025", "2025/2026", "2026/2027"]  # Pro archive
+MIN_INTERVAL_S = 0.3  # per process; six leagues in parallel stay well under 1,200 requests/minute
 FUZZY_MIN_RATIO = 0.75
 COLUMNS = ["pitch_match_id", "season", "date", "kickoff_utc", "home_team", "away_team", "home_goals", "away_goals",
            "home_xg", "away_xg", "home_shots", "away_shots", "source_name", "source_timestamp"]
@@ -91,13 +92,19 @@ def match_xg(match_id: str, home_id: str, away_id: str) -> tuple[float, float, i
     data = _get(f"/matches/{match_id}/shots")
     xg = {home_id: 0.0, away_id: 0.0}
     n = {home_id: 0, away_id: 0}
-    for period in data.get("periods", []):
-        for shot in period.get("shots", []):
+    for period in (data or {}).get("periods") or []:  # null for matches with no shot data
+        for shot in period.get("shots") or []:
             team = shot.get("team_id")
             if team in xg and shot.get("expected_goals") is not None:
                 xg[team] += float(shot["expected_goals"])
                 n[team] += 1
     return xg[home_id], xg[away_id], n[home_id], n[away_id]
+
+
+def _write(out_path: Path, existing: pd.DataFrame, rows: list[dict]) -> pd.DataFrame:
+    combined = pd.concat([existing, pd.DataFrame(rows, columns=COLUMNS)], ignore_index=True).sort_values(["date", "pitch_match_id"])
+    combined.to_csv(out_path, index=False)
+    return combined
 
 
 def main(league_id: str) -> None:
@@ -117,14 +124,15 @@ def main(league_id: str) -> None:
             hx, ax, hn, an = match_xg(m["id"], m["home_team"]["id"], m["away_team"]["id"])
             if hn + an == 0:
                 continue  # no shot data published for this match -- skipped, not zero-filled
+            if len(rows) % 200 == 199:  # checkpoint, so a failure mid-backfill keeps what was fetched
+                _write(out_path, existing, rows)
             rows.append({
                 "pitch_match_id": m["id"], "season": season, "date": m["date"], "kickoff_utc": m.get("time_utc", ""),
                 "home_team": home, "away_team": away, "home_goals": m.get("score_home"), "away_goals": m.get("score_away"),
                 "home_xg": round(hx, 4), "away_xg": round(ax, 4), "home_shots": hn, "away_shots": an,
                 "source_name": "pitchapi.dev (sum of shot-level expected_goals)", "source_timestamp": now_utc_iso(),
             })
-    combined = pd.concat([existing, pd.DataFrame(rows, columns=COLUMNS)], ignore_index=True).sort_values(["date", "pitch_match_id"])
-    combined.to_csv(out_path, index=False)
+    combined = _write(out_path, existing, rows)
     print(f"{league_id}: +{len(rows)} matches with xG ({len(combined)} total) -> {out_path}"
           + (f"; UNMAPPED team names (matches skipped): {sorted(unmapped)}" if unmapped else ""))
 

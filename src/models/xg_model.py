@@ -3,7 +3,7 @@ walk-forward test that decides whether they improve the domestic
 model-only prediction.
 
 Data: PitchAPI shot-level xG (src/data_collection/collect_pitchapi_xg.py),
-2025/26 onward on the free plan.
+2021/22 onward (PitchAPI Pro).
 
 Ratings (all choices fixed before testing, none tuned on the test):
 - each team's attack = exponentially weighted xG for, defence = xG
@@ -17,7 +17,13 @@ Candidate: an untuned 50/50 log-odds pool of the existing Dixon-Coles
 probability and the xG probability. Promotion bar, the same one every
 model change in this project clears: paired-bootstrap 95% CI on the
 log-loss gain excludes zero AND the candidate wins a majority of the
-leagues tested.
+league-seasons tested.
+
+Test history: first run 2026-12-01 on the free plan (2025/26 only, 1,425
+matches): not adopted, CI [-0.0046, +0.0091], 3/5 leagues. Re-run the
+same day after the Pro upgrade with the design fixed BEFORE collecting
+the data: 2021/22 warm-up only, every 2022/23-2025/26 match scored,
+model and pool unchanged, majority counted over the 20 league-seasons.
 
 Run: python -m src.models.xg_model      (writes the comparison + report)
 """
@@ -40,7 +46,7 @@ from src.utils.versioning import now_utc_iso  # noqa: E402
 HALF_LIFE_DAYS = 90.0
 SHRINK_MATCHES = 4.0
 MAX_GOALS = 10
-TEST_FROM = "2025-10-15"  # 2025/26 matches from here on are scored (earlier ones only build ratings)
+TEST_FROM = "2022-07-01"  # 2021/22 only builds ratings; every 2022/23-2025/26 match is scored
 DOMESTIC = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1"]
 OUT = REPO_ROOT / "data" / "outputs"
 
@@ -105,7 +111,7 @@ def backtest_league(league_id: str) -> pd.DataFrame:
             dc = (m["dc_home_win"], m["dc_draw"], m["dc_away_win"])
             pooled = log_odds_average([dc, xg_probs])
             y = {"home_win": 0, "draw": 1, "away_win": 2}[m["actual_result"]]
-            rows.append({"league_id": league_id, "date": date.strftime("%Y-%m-%d"), "home_team": m["home_team"],
+            rows.append({"league_id": league_id, "season": m["season"], "date": date.strftime("%Y-%m-%d"), "home_team": m["home_team"],
                          "away_team": m["away_team"], "actual_result": m["actual_result"],
                          "dc_loss": -np.log(max(dc[y], 1e-12)), "xg_loss": -np.log(max(xg_probs[y], 1e-12)),
                          "pool_loss": -np.log(max(pooled[y], 1e-12))})
@@ -116,24 +122,25 @@ def evaluate() -> dict:
     detail = pd.concat([backtest_league(lg) for lg in DOMESTIC], ignore_index=True)
     if detail.empty:
         raise RuntimeError("no xG backtest rows -- collect xG first (collect_pitchapi_xg.py)")
-    sig = paired_bootstrap_significance(detail["dc_loss"].to_numpy(), detail["pool_loss"].to_numpy(), detail["league_id"].to_numpy())
+    groups = (detail["league_id"] + " " + detail["season"].astype(str)).to_numpy()
+    sig = paired_bootstrap_significance(detail["dc_loss"].to_numpy(), detail["pool_loss"].to_numpy(), groups)
     per_league = detail.groupby("league_id")[["dc_loss", "xg_loss", "pool_loss"]].mean()
     adopted = bool(sig["ensemble_significant"])
     detail.to_csv(OUT / "xg_model_backtest.csv", index=False)
     pd.DataFrame([{"n_matches": len(detail), "dc_log_loss": detail["dc_loss"].mean(), "xg_log_loss": detail["xg_loss"].mean(),
                    "pool_log_loss": detail["pool_loss"].mean(), "ci_low": sig["ci_low"], "ci_high": sig["ci_high"],
-                   "leagues_won": sig["season_wins"], "n_leagues": sig["n_seasons"], "adopted": adopted,
+                   "league_seasons_won": sig["season_wins"], "n_league_seasons": sig["n_seasons"], "adopted": adopted,
                    "generated_at": now_utc_iso()}]).to_csv(OUT / "xg_model_comparison.csv", index=False)
     lines = ["# Expected-goals model test", "",
-             f"Walk-forward on 2025/26 domestic matches from {TEST_FROM} (ratings use only earlier matches; PitchAPI "
-             "free plan covers 2025/26 onward). Candidate: untuned 50/50 log-odds pool of Dixon-Coles and the xG model "
+             f"Walk-forward on every 2022/23-2025/26 domestic match (ratings use only earlier matches; 2021/22, PitchAPI's "
+             "first season, only builds ratings). Candidate: untuned 50/50 log-odds pool of Dixon-Coles and the xG model "
              "(src/models/xg_model.py). Log loss, lower is better.", "",
              "| League | Matches | Dixon-Coles | xG model | 50/50 pool |", "|---|---|---|---|---|"]
     for lg, r in per_league.iterrows():
         lines.append(f"| {lg} | {int((detail.league_id == lg).sum())} | {r.dc_loss:.4f} | {r.xg_loss:.4f} | {r.pool_loss:.4f} |")
     lines += ["", f"All leagues: Dixon-Coles {detail.dc_loss.mean():.4f}, xG {detail.xg_loss.mean():.4f}, pool "
               f"{detail.pool_loss.mean():.4f}; paired-bootstrap 95% CI on the pool's gain [{sig['ci_low']:+.4f}, "
-              f"{sig['ci_high']:+.4f}], pool better in {sig['season_wins']}/{sig['n_seasons']} leagues.", "",
+              f"{sig['ci_high']:+.4f}], pool better in {sig['season_wins']}/{sig['n_seasons']} league-seasons.", "",
               ("**Adopted**: live domestic model-only probabilities are pooled with the xG model." if adopted else
                "**Not adopted**: the pool does not clear the bar; Dixon-Coles alone stays.")]
     (REPO_ROOT / "reports" / "xg_model_report.md").write_text("\n".join(lines) + "\n")
@@ -149,4 +156,4 @@ if __name__ == "__main__":
     r = evaluate()
     print(r["per_league"].round(4).to_string())
     s = r["sig"]
-    print(f"n={r['n']}  CI [{s['ci_low']:+.4f}, {s['ci_high']:+.4f}]  leagues won {s['season_wins']}/{s['n_seasons']}  adopted={r['adopted']}")
+    print(f"n={r['n']}  CI [{s['ci_low']:+.4f}, {s['ci_high']:+.4f}]  league-seasons won {s['season_wins']}/{s['n_seasons']}  adopted={r['adopted']}")

@@ -192,7 +192,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         # Historical-only clubs (2014/15-2025/26 real fd.co.uk data, not in
         # the 2026-27 fixture list) -- kept so backtest data can still be
         # normalized even though they're not this season's clubs.
-        "Bielefeld": ["Bielefeld"],
+        "Bielefeld": ["Bielefeld", "Arminia Bielefeld"],
         "Bochum": ["Bochum"],
         "Darmstadt": ["Darmstadt"],
         "Fortuna Dusseldorf": ["Fortuna Dusseldorf"],
@@ -261,7 +261,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Nantes": ["Nantes"],
         "Nimes": ["Nimes"],
         "Reims": ["Reims"],
-        "St Etienne": ["St Etienne"],
+        "St Etienne": ["St Etienne", "Saint-Étienne"],
     },
     # Canonical spelling is each competition's own real 2026-27
     # fixturedownload.com feed (36 current real participants per
@@ -353,7 +353,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "FC Schalke 04": ["Schalke"],
         "Sevilla FC": ["Sevilla"],
         "Shakhtar Donetsk": ["Shakhtar"],
-        "Sheriff Tiraspol": ["Sheriff"],
+        "Sheriff Tiraspol": ["Sheriff", "FC Sheriff"],
         "Slavia Praha": ["Slavia Prague"],
         "Slovan Bratislava": ["S. Bratislava", "ŠK Slovan Bratislava"],
         "Sparta Praha": ["Sparta Prague"],
@@ -372,7 +372,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Villarreal": [],
         "Wolfsburg": [],
         "Young Boys": ["BSC Young Boys"],
-        "Zenit": ["Zenit Saint Petersburg", "Zenit St Petersburg"],
+        "Zenit": ["Zenit Saint Petersburg", "Zenit St Petersburg", "Zenit St. Petersburg"],
     },
     "nfl": {
         "Arizona Cardinals": [], "Atlanta Falcons": [], "Baltimore Ravens": [],
