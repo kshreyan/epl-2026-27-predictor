@@ -31,6 +31,11 @@ on:
   schedule:
     - cron: "0 6 * * *" # daily, 06:00 UTC -- safe because most days are a no-op
   workflow_dispatch:
+    inputs:
+      repredict_domestic:
+        description: "Re-predict every upcoming domestic fixture now, without a gameweek lock (src/repredict_upcoming.py)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -156,6 +161,15 @@ jobs:
       # without this a domestic prediction's odds could be days old.
       # Re-blends not-yet-started predictions with today's odds (no
       # refit) -- see src/models/reblend_with_latest_odds.py.
+      # Manual runs only: picks up a newly adopted model feature (e.g.
+      # expected goals) without waiting for each league's next lock.
+      - name: Re-predict upcoming domestic fixtures
+        if: inputs.repredict_domestic == true
+        run: |
+          for league in epl la_liga serie_a bundesliga ligue_1; do
+            python -m src.repredict_upcoming --league "$league"
+          done
+
       - name: Re-blend domestic predictions with today's odds
         run: |
           for league in epl la_liga serie_a bundesliga ligue_1; do
