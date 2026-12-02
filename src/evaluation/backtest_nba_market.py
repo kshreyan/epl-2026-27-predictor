@@ -38,6 +38,9 @@ def main(league_id: str = "nba") -> None:
     backtest_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_backtest_match_results.csv"
     odds_df = pd.read_csv(odds_path)
     model_df = pd.read_csv(backtest_path, parse_dates=["date"])
+    from src.evaluation.team_rating_test import primary_prefix
+    model_col = f"{primary_prefix(league_id)}home_win"  # the live moneyline model
+    model_df = model_df.dropna(subset=[model_col])
 
     # --- De-vig method selection (on the real CLOSE line, the real
     # best-informed number) ---
@@ -106,7 +109,7 @@ def main(league_id: str = "nba") -> None:
         open_odds = (american_to_decimal(r["home_moneyline_open"]), american_to_decimal(r["away_moneyline_open"]))
         fair_home_close, _ = winning_devig(close_odds)
         fair_home_open, _ = winning_devig(open_odds)
-        model_home = r["elo_home_win"]
+        model_home = r[model_col]
         blend_home = log_odds_average_binary([model_home, fair_home_close])
 
         home_won = r["actual_home_score"] > r["actual_away_score"]

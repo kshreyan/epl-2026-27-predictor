@@ -99,6 +99,13 @@ jobs:
             python -m src.evaluation.backtest_team_sport --league "$league"
           done
 
+      # Margin-rating, NBA rest and calibration tests (adds the margin
+      # rating's out-of-sample mr_* columns back into the backtest files
+      # just rebuilt above, which calibration and the market backtests
+      # below read). See src/evaluation/team_rating_test.py.
+      - name: Re-run margin-rating, rest and calibration tests
+        run: python -m src.evaluation.team_rating_test
+
       # NFL: real de-vig method selection + model/market blend (both
       # use nflverse's real embedded closing moneylines, already on
       # disk from the daily fixture refresh -- no new real API cost).
@@ -148,6 +155,11 @@ jobs:
             python -m src.evaluation.backtest_historical_odds_blend --league "$league"
           done
           python -m src.models.blend_weight
+
+      # Pinnacle vs the all-bookmaker average on this season's finished
+      # games (odds history rebuilt from git -- needs the full history).
+      - name: Re-run US sharp-bookmaker test
+        run: python -m src.evaluation.us_sharp_market_test
 
       - name: Re-run drift detection
         run: |

@@ -54,8 +54,9 @@ def main(league_id: str = "nfl") -> None:
     devig_fn = DEVIG_METHODS[devig_method]
     # Whichever model won the league's own backtest (see
     # point_margin_model.should_use_point_margin_model) -- not hardcoded.
-    from src.models.point_margin_model import should_use_point_margin_model
-    model_col = "pm_home_win" if should_use_point_margin_model(league_id) else "elo_home_win"
+    from src.evaluation.team_rating_test import primary_prefix
+    model_col = f"{primary_prefix(league_id)}home_win"  # the live moneyline model
+    merged = merged.dropna(subset=[model_col])
 
     model_loss, blend_loss = [], []
     blend_home_probs = []

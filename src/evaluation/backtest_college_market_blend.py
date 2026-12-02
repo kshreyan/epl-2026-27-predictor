@@ -50,12 +50,14 @@ def main(league_id: str) -> None:
     if not backtest_path.exists():
         raise FileNotFoundError(f"{backtest_path} not found -- run backtest_team_sport.py --league {league_id} first")
 
-    prefix = "pm_" if should_use_point_margin_model(league_id) else "elo_"
+    from src.evaluation.team_rating_test import primary_prefix
+    prefix = primary_prefix(league_id)  # the live moneyline model (margin rating, point-margin or Elo)
     home_col, away_col = f"{prefix}home_win", f"{prefix}away_win"
 
     odds_df = pd.read_csv(odds_path)
     hist_df = pd.read_csv(hist_path)[["match_id", "season", "date", "home_team", "away_team"]]
     model_df = pd.read_csv(backtest_path, parse_dates=["date"])
+    model_df = model_df.dropna(subset=[home_col])  # the margin rating has no prediction in its warm-up season
 
     odds_with_game = odds_df.merge(hist_df, on="match_id", how="inner")
     odds_with_game["date"] = pd.to_datetime(odds_with_game["date"])

@@ -144,6 +144,7 @@ def load_market_odds(odds_path: Path, league_id: str) -> dict[str, dict]:
     directly, 0 of 815 real NFL h2h rows this session had one)."""
     devig_fn = DEVIG_METHODS[select_devig_method(league_id)]
     rows_by_match: dict[str, list[tuple[float, float, float, float]]] = {}
+    sharp_by_match: dict[str, float] = {}
     if odds_path.exists():
         with open(odds_path, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
@@ -166,11 +167,17 @@ def load_market_odds(odds_path: Path, league_id: str) -> dict[str, dict]:
                     continue
                 fair_home, fair_away = devig_fn((home_odds, away_odds))
                 rows_by_match.setdefault(row["match_id"], []).append((home_odds, away_odds, fair_home, fair_away))
+                if row.get("bookmaker") == "pinnacle":
+                    sharp_by_match[row["match_id"]] = fair_home
 
+    from src.evaluation.us_sharp_market_test import us_market_source
+    use_sharp = us_market_source(league_id) == "pinnacle"  # see us_sharp_market_test.py
     out: dict[str, dict] = {}
     for match_id, book_rows in rows_by_match.items():
         fair_home_probs = [r[2] for r in book_rows]
         blended_home_prob = log_odds_average_binary(fair_home_probs)
+        if use_sharp and match_id in sharp_by_match:
+            blended_home_prob = sharp_by_match[match_id]
         out[match_id] = {
             # Real representative decimal odds for display (mean across every
             # real bookmaker quoting this match) -- NOT a probability.
@@ -230,8 +237,12 @@ def main(league_id: str) -> None:
     real_results_path = REPO_ROOT / "data" / "raw" / league_path(league_id, "2026_27_real_results.csv")
     out_path = REPO_ROOT / "data" / "outputs" / league_path(league_id, "2026_27_match_predictions.csv")
 
-    use_point_margin = should_use_point_margin_model(league_id)
-    winner_name = "point-margin model (Elo + real fitted margin regression)" if use_point_margin else "Elo-only win probability"
+    from src.evaluation.team_rating_test import model_choice, primary_prefix
+    choice = model_choice(league_id)  # see src/evaluation/team_rating_test.py
+    use_margin_rating = choice["base"] == "margin"
+    use_point_margin = should_use_point_margin_model(league_id) and not use_margin_rating
+    winner_name = ("margin rating (recency-weighted least squares on point margins)" if use_margin_rating
+                   else "point-margin model (Elo + real fitted margin regression)" if use_point_margin else "Elo-only win probability")
     moneyline_source_note = (
         f"{winner_name}, real-backtested (winner of {cfg.display_name}'s own real moneyline backtest -- "
         f"see reports/{league_id}_model_selection_report.md)."
@@ -256,8 +267,8 @@ def main(league_id: str) -> None:
             if rr is None:
                 continue
             completed_rows.append({
-                "date": pd.Timestamp(fx["date"]), "home_team": fx["home_team"], "away_team": fx["away_team"],
-                "home_score": rr["home_goals"], "away_score": rr["away_goals"],
+                "date": pd.Timestamp(fx["date"]), "season": fx["season"], "home_team": fx["home_team"], "away_team": fx["away_team"],
+                "home_score": rr["home_goals"], "away_score": rr["away_goals"], "venue": fx.get("stadium", ""),
                 "home_qb_name": fx.get("home_qb_name", ""), "away_qb_name": fx.get("away_qb_name", ""),
             })
         if completed_rows:
@@ -309,7 +320,10 @@ def main(league_id: str) -> None:
     calibrators = {}
     calibration_classes = ["home_win", "away_win"]
     calibration_summary_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_2026_27_calibration_summary.csv"
-    if calibration_summary_path.exists():
+    # Calibration only where its season-forward test adopted it (none, as
+    # of 2026-12-02: it made every league's probabilities worse out of
+    # sample -- see reports/team_rating_report.md).
+    if choice["calibrate"] and calibration_summary_path.exists():
         calibration_backtest_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_backtest_match_results.csv"
         if calibration_backtest_path.exists():
             calibration_backtest_df = pd.read_csv(calibration_backtest_path)
@@ -319,8 +333,23 @@ def main(league_id: str) -> None:
             # above) -- calibrating the LOSING model's raw probabilities
             # and applying that mapping to the WINNING model's live
             # output would be a real mismatch, not a cosmetic one.
-            calibration_prefix = "pm_" if use_point_margin else "elo_"
+            calibration_prefix = primary_prefix(league_id)
+            calibration_backtest_df = calibration_backtest_df.dropna(subset=[f"{calibration_prefix}home_win"])
             calibrators = fit_calibrators(calibration_backtest_df, classes=calibration_classes, raw_col_prefix=calibration_prefix)
+
+    margin_fit = None
+    if use_margin_rating:
+        from src.models import margin_rating
+        games = historical.dropna(subset=["home_score", "away_score"]).copy()
+        games["date"] = pd.to_datetime(games["date"])
+        venue_source = pd.concat([games[["home_team", "venue"]],
+                                  fixtures.rename(columns={"stadium": "venue"})[["home_team", "venue"]]], ignore_index=True)
+        venues = margin_rating.home_venues(venue_source)
+        games["neutral"] = [margin_rating.is_neutral(h, v, venues) for h, v in zip(games["home_team"], games.get("venue", pd.Series([""] * len(games))))]
+        margin_fit = margin_rating.fit(games, pd.Timestamp.now(), league_id)
+        oos = pd.read_csv(REPO_ROOT / "data" / "outputs" / league_path(league_id, "team_rating_backtest.csv"))
+        margin_sigma = margin_rating.oos_sigma(
+            ((oos["home_score"] - oos["away_score"]) - oos["mr_mean_margin"]).to_numpy(float), margin_fit.fit_sigma)
 
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
@@ -342,7 +371,12 @@ def main(league_id: str) -> None:
             if adj is not None:
                 mean += qb_coefficient * adj
 
-        if use_point_margin:
+        if margin_fit is not None:
+            neutral = margin_rating.is_neutral(home, fx.get("stadium", ""), venues)
+            mean = margin_rating.predicted_margin(margin_fit, home, away, neutral)
+            sigma = margin_sigma
+            home_win, draw, away_win = margin_rating.win_probabilities(mean, sigma, elo_tie_rate)
+        elif use_point_margin:
             home_win, draw, away_win = outcome_probabilities(mean, sigma, allows_ties)
         else:
             r_home = fit.elo_run.final_ratings.get(home, 1500.0)

@@ -66,11 +66,11 @@ def run_ucl() -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
 
 
 def run_ncaaf() -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
-    from src.models.point_margin_model import should_use_point_margin_model
-    col = "pm_home_win" if should_use_point_margin_model("ncaaf") else "elo_home_win"
+    from src.evaluation.team_rating_test import primary_prefix
+    col = f"{primary_prefix('ncaaf')}home_win"  # the live moneyline model
     devig = DEVIG_METHODS[select_devig_method("ncaaf")]
     df = _merged("ncaaf")
-    df = df[df["actual_result"] != "draw"]
+    df = df[(df["actual_result"] != "draw") & df[col].notna()]
     market_home = np.array([devig((h, a))[0] for h, a in zip(df["home_odds"], df["away_odds"])])
     model_home = df[col].to_numpy(float)
     home_won = (df["actual_result"] == "home_win").to_numpy()
