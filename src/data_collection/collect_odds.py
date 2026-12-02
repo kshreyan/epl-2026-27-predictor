@@ -174,12 +174,20 @@ def fetch_real_odds(fetch_ts: str, league_id: str, odds_api_url: str, fixtures_p
         fixtures = list(csv.DictReader(f))
 
     rows_by_key: dict[tuple[str, str], list[dict]] = {}
+    unknown_names: set[str] = set()
     for event in events:
         try:
             home = normalize_team_name(event["home_team"], league_id=league_id)
             away = normalize_team_name(event["away_team"], league_id=league_id)
         except KeyError:
-            continue  # a team name we don't recognize -- skip rather than guess
+            # Skip rather than guess -- but loudly: seven soccer clubs went a
+            # whole season without odds because this used to be silent.
+            for n in (event["home_team"], event["away_team"]):
+                try:
+                    normalize_team_name(n, league_id=league_id)
+                except KeyError:
+                    unknown_names.add(n)
+            continue
         fx = match_fixture(fixtures, home, away, event.get("commence_time"))
         if fx is None:
             continue
@@ -242,6 +250,9 @@ def fetch_real_odds(fetch_ts: str, league_id: str, odds_api_url: str, fixtures_p
                     row["total_line"], row["over_odds"], row["under_odds"] = over_o.get("point"), over_o.get("price"), under_o.get("price")
 
                 rows_by_key.setdefault((fx["match_id"], market_type), []).append(row)
+    if unknown_names:
+        print(f"::warning::{league_id}: The Odds API team name(s) not in src/utils/team_names.py, their games got NO odds: "
+              f"{sorted(unknown_names)}")
     return rows_by_key, None
 
 
