@@ -229,6 +229,13 @@ jobs:
       # fresh" pattern as the UEFA club competitions above (real
       # fixtures already refreshed above, see "Refresh NFL/NBA/NCAA
       # Football/NCAA Basketball fixtures").
+      # NBA box scores (possessions) for the efficiency-rated over/under
+      # (src/evaluation/efficiency_test.py); incremental, only new games.
+      - name: Collect NBA box scores
+        run: |
+          python -m src.data_collection.collect_espn_team_boxscores --league nba || {
+            echo "::warning::NBA box-score collection failed -- over/under uses the box scores already on disk"; }
+
       - name: Refresh NFL/NBA/NCAA Football/NCAA Basketball predictions
         run: |
           for league in nfl nba ncaaf ncaab; do
@@ -290,6 +297,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml
+
+      # Restart the schedule keeper chain (odds_keeper.yml) if it has
+      # stopped -- GitHub's own scheduler is unreliable for this repo.
+      - name: Make sure the schedule keeper is running
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh run list --workflow odds_keeper.yml --limit 5 --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')"
+          if [ "${active:-0}" -eq 0 ]; then gh workflow run odds_keeper.yml --ref main && echo "Restarted the schedule keeper"; fi
 
       - name: Fail if any league's data refresh failed
         if: env.REFRESH_FAILURES != ''

@@ -1,0 +1,76 @@
+name: Schedule keeper
+
+# GitHub's scheduler does not reliably start this repo's workflows: on
+# 2026-12-01/02 the near-kickoff refresh never once ran on its schedule
+# (only when started by hand), and the daily update's 05:37 slot did not
+# run either, even after the workflows were disabled and re-enabled.
+#
+# This keeper is a self-renewing chain that does not depend on that
+# scheduler: each run starts whatever is due, waits ~30 minutes, then
+# starts the next keeper run (a workflow_dispatch made with the
+# workflow's own token is allowed to start a new run). Its own schedule,
+# the daily update's last step and a manual dispatch all restart the
+# chain if it ever stops; the concurrency group keeps exactly one chain
+# alive (a new keeper run cancels a sleeping older one). The repo is
+# public, so the idle minutes cost nothing; Odds API credits are only
+# spent by the near-kickoff workflow itself, under its own reserve and
+# odds-age limits.
+#
+# Each pass starts:
+# - the near-kickoff odds refresh (it decides itself whether any league
+#   needs fresh odds);
+# - the daily update, if none has run today (cancelled ones aside) and it
+#   is past 05:30 UTC;
+# - the weekly team-sport model refresh on Sundays after 09:15 UTC, if
+#   none has run since Saturday.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: schedule-keeper
+  cancel-in-progress: true
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Start whatever is due
+        run: |
+          set -u
+          # Count of runs since a date that were not cancelled -- a failed
+          # run also counts, so the keeper starts at most one run of each
+          # per day/weekend on its own (a failure is for a person to look
+          # at, not to retry every 30 minutes at ~90 Odds API credits each).
+          runs() {
+            gh api "repos/$REPO/actions/workflows/$1/runs?branch=main&created=$2&per_page=50" \
+              --jq '[.workflow_runs[] | select(.conclusion != "cancelled")] | length'
+          }
+          today="$(date -u +%Y-%m-%d)"
+          now_hm="$(date -u +%H%M)"
+
+          gh workflow run near_kickoff_odds.yml --ref main && echo "Started the near-kickoff odds refresh"
+
+          if [ "$now_hm" -ge 0530 ] && [ "$(runs weekly_update.yml ">=$today")" -eq 0 ]; then
+            gh workflow run weekly_update.yml --ref main && echo "No daily update today yet -- started one"
+          fi
+
+          if [ "$(date -u +%u)" -eq 7 ] && [ "$now_hm" -ge 0915 ] \
+             && [ "$(runs team_sport_model_refresh.yml ">=$(date -u -d '-1 day' +%Y-%m-%d)")" -eq 0 ]; then
+            gh workflow run team_sport_model_refresh.yml --ref main && echo "No weekly model refresh this weekend yet -- started one"
+          fi
+
+      - name: Wait
+        run: sleep 1740
+
+      - name: Start the next keeper run
+        run: gh workflow run odds_keeper.yml --ref main

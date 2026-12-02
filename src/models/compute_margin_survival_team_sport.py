@@ -204,7 +204,7 @@ def compute_for_league(league_id: str) -> pd.DataFrame:
     if real_results_path.exists():
         real_results = pd.read_csv(real_results_path)
         if not real_results.empty:
-            id_to_teams = fixtures_df.set_index("match_id")[["home_team", "away_team", "date"]]
+            id_to_teams = fixtures_df.set_index("match_id")[["home_team", "away_team", "date", "stadium"]]
             completed_rows = []
             for _, rr in real_results.iterrows():
                 if rr["match_id"] not in id_to_teams.index:
@@ -212,7 +212,7 @@ def compute_for_league(league_id: str) -> pd.DataFrame:
                 fx = id_to_teams.loc[rr["match_id"]]
                 completed_rows.append({
                     "date": pd.Timestamp(fx["date"]), "home_team": fx["home_team"], "away_team": fx["away_team"],
-                    "home_score": rr["home_goals"], "away_score": rr["away_goals"],
+                    "home_score": rr["home_goals"], "away_score": rr["away_goals"], "venue": fx["stadium"],
                 })
             if completed_rows:
                 df = pd.concat([df, pd.DataFrame(completed_rows)], ignore_index=True)
@@ -262,9 +262,32 @@ def compute_for_league(league_id: str) -> pd.DataFrame:
     generated_at = now_utc_iso()
     fx_by_id = fixtures_df.set_index("match_id")
 
+    # Margin distribution chosen by src/evaluation/spread_total_test.py
+    # (test A) -- the same one the predictor's spread/scorelines use.
+    from src.evaluation.spread_total_test import choice as spread_total_choice
+    margin_fit = None
+    if spread_total_choice(league_id)["margin"] == "margin_rating":
+        from src.models import margin_rating
+        games = df.dropna(subset=["home_score", "away_score"]).copy()
+        games["date"] = pd.to_datetime(games["date"])
+        if "venue" not in games.columns:
+            games["venue"] = ""
+        venues = margin_rating.home_venues(pd.concat([games[["home_team", "venue"]],
+                                                      fixtures_df.rename(columns={"stadium": "venue"})[["home_team", "venue"]]]))
+        games["neutral"] = [margin_rating.is_neutral(h, v, venues) for h, v in zip(games["home_team"], games["venue"])]
+        margin_fit = margin_rating.fit(games, pd.Timestamp.now(), league_id)
+        oos = pd.read_csv(REPO_ROOT / "data" / "outputs" / f"{league_id}_spread_total_backtest.csv")
+        margin_sigma = margin_rating.oos_sigma((oos["margin"] - oos["mr_mu"]).to_numpy(float), margin_fit.fit_sigma)
+
     all_abs_margins: list[float] = []
     fixture_dists: dict[str, tuple[float, float]] = {}
     for match_id, fx in fx_by_id.iterrows():
+        if margin_fit is not None:
+            neutral = margin_rating.is_neutral(fx["home_team"], fx.get("stadium", ""), venues)
+            mean, sigma = margin_rating.predicted_margin(margin_fit, fx["home_team"], fx["away_team"], neutral), margin_sigma
+            fixture_dists[match_id] = (mean, sigma)
+            all_abs_margins.append(abs(mean))
+            continue
         mean, sigma = predict_margin_distribution(fit, fx["home_team"], fx["away_team"])
         if qb_shrunk_ratings:
             adj = qb_adjustment(fx.get("home_qb_name"), fx.get("away_qb_name"), qb_shrunk_ratings)

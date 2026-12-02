@@ -106,6 +106,20 @@ jobs:
       - name: Re-run margin-rating, rest and calibration tests
         run: python -m src.evaluation.team_rating_test
 
+      # Spread / over-under distributions and the NFL closing-line check
+      # (src/evaluation/spread_total_test.py) -- the predictor and margin
+      # survival read its choices.
+      - name: Re-run spread and over/under tests
+        run: python -m src.evaluation.spread_total_test
+
+      # Possession-based efficiency ratings (NBA, NCAA basketball): bring
+      # the box scores up to date, then re-test (efficiency_test.py).
+      - name: Re-run efficiency-rating test
+        run: |
+          python -m src.data_collection.collect_espn_team_boxscores --league nba
+          python -m src.data_collection.collect_espn_team_boxscores --league ncaab
+          python -m src.evaluation.efficiency_test
+
       # NFL: real de-vig method selection + model/market blend (both
       # use nflverse's real embedded closing moneylines, already on
       # disk from the daily fixture refresh -- no new real API cost).

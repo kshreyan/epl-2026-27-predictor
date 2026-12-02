@@ -107,3 +107,57 @@ def oos_sigma(residuals: np.ndarray, fallback: float) -> float:
     """RMS of out-of-sample residuals once there are enough of them."""
     residuals = residuals[~np.isnan(residuals)]
     return float(np.sqrt(np.mean(residuals ** 2))) if len(residuals) >= MIN_OOS_RESIDUALS else fallback
+
+
+@dataclass
+class ScoringRatings:
+    attack: dict[str, float]
+    defence: dict[str, float]  # points the team ALLOWS above average (higher = worse defence)
+    base: float                # average points scored by an away/neutral side
+    home_edge: float           # extra points scored at home (not neutral)
+    fit_sigma_total: float
+    as_of: pd.Timestamp
+
+
+def fit_scoring(games: pd.DataFrame, as_of: pd.Timestamp, league_id: str) -> ScoringRatings:
+    """Points scored by each side: base + home_edge * (home, not neutral)
+    + attack[team] + defence[opponent], fitted like `fit` (recency
+    weights, ridge on the team terms, points capped at the 95th
+    percentile). Uses only games strictly before `as_of`."""
+    past = games[(games["date"] < as_of) & (games["date"] >= as_of - pd.Timedelta(days=MAX_HISTORY_DAYS))]
+    if len(past) < 10:
+        return ScoringRatings({}, {}, 0.0, 0.0, 20.0, as_of)
+    teams = pd.Index(pd.unique(pd.concat([past["home_team"], past["away_team"]])))
+    n, t = len(past), len(teams)
+    hi, ai = teams.get_indexer(past["home_team"]), teams.get_indexer(past["away_team"])
+    home_col = (~past["neutral"].to_numpy(bool)).astype(float)
+    pts = np.concatenate([past["home_score"].to_numpy(float), past["away_score"].to_numpy(float)])
+    y = np.minimum(pts, np.percentile(pts, MARGIN_CAP_PERCENTILE))
+    w = np.tile(0.5 ** ((as_of - past["date"]).dt.days.to_numpy(float) / HALF_LIFE_DAYS[league_id]), 2)
+    r = np.arange(2 * n)
+    off = np.concatenate([hi, ai])          # scoring side's attack
+    dfn = np.concatenate([ai, hi]) + t      # opponent's defence
+    home = np.concatenate([home_col, np.zeros(n)])
+    rows = np.concatenate([r, r, r, r])
+    cols = np.concatenate([off, dfn, np.full(2 * n, 2 * t), np.full(2 * n, 2 * t + 1)])
+    vals = np.concatenate([np.ones(2 * n), np.ones(2 * n), np.ones(2 * n), home])
+    X = sparse.csr_matrix((vals, (rows, cols)), shape=(2 * n, 2 * t + 2))
+    XtW = X.T.multiply(w).tocsr()
+    A = (XtW @ X).toarray()
+    A[np.arange(2 * t), np.arange(2 * t)] += RIDGE_LAMBDA
+    beta = np.linalg.solve(A, XtW @ y)
+    pred = X @ beta
+    tot_resid = (pts[:n] + pts[n:]) - (pred[:n] + pred[n:])
+    fit_sigma_total = float(np.sqrt(np.average(tot_resid ** 2, weights=w[:n])))
+    return ScoringRatings(dict(zip(teams, beta[:t])), dict(zip(teams, beta[t:2 * t])), float(beta[2 * t]), float(beta[2 * t + 1]),
+                          fit_sigma_total, as_of)
+
+
+def predicted_points(s: ScoringRatings, home: str, away: str, neutral: bool) -> tuple[float, float]:
+    h = s.base + (0.0 if neutral else s.home_edge) + s.attack.get(home, 0.0) + s.defence.get(away, 0.0)
+    a = s.base + s.attack.get(away, 0.0) + s.defence.get(home, 0.0)
+    return h, a
+
+
+def predicted_total(s: ScoringRatings, home: str, away: str, neutral: bool) -> float:
+    return sum(predicted_points(s, home, away, neutral))
