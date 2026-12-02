@@ -287,6 +287,16 @@ def main(league_id: str) -> None:
     historical = pd.read_csv(historical_path, parse_dates=["date"])
     fixtures = pd.read_csv(fixtures_path)
     market_odds = load_market_odds(odds_path, league_id)
+    # PropLine as the market where The Odds API has no price -- only once
+    # src/evaluation/propline_test.py has adopted it on finished games.
+    from src.evaluation.propline_test import propline_adopted
+    propline_path = REPO_ROOT / "data" / "raw" / league_path(league_id, "propline_market.csv")
+    if propline_adopted() and propline_path.exists():
+        for _, r in pd.read_csv(propline_path).iterrows():
+            if r["match_id"] not in market_odds:
+                p = float(r["home_prob"])
+                market_odds[r["match_id"]] = {"home": round(1 / p, 3), "away": round(1 / (1 - p), 3), "home_fair_prob": p,
+                                              "away_fair_prob": 1 - p, "n_bookmakers": int(r["n_books"]), "source": "PropLine"}
     real_results = load_real_results(real_results_path)
     apply_blend = should_apply_market_blend(league_id)
     devig_method = select_devig_method(league_id)

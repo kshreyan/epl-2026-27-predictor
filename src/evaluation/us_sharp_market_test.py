@@ -20,6 +20,9 @@ Design, fixed before running (2026-12-02), one candidate:
   (most of the league-blocks), the convention this project uses when
   there is less than 3 seasons of data.
 
+Where the Odds API snapshot has no Pinnacle price, Pinnacle's pre-kickoff
+price recorded from PropLine is used (added 2026-12-02, before scoring).
+
 Re-run weekly (team_sport_model_refresh.yml): the sample grows through
 the season. If adopted, `us_market_source(league)` returns "pinnacle"
 and the live predictor uses Pinnacle's price where it has one.
@@ -107,7 +110,21 @@ def league_detail(league_id: str) -> pd.DataFrame:
         rows.append({"league_id": league_id, "match_id": match_id, "kickoff": g["kickoff"].iloc[0], "fetched": last["fetched"].iloc[0],
                      "home_won": int(rr["home_goals"] > rr["away_goals"]), "avg_home": avg,
                      "pin_home": sharp if sharp is not None else avg, "has_pinnacle": sharp is not None})
-    return pd.DataFrame(rows)
+    detail = pd.DataFrame(rows)
+    # Added 2026-12-02 (before any of it was scored): where the Odds API
+    # snapshot had no Pinnacle price, use Pinnacle's pre-kickoff price
+    # recorded from PropLine (collect_propline_odds.py), if any.
+    pl_path = REPO_ROOT / "data" / "raw" / league_path(league_id, "propline_market.csv")
+    if not detail.empty and pl_path.exists():
+        pl = pd.read_csv(pl_path)
+        pl = pl[pl["pinnacle_home_prob"].notna()
+                & (pd.to_datetime(pl["fetched_at"], utc=True, format="ISO8601") < pd.to_datetime(pl["kickoff_utc"], utc=True, format="ISO8601"))]
+        pin = pl.set_index("match_id")["pinnacle_home_prob"]
+        fill = ~detail["has_pinnacle"].astype(bool) & detail["match_id"].isin(pin.index)
+        if fill.any():
+            detail.loc[fill, "pin_home"] = detail.loc[fill, "match_id"].map(pin).astype(float).to_numpy()
+            detail.loc[fill, "has_pinnacle"] = True
+    return detail
 
 
 def evaluate() -> dict:

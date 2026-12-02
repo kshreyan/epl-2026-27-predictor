@@ -231,6 +231,14 @@ jobs:
       # Football/NCAA Basketball fixtures").
       # NBA box scores (possessions) for the efficiency-rated over/under
       # (src/evaluation/efficiency_test.py); incremental, only new games.
+      - name: Collect PropLine prices
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          for league in nba ncaab ncaaf; do
+            python -m src.data_collection.collect_propline_odds --league "$league" || echo "::warning::PropLine fetch failed for $league"
+          done
+
       - name: Collect NBA box scores
         run: |
           python -m src.data_collection.collect_espn_team_boxscores --league nba || {

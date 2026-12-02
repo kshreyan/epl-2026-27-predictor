@@ -63,9 +63,14 @@ def is_neutral(home_team: str, venue, venues: dict[str, str]) -> bool:
     return str(venue) != venues[home_team]
 
 
-def fit(games: pd.DataFrame, as_of: pd.Timestamp, league_id: str) -> MarginRatings:
+def fit(games: pd.DataFrame, as_of: pd.Timestamp, league_id: str,
+        prior: dict[str, float] | None = None, prior_lambda: float = RIDGE_LAMBDA) -> MarginRatings:
     """`games`: date, home_team, away_team, home_score, away_score,
-    neutral (bool). Uses only games strictly before `as_of`."""
+    neutral (bool). Uses only games strictly before `as_of`.
+
+    `prior` (optional): team -> preseason rating estimate. Teams in it are
+    shrunk toward that value with strength `prior_lambda` (full-weight
+    games) instead of toward 0 (see src/evaluation/cfbd_prior_test.py)."""
     past = games[(games["date"] < as_of) & (games["date"] >= as_of - pd.Timedelta(days=MAX_HISTORY_DAYS))]
     if len(past) < 10:
         return MarginRatings({}, 0.0, 12.0, as_of)
@@ -88,6 +93,10 @@ def fit(games: pd.DataFrame, as_of: pd.Timestamp, league_id: str) -> MarginRatin
     A = (XtW @ X).toarray()
     A[np.arange(t), np.arange(t)] += RIDGE_LAMBDA  # shrink ratings, not the home advantage
     b = XtW @ y
+    if prior:
+        has = np.array([tm in prior for tm in teams])
+        A[np.flatnonzero(has), np.flatnonzero(has)] += prior_lambda - RIDGE_LAMBDA
+        b[:t] += prior_lambda * np.array([prior.get(tm, 0.0) for tm in teams])
     beta = np.linalg.solve(A, b)
     resid = margin - X @ beta
     fit_sigma = float(np.sqrt(np.average(resid ** 2, weights=w)))
