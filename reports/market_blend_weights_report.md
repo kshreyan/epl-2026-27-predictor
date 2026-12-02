@@ -4,7 +4,7 @@ Weight w is the market's share in a weighted log-odds pool (0 = model only, 0.5 
 
 | League | Matches | Model | Market | 50/50 | Fitted (CV) | CI vs 50/50 | Live weight | Decision |
 |---|---|---|---|---|---|---|---|---|
-| epl | 2660 | 0.9865 | 0.9677 | 0.9717 | 0.9685 | [-0.0002, +0.0067] | 0.9 | cross-validated fitted weight beats the 50/50 blend (one-sided p=0.034) |
+| epl | 2660 | 0.9865 | 0.9677 | 0.9717 | 0.9685 | [-0.0002, +0.0067] | 1.0 | cross-validated fitted weight beats the 50/50 blend (one-sided p=0.034); market alone (0.9677) is at least as good as the cross-validated blend (0.9685) -- market only |
 | la_liga | 2660 | 0.9941 | 0.9717 | 0.9791 | 0.9717 | [+0.0039, +0.0110] | 1.0 | cross-validated fitted weight beats the 50/50 blend (one-sided p=0.000) |
 | serie_a | 2659 | 0.9926 | 0.9647 | 0.9727 | 0.9647 | [+0.0034, +0.0126] | 1.0 | cross-validated fitted weight beats the 50/50 blend (one-sided p=0.000) |
 | bundesliga | 2142 | 1.0026 | 0.9760 | 0.9852 | 0.9760 | [+0.0051, +0.0132] | 1.0 | cross-validated fitted weight beats the 50/50 blend (one-sided p=0.000) |

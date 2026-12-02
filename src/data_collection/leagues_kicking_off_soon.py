@@ -11,9 +11,11 @@ re-synced real time -- see refresh_fixture_times.py).
 recently than that (read from the committed data-version manifest), so
 the workflow can be scheduled hourly for redundancy -- GitHub skips some
 scheduled slots -- while each league is still refreshed only about every
-two hours.
+two hours. --final-minutes / --final-min-odds-age-minutes add a final
+refresh shortly before each kickoff (see leagues_kicking_off_within).
 
-Run: python -m src.data_collection.leagues_kicking_off_soon --hours 3 --min-odds-age-minutes 100
+Run: python -m src.data_collection.leagues_kicking_off_soon --hours 3 --min-odds-age-minutes 100 \
+         --final-minutes 45 --final-min-odds-age-minutes 25
 """
 from __future__ import annotations
 
@@ -42,21 +44,39 @@ def last_odds_fetch(league_id: str) -> pd.Timestamp | None:
     return pd.to_datetime(m["source_timestamp"], utc=True, format="ISO8601").max()
 
 
-def leagues_kicking_off_within(hours: float, now: pd.Timestamp | None = None, min_odds_age_minutes: float = 0) -> list[str]:
+def next_kickoff(league_id: str, now: pd.Timestamp) -> pd.Timestamp | None:
+    """The league's earliest not-yet-played kickoff after `now`."""
+    path = REPO_ROOT / "data" / "outputs" / league_path(league_id, "2026_27_match_predictions.csv")
+    if not path.exists():
+        return None
+    df = pd.read_csv(path, usecols=["kickoff_utc", "status"])
+    kickoff = pd.to_datetime(df["kickoff_utc"], utc=True, format="ISO8601")
+    upcoming = kickoff[(df["status"] == "scheduled") & (kickoff > now)]
+    return None if upcoming.empty else upcoming.min()
+
+
+def leagues_kicking_off_within(hours: float, now: pd.Timestamp | None = None, min_odds_age_minutes: float = 0,
+                               final_minutes: float = 0, final_min_odds_age_minutes: float = 0) -> list[str]:
+    """Leagues to refresh now. Two tiers:
+    - a kickoff within `hours` and odds at least `min_odds_age_minutes` old;
+    - "final call" (added 2026-12-02): a kickoff within `final_minutes` and
+      odds at least `final_min_odds_age_minutes` old -- so the last odds
+      before a kickoff are minutes old, not up to two hours. Closing prices
+      are the most accurate (domestic 2019/20-2025/26: closing average
+      0.9705 log loss vs 0.9729 for the earlier pre-match capture)."""
     now = now or pd.Timestamp.now(tz="UTC")
     soon = []
     for league_id in all_league_ids():
-        if min_odds_age_minutes:
-            fetched = last_odds_fetch(league_id)
-            if fetched is not None and now - fetched < pd.Timedelta(minutes=min_odds_age_minutes):
-                continue
-        path = REPO_ROOT / "data" / "outputs" / league_path(league_id, "2026_27_match_predictions.csv")
-        if not path.exists():
+        kickoff = next_kickoff(league_id, now)
+        if kickoff is None:
             continue
-        df = pd.read_csv(path, usecols=["kickoff_utc", "status"])
-        kickoff = pd.to_datetime(df["kickoff_utc"], utc=True, format="ISO8601")
-        upcoming = (df["status"] == "scheduled") & (kickoff > now) & (kickoff <= now + pd.Timedelta(hours=hours))
-        if upcoming.any():
+        fetched = last_odds_fetch(league_id)
+        age = None if fetched is None else now - fetched
+        until = kickoff - now
+        regular = until <= pd.Timedelta(hours=hours) and (age is None or age >= pd.Timedelta(minutes=min_odds_age_minutes))
+        final = (final_minutes > 0 and until <= pd.Timedelta(minutes=final_minutes)
+                 and (age is None or age >= pd.Timedelta(minutes=final_min_odds_age_minutes)))
+        if regular or final:
             soon.append(league_id)
     return soon
 
@@ -65,5 +85,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--hours", type=float, default=3.0)
     parser.add_argument("--min-odds-age-minutes", type=float, default=0.0, dest="min_age")
+    parser.add_argument("--final-minutes", type=float, default=0.0)
+    parser.add_argument("--final-min-odds-age-minutes", type=float, default=0.0, dest="final_min_age")
     args = parser.parse_args()
-    print(" ".join(leagues_kicking_off_within(args.hours, min_odds_age_minutes=args.min_age)))
+    print(" ".join(leagues_kicking_off_within(args.hours, min_odds_age_minutes=args.min_age,
+                                              final_minutes=args.final_minutes, final_min_odds_age_minutes=args.final_min_age)))

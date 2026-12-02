@@ -1,10 +1,13 @@
 name: Near-kickoff odds refresh
 
 # Odds sharpen as kickoff approaches, so the daily run's odds can be up
-# to a day old by the time a match starts. Every hour (each league at most
-# every ~2 hours -- see MIN_ODDS_AGE_MINUTES) this fetches
+# to a day old by the time a match starts. Every 30 minutes this fetches
 # fresh odds ONLY for leagues with a match kicking off in the next three
-# hours (src/data_collection/leagues_kicking_off_soon.py), re-blends
+# hours (each league at most every ~2 hours -- MIN_ODDS_AGE_MINUTES), plus
+# a final refresh when a match kicks off within FINAL_WINDOW_MINUTES and
+# the odds are FINAL_MIN_ODDS_AGE_MINUTES old, so the last odds before
+# kickoff are minutes old (src/data_collection/leagues_kicking_off_soon.py),
+# re-blends
 # those leagues' not-yet-started predictions with them
 # (src/models/reblend_with_latest_odds.py -- no model refit), and
 # publishes. Each league fetch costs 9 Odds API credits (3 regions x 3
@@ -12,9 +15,11 @@ name: Near-kickoff odds refresh
 # paid plan's 20,000/month, and it stops itself below a reserve.
 on:
   schedule:
-    # Hourly for redundancy (GitHub skips some scheduled slots); each
-    # league is still only refreshed when its odds are 100+ minutes old.
-    - cron: "23 * * * *"
+    # Every 30 minutes (also redundancy: GitHub skips some scheduled
+    # slots). About 11,000 credits/month with the daily refresh
+    # (simulated on the real fixture list, 2026-12-02); the credit
+    # reserve below stops it before the plan runs out.
+    - cron: "23,53 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +36,8 @@ env:
   CREDIT_RESERVE: "3000"
   WINDOW_HOURS: "3"
   MIN_ODDS_AGE_MINUTES: "100"
+  FINAL_WINDOW_MINUTES: "45"
+  FINAL_MIN_ODDS_AGE_MINUTES: "25"
 
 jobs:
   odds:
@@ -49,7 +56,8 @@ jobs:
       - name: Pick leagues kicking off soon
         id: pick
         run: |
-          leagues="$(python -m src.data_collection.leagues_kicking_off_soon --hours "$WINDOW_HOURS" --min-odds-age-minutes "$MIN_ODDS_AGE_MINUTES")"
+          leagues="$(python -m src.data_collection.leagues_kicking_off_soon --hours "$WINDOW_HOURS" --min-odds-age-minutes "$MIN_ODDS_AGE_MINUTES" \
+            --final-minutes "$FINAL_WINDOW_MINUTES" --final-min-odds-age-minutes "$FINAL_MIN_ODDS_AGE_MINUTES")"
           echo "leagues=$leagues" >> "$GITHUB_OUTPUT"
           echo "Leagues with a kickoff in the next ${WINDOW_HOURS}h: ${leagues:-none}"
 

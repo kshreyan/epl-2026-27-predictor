@@ -141,3 +141,32 @@ def test_evaluate_market_blend_never_estimates_missing_coverage(tmp_path, monkey
     result = evaluate_market_blend(backtest_df)
     assert result["n_matches"] == 5
     assert result["n_dropped"] == 5
+
+
+def test_pinnacle_source_uses_pinnacle_and_falls_back_to_the_average(tmp_path, monkeypatch):
+    import src.models.market_blend_model as market_blend_model
+    monkeypatch.setattr(market_blend_model, "RAW_CACHE_DIR", tmp_path)
+    monkeypatch.setattr(market_blend_model, "SEASON_CODES", {"2025-26": "2526"})
+    pd.DataFrame([
+        {"Date": "15/08/2025", "HomeTeam": "Arsenal", "AwayTeam": "Chelsea", "AvgH": 2.0, "AvgD": 3.5, "AvgA": 4.0,
+         "PSH": 1.5, "PSD": 4.5, "PSA": 7.0},
+        {"Date": "16/08/2025", "HomeTeam": "Liverpool", "AwayTeam": "Everton", "AvgH": 1.8, "AvgD": 3.6, "AvgA": 4.2,
+         "PSH": None, "PSD": None, "PSA": None},
+    ]).to_csv(tmp_path / "E0_2526.csv", index=False)
+    avg = load_historical_market_odds(["2025-26"], source="average").set_index("key")
+    pin = load_historical_market_odds(["2025-26"], source="pinnacle").set_index("key")
+    assert pin.loc["2025-08-15_Arsenal_Chelsea", "market_source"] == "pinnacle"
+    assert pin.loc["2025-08-15_Arsenal_Chelsea", "market_home_win"] > avg.loc["2025-08-15_Arsenal_Chelsea", "market_home_win"]
+    assert pin.loc["2025-08-16_Liverpool_Everton", "market_source"] == "average"
+    assert pin.loc["2025-08-16_Liverpool_Everton", "market_home_win"] == avg.loc["2025-08-16_Liverpool_Everton", "market_home_win"]
+
+
+def test_default_market_source_follows_the_sharp_market_test(tmp_path, monkeypatch):
+    from src.evaluation import sharp_market_test
+    monkeypatch.setattr(sharp_market_test, "COMPARISON", tmp_path / "c.csv")
+    assert sharp_market_test.adopted_market_source() == "average"  # no test run yet
+    pd.DataFrame([{"adopted": True}]).to_csv(tmp_path / "c.csv", index=False)
+    assert sharp_market_test.adopted_market_source("epl") == "pinnacle"
+    assert sharp_market_test.adopted_market_source("nba") == "average"  # never tested outside domestic soccer
+    pd.DataFrame([{"adopted": False}]).to_csv(tmp_path / "c.csv", index=False)
+    assert sharp_market_test.adopted_market_source("epl") == "average"

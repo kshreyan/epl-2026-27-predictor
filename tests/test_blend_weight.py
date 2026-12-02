@@ -80,3 +80,31 @@ def test_weighted_pool_rows_sum_to_one():
     a = rng.dirichlet([1, 1, 1], 50)
     b = rng.dirichlet([1, 1, 1], 50)
     assert np.allclose(weighted_pool(a, b, 0.37).sum(axis=1), 1.0)
+
+
+def test_market_only_when_the_cross_validated_blend_does_not_beat_the_market(tmp_path, monkeypatch):
+    """Outcomes drawn from the market: any model share is noise, so even a
+    fitted weight just under 1 must give way to the market alone."""
+    monkeypatch.setattr(blend_weight, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(blend_weight, "_fit", lambda model, market, y: 0.9)
+    _synthetic(4000, 4).to_csv(tmp_path / "nba_market_blend_backtest.csv", index=False)
+    result = blend_weight.evaluate("nba")
+    assert result["fitted_weight"] == 0.9
+    assert result["cv_log_loss"] >= result["market_log_loss"]
+    assert result["weight"] == 1.0 and "market only" in result["reason"]
+
+
+def test_model_keeps_its_share_when_the_blend_beats_the_market(tmp_path, monkeypatch):
+    """Outcomes drawn from the average of model and market: the model
+    carries real information, so a fitted share survives."""
+    monkeypatch.setattr(blend_weight, "OUT_DIR", tmp_path)
+    df = _synthetic(4000, 4, seed=3)
+    rng = np.random.default_rng(7)
+    df["model_home_win"] = np.clip(rng.uniform(0.2, 0.8, len(df)), 0.02, 0.98)
+    truth = 1 / (1 + np.exp(-0.5 * (np.log(df.model_home_win / (1 - df.model_home_win))
+                                     + np.log(df.market_home_win / (1 - df.market_home_win)))))
+    df["home_won"] = rng.uniform(size=len(df)) < truth
+    df.to_csv(tmp_path / "nba_market_blend_backtest.csv", index=False)
+    result = blend_weight.evaluate("nba")
+    assert result["cv_log_loss"] < result["market_log_loss"]
+    assert result["weight"] < 1.0
