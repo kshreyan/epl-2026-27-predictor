@@ -61,22 +61,22 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
     # collect_fixtures.py already applies for EPL).
     "la_liga": {
         "Athletic Club": ["Ath Bilbao", "Athletic Bilbao"],
-        "Atlético de Madrid": ["Ath Madrid", "Atletico Madrid"],
+        "Atlético de Madrid": ["Ath Madrid", "Atletico Madrid", "Atlético Madrid"],
         "CA Osasuna": ["Osasuna"],
         "Celta Vigo": ["Celta"],
-        "Deportivo Alavés": ["Alaves"],
+        "Deportivo Alavés": ["Alaves", "Alavés"],
         "Elche CF": ["Elche"],
         "FC Barcelona": ["Barcelona"],
         "Getafe CF": ["Getafe"],
         "Levante UD": ["Levante"],
-        "Málaga CF": ["Malaga"],
+        "Málaga CF": ["Malaga", "Málaga"],
         # "Santander" is the real name football-data.co.uk's live current-
         # season file uses (confirmed directly, 2026-09-16) -- absent from
         # the 2014/15-2025/26 historical window since Racing Santander's
         # last top-flight season predates it (14-year absence), so no
         # historical-season alias exists, only this live-feed one.
         "R. Racing Club": ["Santander", "Racing Santander"],
-        "RC Deportivo": ["La Coruna", "Deportivo A Coruña"],
+        "RC Deportivo": ["La Coruna", "Deportivo A Coruña", "Deportivo"],
         "RCD Espanyol de Barcelona": ["Espanol", "Espanyol"],
         "Rayo Vallecano": ["Vallecano"],
         "Real Betis": ["Betis"],
@@ -128,11 +128,11 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Juventus": ["Juventus"],
         "Lazio": ["Lazio"],
         "Lecce": ["Lecce"],
-        "Milan": ["Milan"],
+        "Milan": ["Milan", "AC Milan"],
         "Monza": ["Monza"],
         "Napoli": ["Napoli"],
         "Parma": ["Parma"],
-        "Roma": ["Roma"],
+        "Roma": ["Roma", "AS Roma"],
         "Sassuolo": ["Sassuolo"],
         "Torino": ["Torino"],
         "Udinese": ["Udinese"],
@@ -171,22 +171,22 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
     # FC Schalke 04 and SC Paderborn 07, both already appear in the
     # 12-season historical window (previously relegated, now back up).
     "bundesliga": {
-        "1. FC Köln": ["FC Koln"],
+        "1. FC Köln": ["FC Koln", "FC Cologne"],
         "1. FC Union Berlin": ["Union Berlin"],
         "1. FSV Mainz 05": ["Mainz", "Mainz 05"],
-        "Bayer 04 Leverkusen": ["Leverkusen"],
+        "Bayer 04 Leverkusen": ["Leverkusen", "Bayer Leverkusen"],
         "Borussia Dortmund": ["Dortmund"],
         "Borussia Mönchengladbach": ["M'gladbach"],
         "Eintracht Frankfurt": ["Ein Frankfurt"],
         "FC Augsburg": ["Augsburg"],
         "FC Bayern München": ["Bayern Munich"],
         "FC Schalke 04": ["Schalke 04"],
-        "Hamburger SV": ["Hamburg"],
+        "Hamburger SV": ["Hamburg", "Hamburg SV"],
         "RB Leipzig": ["RB Leipzig"],
         "SC Paderborn 07": ["Paderborn"],
         "SV Elversberg": ["Elversberg"],
         "SV Werder Bremen": ["Werder Bremen"],
-        "Sport-Club Freiburg": ["Freiburg"],
+        "Sport-Club Freiburg": ["Freiburg", "SC Freiburg"],
         "TSG Hoffenheim": ["Hoffenheim"],
         "VfB Stuttgart": ["Stuttgart"],
         # Historical-only clubs (2014/15-2025/26 real fd.co.uk data, not in
@@ -229,7 +229,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Angers SCO": ["Angers"],
         "Estac Troyes": ["Troyes"],
         "FC Lorient": ["Lorient"],
-        "Havre Athletic Club": ["Le Havre"],
+        "Havre Athletic Club": ["Le Havre", "Le Havre AC"],
         "LOSC Lille": ["Lille"],
         "Le Mans FC": ["Le Mans FC", "Le Mans"],
         "OGC Nice": ["Nice"],
@@ -240,7 +240,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "RC Lens": ["Lens"],
         "RC Strasbourg Alsace": ["Strasbourg"],
         "Stade Brestois 29": ["Brest"],
-        "Stade Rennais FC": ["Rennes"],
+        "Stade Rennais FC": ["Rennes", "Stade Rennais"],
         "Toulouse FC": ["Toulouse"],
         # Historical-only clubs (2014/15-2025/26 real fd.co.uk data, not in
         # the 2026-27 fixture list) -- kept so backtest data can still be
