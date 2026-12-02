@@ -110,3 +110,19 @@ def test_choice_switches_default_off(tmp_path, monkeypatch):
     monkeypatch.setattr(cfbd_prior_test, "COMPARISON", tmp_path / "c.csv")
     assert nfl_epa_test.nfl_choice() == {"epa_moneyline": False, "epa_margin": False, "rest": False}
     assert cfbd_prior_test.prior_adopted() is False
+
+
+def test_devig_selector_honours_the_adoption_flag(tmp_path, monkeypatch):
+    import src.features.market_devig as md
+    out = tmp_path / "data" / "outputs"
+    out.mkdir(parents=True)
+    monkeypatch.setattr(md, "__file__", str(tmp_path / "src" / "features" / "market_devig.py"))
+    # Lowest loss is "power", but only "multiplicative" is adopted -> multiplicative.
+    pd.DataFrame([{"method": "multiplicative", "log_loss": 0.55, "adopted": True},
+                  {"method": "power", "log_loss": 0.54, "adopted": False}]).to_csv(out / "ncaab_devig_method_comparison.csv", index=False)
+    assert md.select_devig_method("ncaab") == "multiplicative"
+    # Old files without the flag keep picking the lowest loss (NFL/NBA behaviour).
+    pd.DataFrame([{"method": "multiplicative", "log_loss": 0.61}, {"method": "power", "log_loss": 0.60}]).to_csv(
+        out / "nfl_devig_method_comparison.csv", index=False)
+    assert md.select_devig_method("nfl") == "power"
+    assert md.select_devig_method("ncaaf") == "multiplicative"  # no file -> default

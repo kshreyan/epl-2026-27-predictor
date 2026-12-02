@@ -130,5 +130,7 @@ def select_devig_method(league_id: str) -> str:
     path = repo_root / "data" / "outputs" / league_path(league_id, "devig_method_comparison.csv")
     if not path.exists():
         return "multiplicative"
-    comparison = pd.read_csv(path).sort_values("log_loss")
-    return str(comparison.iloc[0]["method"])
+    comparison = pd.read_csv(path)
+    if "adopted" in comparison.columns:  # significance-tested choice (college_devig_test.py)
+        return str(comparison.loc[comparison["adopted"].astype(bool), "method"].iloc[0])
+    return str(comparison.sort_values("log_loss").iloc[0]["method"])
