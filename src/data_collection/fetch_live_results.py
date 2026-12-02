@@ -207,10 +207,40 @@ def fetch_all_live_results(fixtures_path: Path = FIXTURES_PATH, league_id: str =
     yet on football-data.co.uk."""
     fd_code = load_league_config(league_id).football_data_code
     csv_text = fetch_live_results_csv(fd_code)
-    if csv_text is None:
-        return pd.DataFrame(columns=RESULTS_COLUMNS)
     fixtures_df = pd.read_csv(fixtures_path)
-    return parse_live_results(csv_text, fixtures_df, league_id=league_id)
+    fd = parse_live_results(csv_text, fixtures_df, league_id=league_id) if csv_text is not None else pd.DataFrame(columns=RESULTS_COLUMNS)
+    return add_espn_results(fd, fixtures_df, league_id)
+
+
+ESPN_LOOKBACK_DAYS = 14
+
+
+def add_espn_results(fd: pd.DataFrame, fixtures_df: pd.DataFrame, league_id: str) -> pd.DataFrame:
+    """football-data.co.uk results plus ESPN's for matches football-data has
+    not published yet (it lags 2-3 days; ESPN posts within hours -- added
+    2026-12-02 after checking the two agree on all 596 results both had
+    this season). Where both have a match, football-data's score is kept
+    and any disagreement is printed as a warning. An ESPN failure just
+    leaves football-data's results."""
+    from src.data_collection.fetch_espn_soccer_results import ESPN_SLUG, fetch_espn_results
+    if league_id not in ESPN_SLUG:
+        return fd
+    try:
+        espn, report = fetch_espn_results(league_id, fixtures_df, days=ESPN_LOOKBACK_DAYS)
+    except Exception as e:  # noqa: BLE001 -- a second source must never break the primary one
+        print(f"WARNING: ESPN results unavailable for {league_id} ({e.__class__.__name__}: {e}) -- football-data.co.uk only this run.")
+        return fd
+    if report["unknown_names"] or report["unmatched"]:
+        print(f"WARNING: ESPN {league_id}: skipped unknown team names {report['unknown_names']}, unmatched {report['unmatched']}")
+    both = espn.merge(fd, on="match_id", suffixes=("_espn", "_fd"))
+    disagree = both[(both["home_goals_espn"] != both["home_goals_fd"]) | (both["away_goals_espn"] != both["away_goals_fd"])]
+    for _, r in disagree.iterrows():
+        print(f"WARNING: {r['match_id']}: ESPN {r['home_goals_espn']}-{r['away_goals_espn']} vs football-data "
+              f"{r['home_goals_fd']}-{r['away_goals_fd']} -- keeping football-data's.")
+    extra = espn[~espn["match_id"].isin(fd["match_id"])]
+    if len(extra):
+        print(f"{league_id}: {len(extra)} result(s) from ESPN not yet on football-data.co.uk: {list(extra['match_id'])}")
+    return pd.concat([fd, extra], ignore_index=True)
 
 
 if __name__ == "__main__":
