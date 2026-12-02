@@ -13,6 +13,8 @@ guessed.
 """
 from __future__ import annotations
 
+import re
+
 CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
     "epl": {
         "Arsenal": ["Arsenal"],
@@ -75,8 +77,8 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         # the 2014/15-2025/26 historical window since Racing Santander's
         # last top-flight season predates it (14-year absence), so no
         # historical-season alias exists, only this live-feed one.
-        "R. Racing Club": ["Santander", "Racing Santander"],
-        "RC Deportivo": ["La Coruna", "Deportivo A Coruña", "Deportivo"],
+        "R. Racing Club": ["Santander", "Racing Santander", "Real Racing Club de Santander"],
+        "RC Deportivo": ["La Coruna", "Deportivo A Coruña", "Deportivo", "Deportivo La Coruña"],
         "RCD Espanyol de Barcelona": ["Espanol", "Espanyol"],
         "Rayo Vallecano": ["Vallecano"],
         "Real Betis": ["Betis"],
@@ -117,14 +119,14 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
     # historical window (previously relegated, now back up), so no
     # separate promoted-club verification was needed the way La Liga's was.
     "serie_a": {
-        "Atalanta": ["Atalanta"],
+        "Atalanta": ["Atalanta", "Atalanta BC"],
         "Bologna": ["Bologna"],
         "Cagliari": ["Cagliari"],
         "Como": ["Como"],
         "Fiorentina": ["Fiorentina"],
         "Frosinone": ["Frosinone"],
         "Genoa": ["Genoa"],
-        "Internazionale": ["Inter"],
+        "Internazionale": ["Inter", "Inter Milan"],
         "Juventus": ["Juventus"],
         "Lazio": ["Lazio"],
         "Lecce": ["Lecce"],
@@ -173,17 +175,17 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
     "bundesliga": {
         "1. FC Köln": ["FC Koln", "FC Cologne"],
         "1. FC Union Berlin": ["Union Berlin"],
-        "1. FSV Mainz 05": ["Mainz", "Mainz 05"],
+        "1. FSV Mainz 05": ["Mainz", "Mainz 05", "FSV Mainz 05"],
         "Bayer 04 Leverkusen": ["Leverkusen", "Bayer Leverkusen"],
         "Borussia Dortmund": ["Dortmund"],
-        "Borussia Mönchengladbach": ["M'gladbach"],
+        "Borussia Mönchengladbach": ["M'gladbach", "Borussia Monchengladbach"],
         "Eintracht Frankfurt": ["Ein Frankfurt"],
         "FC Augsburg": ["Augsburg"],
         "FC Bayern München": ["Bayern Munich"],
         "FC Schalke 04": ["Schalke 04"],
         "Hamburger SV": ["Hamburg", "Hamburg SV"],
         "RB Leipzig": ["RB Leipzig"],
-        "SC Paderborn 07": ["Paderborn"],
+        "SC Paderborn 07": ["Paderborn", "SC Paderborn"],
         "SV Elversberg": ["Elversberg"],
         "SV Werder Bremen": ["Werder Bremen"],
         "Sport-Club Freiburg": ["Freiburg", "SC Freiburg"],
@@ -281,7 +283,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "APOEL": [],
         "Arsenal": [],
         "Aston Villa": [],
-        "Atalanta": [],
+        "Atalanta": ["Atalanta BC"],
         "Athletic Club": ["Athletic Bilbao"],
         "Atlético Madrid": ["Atleti", "Atletico Madrid", "Atlético", "Atlético de Madrid"],
         "Antwerp": ["Royal Antwerp"],
@@ -292,7 +294,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Bodø/Glimt": ["Bodo/Glimt"],
         "Bologna": [],
         "Borussia Dortmund": ["B. Dortmund", "Dortmund"],
-        "Borussia Mönchengladbach": ["Mönchengladbach", "Monchengladbach"],
+        "Borussia Mönchengladbach": ["Mönchengladbach", "Monchengladbach", "Borussia Monchengladbach"],
         "Braga": ["SC Braga"],
         "Brest": ["Stade Brestois"],
         "Barcelona": [],
@@ -643,6 +645,48 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
     },
 }
 
+# The Odds API spells some college teams irregularly (2026-12-02: 35 of the
+# NCAA basketball names in its live event list were unrecognised, so those
+# games silently got no odds). Regular abbreviations ("Michigan St",
+# "CSU Fullerton", "N Colorado") are handled by _college_variants below;
+# these are the irregular ones.
+_COLLEGE_EXTRA_ALIASES = {
+    "American University Eagles": ["American Eagles"],
+    "Long Island University Sharks": ["LIU Sharks"],
+    "California Baptist Lancers": ["Cal Baptist Lancers"],
+    "Florida International Panthers": ["Florida Int'l Golden Panthers"],
+    "Purdue Fort Wayne Mastodons": ["Fort Wayne Mastodons"],
+    "Grand Canyon Lopes": ["Grand Canyon Antelopes"],
+    "IU Indianapolis Jaguars": ["IUPUI Jaguars"],
+    "Long Beach State Beach": ["Long Beach St 49ers"],
+    "UT Martin Skyhawks": ["Tenn-Martin Skyhawks"],
+}
+for _canonical, _extra in _COLLEGE_EXTRA_ALIASES.items():
+    for _lg in ("ncaab", "ncaaf"):
+        if _canonical in CANONICAL_TEAMS.get(_lg, {}):
+            CANONICAL_TEAMS[_lg][_canonical] = list(CANONICAL_TEAMS[_lg][_canonical]) + [a for a in _extra if a not in CANONICAL_TEAMS[_lg][_canonical]]
+
+_DIRECTIONS = {"n": ("north", "northern"), "s": ("south", "southern"), "e": ("east", "eastern"), "w": ("west", "western")}
+
+
+def _college_key(name: str) -> str:
+    s = name.strip().lower().replace("-", " ").replace("(md)", "maryland").replace("int'l", "international")
+    s = re.sub(r"\bst\b\.?", "state", s)
+    s = re.sub(r"^csu\b", "cal state", s)
+    s = re.sub(r"[^a-z0-9 ]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _college_variants(name: str) -> set[str]:
+    """Expanded forms of a college team name; a leading single-letter
+    direction ("N Colorado") yields both readings (North / Northern)."""
+    k = _college_key(name)
+    first, _, rest = k.partition(" ")
+    if first in _DIRECTIONS and rest:
+        return {f"{d} {rest}" for d in _DIRECTIONS[first]}
+    return {k}
+
+
 _ALIAS_TO_CANONICAL: dict[str, dict[str, str]] = {}
 for _league_id, _teams in CANONICAL_TEAMS.items():
     _table: dict[str, str] = {}
@@ -651,6 +695,19 @@ for _league_id, _teams in CANONICAL_TEAMS.items():
         for _alias in _aliases:
             _table[_alias.lower()] = _canonical
     _ALIAS_TO_CANONICAL[_league_id] = _table
+
+# Expanded-name lookup for the college leagues; a form two teams share is
+# dropped (ambiguous) rather than resolved to either.
+_COLLEGE_EXPANDED: dict[str, dict[str, str]] = {}
+for _league_id in ("ncaab", "ncaaf"):
+    _exp: dict[str, str] = {}
+    _clash: set[str] = set()
+    for _key, _canonical in _ALIAS_TO_CANONICAL.get(_league_id, {}).items():
+        _ck = _college_key(_key)
+        if _ck in _exp and _exp[_ck] != _canonical:
+            _clash.add(_ck)
+        _exp[_ck] = _canonical
+    _COLLEGE_EXPANDED[_league_id] = {k: v for k, v in _exp.items() if k not in _clash}
 
 EPL_2026_27_CLUBS: list[str] = sorted([
     "Arsenal", "Aston Villa", "AFC Bournemouth", "Brentford",
@@ -682,6 +739,12 @@ def normalize_team_name(raw_name: str, league_id: str = "epl") -> str:
         raise KeyError(f"No canonical team table for league_id '{league_id}'.")
     key = raw_name.strip().lower()
     table = _ALIAS_TO_CANONICAL[league_id]
+    if key not in table and league_id in _COLLEGE_EXPANDED:
+        # College only: regular abbreviations, resolved by exact match of the
+        # expanded form, and only if exactly one team matches.
+        hits = {_COLLEGE_EXPANDED[league_id][v] for v in _college_variants(raw_name) if v in _COLLEGE_EXPANDED[league_id]}
+        if len(hits) == 1:
+            return hits.pop()
     if key not in table:
         raise KeyError(
             f"Unrecognized team name '{raw_name}' for league '{league_id}'. Add it to "
