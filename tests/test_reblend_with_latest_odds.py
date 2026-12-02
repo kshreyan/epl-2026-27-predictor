@@ -121,3 +121,26 @@ def test_recently_fetched_leagues_are_skipped(tmp_path, monkeypatch):
     # (a failed fetch doesn't count) -> refreshed.
     assert leagues_kicking_off_soon.leagues_kicking_off_within(3, now=pd.Timestamp(NOW), min_odds_age_minutes=100) == ["nba"]
     assert leagues_kicking_off_soon.leagues_kicking_off_within(3, now=pd.Timestamp(NOW)) == ["epl", "nba"]
+
+
+def test_final_call_refreshes_just_before_kickoff(tmp_path, monkeypatch):
+    monkeypatch.setattr(leagues_kicking_off_soon, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(leagues_kicking_off_soon, "all_league_ids", lambda: ["epl", "la_liga", "nba"])
+    out = tmp_path / "data" / "outputs"
+    out.mkdir(parents=True)
+    now = pd.Timestamp("2026-12-05T12:00:00+00:00")
+    kickoffs = {"epl": "2026-12-05T12:30:00+00:00", "la_liga": "2026-12-05T12:40:00+00:00", "nba": "2026-12-05T13:30:00+00:00"}
+    for lg, k in kickoffs.items():
+        pd.DataFrame({"kickoff_utc": [k], "status": ["scheduled"]}).to_csv(out / f"{lg}_2026_27_match_predictions.csv", index=False)
+    manifest = tmp_path / "manifest.csv"
+    pd.DataFrame([
+        {"dataset_name": "epl_2026_27_real_odds", "source_name": "the-odds-api.com", "source_timestamp": "2026-12-05T11:30:00+00:00"},
+        {"dataset_name": "la_liga_2026_27_real_odds", "source_name": "the-odds-api.com", "source_timestamp": "2026-12-05T11:50:00+00:00"},
+        {"dataset_name": "nba_2026_27_real_odds", "source_name": "the-odds-api.com", "source_timestamp": "2026-12-05T11:30:00+00:00"},
+    ]).to_csv(manifest, index=False)
+    monkeypatch.setattr(leagues_kicking_off_soon, "MANIFEST", manifest)
+    pick = lambda **kw: leagues_kicking_off_soon.leagues_kicking_off_within(3, now=now, min_odds_age_minutes=100, **kw)  # noqa: E731
+    assert pick() == []  # every league's odds are under 100 minutes old
+    # EPL kicks off in 30 min with 30-min-old odds -> final call. La Liga's
+    # odds are only 10 min old; NBA's kickoff is 90 min away.
+    assert pick(final_minutes=45, final_min_odds_age_minutes=25) == ["epl"]

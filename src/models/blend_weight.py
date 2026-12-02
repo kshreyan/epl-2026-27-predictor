@@ -22,7 +22,9 @@ BETTER than 50/50. (Changed 2026-12-01 from a two-sided 95% CI after
 EPL fell just short of it -- CI [-0.0002, +0.0067] with every one of its
 7 held-out seasons choosing 0.8-1.0; no other league's decision
 changed.) Otherwise 0.5 stays.
-The live weight is then refit on every season.
+The live weight is then refit on every season -- unless that
+cross-validated blend is no better than the market alone, in which case
+the weight is 1.0 (market only; rule added 2026-12-02).
 
 Run: python -m src.models.blend_weight            (every league with data)
      python -m src.models.blend_weight --league epl
@@ -145,13 +147,22 @@ def evaluate(league_id: str) -> dict | None:
     p_no_gain = float((boots <= 0).mean())  # one-sided bootstrap p-value
     fitted = _fit(model, market, y)
     adopted = bool(p_no_gain <= 0.05)
+    weight = fitted if adopted else DEFAULT_WEIGHT
+    reason = (f"cross-validated fitted weight beats the 50/50 blend (one-sided p={p_no_gain:.3f})" if adopted
+              else f"fitted weight not significantly better than 50/50 under cross-validation (one-sided p={p_no_gain:.3f}) -- keeping 0.5")
+    # The model keeps a share only if its cross-validated blend beats the
+    # market alone (which needs no fitting, so its backtest loss is
+    # already out-of-sample). Added 2026-12-02: EPL's refit 0.9 scored
+    # 0.9685 under cross-validation vs 0.9677 for the market alone.
+    if adopted and weight < 1.0 and float(cv_loss.mean()) >= result["market_log_loss"]:
+        weight = 1.0
+        reason += (f"; market alone ({result['market_log_loss']:.4f}) is at least as good as the cross-validated "
+                   f"blend ({cv_loss.mean():.4f}) -- market only")
     result.update(
         fitted_weight=fitted, cv_log_loss=float(cv_loss.mean()), ci_low=float(ci_low), ci_high=float(ci_high),
         p_no_gain=p_no_gain,
         cv_folds="; ".join(f"{g}:{w}" for g, w in fold_weights.items()), adopted=adopted,
-        weight=fitted if adopted else DEFAULT_WEIGHT,
-        reason=(f"cross-validated fitted weight beats the 50/50 blend (one-sided p={p_no_gain:.3f})" if adopted
-                else f"fitted weight not significantly better than 50/50 under cross-validation (one-sided p={p_no_gain:.3f}) -- keeping 0.5"),
+        weight=weight, reason=reason,
     )
     return result
 

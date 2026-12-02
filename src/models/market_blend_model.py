@@ -66,7 +66,10 @@ def _paths(league_id: str) -> dict:
     }
 
 
-def load_historical_market_odds(seasons: list[str], league_id: str = "epl") -> pd.DataFrame:
+MARKET_COLUMNS = {"average": ("AvgH", "AvgD", "AvgA"), "pinnacle": ("PSH", "PSD", "PSA")}
+
+
+def load_historical_market_odds(seasons: list[str], league_id: str = "epl", source: str | None = None) -> pd.DataFrame:
     """Real closing-line no-vig probabilities for every match in the
     given seasons, keyed the same way backtest.py's elo_lookup already
     is (`YYYY-MM-DD_HomeTeam_AwayTeam`) so the two can be joined
@@ -79,7 +82,16 @@ def load_historical_market_odds(seasons: list[str], league_id: str = "epl") -> p
     load_historical_spread_totals_odds' already-established "drop the
     row, report it via the join, never estimate it" discipline --
     evaluate_market_blend's own n_dropped/inner-join logic already
-    reports any such gap, so this never silently drops coverage either."""
+    reports any such gap, so this never silently drops coverage either.
+
+    `source`: "average" (football-data.co.uk's all-bookmaker Avg columns)
+    or "pinnacle" (Pinnacle's PS columns, captured at the same time;
+    a match without them falls back to the average and is labelled so in
+    `market_source`). None means whatever src/evaluation/sharp_market_test.py
+    adopted ("average" unless that test cleared the bar)."""
+    if source is None:
+        from src.evaluation.sharp_market_test import adopted_market_source
+        source = adopted_market_source()
     code_prefix = load_league_config(league_id).football_data_code
     rows = []
     for season in seasons:
@@ -95,10 +107,15 @@ def load_historical_market_odds(seasons: list[str], league_id: str = "epl") -> p
             away = normalize_team_name(row["AwayTeam"], league_id=league_id)
             date_obj = pd.to_datetime(row["Date"], dayfirst=True)
             date_str = date_obj.strftime("%Y-%m-%d")
-            h, d, a = remove_overround((float(row["AvgH"]), float(row["AvgD"]), float(row["AvgA"])))
+            cols, used = MARKET_COLUMNS["average"], "average"
+            if source == "pinnacle":
+                sharp = MARKET_COLUMNS["pinnacle"]
+                if all(c in row.index for c in sharp) and (pd.to_numeric(row[list(sharp)], errors="coerce") > 1).all():
+                    cols, used = sharp, "pinnacle"
+            h, d, a = remove_overround(tuple(float(row[c]) for c in cols))
             rows.append({
                 "key": f"{date_str}_{home}_{away}", "season": season,
-                "market_home_win": h, "market_draw": d, "market_away_win": a,
+                "market_home_win": h, "market_draw": d, "market_away_win": a, "market_source": used,
             })
     return pd.DataFrame(rows)
 
