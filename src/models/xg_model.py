@@ -25,7 +25,16 @@ same day after the Pro upgrade with the design fixed BEFORE collecting
 the data: 2021/22 warm-up only, every 2022/23-2025/26 match scored,
 model and pool unchanged, majority counted over the 20 league-seasons.
 
-Run: python -m src.models.xg_model      (writes the comparison + report)
+UEFA Champions League (tested separately, design fixed before running,
+2026-12-01): the same model and settings rated on UCL matches ONLY, the
+same untuned 50/50 pool with UCL's own Dixon-Coles, every 2022/23-2025/26
+league-phase match scored (2021/22 warm-up), bar = CI excludes zero AND
+the pool wins at least 3 of the 4 seasons. Only this one variant is
+tested. Written to ucl_xg_model_comparison.csv; the UCL predictor reads
+xg_adopted("ucl").
+
+Run: python -m src.models.xg_model            (domestic leagues)
+     python -m src.models.xg_model --ucl      (Champions League)
 """
 from __future__ import annotations
 
@@ -118,19 +127,25 @@ def backtest_league(league_id: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def evaluate() -> dict:
-    detail = pd.concat([backtest_league(lg) for lg in DOMESTIC], ignore_index=True)
+def evaluate(scope: str = "domestic") -> dict:
+    leagues = DOMESTIC if scope == "domestic" else ["ucl"]
+    prefix = "" if scope == "domestic" else "ucl_"
+    detail = pd.concat([backtest_league(lg) for lg in leagues], ignore_index=True)
     if detail.empty:
         raise RuntimeError("no xG backtest rows -- collect xG first (collect_pitchapi_xg.py)")
     groups = (detail["league_id"] + " " + detail["season"].astype(str)).to_numpy()
     sig = paired_bootstrap_significance(detail["dc_loss"].to_numpy(), detail["pool_loss"].to_numpy(), groups)
     per_league = detail.groupby("league_id")[["dc_loss", "xg_loss", "pool_loss"]].mean()
     adopted = bool(sig["ensemble_significant"])
-    detail.to_csv(OUT / "xg_model_backtest.csv", index=False)
+    if scope != "domestic":
+        # 4 seasons: "majority" means at least 3 (paired_bootstrap_significance's
+        # season_majority is > half, which 3/4 satisfies and 2/4 does not).
+        adopted = bool(sig["ci_low"] > 0 and sig["season_wins"] >= 3)
+    detail.to_csv(OUT / f"{prefix}xg_model_backtest.csv", index=False)
     pd.DataFrame([{"n_matches": len(detail), "dc_log_loss": detail["dc_loss"].mean(), "xg_log_loss": detail["xg_loss"].mean(),
                    "pool_log_loss": detail["pool_loss"].mean(), "ci_low": sig["ci_low"], "ci_high": sig["ci_high"],
                    "league_seasons_won": sig["season_wins"], "n_league_seasons": sig["n_seasons"], "adopted": adopted,
-                   "generated_at": now_utc_iso()}]).to_csv(OUT / "xg_model_comparison.csv", index=False)
+                   "generated_at": now_utc_iso()}]).to_csv(OUT / f"{prefix}xg_model_comparison.csv", index=False)
     lines = ["# Expected-goals model test", "",
              f"Walk-forward on every 2022/23-2025/26 domestic match (ratings use only earlier matches; 2021/22, PitchAPI's "
              "first season, only builds ratings). Candidate: untuned 50/50 log-odds pool of Dixon-Coles and the xG model "
@@ -143,17 +158,24 @@ def evaluate() -> dict:
               f"{sig['ci_high']:+.4f}], pool better in {sig['season_wins']}/{sig['n_seasons']} league-seasons.", "",
               ("**Adopted**: live domestic model-only probabilities are pooled with the xG model." if adopted else
                "**Not adopted**: the pool does not clear the bar; Dixon-Coles alone stays.")]
-    (REPO_ROOT / "reports" / "xg_model_report.md").write_text("\n".join(lines) + "\n")
+    if scope != "domestic":
+        lines[0] = "# Expected-goals model test -- UEFA Champions League"
+        lines[2] = ("Walk-forward on every 2022/23-2025/26 UCL league-phase match, ratings from UCL matches only (2021/22 "
+                    "warm-up); same model, settings and untuned 50/50 pool with UCL's Dixon-Coles as the domestic test. "
+                    "Bar: CI excludes zero AND the pool wins at least 3 of 4 seasons. Log loss, lower is better.")
+        lines[-1] = ("**Adopted**: live UCL model-only probabilities are pooled with the xG model." if adopted else
+                     "**Not adopted**: the pool does not clear the bar; UCL's Dixon-Coles alone stays.")
+    (REPO_ROOT / "reports" / f"{prefix}xg_model_report.md").write_text("\n".join(lines) + "\n")
     return {"adopted": adopted, "sig": sig, "per_league": per_league, "n": len(detail)}
 
 
-def xg_adopted() -> bool:
-    path = OUT / "xg_model_comparison.csv"
+def xg_adopted(scope: str = "domestic") -> bool:
+    path = OUT / ("xg_model_comparison.csv" if scope == "domestic" else "ucl_xg_model_comparison.csv")
     return path.exists() and bool(pd.read_csv(path).iloc[0]["adopted"])
 
 
 if __name__ == "__main__":
-    r = evaluate()
+    r = evaluate("ucl" if "--ucl" in sys.argv else "domestic")
     print(r["per_league"].round(4).to_string())
     s = r["sig"]
     print(f"n={r['n']}  CI [{s['ci_low']:+.4f}, {s['ci_high']:+.4f}]  league-seasons won {s['season_wins']}/{s['n_seasons']}  adopted={r['adopted']}")

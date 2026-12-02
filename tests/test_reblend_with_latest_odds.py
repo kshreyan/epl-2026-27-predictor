@@ -101,3 +101,23 @@ def test_leagues_kicking_off_within_window(tmp_path, monkeypatch):
     pd.DataFrame({"kickoff_utc": ["2026-12-05T20:00:00+00:00"], "status": ["scheduled"]}).to_csv(out / "nba_2026_27_match_predictions.csv", index=False)
     pd.DataFrame({"kickoff_utc": ["2026-12-05T13:00:00+00:00"], "status": ["completed"]}).to_csv(out / "ucl_2026_27_match_predictions.csv", index=False)
     assert leagues_kicking_off_soon.leagues_kicking_off_within(3, now=pd.Timestamp(NOW)) == ["epl"]
+
+
+def test_recently_fetched_leagues_are_skipped(tmp_path, monkeypatch):
+    monkeypatch.setattr(leagues_kicking_off_soon, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(leagues_kicking_off_soon, "all_league_ids", lambda: ["epl", "nba"])
+    out = tmp_path / "data" / "outputs"
+    out.mkdir(parents=True)
+    for lg in ("epl", "nba"):
+        pd.DataFrame({"kickoff_utc": ["2026-12-05T14:00:00+00:00"], "status": ["scheduled"]}).to_csv(out / f"{lg}_2026_27_match_predictions.csv", index=False)
+    manifest = tmp_path / "manifest.csv"
+    pd.DataFrame([
+        {"dataset_name": "epl_2026_27_real_odds", "source_name": "the-odds-api.com", "source_timestamp": "2026-12-05T11:30:00+00:00"},
+        {"dataset_name": "nba_2026_27_real_odds", "source_name": "the-odds-api.com", "source_timestamp": "2026-12-05T09:00:00+00:00"},
+        {"dataset_name": "nba_2026_27_real_odds", "source_name": "none_available", "source_timestamp": "2026-12-05T11:55:00+00:00"},
+    ]).to_csv(manifest, index=False)
+    monkeypatch.setattr(leagues_kicking_off_soon, "MANIFEST", manifest)
+    # EPL fetched 30 min ago -> skipped; NBA's last REAL fetch was 3h ago
+    # (a failed fetch doesn't count) -> refreshed.
+    assert leagues_kicking_off_soon.leagues_kicking_off_within(3, now=pd.Timestamp(NOW), min_odds_age_minutes=100) == ["nba"]
+    assert leagues_kicking_off_soon.leagues_kicking_off_within(3, now=pd.Timestamp(NOW)) == ["epl", "nba"]
