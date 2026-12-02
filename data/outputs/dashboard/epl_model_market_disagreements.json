@@ -1,9 +1,9 @@
 {
   "league": "epl",
-  "generated_at": "2026-12-02T20:10:27+00:00",
+  "generated_at": "2026-12-02T23:16:39+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
-  "record_count": 140,
+  "record_count": 150,
   "status": "real",
   "note": "model_* is the raw (uncalibrated) Dixon-Coles probability; market_* is the real, de-vigged market-consensus probability. Sorted by max_class_disagreement descending.",
   "data": [
@@ -92,6 +92,18 @@
       "max_class_disagreement": 0.2769
     },
     {
+      "match_id": "EPL2627_MW15_146_HullCity_TottenhamHotspur",
+      "home_team": "Hull City",
+      "away_team": "Tottenham Hotspur",
+      "model_home_win_prob": 0.3763,
+      "model_draw_prob": 0.3048,
+      "model_away_win_prob": 0.3189,
+      "market_home_win_prob": 0.1924,
+      "market_draw_prob": 0.2318,
+      "market_away_win_prob": 0.5758,
+      "max_class_disagreement": 0.2569
+    },
+    {
       "match_id": "EPL2627_MW06_057_IpswichTown_Fulham",
       "home_team": "Ipswich Town",
       "away_team": "Fulham",
@@ -114,6 +126,18 @@
       "market_draw_prob": 0.2521,
       "market_away_win_prob": 0.2408,
       "max_class_disagreement": 0.2292
+    },
+    {
+      "match_id": "EPL2627_MW15_147_IpswichTown_NewcastleUnited",
+      "home_team": "Ipswich Town",
+      "away_team": "Newcastle United",
+      "model_home_win_prob": 0.1524,
+      "model_draw_prob": 0.1934,
+      "model_away_win_prob": 0.6542,
+      "market_home_win_prob": 0.3137,
+      "market_draw_prob": 0.2591,
+      "market_away_win_prob": 0.4272,
+      "max_class_disagreement": 0.227
     },
     {
       "match_id": "EPL2627_MW09_086_HullCity_IpswichTown",
@@ -188,18 +212,6 @@
       "max_class_disagreement": 0.1866
     },
     {
-      "match_id": "EPL2627_MW14_131_AFCBournemouth_HullCity",
-      "home_team": "AFC Bournemouth",
-      "away_team": "Hull City",
-      "model_home_win_prob": 0.5058,
-      "model_draw_prob": 0.2716,
-      "model_away_win_prob": 0.2226,
-      "market_home_win_prob": 0.6835,
-      "market_draw_prob": 0.1889,
-      "market_away_win_prob": 0.1276,
-      "max_class_disagreement": 0.1777
-    },
-    {
       "match_id": "EPL2627_MW06_056_HullCity_Everton",
       "home_team": "Hull City",
       "away_team": "Everton",
@@ -210,6 +222,18 @@
       "market_draw_prob": 0.2893,
       "market_away_win_prob": 0.453,
       "max_class_disagreement": 0.1752
+    },
+    {
+      "match_id": "EPL2627_MW14_131_AFCBournemouth_HullCity",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Hull City",
+      "model_home_win_prob": 0.5118,
+      "model_draw_prob": 0.2769,
+      "model_away_win_prob": 0.2113,
+      "market_home_win_prob": 0.6829,
+      "market_draw_prob": 0.1895,
+      "market_away_win_prob": 0.1276,
+      "max_class_disagreement": 0.1711
     },
     {
       "match_id": "EPL2627_MW02_018_ManchesterUnited_IpswichTown",
@@ -371,13 +395,13 @@
       "match_id": "EPL2627_MW13_130_TottenhamHotspur_Fulham",
       "home_team": "Tottenham Hotspur",
       "away_team": "Fulham",
-      "model_home_win_prob": 0.4194,
-      "model_draw_prob": 0.2895,
-      "model_away_win_prob": 0.291,
-      "market_home_win_prob": 0.5443,
-      "market_draw_prob": 0.2514,
-      "market_away_win_prob": 0.2044,
-      "max_class_disagreement": 0.1249
+      "model_home_win_prob": 0.4193,
+      "model_draw_prob": 0.2932,
+      "model_away_win_prob": 0.2875,
+      "market_home_win_prob": 0.5433,
+      "market_draw_prob": 0.2525,
+      "market_away_win_prob": 0.2042,
+      "max_class_disagreement": 0.124
     },
     {
       "match_id": "EPL2627_MW11_105_CoventryCity_CrystalPalace",
@@ -452,6 +476,18 @@
       "max_class_disagreement": 0.112
     },
     {
+      "match_id": "EPL2627_MW15_143_CoventryCity_AstonVilla",
+      "home_team": "Coventry City",
+      "away_team": "Aston Villa",
+      "model_home_win_prob": 0.1824,
+      "model_draw_prob": 0.2141,
+      "model_away_win_prob": 0.6035,
+      "market_home_win_prob": 0.2609,
+      "market_draw_prob": 0.2465,
+      "market_away_win_prob": 0.4925,
+      "max_class_disagreement": 0.111
+    },
+    {
       "match_id": "EPL2627_MW01_006_Brentford_TottenhamHotspur",
       "home_team": "Brentford",
       "away_team": "Tottenham Hotspur",
@@ -474,6 +510,18 @@
       "market_draw_prob": 0.2379,
       "market_away_win_prob": 0.1686,
       "max_class_disagreement": 0.1079
+    },
+    {
+      "match_id": "EPL2627_MW14_136_LeedsUnited_IpswichTown",
+      "home_team": "Leeds United",
+      "away_team": "Ipswich Town",
+      "model_home_win_prob": 0.7531,
+      "model_draw_prob": 0.1625,
+      "model_away_win_prob": 0.0844,
+      "market_home_win_prob": 0.6492,
+      "market_draw_prob": 0.2067,
+      "market_away_win_prob": 0.1441,
+      "max_class_disagreement": 0.1039
     },
     {
       "match_id": "EPL2627_MW10_091_Arsenal_HullCity",
@@ -500,30 +548,6 @@
       "max_class_disagreement": 0.1002
     },
     {
-      "match_id": "EPL2627_MW14_136_LeedsUnited_IpswichTown",
-      "home_team": "Leeds United",
-      "away_team": "Ipswich Town",
-      "model_home_win_prob": 0.7474,
-      "model_draw_prob": 0.1608,
-      "model_away_win_prob": 0.0918,
-      "market_home_win_prob": 0.6491,
-      "market_draw_prob": 0.2073,
-      "market_away_win_prob": 0.1436,
-      "max_class_disagreement": 0.0983
-    },
-    {
-      "match_id": "EPL2627_MW14_140_TottenhamHotspur_Arsenal",
-      "home_team": "Tottenham Hotspur",
-      "away_team": "Arsenal",
-      "model_home_win_prob": 0.1769,
-      "model_draw_prob": 0.2614,
-      "model_away_win_prob": 0.5617,
-      "market_home_win_prob": 0.2648,
-      "market_draw_prob": 0.2711,
-      "market_away_win_prob": 0.4641,
-      "max_class_disagreement": 0.0976
-    },
-    {
       "match_id": "EPL2627_MW02_020_TottenhamHotspur_NewcastleUnited",
       "home_team": "Tottenham Hotspur",
       "away_team": "Newcastle United",
@@ -534,6 +558,18 @@
       "market_draw_prob": 0.2622,
       "market_away_win_prob": 0.311,
       "max_class_disagreement": 0.094
+    },
+    {
+      "match_id": "EPL2627_MW14_140_TottenhamHotspur_Arsenal",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Arsenal",
+      "model_home_win_prob": 0.1762,
+      "model_draw_prob": 0.2665,
+      "model_away_win_prob": 0.5573,
+      "market_home_win_prob": 0.2636,
+      "market_draw_prob": 0.2719,
+      "market_away_win_prob": 0.4644,
+      "max_class_disagreement": 0.0929
     },
     {
       "match_id": "EPL2627_MW03_021_Arsenal_Chelsea",
@@ -569,18 +605,6 @@
       "market_home_win_prob": 0.7168,
       "market_draw_prob": 0.1815,
       "market_away_win_prob": 0.1017,
-      "max_class_disagreement": 0.089
-    },
-    {
-      "match_id": "EPL2627_MW14_137_ManchesterUnited_CoventryCity",
-      "home_team": "Manchester United",
-      "away_team": "Coventry City",
-      "model_home_win_prob": 0.7331,
-      "model_draw_prob": 0.1559,
-      "model_away_win_prob": 0.1111,
-      "market_home_win_prob": 0.6441,
-      "market_draw_prob": 0.1948,
-      "market_away_win_prob": 0.1611,
       "max_class_disagreement": 0.089
     },
     {
@@ -680,6 +704,18 @@
       "max_class_disagreement": 0.0794
     },
     {
+      "match_id": "EPL2627_MW15_144_CrystalPalace_ManchesterUnited",
+      "home_team": "Crystal Palace",
+      "away_team": "Manchester United",
+      "model_home_win_prob": 0.3472,
+      "model_draw_prob": 0.2532,
+      "model_away_win_prob": 0.3996,
+      "market_home_win_prob": 0.2779,
+      "market_draw_prob": 0.2464,
+      "market_away_win_prob": 0.4757,
+      "max_class_disagreement": 0.0761
+    },
+    {
       "match_id": "EPL2627_MW05_045_Fulham_ManchesterUnited",
       "home_team": "Fulham",
       "away_team": "Manchester United",
@@ -714,6 +750,18 @@
       "market_draw_prob": 0.1681,
       "market_away_win_prob": 0.099,
       "max_class_disagreement": 0.07
+    },
+    {
+      "match_id": "EPL2627_MW14_137_ManchesterUnited_CoventryCity",
+      "home_team": "Manchester United",
+      "away_team": "Coventry City",
+      "model_home_win_prob": 0.7019,
+      "model_draw_prob": 0.1736,
+      "model_away_win_prob": 0.1244,
+      "market_home_win_prob": 0.6322,
+      "market_draw_prob": 0.1989,
+      "market_away_win_prob": 0.1688,
+      "max_class_disagreement": 0.0697
     },
     {
       "match_id": "EPL2627_MW07_070_TottenhamHotspur_CoventryCity",
@@ -884,6 +932,18 @@
       "max_class_disagreement": 0.0524
     },
     {
+      "match_id": "EPL2627_MW15_145_Fulham_Brentford",
+      "home_team": "Fulham",
+      "away_team": "Brentford",
+      "model_home_win_prob": 0.305,
+      "model_draw_prob": 0.2839,
+      "model_away_win_prob": 0.4111,
+      "market_home_win_prob": 0.356,
+      "market_draw_prob": 0.2639,
+      "market_away_win_prob": 0.3801,
+      "max_class_disagreement": 0.051
+    },
+    {
       "match_id": "EPL2627_MW05_041_AFCBournemouth_Liverpool",
       "home_team": "AFC Bournemouth",
       "away_team": "Liverpool",
@@ -980,15 +1040,39 @@
       "max_class_disagreement": 0.0404
     },
     {
+      "match_id": "EPL2627_MW14_134_Chelsea_Liverpool",
+      "home_team": "Chelsea",
+      "away_team": "Liverpool",
+      "model_home_win_prob": 0.3308,
+      "model_draw_prob": 0.244,
+      "model_away_win_prob": 0.4252,
+      "market_home_win_prob": 0.2904,
+      "market_draw_prob": 0.2482,
+      "market_away_win_prob": 0.4614,
+      "max_class_disagreement": 0.0404
+    },
+    {
+      "match_id": "EPL2627_MW15_149_ManchesterCity_Chelsea",
+      "home_team": "Manchester City",
+      "away_team": "Chelsea",
+      "model_home_win_prob": 0.6497,
+      "model_draw_prob": 0.1951,
+      "model_away_win_prob": 0.1552,
+      "market_home_win_prob": 0.6095,
+      "market_draw_prob": 0.2058,
+      "market_away_win_prob": 0.1848,
+      "max_class_disagreement": 0.0402
+    },
+    {
       "match_id": "EPL2627_MW14_133_Brentford_ManchesterCity",
       "home_team": "Brentford",
       "away_team": "Manchester City",
-      "model_home_win_prob": 0.3256,
-      "model_draw_prob": 0.254,
-      "model_away_win_prob": 0.4204,
-      "market_home_win_prob": 0.2959,
-      "market_draw_prob": 0.2446,
-      "market_away_win_prob": 0.4595,
+      "model_home_win_prob": 0.3193,
+      "model_draw_prob": 0.2594,
+      "model_away_win_prob": 0.4213,
+      "market_home_win_prob": 0.2947,
+      "market_draw_prob": 0.2449,
+      "market_away_win_prob": 0.4604,
       "max_class_disagreement": 0.0391
     },
     {
@@ -1040,6 +1124,30 @@
       "max_class_disagreement": 0.0355
     },
     {
+      "match_id": "EPL2627_MW14_135_Everton_Fulham",
+      "home_team": "Everton",
+      "away_team": "Fulham",
+      "model_home_win_prob": 0.3933,
+      "model_draw_prob": 0.3158,
+      "model_away_win_prob": 0.2909,
+      "market_home_win_prob": 0.4042,
+      "market_draw_prob": 0.2803,
+      "market_away_win_prob": 0.3155,
+      "max_class_disagreement": 0.0355
+    },
+    {
+      "match_id": "EPL2627_MW15_142_Brighton&HoveAlbion_Everton",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Everton",
+      "model_home_win_prob": 0.5462,
+      "model_draw_prob": 0.268,
+      "model_away_win_prob": 0.1858,
+      "market_home_win_prob": 0.5744,
+      "market_draw_prob": 0.2327,
+      "market_away_win_prob": 0.1929,
+      "max_class_disagreement": 0.0353
+    },
+    {
       "match_id": "EPL2627_MW11_108_ManchesterCity_Fulham",
       "home_team": "Manchester City",
       "away_team": "Fulham",
@@ -1050,6 +1158,30 @@
       "market_draw_prob": 0.1772,
       "market_away_win_prob": 0.1297,
       "max_class_disagreement": 0.035
+    },
+    {
+      "match_id": "EPL2627_MW15_141_Arsenal_AFCBournemouth",
+      "home_team": "Arsenal",
+      "away_team": "AFC Bournemouth",
+      "model_home_win_prob": 0.6165,
+      "model_draw_prob": 0.2409,
+      "model_away_win_prob": 0.1427,
+      "market_home_win_prob": 0.5951,
+      "market_draw_prob": 0.2276,
+      "market_away_win_prob": 0.1773,
+      "max_class_disagreement": 0.0346
+    },
+    {
+      "match_id": "EPL2627_MW14_139_NottinghamForest_Brighton&HoveAlbion",
+      "home_team": "Nottingham Forest",
+      "away_team": "Brighton & Hove Albion",
+      "model_home_win_prob": 0.3037,
+      "model_draw_prob": 0.2883,
+      "model_away_win_prob": 0.408,
+      "market_home_win_prob": 0.3382,
+      "market_draw_prob": 0.2757,
+      "market_away_win_prob": 0.3861,
+      "max_class_disagreement": 0.0345
     },
     {
       "match_id": "EPL2627_MW11_103_Brentford_Everton",
@@ -1064,18 +1196,6 @@
       "max_class_disagreement": 0.034
     },
     {
-      "match_id": "EPL2627_MW14_139_NottinghamForest_Brighton&HoveAlbion",
-      "home_team": "Nottingham Forest",
-      "away_team": "Brighton & Hove Albion",
-      "model_home_win_prob": 0.3058,
-      "model_draw_prob": 0.2797,
-      "model_away_win_prob": 0.4145,
-      "market_home_win_prob": 0.3393,
-      "market_draw_prob": 0.2732,
-      "market_away_win_prob": 0.3875,
-      "max_class_disagreement": 0.0335
-    },
-    {
       "match_id": "EPL2627_MW07_063_Brighton&HoveAlbion_CrystalPalace",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Crystal Palace",
@@ -1086,18 +1206,6 @@
       "market_draw_prob": 0.2149,
       "market_away_win_prob": 0.1776,
       "max_class_disagreement": 0.0333
-    },
-    {
-      "match_id": "EPL2627_MW14_135_Everton_Fulham",
-      "home_team": "Everton",
-      "away_team": "Fulham",
-      "model_home_win_prob": 0.3954,
-      "model_draw_prob": 0.3125,
-      "model_away_win_prob": 0.2921,
-      "market_home_win_prob": 0.4041,
-      "market_draw_prob": 0.28,
-      "market_away_win_prob": 0.316,
-      "max_class_disagreement": 0.0325
     },
     {
       "match_id": "EPL2627_MW08_079_ManchesterUnited_AFCBournemouth",
@@ -1136,16 +1244,28 @@
       "max_class_disagreement": 0.0309
     },
     {
-      "match_id": "EPL2627_MW14_138_NewcastleUnited_Sunderland",
-      "home_team": "Newcastle United",
-      "away_team": "Sunderland",
-      "model_home_win_prob": 0.5402,
-      "model_draw_prob": 0.2626,
-      "model_away_win_prob": 0.1972,
-      "market_home_win_prob": 0.5182,
-      "market_draw_prob": 0.2548,
-      "market_away_win_prob": 0.227,
-      "max_class_disagreement": 0.0298
+      "match_id": "EPL2627_MW15_150_Sunderland_NottinghamForest",
+      "home_team": "Sunderland",
+      "away_team": "Nottingham Forest",
+      "model_home_win_prob": 0.318,
+      "model_draw_prob": 0.3188,
+      "model_away_win_prob": 0.3632,
+      "market_home_win_prob": 0.3171,
+      "market_draw_prob": 0.2891,
+      "market_away_win_prob": 0.3938,
+      "max_class_disagreement": 0.0306
+    },
+    {
+      "match_id": "EPL2627_MW15_148_Liverpool_LeedsUnited",
+      "home_team": "Liverpool",
+      "away_team": "Leeds United",
+      "model_home_win_prob": 0.5257,
+      "model_draw_prob": 0.2583,
+      "model_away_win_prob": 0.2161,
+      "market_home_win_prob": 0.5556,
+      "market_draw_prob": 0.2367,
+      "market_away_win_prob": 0.2077,
+      "max_class_disagreement": 0.0299
     },
     {
       "match_id": "EPL2627_MW06_052_AstonVilla_Brentford",
@@ -1170,18 +1290,6 @@
       "market_draw_prob": 0.2559,
       "market_away_win_prob": 0.2415,
       "max_class_disagreement": 0.0282
-    },
-    {
-      "match_id": "EPL2627_MW14_134_Chelsea_Liverpool",
-      "home_team": "Chelsea",
-      "away_team": "Liverpool",
-      "model_home_win_prob": 0.3293,
-      "model_draw_prob": 0.2407,
-      "model_away_win_prob": 0.43,
-      "market_home_win_prob": 0.3012,
-      "market_draw_prob": 0.2479,
-      "market_away_win_prob": 0.451,
-      "max_class_disagreement": 0.0281
     },
     {
       "match_id": "EPL2627_MW03_023_Brighton&HoveAlbion_LeedsUnited",
@@ -1388,6 +1496,18 @@
       "max_class_disagreement": 0.0179
     },
     {
+      "match_id": "EPL2627_MW14_132_AstonVilla_CrystalPalace",
+      "home_team": "Aston Villa",
+      "away_team": "Crystal Palace",
+      "model_home_win_prob": 0.5859,
+      "model_draw_prob": 0.2252,
+      "model_away_win_prob": 0.1889,
+      "market_home_win_prob": 0.5681,
+      "market_draw_prob": 0.2278,
+      "market_away_win_prob": 0.2041,
+      "max_class_disagreement": 0.0178
+    },
+    {
       "match_id": "EPL2627_MW10_099_NottinghamForest_ManchesterCity",
       "home_team": "Nottingham Forest",
       "away_team": "Manchester City",
@@ -1410,6 +1530,18 @@
       "market_draw_prob": 0.2217,
       "market_away_win_prob": 0.2006,
       "max_class_disagreement": 0.0175
+    },
+    {
+      "match_id": "EPL2627_MW14_138_NewcastleUnited_Sunderland",
+      "home_team": "Newcastle United",
+      "away_team": "Sunderland",
+      "model_home_win_prob": 0.5408,
+      "model_draw_prob": 0.2647,
+      "model_away_win_prob": 0.1946,
+      "market_home_win_prob": 0.5433,
+      "market_draw_prob": 0.2475,
+      "market_away_win_prob": 0.2093,
+      "max_class_disagreement": 0.0172
     },
     {
       "match_id": "EPL2627_MW08_078_Liverpool_Brighton&HoveAlbion",
@@ -1674,18 +1806,6 @@
       "market_draw_prob": 0.2237,
       "market_away_win_prob": 0.2153,
       "max_class_disagreement": 0.005
-    },
-    {
-      "match_id": "EPL2627_MW14_132_AstonVilla_CrystalPalace",
-      "home_team": "Aston Villa",
-      "away_team": "Crystal Palace",
-      "model_home_win_prob": 0.5816,
-      "model_draw_prob": 0.2243,
-      "model_away_win_prob": 0.194,
-      "market_home_win_prob": 0.5808,
-      "market_draw_prob": 0.2236,
-      "market_away_win_prob": 0.1956,
-      "max_class_disagreement": 0.0016
     }
   ]
 }
