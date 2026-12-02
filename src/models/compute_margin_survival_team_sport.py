@@ -140,6 +140,26 @@ def _risk_label(league_id: str, p_fail: float) -> str:
     return RISK_LABELS[league_id][-1][1]
 
 
+def representative_spread_row(group: pd.DataFrame) -> pd.Series | None:
+    """One bookmaker's spread row for a game: Pinnacle's if it quotes one,
+    else a row at the line most bookmakers quote. (Fixed 2026-12-02: the
+    fallback used to be the first row listed, which can be an alternate
+    line -- Coral and Ladbrokes post spreads ~10 points off the main line,
+    priced ~1.15 / 5.0.)"""
+    group = group.dropna(subset=["spread_line"])
+    if group.empty:
+        return None
+    pinnacle = group[group["bookmaker"] == "pinnacle"]
+    if not pinnacle.empty:
+        return pinnacle.iloc[0]
+    lines = group["spread_line"].astype(float)
+    counts = lines.value_counts()
+    top = counts[counts == counts.max()].index
+    # Ties: the line nearest the median of all quotes.
+    line = min(top, key=lambda v: abs(v - lines.median()))
+    return group[lines == line].iloc[0]
+
+
 def cover_probability_at_line(mean: float, sigma: float, team_line: float) -> float:
     """P(team's own margin + team_line > 0) -- team_line follows real
     spread convention (negative = favorite laying points, positive =
@@ -255,8 +275,9 @@ def compute_for_league(league_id: str) -> pd.DataFrame:
             & ((real_odds_df["is_real_data"] == True) | (real_odds_df["is_real_data"] == "True"))  # noqa: E712
         ]
         for match_id, group in spreads.groupby("match_id"):
-            pinnacle = group[group["bookmaker"] == "pinnacle"]
-            real_spread_by_match[match_id] = pinnacle.iloc[0] if not pinnacle.empty else group.iloc[0]
+            row = representative_spread_row(group)
+            if row is not None:
+                real_spread_by_match[match_id] = row
 
     meta = make_run_metadata(prefix="margin_survival_team_sport", season="2026-27")
     generated_at = now_utc_iso()
