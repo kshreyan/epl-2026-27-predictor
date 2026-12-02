@@ -53,6 +53,7 @@ import os
 import sys
 from pathlib import Path
 
+import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -124,6 +125,37 @@ def sentinel_row(fx: dict, market_type: str, fetch_ts: str, note: str) -> dict:
     }
 
 
+MAX_KICKOFF_GAP = pd.Timedelta(hours=36)
+
+
+def match_fixture(fixtures: list[dict], home: str, away: str, commence_time: str | None) -> dict | None:
+    """The fixture an Odds API event prices: same home and away team AND
+    the scheduled kickoff closest to the event's commence_time, within
+    MAX_KICKOFF_GAP (36h covers a late kickoff-time change; teams that
+    meet again are days or weeks apart). No time, or no meeting close
+    enough -> None (skipped, never guessed).
+
+    Fixed 2026-12-02: this used to be a lookup on (home, away) alone, so
+    when a pair meets more than once (NBA and college basketball
+    routinely; Ligue 1's Rennes v PSG twice) the odds were attached to
+    the pair's LAST meeting in the fixture list -- e.g. tonight's
+    Celtics v Hornets odds published on their 24 January game."""
+    if not commence_time:
+        return None
+    t = pd.Timestamp(commence_time)
+    t = t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+    best, best_gap = None, None
+    for fx in fixtures:
+        if fx["home_team"] != home or fx["away_team"] != away or not fx.get("kickoff_utc"):
+            continue
+        k = pd.Timestamp(fx["kickoff_utc"])
+        k = k.tz_localize("UTC") if k.tzinfo is None else k.tz_convert("UTC")
+        gap = abs(k - t)
+        if gap <= MAX_KICKOFF_GAP and (best_gap is None or gap < best_gap):
+            best, best_gap = fx, gap
+    return best
+
+
 def fetch_real_odds(fetch_ts: str, league_id: str, odds_api_url: str, fixtures_path: Path) -> tuple[dict[tuple[str, str], list[dict]], str | None]:
     """Returns ((match_id, market_type) -> list of real per-bookmaker row
     dicts, error_message_or_None)."""
@@ -138,10 +170,8 @@ def fetch_real_odds(fetch_ts: str, league_id: str, odds_api_url: str, fixtures_p
         return {}, f"HTTP {resp.status_code}: {err}"
 
     events = resp.json()
-    fixtures = {}
     with open(fixtures_path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            fixtures[(row["home_team"], row["away_team"])] = row
+        fixtures = list(csv.DictReader(f))
 
     rows_by_key: dict[tuple[str, str], list[dict]] = {}
     for event in events:
@@ -150,7 +180,7 @@ def fetch_real_odds(fetch_ts: str, league_id: str, odds_api_url: str, fixtures_p
             away = normalize_team_name(event["away_team"], league_id=league_id)
         except KeyError:
             continue  # a team name we don't recognize -- skip rather than guess
-        fx = fixtures.get((home, away))
+        fx = match_fixture(fixtures, home, away, event.get("commence_time"))
         if fx is None:
             continue
 
