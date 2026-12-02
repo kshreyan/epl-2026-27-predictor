@@ -81,9 +81,14 @@ jobs:
         if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
         run: |
           failed=""
           for league in ${{ steps.pick.outputs.leagues }}; do
+            # PropLine snapshot (second market source, see propline_test.py)
+            case "$league" in nba|ncaab|ncaaf)
+              python -m src.data_collection.collect_propline_odds --league "$league" || echo "::warning::PropLine fetch failed for $league" ;;
+            esac
             if python -m src.data_collection.collect_odds --league "$league"; then
               python -m src.models.reblend_with_latest_odds --league "$league"
             else

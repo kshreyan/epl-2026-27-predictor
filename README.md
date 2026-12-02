@@ -216,6 +216,23 @@ did not reliably start this repo's workflows, so a self-renewing keeper run
 starts the near-kickoff refresh every ~30 minutes and the daily update /
 weekly refresh when they have not run.
 
+**Tested, not adopted (re-run weekly)**, 2026-12-02:
+NFL EPA-per-play ratings from nflverse play-by-play (`src/models/nfl_epa_rating.py`,
+`src/evaluation/nfl_epa_test.py`): moneyline 0.6630 vs Elo 0.6571, CI
+[-0.0160, +0.0039]; NFL rest-day adjustment CI [-0.0041, +0.0024];
+NCAA football preseason priors from CollegeFootballData talent / returning
+production (`src/evaluation/cfbd_prior_test.py`): moneyline CI [-0.0041,
++0.0016], margin CI [-0.0031, +0.0067].
+
+**PropLine** (`src/data_collection/collect_propline_odds.py`): a second market
+source (sportsbooks plus the Kalshi / Polymarket / Novig exchanges) that prices
+most of the NBA / NCAA slate, including many games The Odds API does not. Its
+free plan has no price history, so the project records its own last
+pre-kickoff snapshot per game; `src/evaluation/propline_test.py` decides on
+finished games (at least 200 that had no Odds API price) whether those prices
+replace the model-only number. Where both sources priced a game on
+2026-12-02, they agreed to within 0.004 on average.
+
 **Real heavy-stack additions, each gated on its own real backtest
 result -- adopted where significant, explicitly left out where not**:
 
