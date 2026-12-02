@@ -125,7 +125,14 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Near-kickoff odds refresh: ${{ steps.pick.outputs.leagues }}"
-            git push
+            # Retry if main moved during the run (e.g. a PR merged): rebase
+            # this commit onto it and push again. A conflicting rebase is
+            # aborted and the run fails, as before.
+            for attempt in 1 2 3; do
+              if git push; then break; fi
+              if [ "$attempt" -eq 3 ]; then echo "::error::push still rejected after 3 attempts"; exit 1; fi
+              git pull --rebase || { git rebase --abort; echo "::error::rebase onto the new main conflicted"; exit 1; }
+            done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
