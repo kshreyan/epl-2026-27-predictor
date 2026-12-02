@@ -106,3 +106,15 @@ def test_choice_functions_default_and_read_results(tmp_path, monkeypatch):
                   {"league_id": "ncaab", "test": "total_distribution", "adopted": False}]).to_csv(tmp_path / "ef.csv", index=False)
     assert efficiency_test.efficiency_choice("ncaab") == {"moneyline": True, "margin": False, "total": False}
     assert efficiency_test.efficiency_choice("nfl") == {"moneyline": False, "margin": False, "total": False}
+
+
+def test_margin_survival_ignores_alternate_spread_lines():
+    from src.models.compute_margin_survival_team_sport import representative_spread_row
+    g = pd.DataFrame({"bookmaker": ["coral", "ladbrokes_uk", "draftkings", "fanduel", "betmgm"],
+                      "spread_line": [13.0, 13.0, 2.5, 2.5, 3.0]})
+    assert representative_spread_row(g)["spread_line"] == 2.5  # not the first-listed alternate line
+    with_pin = pd.concat([g, pd.DataFrame({"bookmaker": ["pinnacle"], "spread_line": [3.0]})], ignore_index=True)
+    assert representative_spread_row(with_pin)["bookmaker"] == "pinnacle"
+    tie = pd.DataFrame({"bookmaker": ["a", "b", "c", "d"], "spread_line": [13.0, 13.0, 2.5, 2.5]})
+    assert representative_spread_row(tie)["spread_line"] in (2.5, 13.0)
+    assert representative_spread_row(pd.DataFrame({"bookmaker": ["a"], "spread_line": [None]})) is None
