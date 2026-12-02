@@ -191,6 +191,37 @@ def load_market_odds(odds_path: Path, league_id: str) -> dict[str, dict]:
     return out
 
 
+def load_market_lines(odds_path: Path, league_id: str) -> dict[str, dict]:
+    """Consensus spread and total per match_id: the median line across
+    bookmakers, and the de-vigged home-cover / over probability averaged
+    in logit space over the bookmakers quoting exactly that line."""
+    if not odds_path.exists():
+        return {}
+    devig_fn = DEVIG_METHODS[select_devig_method(league_id)]
+    df = pd.read_csv(odds_path, low_memory=False)
+    df = df[df["is_real_data"].astype(str) == "True"]
+    out: dict[str, dict] = {}
+    for (match_id, market), g in df[df["market_type"].isin(["spreads", "totals"])].groupby(["match_id", "market_type"]):
+        line_col, a_col, b_col = (("spread_line", "home_spread_odds", "away_spread_odds") if market == "spreads"
+                                  else ("total_line", "over_odds", "under_odds"))
+        g = g.dropna(subset=[line_col, a_col, b_col])
+        g = g[(g[a_col].astype(float) > 1) & (g[b_col].astype(float) > 1)]
+        if g.empty:
+            continue
+        line = float(g[line_col].astype(float).median())
+        at_line = g[g[line_col].astype(float) == line]
+        if at_line.empty:  # median between two quoted lines: take the most quoted
+            line = float(g[line_col].astype(float).mode().iloc[0])
+            at_line = g[g[line_col].astype(float) == line]
+        prob = log_odds_average_binary([devig_fn((float(a), float(b)))[0] for a, b in zip(at_line[a_col], at_line[b_col])])
+        entry = out.setdefault(match_id, {})
+        if market == "spreads":
+            entry.update(spread_line=line, home_cover_prob=prob)
+        else:
+            entry.update(total_line=line, over_prob=prob)
+    return out
+
+
 def should_apply_market_blend(league_id: str) -> bool:
     """Whether THIS league's own real backtest (backtest_nfl_market_blend
     .py-style module) found a statistically significant edge from
@@ -267,7 +298,7 @@ def main(league_id: str) -> None:
             if rr is None:
                 continue
             completed_rows.append({
-                "date": pd.Timestamp(fx["date"]), "season": fx["season"], "home_team": fx["home_team"], "away_team": fx["away_team"],
+                "match_id": fx["match_id"], "date": pd.Timestamp(fx["date"]), "season": fx["season"], "home_team": fx["home_team"], "away_team": fx["away_team"],
                 "home_score": rr["home_goals"], "away_score": rr["away_goals"], "venue": fx.get("stadium", ""),
                 "home_qb_name": fx.get("home_qb_name", ""), "away_qb_name": fx.get("away_qb_name", ""),
             })
@@ -337,8 +368,14 @@ def main(league_id: str) -> None:
             calibration_backtest_df = calibration_backtest_df.dropna(subset=[f"{calibration_prefix}home_win"])
             calibrators = fit_calibrators(calibration_backtest_df, classes=calibration_classes, raw_col_prefix=calibration_prefix)
 
-    margin_fit = None
-    if use_margin_rating:
+    # Spread / over-under sources, each chosen by its own walk-forward test
+    # (src/evaluation/spread_total_test.py), separately from the moneyline.
+    from src.evaluation.spread_total_test import choice as spread_total_choice
+    st_choice = spread_total_choice(league_id)
+    market_lines = load_market_lines(odds_path, league_id) if st_choice["market_lines"] else {}
+    margin_fit = scoring_fit = efficiency_fit = None
+    from src.evaluation.efficiency_test import efficiency_choice as _ef_choice
+    if use_margin_rating or st_choice["margin"] == "margin_rating" or st_choice["total"] == "scoring" or _ef_choice(league_id)["total"]:
         from src.models import margin_rating
         games = historical.dropna(subset=["home_score", "away_score"]).copy()
         games["date"] = pd.to_datetime(games["date"])
@@ -346,10 +383,29 @@ def main(league_id: str) -> None:
                                   fixtures.rename(columns={"stadium": "venue"})[["home_team", "venue"]]], ignore_index=True)
         venues = margin_rating.home_venues(venue_source)
         games["neutral"] = [margin_rating.is_neutral(h, v, venues) for h, v in zip(games["home_team"], games.get("venue", pd.Series([""] * len(games))))]
-        margin_fit = margin_rating.fit(games, pd.Timestamp.now(), league_id)
-        oos = pd.read_csv(REPO_ROOT / "data" / "outputs" / league_path(league_id, "team_rating_backtest.csv"))
-        margin_sigma = margin_rating.oos_sigma(
-            ((oos["home_score"] - oos["away_score"]) - oos["mr_mean_margin"]).to_numpy(float), margin_fit.fit_sigma)
+        as_of = pd.Timestamp.now()
+        st_bt_path = REPO_ROOT / "data" / "outputs" / league_path(league_id, "spread_total_backtest.csv")
+        st_bt = pd.read_csv(st_bt_path) if st_bt_path.exists() else None
+        if use_margin_rating or st_choice["margin"] == "margin_rating":
+            margin_fit = margin_rating.fit(games, as_of, league_id)
+            oos = pd.read_csv(REPO_ROOT / "data" / "outputs" / league_path(league_id, "team_rating_backtest.csv"))
+            margin_sigma = margin_rating.oos_sigma(
+                ((oos["home_score"] - oos["away_score"]) - oos["mr_mean_margin"]).to_numpy(float), margin_fit.fit_sigma)
+        # NBA over/under: possession-based efficiency ratings where
+        # src/evaluation/efficiency_test.py adopted them.
+        from src.evaluation.efficiency_test import efficiency_choice
+        box_path = REPO_ROOT / "data" / "raw" / league_path(league_id, "team_boxscores.csv")
+        efficiency_fit = None
+        if efficiency_choice(league_id)["total"] and box_path.exists():
+            from src.models import efficiency_rating
+            efficiency_fit = efficiency_rating.fit(efficiency_rating.add_possessions(games, pd.read_csv(box_path)), as_of, league_id)
+            ef_bt = pd.read_csv(REPO_ROOT / "data" / "outputs" / league_path(league_id, "efficiency_backtest.csv"))
+            efficiency_total_sigma = margin_rating.oos_sigma(
+                ((ef_bt["home_score"] + ef_bt["away_score"]) - ef_bt["ef_total"]).to_numpy(float), efficiency_fit.fit_sigma_total)
+        if st_choice["total"] == "scoring":
+            scoring_fit = margin_rating.fit_scoring(games, as_of, league_id)
+            total_sigma = margin_rating.oos_sigma(
+                (st_bt["total"] - st_bt["sc_total"]).to_numpy(float) if st_bt is not None else np.array([]), scoring_fit.fit_sigma_total)
 
     meta = make_run_metadata(prefix=f"predict_{league_id}", season="2026-27")
     generated_at = now_utc_iso()
@@ -371,13 +427,13 @@ def main(league_id: str) -> None:
             if adj is not None:
                 mean += qb_coefficient * adj
 
-        if margin_fit is not None:
-            neutral = margin_rating.is_neutral(home, fx.get("stadium", ""), venues)
-            mean = margin_rating.predicted_margin(margin_fit, home, away, neutral)
-            sigma = margin_sigma
-            home_win, draw, away_win = margin_rating.win_probabilities(mean, sigma, elo_tie_rate)
+        pm_mean, pm_sigma = mean, sigma  # point-margin model (+ NFL QB adjustment)
+        neutral = margin_rating.is_neutral(home, fx.get("stadium", ""), venues) if margin_fit is not None or scoring_fit is not None else False
+        mr_mean = margin_rating.predicted_margin(margin_fit, home, away, neutral) if margin_fit is not None else None
+        if use_margin_rating:
+            home_win, draw, away_win = margin_rating.win_probabilities(mr_mean, margin_sigma, elo_tie_rate)
         elif use_point_margin:
-            home_win, draw, away_win = outcome_probabilities(mean, sigma, allows_ties)
+            home_win, draw, away_win = outcome_probabilities(pm_mean, pm_sigma, allows_ties)
         else:
             r_home = fit.elo_run.final_ratings.get(home, 1500.0)
             r_away = fit.elo_run.final_ratings.get(away, 1500.0)
@@ -393,26 +449,42 @@ def main(league_id: str) -> None:
             home_win = calibrated["home_win"] * (1 - draw)
             away_win = calibrated["away_win"] * (1 - draw)
 
+        # Margin distribution for spread / scorelines (spread_total_test A).
+        if st_choice["margin"] == "margin_rating":
+            mean, sigma = mr_mean, margin_sigma
+        else:
+            mean, sigma = pm_mean, pm_sigma
+        # Total distribution for over/under (spread_total_test B).
         home_sf, home_sa = team_rolling_score_avgs(historical, home, league_avg_points)
         away_sf, away_sa = team_rolling_score_avgs(historical, away, league_avg_points)
-        mean_total = (home_sf + home_sa + away_sf + away_sa) / 2
+        if scoring_fit is not None:
+            home_sf, away_sf = margin_rating.predicted_points(scoring_fit, home, away, neutral)
+            mean_total, total_sd = home_sf + away_sf, total_sigma
+        if efficiency_fit is not None:
+            mean_total, total_sd = efficiency_rating.predict(efficiency_fit, home, away, neutral)[1], efficiency_total_sigma
+        else:
+            mean_total, total_sd = (home_sf + home_sa + away_sf + away_sa) / 2, fit.sigma
         home_pts, away_pts = predicted_score_from_margin(mean_total, mean, allows_ties)
         predicted_score = f"{home_pts}-{away_pts}"
         predicted_result = result_from_margin(home_pts - away_pts, allows_ties)
 
-        # Reuses the margin model's own fitted sigma for the TOTAL's
-        # spread too: if each team's own score varied independently
-        # with similar variance, Var(home-away) == Var(home+away) by
-        # symmetry -- a real, defensible approximation, not an
-        # identical quantity by definition (real team scores in the
-        # same game are probably mildly anti-correlated, which would
-        # make the real total's variance somewhat smaller than this).
-        total_line = DEFAULT_TOTAL_LINE[league_id]
-        over_prob = float(1 - norm.cdf(total_line, loc=mean_total, scale=fit.sigma))
+        # Lines: the market's consensus line where bookmakers post one, else
+        # the model's own fair line. Where a market line exists its
+        # de-vigged probability is published (spread_total_test C: the
+        # models lose to the market at NFL closing lines).
+        line_mkt = market_lines.get(fx["match_id"], {})
+        total_line = line_mkt.get("total_line", round(mean_total * 2) / 2)
+        over_prob = float(1 - norm.cdf(total_line, loc=mean_total, scale=total_sd))
+        totals_blend_applied = "over_prob" in line_mkt
+        if totals_blend_applied:
+            over_prob = line_mkt["over_prob"]
         under_prob = 1 - over_prob
 
-        handicap_line = round(-mean * 2) / 2  # fair home spread line, rounded to the nearest half-point
+        handicap_line = line_mkt.get("spread_line", round(-mean * 2) / 2)  # home handicap
         home_cover_prob = cover_probability_at_line(mean, sigma, handicap_line)
+        handicap_blend_applied = "home_cover_prob" in line_mkt
+        if handicap_blend_applied:
+            home_cover_prob = line_mkt["home_cover_prob"]
 
         odds = market_odds.get(fx["match_id"])
         rr = real_results.get(fx["match_id"])
@@ -453,15 +525,15 @@ def main(league_id: str) -> None:
             "moneyline_pick": moneyline_pick(home_win, draw, away_win, home, away),
             "btts_pick": "", "totals_pick": totals_pick(over_prob, total_line),
             "spread_pick": spread_pick(home_cover_prob, handicap_line, home, away),
-            "top_10_scorelines_model_only_json": json.dumps(top_n_scorelines(mean_total, mean, fit.sigma, n=10)),
+            "top_10_scorelines_model_only_json": json.dumps(top_n_scorelines(mean_total, mean, sigma, n=10)),
             "top_10_scorelines_market_integrated_json": "",
             "market_available": odds is not None, "closing_market_available": False,
             "market_blend_applied": market_blend_applied,
             "btts_yes_prob_model_only": "", "btts_no_prob_model_only": "",
             "total_goals_line_model_only": total_line, "over_prob_model_only": round(over_prob, 4),
-            "under_prob_model_only": round(under_prob, 4), "totals_blend_applied": False,
+            "under_prob_model_only": round(under_prob, 4), "totals_blend_applied": totals_blend_applied,
             "handicap_line_model_only": handicap_line, "home_cover_prob_model_only": round(home_cover_prob, 4),
-            "away_cover_prob_model_only": round(1 - home_cover_prob, 4), "handicap_blend_applied": False,
+            "away_cover_prob_model_only": round(1 - home_cover_prob, 4), "handicap_blend_applied": handicap_blend_applied,
             "squad_data_available": False, "injury_data_available": False, "lineup_data_available": False,
             "rest_day_diff": "", "congestion_diff": "",
             "home_elo": round(fit.elo_run.final_ratings.get(home, 1500.0), 1),

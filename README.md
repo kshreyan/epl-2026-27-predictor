@@ -197,6 +197,25 @@ Pinnacle-vs-average market test for these leagues
 (`src/evaluation/us_sharp_market_test.py`) re-runs weekly as the season's
 pre-kickoff odds accumulate.
 
+**Spreads and over/unders** (`src/evaluation/spread_total_test.py`, report
+`reports/spread_total_report.md`, 2026-12-02): where bookmakers post a spread
+or total, the site shows that line with the market's de-vigged probability --
+at the NFL's closing lines the models lose to the market's 50/50 (log loss
+0.716 vs 0.693 for spreads, 0.717 vs 0.693 for totals). Elsewhere the line
+and probability come from the best-tested distribution: margin rating for
+the NCAA football/basketball spread (point-margin model for NFL/NBA);
+scoring ratings (`margin_rating.fit_scoring`) for NBA/NCAA over/unders
+instead of all-time scoring averages; and for the NBA over/under,
+possession-based efficiency ratings (`src/models/efficiency_rating.py`,
+`src/evaluation/efficiency_test.py`; ESPN box scores via
+`collect_espn_team_boxscores.py`). Efficiency ratings did not beat the
+margin/scoring ratings for NCAA basketball or for any moneyline.
+
+**Schedule keeper** (`.github/workflows/odds_keeper.yml`): GitHub's scheduler
+did not reliably start this repo's workflows, so a self-renewing keeper run
+starts the near-kickoff refresh every ~30 minutes and the daily update /
+weekly refresh when they have not run.
+
 **Real heavy-stack additions, each gated on its own real backtest
 result -- adopted where significant, explicitly left out where not**:
 
