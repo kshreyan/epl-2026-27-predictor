@@ -305,8 +305,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          active="$(gh run list --workflow odds_keeper.yml --limit 5 --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')"
-          if [ "${active:-0}" -eq 0 ]; then gh workflow run odds_keeper.yml --ref main && echo "Restarted the schedule keeper"; fi
+          active="$(gh run list -R "$GITHUB_REPOSITORY" --workflow odds_keeper.yml --limit 5 --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')"
+          if [ "${active:-0}" -eq 0 ]; then gh workflow run odds_keeper.yml -R "$GITHUB_REPOSITORY" --ref main && echo "Restarted the schedule keeper"; fi
 
       - name: Fail if any league's data refresh failed
         if: env.REFRESH_FAILURES != ''
