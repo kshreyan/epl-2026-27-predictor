@@ -225,7 +225,10 @@ def check_pipeline_health(league_ids: list[str]) -> None:
             flag("4. Pipeline / site operational health", "WARN", "all", f"could not query GitHub Actions (gh exit {out.returncode}): {out.stderr.strip()[:200]}")
         else:
             runs = json.loads(out.stdout)
-            failures = [r for r in runs if r["status"] == "completed" and r["conclusion"] not in ("success", "skipped")]
+            # A cancelled Schedule keeper run is normal: each new keeper run
+            # replaces (cancels) the sleeping one before it (odds_keeper.yml).
+            failures = [r for r in runs if r["status"] == "completed" and r["conclusion"] not in ("success", "skipped")
+                        and not (r["name"] == "Schedule keeper" and r["conclusion"] == "cancelled")]
             if failures:
                 for r in failures:
                     flag("4. Pipeline / site operational health", "FAIL", "all", f"workflow run failed: {r['name']} ({r['conclusion']}, {r['createdAt']})")
