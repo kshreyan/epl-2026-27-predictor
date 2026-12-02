@@ -178,10 +178,24 @@ actually wins the moneyline -- never assumed:
 
 | League | Data source | Winning moneyline model | Real +2-equivalent threshold |
 |---|---|---|---|
-| NFL | `nflverse` (real closing lines, weather, rest, QB names) | Point-margin model | +14 points |
-| NBA | ESPN site API | Elo-only | +20 points |
-| NCAA Football | ESPN site API | Elo-only (conference-aware point-margin wins the narrower margin task) | +21 points |
-| NCAA Basketball | ESPN site API | Elo-only | +20 points |
+| NFL | `nflverse` (real closing lines, weather, rest, QB names) | Elo-only (+ QB adjustment) | +14 points |
+| NBA | ESPN site API | Margin rating | +20 points |
+| NCAA Football | ESPN site API | Margin rating | +21 points |
+| NCAA Basketball | ESPN site API | Margin rating | +20 points |
+
+**Margin ratings** (`src/models/margin_rating.py`, tested 2026-12-02 in
+`src/evaluation/team_rating_test.py`, report `reports/team_rating_report.md`):
+recency-weighted, ridge-shrunk least squares on capped point margins with
+a fitted home advantage and venue-based neutral-site detection. Walk-forward
+2022/23-2025/26 log loss vs Elo: NBA 0.6157 vs 0.6256, NCAA Football 0.5572
+vs 0.5663, NCAA Basketball 0.5481 vs 0.5524 (each 4/4 seasons, CI excluding
+zero); NFL 0.6601 vs 0.6571, not adopted. The same test found isotonic
+calibration makes every league's probabilities worse out of sample, so it
+is off; an NBA rest/back-to-back adjustment helped (0.6138 vs 0.6157) but
+its CI [-0.0002, +0.0040] did not exclude zero, so it is not applied. A
+Pinnacle-vs-average market test for these leagues
+(`src/evaluation/us_sharp_market_test.py`) re-runs weekly as the season's
+pre-kickoff odds accumulate.
 
 **Real heavy-stack additions, each gated on its own real backtest
 result -- adopted where significant, explicitly left out where not**:
