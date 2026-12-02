@@ -1,9 +1,9 @@
 {
   "league": "bundesliga",
-  "generated_at": "2026-12-02T23:16:39+00:00",
+  "generated_at": "2026-12-02T23:43:01+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
-  "record_count": 45,
+  "record_count": 51,
   "status": "real",
   "note": "model_* is the raw (uncalibrated) Dixon-Coles probability; market_* is the real, de-vigged market-consensus probability. Sorted by max_class_disagreement descending.",
   "data": [
@@ -54,6 +54,18 @@
       "market_draw_prob": 0.2249,
       "market_away_win_prob": 0.5797,
       "max_class_disagreement": 0.1612
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW13_109_SCPaderborn07_SVElversberg",
+      "home_team": "SC Paderborn 07",
+      "away_team": "SV Elversberg",
+      "model_home_win_prob": 0.5852,
+      "model_draw_prob": 0.2061,
+      "model_away_win_prob": 0.2087,
+      "market_home_win_prob": 0.4325,
+      "market_draw_prob": 0.2486,
+      "market_away_win_prob": 0.3189,
+      "max_class_disagreement": 0.1527
     },
     {
       "match_id": "BUNDESLIGA2627_MW10_083_FCSchalke04_VfBStuttgart",
@@ -183,9 +195,9 @@
       "model_draw_prob": 0.1994,
       "model_away_win_prob": 0.5804,
       "market_home_win_prob": 0.2658,
-      "market_draw_prob": 0.2218,
-      "market_away_win_prob": 0.5124,
-      "max_class_disagreement": 0.068
+      "market_draw_prob": 0.2217,
+      "market_away_win_prob": 0.5125,
+      "max_class_disagreement": 0.0679
     },
     {
       "match_id": "BUNDESLIGA2627_MW05_043_TSGHoffenheim_HamburgerSV",
@@ -212,6 +224,18 @@
       "max_class_disagreement": 0.06
     },
     {
+      "match_id": "BUNDESLIGA2627_MW12_108_FCBayernM\u00fcnchen_SCPaderborn07",
+      "home_team": "FC Bayern M\u00fcnchen",
+      "away_team": "SC Paderborn 07",
+      "model_home_win_prob": 0.8701,
+      "model_draw_prob": 0.0865,
+      "model_away_win_prob": 0.0434,
+      "market_home_win_prob": 0.8128,
+      "market_draw_prob": 0.1094,
+      "market_away_win_prob": 0.0778,
+      "max_class_disagreement": 0.0573
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW07_063_BorussiaDortmund_EintrachtFrankfurt",
       "home_team": "Borussia Dortmund",
       "away_team": "Eintracht Frankfurt",
@@ -234,6 +258,18 @@
       "market_draw_prob": 0.2621,
       "market_away_win_prob": 0.3584,
       "max_class_disagreement": 0.054
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW12_107_RBLeipzig_1.FSVMainz05",
+      "home_team": "RB Leipzig",
+      "away_team": "1. FSV Mainz 05",
+      "model_home_win_prob": 0.669,
+      "model_draw_prob": 0.1807,
+      "model_away_win_prob": 0.1503,
+      "market_home_win_prob": 0.6166,
+      "market_draw_prob": 0.196,
+      "market_away_win_prob": 0.1873,
+      "max_class_disagreement": 0.0524
     },
     {
       "match_id": "BUNDESLIGA2627_MW10_084_SVWerderBremen_HamburgerSV",
@@ -338,10 +374,10 @@
       "model_home_win_prob": 0.4132,
       "model_draw_prob": 0.2873,
       "model_away_win_prob": 0.2996,
-      "market_home_win_prob": 0.3913,
-      "market_draw_prob": 0.2754,
-      "market_away_win_prob": 0.3333,
-      "max_class_disagreement": 0.0337
+      "market_home_win_prob": 0.3916,
+      "market_draw_prob": 0.2752,
+      "market_away_win_prob": 0.3332,
+      "max_class_disagreement": 0.0336
     },
     {
       "match_id": "BUNDESLIGA2627_MW04_030_SVWerderBremen_FCAugsburg",
@@ -368,16 +404,28 @@
       "max_class_disagreement": 0.0314
     },
     {
+      "match_id": "BUNDESLIGA2627_MW13_113_BorussiaM\u00f6nchengladbach_EintrachtFrankfurt",
+      "home_team": "Borussia M\u00f6nchengladbach",
+      "away_team": "Eintracht Frankfurt",
+      "model_home_win_prob": 0.3807,
+      "model_draw_prob": 0.236,
+      "model_away_win_prob": 0.3833,
+      "market_home_win_prob": 0.3502,
+      "market_draw_prob": 0.2461,
+      "market_away_win_prob": 0.4037,
+      "max_class_disagreement": 0.0305
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW12_105_Sport-ClubFreiburg_TSGHoffenheim",
       "home_team": "Sport-Club Freiburg",
       "away_team": "TSG Hoffenheim",
       "model_home_win_prob": 0.5438,
       "model_draw_prob": 0.2238,
       "model_away_win_prob": 0.2324,
-      "market_home_win_prob": 0.5141,
-      "market_draw_prob": 0.234,
+      "market_home_win_prob": 0.514,
+      "market_draw_prob": 0.2341,
       "market_away_win_prob": 0.2519,
-      "max_class_disagreement": 0.0297
+      "max_class_disagreement": 0.0298
     },
     {
       "match_id": "BUNDESLIGA2627_MW07_058_FCAugsburg_1.FCUnionBerlin",
@@ -402,6 +450,18 @@
       "market_draw_prob": 0.1981,
       "market_away_win_prob": 0.1922,
       "max_class_disagreement": 0.026
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW13_114_1.FSVMainz05_Sport-ClubFreiburg",
+      "home_team": "1. FSV Mainz 05",
+      "away_team": "Sport-Club Freiburg",
+      "model_home_win_prob": 0.3965,
+      "model_draw_prob": 0.2563,
+      "model_away_win_prob": 0.3472,
+      "market_home_win_prob": 0.3734,
+      "market_draw_prob": 0.261,
+      "market_away_win_prob": 0.3656,
+      "max_class_disagreement": 0.0231
     },
     {
       "match_id": "BUNDESLIGA2627_MW09_080_RBLeipzig_FCAugsburg",
@@ -509,6 +569,18 @@
       "market_home_win_prob": 0.8921,
       "market_draw_prob": 0.068,
       "market_away_win_prob": 0.0399,
+      "max_class_disagreement": 0.0105
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW12_106_Bayer04Leverkusen_BorussiaM\u00f6nchengladbach",
+      "home_team": "Bayer 04 Leverkusen",
+      "away_team": "Borussia M\u00f6nchengladbach",
+      "model_home_win_prob": 0.7309,
+      "model_draw_prob": 0.157,
+      "model_away_win_prob": 0.1121,
+      "market_home_win_prob": 0.7414,
+      "market_draw_prob": 0.1491,
+      "market_away_win_prob": 0.1095,
       "max_class_disagreement": 0.0105
     },
     {
