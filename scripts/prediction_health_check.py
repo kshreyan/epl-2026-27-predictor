@@ -214,6 +214,18 @@ def check_calibration(league: str, rows: list[dict]) -> None:
         )
 
 
+def real_failures(runs: list[dict]) -> list[dict]:
+    """Completed runs that did not succeed, minus two normal cancellations:
+    a Schedule keeper run (each new keeper run replaces the sleeping one
+    before it, odds_keeper.yml), and any run a later run of the same
+    workflow superseded and that later run succeeded (e.g. two deploys
+    started seconds apart)."""
+    def superseded(r: dict) -> bool:
+        return any(o["name"] == r["name"] and o["createdAt"] > r["createdAt"] and o.get("conclusion") == "success" for o in runs)
+    return [r for r in runs if r["status"] == "completed" and r["conclusion"] not in ("success", "skipped")
+            and not (r["conclusion"] == "cancelled" and (r["name"] == "Schedule keeper" or superseded(r)))]
+
+
 def check_pipeline_health(league_ids: list[str]) -> None:
     missing = [lg for lg in league_ids if not (DASHBOARD / f"{lg}_match_predictions.json").exists()]
     if missing:
@@ -228,10 +240,7 @@ def check_pipeline_health(league_ids: list[str]) -> None:
             flag("4. Pipeline / site operational health", "WARN", "all", f"could not query GitHub Actions (gh exit {out.returncode}): {out.stderr.strip()[:200]}")
         else:
             runs = json.loads(out.stdout)
-            # A cancelled Schedule keeper run is normal: each new keeper run
-            # replaces (cancels) the sleeping one before it (odds_keeper.yml).
-            failures = [r for r in runs if r["status"] == "completed" and r["conclusion"] not in ("success", "skipped")
-                        and not (r["name"] == "Schedule keeper" and r["conclusion"] == "cancelled")]
+            failures = real_failures(runs)
             if failures:
                 for r in failures:
                     flag("4. Pipeline / site operational health", "FAIL", "all", f"workflow run failed: {r['name']} ({r['conclusion']}, {r['createdAt']})")
