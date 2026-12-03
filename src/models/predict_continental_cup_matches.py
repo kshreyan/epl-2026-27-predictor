@@ -78,6 +78,7 @@ from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
 from src.models.xg_model import load_xg, team_ratings, xg_adopted  # noqa: E402
 from src.models.xg_model import match_probabilities as xg_match_probabilities  # noqa: E402
 from src.models.prediction_freeze import AFTER_KICKOFF, PRE_KICKOFF, frozen_row, has_kicked_off, load_existing_rows  # noqa: E402
+from src.utils.probability_guard import guard_rows  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, log_experiment, make_run_metadata, now_utc_iso  # noqa: E402
 
 DEFAULT_TOTAL_GOALS_LINE = 2.5
@@ -384,7 +385,7 @@ def main(league_id: str) -> None:
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(guard_rows(rows, two_way=False))  # no published outcome below 0.5%
 
     n_with_market = sum(1 for r in rows if r["market_available"] in (True, "True"))
     print(f"Wrote {len(rows)} predictions to {out_path} ({n_with_market} with real current market odds, "

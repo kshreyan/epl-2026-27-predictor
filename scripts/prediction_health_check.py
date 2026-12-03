@@ -127,6 +127,28 @@ def check_internal_consistency(league: str, rows: list[dict]) -> None:
         flag("1. Internal consistency", "INFO", league, f"all {len(rows)} rows pass every consistency check (probability sums, score/result agreement, completed/scheduled result presence)")
 
 
+def check_probability_floor(league: str, rows: list[dict], now: datetime) -> None:
+    """No upcoming game may publish an outcome below the 0.5% floor
+    (src/utils/probability_guard.py) -- a published 0% is a claim of
+    certainty, and one such miss wrecks a league's log loss."""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from src.utils.probability_guard import FLOOR
+    two_way = league in ("nfl", "nba", "ncaaf", "ncaab")
+    bad = []
+    for r in rows:
+        if r.get("status") != "scheduled" or not r.get("kickoff_utc") or parse_iso(r["kickoff_utc"]) <= now:
+            continue
+        kind = "market_integrated" if r.get("market_blend_applied") else "model_only"
+        outs = ("home_win", "away_win") if two_way else ("home_win", "draw", "away_win")
+        vals = [r.get(f"{o}_prob_{kind}") for o in outs]
+        if all(isinstance(v, (int, float)) for v in vals) and min(vals) < FLOOR - 1e-9:
+            bad.append(r["match_id"])
+    if bad:
+        flag("1. Internal consistency", "FAIL", league,
+             f"{len(bad)} upcoming match(es) publish an outcome below {FLOOR:.1%}: " + ", ".join(bad[:5]) + (" ..." if len(bad) > 5 else ""))
+
+
 def check_freshness(league: str, payload: dict, rows: list[dict], now: datetime) -> None:
     generated_at = parse_iso(payload["generated_at"])
     age_hours = (now - generated_at).total_seconds() / 3600
@@ -263,6 +285,7 @@ def main() -> None:
         rows = payload["data"]
         check_internal_consistency(league, rows)
         check_freshness(league, payload, rows, now)
+        check_probability_floor(league, rows, now)
         check_calibration(league, rows)
 
     check_pipeline_health(league_ids)

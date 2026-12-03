@@ -63,6 +63,7 @@ from src.evaluation.backtest_team_sport import (  # noqa: E402
 )
 from src.evaluation.closing_line_value import append_odds_snapshot  # noqa: E402
 from src.evaluation.hash_chained_ledger import append_prediction  # noqa: E402
+from src.utils.probability_guard import guard_row  # noqa: E402
 from src.features.build_market_features import log_odds_average_binary  # noqa: E402
 from src.features.market_devig import DEVIG_METHODS, select_devig_method  # noqa: E402
 from src.leagues import league_path, load_league_config  # noqa: E402
@@ -560,6 +561,14 @@ def main(league_id: str) -> None:
             # (e.g. a fixture first seen after it started).
             "prediction_source": AFTER_KICKOFF if kicked_off else PRE_KICKOFF,
         })
+        # No published winner below 0.5% (src/utils/probability_guard.py);
+        # the ledger below records the same guarded values.
+        rows[-1] = guard_row(rows[-1], two_way=True)
+        home_win, draw, away_win = (rows[-1]["home_win_prob_model_only"], rows[-1]["draw_prob_model_only"],
+                                    rows[-1]["away_win_prob_model_only"])
+        if blend_home_win != "":
+            blend_home_win, blend_draw, blend_away_win = (rows[-1]["home_win_prob_market_integrated"], rows[-1]["draw_prob_market_integrated"],
+                                                          rows[-1]["away_win_prob_market_integrated"])
 
         # Real audit trail + CLV history: only for a fixture that hasn't
         # kicked off (a pre-kickoff prediction, the only kind that can
