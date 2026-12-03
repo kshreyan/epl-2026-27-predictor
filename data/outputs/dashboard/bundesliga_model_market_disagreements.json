@@ -1,6 +1,6 @@
 {
   "league": "bundesliga",
-  "generated_at": "2026-12-03T20:38:08+00:00",
+  "generated_at": "2026-12-03T22:27:17+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
   "record_count": 51,
@@ -50,10 +50,10 @@
       "model_home_win_prob": 0.0647,
       "model_draw_prob": 0.1944,
       "model_away_win_prob": 0.7409,
-      "market_home_win_prob": 0.1945,
-      "market_draw_prob": 0.2243,
-      "market_away_win_prob": 0.5812,
-      "max_class_disagreement": 0.1597
+      "market_home_win_prob": 0.1948,
+      "market_draw_prob": 0.2238,
+      "market_away_win_prob": 0.5814,
+      "max_class_disagreement": 0.1595
     },
     {
       "match_id": "BUNDESLIGA2627_MW13_109_SCPaderborn07_SVElversberg",
@@ -62,10 +62,10 @@
       "model_home_win_prob": 0.5852,
       "model_draw_prob": 0.2061,
       "model_away_win_prob": 0.2087,
-      "market_home_win_prob": 0.4321,
-      "market_draw_prob": 0.2487,
+      "market_home_win_prob": 0.4323,
+      "market_draw_prob": 0.2485,
       "market_away_win_prob": 0.3192,
-      "max_class_disagreement": 0.1531
+      "max_class_disagreement": 0.1529
     },
     {
       "match_id": "BUNDESLIGA2627_MW10_083_FCSchalke04_VfBStuttgart",
@@ -140,6 +140,18 @@
       "max_class_disagreement": 0.0766
     },
     {
+      "match_id": "BUNDESLIGA2627_MW13_115_TSGHoffenheim_FCBayernM\u00fcnchen",
+      "home_team": "TSG Hoffenheim",
+      "away_team": "FC Bayern M\u00fcnchen",
+      "model_home_win_prob": 0.1323,
+      "model_draw_prob": 0.154,
+      "model_away_win_prob": 0.7137,
+      "market_home_win_prob": 0.1779,
+      "market_draw_prob": 0.1838,
+      "market_away_win_prob": 0.6383,
+      "max_class_disagreement": 0.0754
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW10_088_EintrachtFrankfurt_TSGHoffenheim",
       "home_team": "Eintracht Frankfurt",
       "away_team": "TSG Hoffenheim",
@@ -150,18 +162,6 @@
       "market_draw_prob": 0.2406,
       "market_away_win_prob": 0.3547,
       "max_class_disagreement": 0.0736
-    },
-    {
-      "match_id": "BUNDESLIGA2627_MW13_115_TSGHoffenheim_FCBayernM\u00fcnchen",
-      "home_team": "TSG Hoffenheim",
-      "away_team": "FC Bayern M\u00fcnchen",
-      "model_home_win_prob": 0.1323,
-      "model_draw_prob": 0.154,
-      "model_away_win_prob": 0.7137,
-      "market_home_win_prob": 0.176,
-      "market_draw_prob": 0.1827,
-      "market_away_win_prob": 0.6413,
-      "max_class_disagreement": 0.0724
     },
     {
       "match_id": "BUNDESLIGA2627_MW08_066_SVWerderBremen_TSGHoffenheim",
@@ -194,10 +194,10 @@
       "model_home_win_prob": 0.2202,
       "model_draw_prob": 0.1994,
       "model_away_win_prob": 0.5804,
-      "market_home_win_prob": 0.2646,
-      "market_draw_prob": 0.2222,
-      "market_away_win_prob": 0.5132,
-      "max_class_disagreement": 0.0672
+      "market_home_win_prob": 0.265,
+      "market_draw_prob": 0.2219,
+      "market_away_win_prob": 0.5131,
+      "max_class_disagreement": 0.0673
     },
     {
       "match_id": "BUNDESLIGA2627_MW05_043_TSGHoffenheim_HamburgerSV",
@@ -303,9 +303,21 @@
       "model_draw_prob": 0.227,
       "model_away_win_prob": 0.2634,
       "market_home_win_prob": 0.463,
-      "market_draw_prob": 0.2407,
-      "market_away_win_prob": 0.2963,
+      "market_draw_prob": 0.241,
+      "market_away_win_prob": 0.296,
       "max_class_disagreement": 0.0465
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW12_107_RBLeipzig_1.FSVMainz05",
+      "home_team": "RB Leipzig",
+      "away_team": "1. FSV Mainz 05",
+      "model_home_win_prob": 0.669,
+      "model_draw_prob": 0.1807,
+      "model_away_win_prob": 0.1503,
+      "market_home_win_prob": 0.6227,
+      "market_draw_prob": 0.1951,
+      "market_away_win_prob": 0.1822,
+      "max_class_disagreement": 0.0463
     },
     {
       "match_id": "BUNDESLIGA2627_MW05_045_BorussiaDortmund_SVWerderBremen",
@@ -320,28 +332,16 @@
       "max_class_disagreement": 0.0458
     },
     {
-      "match_id": "BUNDESLIGA2627_MW12_107_RBLeipzig_1.FSVMainz05",
-      "home_team": "RB Leipzig",
-      "away_team": "1. FSV Mainz 05",
-      "model_home_win_prob": 0.669,
-      "model_draw_prob": 0.1807,
-      "model_away_win_prob": 0.1503,
-      "market_home_win_prob": 0.6234,
-      "market_draw_prob": 0.1944,
-      "market_away_win_prob": 0.1822,
-      "max_class_disagreement": 0.0456
-    },
-    {
       "match_id": "BUNDESLIGA2627_MW12_108_FCBayernM\u00fcnchen_SCPaderborn07",
       "home_team": "FC Bayern M\u00fcnchen",
       "away_team": "SC Paderborn 07",
       "model_home_win_prob": 0.8701,
       "model_draw_prob": 0.0865,
       "model_away_win_prob": 0.0434,
-      "market_home_win_prob": 0.8278,
-      "market_draw_prob": 0.1042,
-      "market_away_win_prob": 0.0679,
-      "max_class_disagreement": 0.0423
+      "market_home_win_prob": 0.827,
+      "market_draw_prob": 0.1047,
+      "market_away_win_prob": 0.0682,
+      "max_class_disagreement": 0.0431
     },
     {
       "match_id": "BUNDESLIGA2627_MW12_103_FCAugsburg_1.FCK\u00f6ln",
@@ -351,9 +351,9 @@
       "model_draw_prob": 0.2411,
       "model_away_win_prob": 0.2571,
       "market_home_win_prob": 0.4669,
-      "market_draw_prob": 0.2407,
-      "market_away_win_prob": 0.2924,
-      "max_class_disagreement": 0.0353
+      "market_draw_prob": 0.2411,
+      "market_away_win_prob": 0.2921,
+      "max_class_disagreement": 0.035
     },
     {
       "match_id": "BUNDESLIGA2627_MW06_051_1.FCUnionBerlin_BorussiaDortmund",
@@ -368,6 +368,18 @@
       "max_class_disagreement": 0.0338
     },
     {
+      "match_id": "BUNDESLIGA2627_MW12_102_1.FCUnionBerlin_HamburgerSV",
+      "home_team": "1. FC Union Berlin",
+      "away_team": "Hamburger SV",
+      "model_home_win_prob": 0.4132,
+      "model_draw_prob": 0.2873,
+      "model_away_win_prob": 0.2996,
+      "market_home_win_prob": 0.3916,
+      "market_draw_prob": 0.2766,
+      "market_away_win_prob": 0.3318,
+      "max_class_disagreement": 0.0322
+    },
+    {
       "match_id": "BUNDESLIGA2627_MW13_117_BorussiaDortmund_FCAugsburg",
       "home_team": "Borussia Dortmund",
       "away_team": "FC Augsburg",
@@ -378,18 +390,6 @@
       "market_draw_prob": 0.1816,
       "market_away_win_prob": 0.158,
       "max_class_disagreement": 0.0322
-    },
-    {
-      "match_id": "BUNDESLIGA2627_MW12_102_1.FCUnionBerlin_HamburgerSV",
-      "home_team": "1. FC Union Berlin",
-      "away_team": "Hamburger SV",
-      "model_home_win_prob": 0.4132,
-      "model_draw_prob": 0.2873,
-      "model_away_win_prob": 0.2996,
-      "market_home_win_prob": 0.3917,
-      "market_draw_prob": 0.2768,
-      "market_away_win_prob": 0.3315,
-      "max_class_disagreement": 0.0319
     },
     {
       "match_id": "BUNDESLIGA2627_MW04_030_SVWerderBremen_FCAugsburg",
@@ -404,18 +404,6 @@
       "max_class_disagreement": 0.0318
     },
     {
-      "match_id": "BUNDESLIGA2627_MW12_105_Sport-ClubFreiburg_TSGHoffenheim",
-      "home_team": "Sport-Club Freiburg",
-      "away_team": "TSG Hoffenheim",
-      "model_home_win_prob": 0.5438,
-      "model_draw_prob": 0.2238,
-      "model_away_win_prob": 0.2324,
-      "market_home_win_prob": 0.5127,
-      "market_draw_prob": 0.2364,
-      "market_away_win_prob": 0.2509,
-      "max_class_disagreement": 0.0311
-    },
-    {
       "match_id": "BUNDESLIGA2627_MW13_113_BorussiaM\u00f6nchengladbach_EintrachtFrankfurt",
       "home_team": "Borussia M\u00f6nchengladbach",
       "away_team": "Eintracht Frankfurt",
@@ -426,6 +414,18 @@
       "market_draw_prob": 0.248,
       "market_away_win_prob": 0.402,
       "max_class_disagreement": 0.0307
+    },
+    {
+      "match_id": "BUNDESLIGA2627_MW12_105_Sport-ClubFreiburg_TSGHoffenheim",
+      "home_team": "Sport-Club Freiburg",
+      "away_team": "TSG Hoffenheim",
+      "model_home_win_prob": 0.5438,
+      "model_draw_prob": 0.2238,
+      "model_away_win_prob": 0.2324,
+      "market_home_win_prob": 0.514,
+      "market_draw_prob": 0.2362,
+      "market_away_win_prob": 0.2499,
+      "max_class_disagreement": 0.0298
     },
     {
       "match_id": "BUNDESLIGA2627_MW07_058_FCAugsburg_1.FCUnionBerlin",
@@ -578,10 +578,10 @@
       "model_home_win_prob": 0.7309,
       "model_draw_prob": 0.157,
       "model_away_win_prob": 0.1121,
-      "market_home_win_prob": 0.7399,
+      "market_home_win_prob": 0.7398,
       "market_draw_prob": 0.1493,
-      "market_away_win_prob": 0.1108,
-      "max_class_disagreement": 0.009
+      "market_away_win_prob": 0.1109,
+      "max_class_disagreement": 0.0089
     },
     {
       "match_id": "BUNDESLIGA2627_MW13_111_1.FCK\u00f6ln_RBLeipzig",
