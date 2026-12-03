@@ -92,15 +92,22 @@ def assign_periods(df: pd.DataFrame) -> pd.Series:
 def make_candidates(league_id: str, regime: str) -> dict:
     fams = F.feature_families(league_id, regime)
     conf, ctx, dis = fams["confidence"], fams["context"], fams.get("disagreement", [])
+    signals = dis + fams.get("market_signals", []) + fams.get("model_spread", [])
+    mu = fams.get("matchup", [])
+    allf = F.all_features(league_id, regime)
     lr = lambda: LogisticRegression(C=0.5, max_iter=2000)  # noqa: E731
     c = {"raw": Raw, "platt": Platt, "bucket": Bucket,
          "logit_conf": lambda: Standardized(conf, lr()),
          "logit_conf_ctx": lambda: Standardized(conf + ctx, lr()),
-         "logit_full": lambda: Standardized(conf + dis + ctx, lr()),
-         "hgb_full": lambda: Standardized(conf + dis + ctx, HistGradientBoostingClassifier(
+         "logit_full": lambda: Standardized(allf, lr()),
+         "hgb_full": lambda: Standardized(allf, HistGradientBoostingClassifier(
              max_depth=3, learning_rate=0.05, max_iter=150, min_samples_leaf=40, l2_regularization=1.0, random_state=SEED))}
     if dis:
         c["logit_conf_dis"] = lambda: Standardized(conf + dis, lr())
+    if signals:  # v2: proposal filters 2 and 5 (market disagreement / movement / dispersion / model spread)
+        c["logit_signals"] = lambda: Standardized(conf + signals, lr())
+    if mu:  # v2: proposal filters 3 and 4 (matchup volatility, QB changes)
+        c["logit_matchup"] = lambda: Standardized(conf + mu, lr())
     return c
 
 
@@ -210,6 +217,63 @@ def group_eval(df: pd.DataFrame, q: np.ndarray) -> list[dict]:
                     "incorrect_distribution": dist.tolist(), "longest_run_of_failed_groups": int(best),
                     "reliable": bool(m >= 30)})
     return out
+
+
+PARLAY_SIZES = [2, 3, 4, 5]
+
+
+def _strategy_stats(d: pd.DataFrame, keep: np.ndarray, q: np.ndarray, all_losers: int) -> dict:
+    k = d[keep]
+    if k.empty:
+        return {"n": 0}
+    win = 1 - k["model_error"].to_numpy()
+    odds = k["odds_sel"].to_numpy(float)
+    ret = win * odds - 1
+    m, lo, hi = date_bootstrap(ret, k["date"].to_numpy())
+    out = {"n": int(len(k)), "coverage": float(keep.mean()), "win_rate": float(win.mean()),
+           "losers_rejected": int(all_losers - (1 - win).sum()), "brier": float(np.mean(((1 - q[keep]) - win) ** 2)),
+           "avg_odds": float(odds.mean()), "single_roi": m, "single_roi_ci_low": lo, "single_roi_ci_high": hi,
+           "days_with_no_eligible_pick": float(1 - k["date"].nunique() / d["date"].nunique())}
+    order = np.argsort(k["date"].to_numpy(), kind="stable")
+    W, O = win[order], odds[order]
+    out["parlays"] = []
+    for size in PARLAY_SIZES:
+        g = len(W) // size
+        if g == 0:
+            continue
+        hits = W[: g * size].reshape(g, size).prod(axis=1)
+        pay = O[: g * size].reshape(g, size).prod(axis=1)
+        out["parlays"].append({"legs": size, "n_parlays": int(g), "hit_rate": float(hits.mean()),
+                               "avg_payout_when_hit": float(pay[hits == 1].mean()) if hits.any() else None,
+                               "net_return_per_unit": float((hits * pay - 1).mean()), "reliable": bool(g >= 30)})
+    return out
+
+
+def betting_eval(scored: pd.DataFrame, pol: str, meta: str, pas: np.ndarray) -> dict:
+    """Proposal section 9: strategies compared on identical dates at the
+    price actually recorded for each pick (bookmaker margin included).
+    Parlays are consecutive retained picks in date order (rule fixed in
+    advance); legs are assumed placeable together, which real books may
+    restrict. Not a recommendation to bet."""
+    ok = scored["odds_sel"].notna().to_numpy() & (scored["odds_sel"].to_numpy(float) > 1)
+    if ok.mean() < 0.5:
+        return {"available": False, "reason": "fewer than half the historical picks have a recorded price"}
+    d = scored[ok].reset_index(drop=True)
+    q = d[f"q_{pol}"].to_numpy()
+    qm = d[f"q_{meta}"].to_numpy()
+    pas = pas[ok]
+    cov = pas.mean()
+    k = int(round(cov * len(d)))
+    top_prob = np.zeros(len(d), bool); top_prob[np.argsort(-d["p_sel"].to_numpy(), kind="stable")[:k]] = True
+    top_meta = np.zeros(len(d), bool); top_meta[np.argsort(qm, kind="stable")[:k]] = True
+    ev = (1 - q) * d["odds_sel"].to_numpy(float) - 1 > 0
+    losers = int(d["model_error"].sum())
+    return {"available": True, "n_priced": int(len(d)), "price_source": "closing or last pre-match price recorded for the pick",
+            "strategies": {"all picks": _strategy_stats(d, np.ones(len(d), bool), q, losers),
+                           "highest probability (same coverage)": _strategy_stats(d, top_prob, q, losers),
+                           "risk filter: pass only": _strategy_stats(d, pas, q, losers),
+                           f"best meta-model ({meta}, same coverage)": _strategy_stats(d, top_meta, q, losers),
+                           "positive expected value (deployed probability x price)": _strategy_stats(d, ev, q, losers)}}
 
 
 def same_day_error_correlation(df: pd.DataFrame, q: np.ndarray) -> float:
@@ -401,6 +465,8 @@ def evaluate_league(data: dict, league_id: str, regime: str) -> dict:
                         .reset_index().to_dict("records"))
     res["by_side"] = (scored.assign(side=np.where(scored["sel_home"] == 1, "home pick", np.where(scored["selected"] == "draw", "draw pick", "away pick")))
                       .groupby("side").agg(n=("model_error", "size"), accuracy=("model_error", lambda s: 1 - s.mean())).reset_index().to_dict("records"))
+    if regime == "market":
+        res["betting"] = betting_eval(scored, pol, meta, pas)
     # model regime: would the market have flagged the model's errors better? (report only)
     if regime == "model":
         mk = data[league_id]

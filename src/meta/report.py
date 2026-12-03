@@ -77,8 +77,11 @@ def feature_matrix() -> str:
         "| Model-vs-market disagreement | used (Dixon-Coles vs market) | not used: live model column differs from history | used | used |",
         "| Season stage (games played), early season | used | used | used | used |",
         "| Rest days, back-to-backs, neutral site | not used: cup/European fixtures missing from schedule | not used | used | used |",
-        "| Opening price / line movement | historical only (no live opening snapshot) | historical only | historical only (ESPN open/close) | none |",
-        "| Cross-bookmaker dispersion | historical only (Max vs Avg) | none | none | NCAAF book count only |",
+        "| Line movement toward / against the pick | used: pre-match to closing average (live: first price seen to now) | not used: no early price in history | NBA/NCAAB used: ESPN open to close (live: first seen to now) | not used: one price per game in history |",
+        "| Bookmaker dispersion (best vs average price) | used: MaxC vs AvgC (live: best vs average across books) | not used | not used: no per-book history | not used |",
+        "| Elo vs published, spread across models | n/a | n/a | used | used |",
+        "| Matchup volatility | used from 2021-22: xG gap, expected total xG, opponent xG vs pick's defence, finishing luck | used from 2021-22 (same) | used: pace, 3PA rate, 3P exposure, turnover and rebound mismatches, efficiency gap, margin volatility (ESPN box scores) | NFL: EPA gap, explosive plays vs defence, pass rush vs protection, turnover luck (nflverse); NCAAF: EPA and success gaps, explosiveness (CFBD) |",
+        "| Starting-QB changes (earlier games only) | n/a | n/a | n/a | used: NFL (nflverse), NCAAF (CFBD) |",
         "| Injuries, lineups, suspensions | unavailable | unavailable | unavailable | unavailable |",
         "| xG / pressing / PPDA | xG inside the primary model only | xG inside the primary model only | n/a | n/a |",
         "| Weather | n/a | n/a | n/a | NFL tested 2026-12-02 for totals, not adopted |",
@@ -141,6 +144,21 @@ def league_section(lg) -> list[str]:
             m = r["market_as_error_detector"]
             out.append(f"Where a price later existed ({m['n']} games), the market's probability detected this model's errors with AUROC "
                        f"{num(m['auroc_market'], 3)} vs {num(m['auroc_raw'], 3)} for the model's own probability.")
+        b = r.get("betting")
+        if b and b.get("available"):
+            out += ["", f"Strategies on identical dates at the recorded price ({b['n_priced']} priced picks; bookmaker margin included):", "",
+                    "| Strategy | Picks | Win rate | Losers removed | Avg price | Return per unit, singles (95% CI) | 2-leg hit / return | 3-leg hit / return | 5-leg hit / return |",
+                    "|---|---|---|---|---|---|---|---|---|"]
+            for name, st in b["strategies"].items():
+                if not st.get("n"):
+                    out.append(f"| {name} | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a |")
+                    continue
+                par = {x["legs"]: x for x in st.get("parlays", [])}
+                cells = [f"{pct(par[k]['hit_rate'])} / {par[k]['net_return_per_unit']:+.2f}" + ("" if par[k]["reliable"] else " (few)")
+                         if k in par else "n/a" for k in (2, 3, 5)]
+                out.append(f"| {name} | {st['n']} | {pct(st['win_rate'])} | {st['losers_rejected']} | {st['avg_odds']:.2f} | "
+                           f"{st['single_roi']:+.3f} ({st['single_roi_ci_low']:+.3f}, {st['single_roi_ci_high']:+.3f}) | " + " | ".join(cells) + " |")
+            out.append("")
         abl = r.get("ablation", {})
         if abl:
             out.append("Feature-family ablation (log loss, lower is better): " + ", ".join(f"{k} {v:.4f}" for k, v in sorted(abl.items(), key=lambda kv: kv[1])) + ".")
@@ -177,7 +195,7 @@ def write_research_log() -> None:
             if r is None or r["decision"].get("status") != "evaluated":
                 continue
             d = r["decision"]
-            rows.append({"logged_at": now_utc_iso(), "experiment": "meta_model_walk_forward_v1", "league": lg, "regime": regime,
+            rows.append({"logged_at": now_utc_iso(), "experiment": "meta_model_walk_forward_v2_proposal_filters", "league": lg, "regime": regime,
                          "n": r["n_rows"], "best_meta": d["best_meta"], "best_baseline": d["best_baseline"], "gain": d["gain_mean"],
                          "ci_low": d["gain_ci_low"], "ci_high": d["gain_ci_high"], "periods_won": d["periods_won"], "n_periods": d["n_periods"],
                          "holdout_gain": d["holdout_gain"], "meta_validated": d["meta_validated"], "deployed": d["deployed_policy"],
@@ -191,14 +209,27 @@ def main() -> None:
              f"Generated {now_utc_iso()} by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward "
              "backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.", "",
              "## Bottom line", "",
-             "* **No league's meta-model beat the simple alternative.** In every league and regime, a second-stage model (logistic "
-             "regression on confidence, model-vs-market disagreement and schedule features, gradient boosting, and pooled sport-family "
-             "and hybrid versions) failed the bar against just using the published probability (raw or recalibrated): a date-clustered "
-             "bootstrap 95% CI on the log-loss gain excluding zero, a majority of test periods won, and a gain on the untouched holdout.",
+             "* **Version 2 (2026-12-03) added every filter in the five-filter proposal that the data supports:** line movement and "
+             "bookmaker dispersion (filter 2), sport-specific matchup volatility from ESPN box scores, nflverse play-by-play, "
+             "CollegeFootballData and PitchAPI xG (filter 3), starting-QB changes (filter 4; injuries and lineups remain unavailable), and "
+             "Elo / spread-across-models disagreement (filter 5), tested together and family by family.",
+             "* **One meta-model now passes: NCAA basketball games without a market price.** The full logistic meta-model improves the "
+             "failure-probability log loss by 0.0049 (95% CI 0.0033 to 0.0065), wins 4 of 4 test seasons and gains on the untouched holdout "
+             "(AUROC for spotting wrong picks 0.699 -> 0.713 on the holdout). Its strongest learned signals: disagreement with Elo, the "
+             "tempo-free efficiency gap, and the underdog's three-point attempt rate (more threes = higher upset risk). It is deployed for "
+             "those games. The accuracy gain when filtering with it is small (+0.2 to +0.8 points over filtering on the raw probability at "
+             "5-90% rejection) and not significant at any single rejection level.",
+             "* **Every other league and regime still fails the bar** (a date-clustered bootstrap 95% CI on the log-loss gain excluding zero, "
+             "a majority of test periods won, and a gain on the untouched holdout). Several point estimates improved (Serie A, Bundesliga, "
+             "NBA and NCAA football), none reliably.",
              "* What does work, and is deployed, is a **calibrated-probability filter**: the published probability, recalibrated walk-forward, "
              "split into five risk levels using thresholds learned on validation seasons. Picks in the Very Low / Low levels win clearly "
              "more often than average, and this is validated for most leagues (see the summary table). It is a statistical assessment, "
              "not a guarantee.",
+             "* **Betting strategies (proposal section 9):** on identical dates at the recorded price, no strategy -- all picks, highest "
+             "probability only, the risk filter, the best meta-model, or positive expected value -- earned a return whose 95% CI is above "
+             "zero in any league. Average return per unit staked was about -1% for every strategy (the bookmaker margin). Filtering raises "
+             "the win rate, not the return, because the price already reflects the probability. Parlays compound that margin.",
              "* Where a market price exists the published pick already **is** the market's pick (blend weight 1.0; UCL 0.9), so a meta-model "
              "would have to beat the bookmakers' own probabilities at spotting their own mistakes. None did.",
              "* The '70-80% accuracy' figure holds only for the NCAA sports. Verified walk-forward accuracy of the published pick is about "
@@ -246,17 +277,20 @@ def main() -> None:
               "with enough data; slopes of the raw published probability range 0.73-1.50, mostly 0.9-1.2.",
               "3. **What it gets wrong most:** picks with low published probability -- close games, and in soccer any game where the "
               "favourite is below about 50% (draws are the largest single source of misses). See the risk-level tables.",
-              "4. **Features with incremental value:** none passed the bar. The published probability already carries the information "
-              "the other features contain.",
-              "5. **Promising features that failed:** model-vs-market disagreement, season stage, rest and back-to-backs, neutral site, "
-              "nonlinear interactions (gradient boosting), pooling across a sport family.",
-              "6. **Beats simple probability filtering?** No, in any league.",
+              "4. **Features with incremental value:** only for NCAA basketball games without a price -- Elo disagreement, efficiency gap and "
+              "the underdog's three-point profile. Everywhere else the published probability already carries what the features contain.",
+              "5. **Promising features that failed:** line movement, bookmaker dispersion, model-vs-market disagreement, NFL/NCAAF EPA, "
+              "explosiveness, pass-rush and turnover-luck mismatches, QB changes, soccer xG profiles, season stage, rest and "
+              "back-to-backs, nonlinear interactions (gradient boosting); pooling across a sport family helped point estimates but never "
+              "passed.",
+              "6. **Beats simple probability filtering?** In log loss, only for NCAA basketball without a price; its retained-accuracy "
+              "gain over the highest-probability filter is small and not individually significant.",
               "7. **Beats a no-vig market baseline?** For priced games the baseline *is* the market and the meta-model does not beat it. "
               "For model-only games, the market's probability (where a price later existed) flagged the model's errors better than the "
               "model's own probability in all nine leagues with data (AUROC 0.64-0.74 vs 0.60-0.68): waiting for a price is the most "
               "effective error filter found.",
-              "8. **Best architecture:** none validated; the deployed policy is the recalibrated published probability (Platt, or "
-              "decile buckets for UCL).",
+              "8. **Best architecture:** NCAA basketball without a price: independent-league logistic regression on all features "
+              "(architecture A). Elsewhere the recalibrated published probability (Platt, or decile buckets for UCL).",
               "9. **Appropriate coverage:** the PASS filter keeps 29-48% of picks (about 40% in most leagues); the selective tables show the trade-off at 10-50% "
               "rejection.",
               "10-11. **Errors identified and the cost:** see 'Error capture' and 'Rejection precision' per league -- rejecting the "
@@ -266,8 +300,10 @@ def main() -> None:
               "meta-model's is not.",
               "14. **Largest data gaps:** injuries and lineups (every league), line movement and bookmaker dispersion for live games, "
               "only one season of NBA/NCAAB historical prices, UCL's short pre-kickoff record.",
-              "15. **Ready for deployment?** The meta-model: no (not deployed). The calibrated-probability filter: yes where marked "
-              "validated; elsewhere the site shows MODEL NOT VALIDATED.", "",
+              "15. **Ready for deployment?** The NCAA basketball model-only meta-model: yes (deployed, prospective tracking started). Other "
+              "meta-models: no. The calibrated-probability filter: yes where marked validated; elsewhere the site shows MODEL NOT VALIDATED.",
+              "16. **Do filters make betting profitable?** No strategy tested showed a reliably positive return after the bookmaker margin; "
+              "sometimes the right number of eligible picks is zero.", "",
               "## Data sources", "",
               "| Provider | Leagues | Used for | History | Cost | Limitation |", "|---|---|---|---|---|---|",
               "| football-data.co.uk | domestic soccer | results, pre-match + closing odds | 2014-15+ | free | publishes results 2-3 days late (ESPN fills the gap) |",
@@ -277,6 +313,9 @@ def main() -> None:
               "| CollegeFootballData | NCAAF | preseason priors (tested, not adopted) | 2001+ | free key | -- |",
               "| PitchAPI | soccer | xG history | 2021-22+ | already authorised | -- |",
               "| PropLine | NBA/NCAAB/NCAAF | extra prices (test pending, needs 200 games) | none | free 1,000 req/day | no history |",
+              "| ESPN game summaries | NBA, NCAAB | shooting, turnover, rebound and pace profiles (collect_espn_shooting_profiles.py) | 2021-22+ | free, unofficial | team totals only, no lineups |",
+              "| nflverse play-by-play | NFL | EPA, explosive plays, sacks, turnovers, starting QB (collect_football_matchup_profiles.py) | 2021+ | free | starter known only after kickoff, so only earlier changes are used |",
+              "| CollegeFootballData advanced game stats + passing | NCAAF | EPA (PPA), success rate, explosiveness, starting QB | 2021+ | free tier (about 180 calls used for the backfill, about 35 a week after) | FBS teams only |",
               "| Official injury reports, nba_api, hoopR, StatsBomb open data | various | **not integrated** | -- | free | not evaluated in this run; injuries are the most likely source of real lift and are the recommended next step |",
               "", "## Operations", "",
               "* `python -m src.meta.live` runs after every daily update and near-kickoff refresh; it never alters a primary prediction "
@@ -292,6 +331,10 @@ def main() -> None:
               "* UCL market-regime history pools market with Dixon-Coles at 0.9/0.1, while the live model side is a Dixon-Coles + xG pool.",
               "* Historical 'pre-match' prices are snapshots of varying timing (football-data pre-match, ESPN/nflverse closing); live prices are "
               "refreshed up to 25-45 minutes before kickoff.",
+              "* Live line movement is measured from the first price this system saw (stored from 2026-12-03), while history uses the "
+              "pre-match or opening price; the windows differ.",
+              "* Historical prices are closing or last pre-match prices; prices available earlier are usually worse, so returns shown "
+              "are if anything optimistic.",
               "* Few test periods in some regimes (UCL 1-2, NCAAF market 2, NBA/NCAAB market 4 blocks of one season), so CIs are wide.", ""]
     REPORT.write_text("\n".join(lines))
     write_research_log()

@@ -45,7 +45,11 @@ OUTPUTS = REPO_ROOT / "data" / "outputs"
 RAW = REPO_ROOT / "data" / "raw"
 
 COLUMNS = ["league", "season", "date", "home_team", "away_team", "regime", "p_home", "p_draw", "p_away",
-           "m_home", "m_draw", "m_away", "neutral", "home_rest", "away_rest", "actual_result", "source"]
+           "m_home", "m_draw", "m_away", "neutral", "home_rest", "away_rest", "actual_result", "source",
+           # v2 (2026-12-03): real decimal prices (payout tests), earlier price (line movement),
+           # best-vs-average price gap (bookmaker dispersion), Elo probability (model disagreement)
+           "odds_home", "odds_draw", "odds_away", "e_home", "e_draw", "e_away",
+           "disp_home", "disp_draw", "disp_away", "elo_home"]
 
 
 def _frame(df: pd.DataFrame, **const) -> pd.DataFrame:
@@ -59,8 +63,38 @@ def _frame(df: pd.DataFrame, **const) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- soccer
+def football_data_odds(league_id: str, seasons: list[str]) -> pd.DataFrame:
+    """football-data.co.uk all-bookmaker average prices: pre-match (Avg*,
+    collected a few days out) and closing (AvgC*), plus the best closing
+    price (MaxC*). Rows missing either average are skipped, never filled."""
+    from src.features.market_devig import DEVIG_METHODS
+    from src.leagues import load_league_config
+    from src.models.market_blend_model import RAW_CACHE_DIR, SEASON_CODES
+    from src.utils.team_names import normalize_team_name
+    devig = DEVIG_METHODS["multiplicative"]
+    code = load_league_config(league_id).football_data_code
+    rows = []
+    for season in seasons:
+        f = pd.read_csv(RAW_CACHE_DIR / f"{code}_{SEASON_CODES[season]}.csv")
+        for r in f.to_dict("records"):
+            pre = [r.get(c) for c in ("AvgH", "AvgD", "AvgA")]
+            close = [r.get(c) for c in ("AvgCH", "AvgCD", "AvgCA")]
+            mx = [r.get(c) for c in ("MaxCH", "MaxCD", "MaxCA")]
+            if any(pd.isna(x) or x <= 1 for x in pre + close):
+                continue
+            pp, pc = devig(tuple(pre)), devig(tuple(close))
+            disp = [(1 / c - 1 / m) if (m and not pd.isna(m) and m > 1) else np.nan for c, m in zip(close, mx)]
+            rows.append({"date": pd.to_datetime(r["Date"], dayfirst=True), "home_team": normalize_team_name(r["HomeTeam"], league_id=league_id),
+                         "away_team": normalize_team_name(r["AwayTeam"], league_id=league_id),
+                         "p_home": pc[0], "p_draw": pc[1], "p_away": pc[2], "e_home": pp[0], "e_draw": pp[1], "e_away": pp[2],
+                         "odds_home": close[0], "odds_draw": close[1], "odds_away": close[2],
+                         "disp_home": disp[0], "disp_draw": disp[1], "disp_away": disp[2]})
+    return pd.DataFrame(rows)
+
+
 def soccer_market(league_id: str) -> pd.DataFrame:
-    d = pd.read_csv(OUTPUTS / f"{league_id}_market_blend_backtest.csv").dropna(subset=["market_home_win", "market_draw", "market_away_win"])
+    d = pd.read_csv(OUTPUTS / f"{league_id}_market_blend_backtest.csv", parse_dates=["date"]).dropna(
+        subset=["market_home_win", "market_draw", "market_away_win"])
     if league_id == "ucl":
         from src.models.blend_weight import weighted_pool
         mk = d[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
@@ -68,16 +102,20 @@ def soccer_market(league_id: str) -> pd.DataFrame:
         pub = weighted_pool(md, mk, UCL_MARKET_WEIGHT)
         # The live UCL model-only column is a dc+xG pool, the historical one
         # Dixon-Coles alone, so model-vs-market disagreement is not used.
-        model = np.full_like(md, np.nan)
-        src = "the-odds-api/espn pre-match + Dixon-Coles (0.9/0.1 pool)"
-    else:
-        pub = d[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
-        model = d[["dc_home_win", "dc_draw", "dc_away_win"]].to_numpy(float)
-        src = "football-data.co.uk pre-match average odds"
-    out = d[["season", "date", "home_team", "away_team", "actual_result"]].copy()
-    out[["p_home", "p_draw", "p_away"]] = pub
-    out[["m_home", "m_draw", "m_away"]] = model
-    return _frame(out, league=league_id, regime="market", neutral=False, source=src)
+        out = d[["season", "date", "home_team", "away_team", "actual_result"]].copy()
+        out[["p_home", "p_draw", "p_away"]] = pub
+        o = pd.read_csv(RAW / "ucl_historical_odds_api.csv", parse_dates=["date"]).dropna(subset=["home_odds", "draw_odds", "away_odds"])
+        o = o.drop_duplicates(["date", "home_team", "away_team"]).rename(
+            columns={"home_odds": "odds_home", "draw_odds": "odds_draw", "away_odds": "odds_away"})
+        out = out.merge(o[["date", "home_team", "away_team", "odds_home", "odds_draw", "odds_away"]], on=["date", "home_team", "away_team"], how="left")
+        return _frame(out, league=league_id, regime="market", neutral=False,
+                      source="the-odds-api/espn pre-match + Dixon-Coles (0.9/0.1 pool)")
+    fd = football_data_odds(league_id, sorted(d["season"].astype(str).unique()))
+    out = d[["season", "date", "home_team", "away_team", "actual_result", "dc_home_win", "dc_draw", "dc_away_win"]].merge(
+        fd, on=["date", "home_team", "away_team"], how="inner")
+    out = out.rename(columns={"dc_home_win": "m_home", "dc_draw": "m_draw", "dc_away_win": "m_away"})
+    return _frame(out, league=league_id, regime="market", neutral=False,
+                  source="football-data.co.uk closing average odds (pre-match average for movement)")
 
 
 def soccer_model(league_id: str) -> pd.DataFrame:
@@ -109,13 +147,14 @@ def _us_base(league_id: str) -> pd.DataFrame:
     b = pd.read_csv(OUTPUTS / f"{league_id}_team_rating_backtest.csv", parse_dates=["date"]).dropna(subset=[col])
     b = b.drop_duplicates(subset=["date", "home_team", "away_team"], keep=False)
     b["model_home"] = b[col]
+    b["elo_home"] = b["elo_home_win"]
     b["actual_result"] = np.where(b["is_tie"].astype(bool), "tie", np.where(b["home_won"].astype(bool), "home_win", "away_win"))
     return b
 
 
 def us_model(league_id: str) -> pd.DataFrame:
     b = _us_base(league_id)
-    out = b[["season", "date", "home_team", "away_team", "neutral", "home_rest", "away_rest", "actual_result"]].copy()
+    out = b[["season", "date", "home_team", "away_team", "neutral", "home_rest", "away_rest", "actual_result", "elo_home"]].copy()
     out["p_home"], out["p_away"], out["p_draw"] = b["model_home"], 1 - b["model_home"], 0.0
     return _frame(out, league=league_id, regime="model", source=f"walk-forward {league_id} rating backtest")
 
@@ -127,7 +166,9 @@ def _us_market_prices(league_id: str) -> pd.DataFrame:
         o = pd.read_csv(RAW / f"{league_id}_historical_closing_odds.csv").dropna(subset=["home_moneyline_close", "away_moneyline_close"])
         o["home_dec"] = o["home_moneyline_close"].map(american_to_decimal)
         o["away_dec"] = o["away_moneyline_close"].map(american_to_decimal)
-        return o[["match_id", "home_dec", "away_dec"]].assign(source="ESPN closing moneyline")
+        o["home_open"] = o["home_moneyline_open"].map(american_to_decimal)
+        o["away_open"] = o["away_moneyline_open"].map(american_to_decimal)
+        return o[["match_id", "home_dec", "away_dec", "home_open", "away_open"]].assign(source="ESPN closing moneyline (opening for movement)")
     if league_id == "nfl":
         h = pd.read_csv(RAW / "nfl_historical_matches.csv").dropna(subset=["home_moneyline", "away_moneyline"])
         h["home_dec"] = h["home_moneyline"].map(american_to_decimal)
@@ -147,8 +188,13 @@ def us_market(league_id: str) -> pd.DataFrame:
     d = prices.merge(b, on=["date", "home_team", "away_team"], how="inner")
     devig = DEVIG_METHODS[select_devig_method(league_id)]
     ph = np.array([devig((x, y))[0] for x, y in zip(d["home_dec"], d["away_dec"])])
-    out = d[["season", "date", "home_team", "away_team", "neutral", "home_rest", "away_rest", "actual_result", "source"]].copy()
+    out = d[["season", "date", "home_team", "away_team", "neutral", "home_rest", "away_rest", "actual_result", "source", "elo_home"]].copy()
     out["p_home"], out["p_away"], out["p_draw"] = ph, 1 - ph, 0.0
+    out["odds_home"], out["odds_away"] = d["home_dec"].to_numpy(), d["away_dec"].to_numpy()
+    if "home_open" in d:
+        ok = (d["home_open"] > 1) & (d["away_open"] > 1)
+        eo = np.array([devig((x, y))[0] if k else np.nan for x, y, k in zip(d["home_open"], d["away_open"], ok)])
+        out["e_home"], out["e_away"], out["e_draw"] = eo, 1 - eo, 0.0
     out["m_home"], out["m_away"], out["m_draw"] = d["model_home"].to_numpy(), 1 - d["model_home"].to_numpy(), 0.0
     return _frame(out, league=league_id, regime="market")
 

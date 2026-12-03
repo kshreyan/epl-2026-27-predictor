@@ -65,7 +65,66 @@ def live_frame(league_id: str, rows: pd.DataFrame) -> pd.DataFrame:
         hist = pd.read_csv(history.RAW / f"{league_id}_historical_matches.csv", usecols=["home_team", "venue"])
         venues = margin_rating.home_venues(pd.concat([hist, d.rename(columns={"stadium": "venue"})[["home_team", "venue"]]]))
         out["neutral"] = [margin_rating.is_neutral(h, v, venues) for h, v in zip(d["home_team"], d.get("stadium", ""))]
+        out["elo_home"] = live_elo_probability(league_id, d)
     return out
+
+
+def live_elo_probability(league_id: str, d: pd.DataFrame) -> np.ndarray:
+    """Elo home-win probability exactly as the backtest computes it
+    (team_rating_test.py): ratings from the live Elo run, home advantage
+    from the home win rate of decided games in history."""
+    if "home_elo" not in d:
+        return np.full(len(d), np.nan)
+    h = pd.read_csv(history.RAW / f"{league_id}_historical_matches.csv", usecols=["home_score", "away_score"]).dropna()
+    done = d[d["status"].eq("completed")]
+    hs = pd.concat([h["home_score"], pd.to_numeric(done["actual_home_goals"], errors="coerce")])
+    as_ = pd.concat([h["away_score"], pd.to_numeric(done["actual_away_goals"], errors="coerce")])
+    dec = hs != as_
+    p_home = min(max(float((hs[dec] > as_[dec]).mean()), 0.01), 0.99)
+    hfa = 400.0 * np.log10(p_home / (1 - p_home))
+    he, ae = pd.to_numeric(d["home_elo"], errors="coerce"), pd.to_numeric(d["away_elo"], errors="coerce")
+    return (1 / (1 + 10 ** (-(he + hfa - ae) / 400))).to_numpy(float)
+
+
+def market_inputs(league_id: str, rows: pd.DataFrame) -> pd.DataFrame:
+    """Per match: average and best current price per outcome across
+    bookmakers (latest snapshot per book) -> odds_* (average price, as the
+    historical average closing price) and disp_* (1/average - 1/best, as
+    football-data's AvgC vs MaxC)."""
+    path = history.RAW / f"{league_id}_2026_27_real_odds.csv"
+    cols = ["odds_home", "odds_draw", "odds_away", "disp_home", "disp_draw", "disp_away"]
+    if not path.exists():
+        return pd.DataFrame(columns=["match_id"] + cols)
+    o = pd.read_csv(path, low_memory=False)
+    o = o[(o["market_type"] == "h2h") & (o["is_real_data"].astype(str) == "True")]
+    o = o.sort_values("odds_timestamp").drop_duplicates(["match_id", "bookmaker"], keep="last")
+    out = {"match_id": []}
+    for c in cols:
+        out[c] = []
+    for mid, g in o.groupby("match_id"):
+        out["match_id"].append(mid)
+        for side in ("home", "draw", "away"):
+            x = pd.to_numeric(g[f"current_{side}_odds"], errors="coerce")
+            x = x[x > 1]
+            avg, best = (x.mean(), x.max()) if len(x) else (np.nan, np.nan)
+            out[f"odds_{side}"].append(avg)
+            out[f"disp_{side}"].append(1 / avg - 1 / best if len(x) else np.nan)
+    return pd.DataFrame(out)
+
+
+def first_seen_market(league_id: str, frame: pd.DataFrame) -> pd.DataFrame:
+    """Append-only store of the first published market probability seen for
+    each match (the live analogue of an opening price for line movement)."""
+    path = OUT / f"{league_id}_first_market_seen.csv"
+    cols = ["match_id", "first_seen_at", "p_home", "p_draw", "p_away"]
+    prev = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=cols)
+    mk = frame[(frame["regime"] == "market") & ~frame["match_id"].isin(prev["match_id"])]
+    if len(mk):
+        OUT.mkdir(parents=True, exist_ok=True)
+        new = mk[["match_id", "p_home", "p_draw", "p_away"]].assign(first_seen_at=now_utc_iso())[cols]
+        new.to_csv(path, mode="a", header=not path.exists(), index=False)
+        prev = pd.concat([prev, new], ignore_index=True)
+    return prev.rename(columns={"p_home": "e_home", "p_draw": "e_draw", "p_away": "e_away"})[["match_id", "e_home", "e_draw", "e_away"]]
 
 
 def load_artifact(league_id: str, regime: str) -> dict | None:
@@ -80,6 +139,11 @@ def explain(art: dict, row: pd.Series, contrib: np.ndarray | None) -> tuple[list
     up, down = [], []
     if contrib is not None:
         names = art["model"].cols
+        from src.meta.matchup import DOG_SIDE, PICK_SIDE
+        for label, group in (("favourite vulnerability", PICK_SIDE), ("underdog upset path", DOG_SIDE)):
+            idx = [i for i, n in enumerate(names) if n in group]
+            if idx and abs(contrib[idx].sum()) >= 0.05:
+                (up if contrib[idx].sum() > 0 else down).append(f"{label} (learned, sum of {len(idx)} features): log-odds {contrib[idx].sum():+.2f}")
         for i in np.argsort(-np.abs(contrib))[:4]:
             if abs(contrib[i]) < 0.05:
                 continue
@@ -95,6 +159,9 @@ def assess_league(league_id: str, now: pd.Timestamp | None = None) -> dict:
     now = now or pd.Timestamp.now(tz="UTC")
     rows = load_rows(league_id)
     frame = live_frame(league_id, rows)
+    frame = frame.merge(market_inputs(league_id, rows), on="match_id", how="left")
+    frame = frame.merge(first_seen_market(league_id, frame), on="match_id", how="left")
+    frame.loc[frame["regime"] != "market", ["e_home", "e_draw", "e_away", "disp_home", "disp_draw", "disp_away"]] = np.nan
     games = frame.loc[rows["status"].eq("completed").to_numpy(), ["season", "date", "home_team", "away_team"]]
     feats = F.add_features(frame.drop(columns=[], errors="ignore"), league_id, games)
     upcoming = (rows["status"].eq("scheduled") & (rows["kickoff"] > now)).to_numpy()
@@ -149,6 +216,9 @@ def assess_league(league_id: str, now: pd.Timestamp | None = None) -> dict:
                 "uncertainty_low": round(float(1 - np.percentile(bq[:, i], 90)), 4),
                 "uncertainty_high": round(float(1 - np.percentile(bq[:, i], 10)), 4),
                 "risk_level": cls[i], "filter_status": status,
+                "average_price": None if pd.isna(r.get("odds_sel")) else round(float(r["odds_sel"]), 3),
+                "expected_value_at_average_price": None if pd.isna(r.get("odds_sel")) else round(float((1 - q[i]) * r["odds_sel"] - 1), 4),
+                "line_movement": None if pd.isna(r.get("movement")) else round(float(r["movement"]), 4),
                 "historical_comparable_accuracy": hist["success_rate"], "historical_comparable_n": hist["n"],
                 "risk_factors_increasing": up, "risk_factors_decreasing": down, "missing_information": missing,
                 "data_quality": quality, "policy": art["policy"], "meta_model_validated": art["meta_validated"],

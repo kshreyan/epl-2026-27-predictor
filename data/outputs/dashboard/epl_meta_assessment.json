@@ -1,25 +1,25 @@
 {
  "league": "epl",
- "generated_at": "2026-12-03T20:56:46+00:00",
+ "generated_at": "2026-12-03T22:03:58+00:00",
  "policies": {
   "market": {
    "policy": "platt",
    "meta_validated": false,
    "filter_validated": true,
-   "version": "8adbc7e23e58",
+   "version": "bddc3695cfc8",
    "trained_through": "2026-05-24",
    "thresholds": [
-    0.3331593715987787,
-    0.43423612860850364,
-    0.5212911972491131,
-    0.586854688893834
+    0.33135186223120827,
+    0.43218981700367104,
+    0.5157790636161945,
+    0.5818923989578061
    ]
   },
   "model": {
    "policy": "platt",
    "meta_validated": false,
    "filter_validated": true,
-   "version": "f90b89fac4f2",
+   "version": "2b1455173f5c",
    "trained_through": "2026-05-24",
    "thresholds": [
     0.3220993780885782,
@@ -47,15 +47,18 @@
    "base_win_probability": 0.4657,
    "market_probability": 0.4657,
    "model_only_probability": 0.4252,
-   "meta_failure_probability": 0.527,
-   "meta_success_probability": 0.473,
-   "probability_adjustment": 0.0074,
-   "uncertainty_low": 0.4552,
-   "uncertainty_high": 0.4878,
+   "meta_failure_probability": 0.5223,
+   "meta_success_probability": 0.4777,
+   "probability_adjustment": 0.0121,
+   "uncertainty_low": 0.4607,
+   "uncertainty_high": 0.4894,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.3862660944206009,
-   "historical_comparable_n": 466,
+   "average_price": 2.027,
+   "expected_value_at_average_price": -0.0318,
+   "line_movement": -0.0,
+   "historical_comparable_accuracy": 0.4229166666666667,
+   "historical_comparable_n": 480,
    "risk_factors_increasing": [
     "published probability 47% for the pick (the only input of the deployed platt policy)"
    ],
@@ -66,7 +69,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T19:40:11+00:00"
   },
   {
@@ -86,15 +89,18 @@
    "base_win_probability": 0.6841,
    "market_probability": 0.6841,
    "model_only_probability": 0.5118,
-   "meta_failure_probability": 0.3138,
-   "meta_success_probability": 0.6862,
-   "probability_adjustment": 0.0021,
-   "uncertainty_low": 0.6649,
-   "uncertainty_high": 0.7025,
+   "meta_failure_probability": 0.3097,
+   "meta_success_probability": 0.6903,
+   "probability_adjustment": 0.0062,
+   "uncertainty_low": 0.6693,
+   "uncertainty_high": 0.7042,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.7383177570093458,
-   "historical_comparable_n": 428,
+   "average_price": 1.379,
+   "expected_value_at_average_price": -0.048,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.7540983606557377,
+   "historical_comparable_n": 427,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 68% for the pick (the only input of the deployed platt policy)"
@@ -105,7 +111,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -125,15 +131,18 @@
    "base_win_probability": 0.5679,
    "market_probability": 0.5679,
    "model_only_probability": 0.5859,
-   "meta_failure_probability": 0.4271,
-   "meta_success_probability": 0.5729,
-   "probability_adjustment": 0.005,
-   "uncertainty_low": 0.5577,
-   "uncertainty_high": 0.5911,
+   "meta_failure_probability": 0.4224,
+   "meta_success_probability": 0.5776,
+   "probability_adjustment": 0.0097,
+   "uncertainty_low": 0.5621,
+   "uncertainty_high": 0.596,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.664,
+   "expected_value_at_average_price": -0.0387,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 57% for the pick (the only input of the deployed platt policy)"
@@ -144,7 +153,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T19:40:11+00:00"
   },
   {
@@ -164,15 +173,18 @@
    "base_win_probability": 0.6515,
    "market_probability": 0.6515,
    "model_only_probability": 0.7531,
-   "meta_failure_probability": 0.3456,
-   "meta_success_probability": 0.6544,
-   "probability_adjustment": 0.0029,
-   "uncertainty_low": 0.6345,
-   "uncertainty_high": 0.6697,
+   "meta_failure_probability": 0.3412,
+   "meta_success_probability": 0.6588,
+   "probability_adjustment": 0.0073,
+   "uncertainty_low": 0.6381,
+   "uncertainty_high": 0.6729,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.449,
+   "expected_value_at_average_price": -0.0452,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 65% for the pick (the only input of the deployed platt policy)"
@@ -183,7 +195,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -203,15 +215,18 @@
    "base_win_probability": 0.6228,
    "market_probability": 0.6228,
    "model_only_probability": 0.7019,
-   "meta_failure_probability": 0.3736,
-   "meta_success_probability": 0.6264,
-   "probability_adjustment": 0.0036,
-   "uncertainty_low": 0.6092,
-   "uncertainty_high": 0.6408,
+   "meta_failure_probability": 0.3691,
+   "meta_success_probability": 0.6309,
+   "probability_adjustment": 0.0081,
+   "uncertainty_low": 0.6139,
+   "uncertainty_high": 0.6467,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.515,
+   "expected_value_at_average_price": -0.0438,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 62% for the pick (the only input of the deployed platt policy)"
@@ -222,7 +237,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -242,15 +257,18 @@
    "base_win_probability": 0.3894,
    "market_probability": 0.3894,
    "model_only_probability": 0.408,
-   "meta_failure_probability": 0.6019,
-   "meta_success_probability": 0.3981,
-   "probability_adjustment": 0.0087,
-   "uncertainty_low": 0.3738,
-   "uncertainty_high": 0.4142,
+   "meta_failure_probability": 0.5974,
+   "meta_success_probability": 0.4026,
+   "probability_adjustment": 0.0132,
+   "uncertainty_low": 0.3806,
+   "uncertainty_high": 0.4156,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.45642201834862384,
-   "historical_comparable_n": 436,
+   "average_price": 2.424,
+   "expected_value_at_average_price": -0.0243,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4377880184331797,
+   "historical_comparable_n": 434,
    "risk_factors_increasing": [
     "published probability 39% for the pick (the only input of the deployed platt policy)"
    ],
@@ -261,7 +279,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -281,15 +299,18 @@
    "base_win_probability": 0.4722,
    "market_probability": 0.4722,
    "model_only_probability": 0.4213,
-   "meta_failure_probability": 0.5206,
-   "meta_success_probability": 0.4794,
-   "probability_adjustment": 0.0073,
-   "uncertainty_low": 0.4622,
-   "uncertainty_high": 0.4945,
-   "risk_level": "Moderate Risk",
-   "filter_status": "REQUIRES REVIEW",
-   "historical_comparable_accuracy": 0.5443298969072166,
-   "historical_comparable_n": 485,
+   "meta_failure_probability": 0.5159,
+   "meta_success_probability": 0.4841,
+   "probability_adjustment": 0.0119,
+   "uncertainty_low": 0.4671,
+   "uncertainty_high": 0.4964,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 1.997,
+   "expected_value_at_average_price": -0.0332,
+   "line_movement": -0.0,
+   "historical_comparable_accuracy": 0.4229166666666667,
+   "historical_comparable_n": 480,
    "risk_factors_increasing": [
     "published probability 47% for the pick (the only input of the deployed platt policy)"
    ],
@@ -300,7 +321,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -320,15 +341,18 @@
    "base_win_probability": 0.4043,
    "market_probability": 0.4043,
    "model_only_probability": 0.3933,
-   "meta_failure_probability": 0.5872,
-   "meta_success_probability": 0.4128,
-   "probability_adjustment": 0.0085,
-   "uncertainty_low": 0.3899,
-   "uncertainty_high": 0.4278,
+   "meta_failure_probability": 0.5827,
+   "meta_success_probability": 0.4173,
+   "probability_adjustment": 0.013,
+   "uncertainty_low": 0.3967,
+   "uncertainty_high": 0.4309,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.45642201834862384,
-   "historical_comparable_n": 436,
+   "average_price": 2.331,
+   "expected_value_at_average_price": -0.0271,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4377880184331797,
+   "historical_comparable_n": 434,
    "risk_factors_increasing": [
     "published probability 40% for the pick (the only input of the deployed platt policy)"
    ],
@@ -339,7 +363,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -359,15 +383,18 @@
    "base_win_probability": 0.5326,
    "market_probability": 0.5326,
    "model_only_probability": 0.5408,
-   "meta_failure_probability": 0.4615,
-   "meta_success_probability": 0.5385,
-   "probability_adjustment": 0.0059,
-   "uncertainty_low": 0.5253,
-   "uncertainty_high": 0.5571,
+   "meta_failure_probability": 0.4568,
+   "meta_success_probability": 0.5432,
+   "probability_adjustment": 0.0106,
+   "uncertainty_low": 0.5302,
+   "uncertainty_high": 0.5606,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "historical_comparable_accuracy": 0.5443298969072166,
-   "historical_comparable_n": 485,
+   "average_price": 1.771,
+   "expected_value_at_average_price": -0.0381,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.5466101694915254,
+   "historical_comparable_n": 472,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 53% for the pick (the only input of the deployed platt policy)"
@@ -378,7 +405,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -398,15 +425,18 @@
    "base_win_probability": 0.4733,
    "market_probability": 0.4733,
    "model_only_probability": 0.5573,
-   "meta_failure_probability": 0.5195,
-   "meta_success_probability": 0.4805,
-   "probability_adjustment": 0.0072,
-   "uncertainty_low": 0.4634,
-   "uncertainty_high": 0.4957,
+   "meta_failure_probability": 0.5148,
+   "meta_success_probability": 0.4852,
+   "probability_adjustment": 0.0119,
+   "uncertainty_low": 0.4683,
+   "uncertainty_high": 0.4976,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "historical_comparable_accuracy": 0.5443298969072166,
-   "historical_comparable_n": 485,
+   "average_price": 1.989,
+   "expected_value_at_average_price": -0.0349,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.5466101694915254,
+   "historical_comparable_n": 472,
    "risk_factors_increasing": [
     "published probability 47% for the pick (the only input of the deployed platt policy)"
    ],
@@ -417,7 +447,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -437,15 +467,18 @@
    "base_win_probability": 0.3652,
    "market_probability": 0.3652,
    "model_only_probability": 0.305,
-   "meta_failure_probability": 0.6257,
-   "meta_success_probability": 0.3743,
-   "probability_adjustment": 0.0091,
-   "uncertainty_low": 0.3478,
-   "uncertainty_high": 0.39,
+   "meta_failure_probability": 0.6214,
+   "meta_success_probability": 0.3786,
+   "probability_adjustment": 0.0134,
+   "uncertainty_low": 0.3546,
+   "uncertainty_high": 0.3905,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.45642201834862384,
-   "historical_comparable_n": 436,
+   "average_price": 2.484,
+   "expected_value_at_average_price": -0.0595,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4377880184331797,
+   "historical_comparable_n": 434,
    "risk_factors_increasing": [
     "published probability 37% for the pick (the only input of the deployed platt policy)"
    ],
@@ -456,7 +489,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T17:14:32+00:00"
   },
   {
@@ -476,15 +509,18 @@
    "base_win_probability": 0.4227,
    "market_probability": 0.4227,
    "model_only_probability": 0.6542,
-   "meta_failure_probability": 0.5691,
-   "meta_success_probability": 0.4309,
-   "probability_adjustment": 0.0082,
-   "uncertainty_low": 0.4098,
-   "uncertainty_high": 0.4435,
+   "meta_failure_probability": 0.5645,
+   "meta_success_probability": 0.4355,
+   "probability_adjustment": 0.0128,
+   "uncertainty_low": 0.4166,
+   "uncertainty_high": 0.4488,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.3862660944206009,
-   "historical_comparable_n": 466,
+   "average_price": 2.168,
+   "expected_value_at_average_price": -0.0559,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4229166666666667,
+   "historical_comparable_n": 480,
    "risk_factors_increasing": [
     "published probability 42% for the pick (the only input of the deployed platt policy)"
    ],
@@ -495,7 +531,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T17:14:32+00:00"
   },
   {
@@ -515,15 +551,18 @@
    "base_win_probability": 0.5635,
    "market_probability": 0.5635,
    "model_only_probability": 0.5257,
-   "meta_failure_probability": 0.4313,
-   "meta_success_probability": 0.5687,
-   "probability_adjustment": 0.0052,
-   "uncertainty_low": 0.5536,
-   "uncertainty_high": 0.5871,
+   "meta_failure_probability": 0.4267,
+   "meta_success_probability": 0.5733,
+   "probability_adjustment": 0.0098,
+   "uncertainty_low": 0.5582,
+   "uncertainty_high": 0.5919,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.656,
+   "expected_value_at_average_price": -0.0503,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 56% for the pick (the only input of the deployed platt policy)"
@@ -534,7 +573,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -554,15 +593,18 @@
    "base_win_probability": 0.6305,
    "market_probability": 0.6305,
    "model_only_probability": 0.6497,
-   "meta_failure_probability": 0.3661,
-   "meta_success_probability": 0.6339,
-   "probability_adjustment": 0.0034,
-   "uncertainty_low": 0.6157,
-   "uncertainty_high": 0.6485,
+   "meta_failure_probability": 0.3616,
+   "meta_success_probability": 0.6384,
+   "probability_adjustment": 0.0079,
+   "uncertainty_low": 0.6204,
+   "uncertainty_high": 0.6537,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.477,
+   "expected_value_at_average_price": -0.0569,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 63% for the pick (the only input of the deployed platt policy)"
@@ -573,7 +615,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T19:10:59+00:00"
   },
   {
@@ -593,15 +635,18 @@
    "base_win_probability": 0.5898,
    "market_probability": 0.5898,
    "model_only_probability": 0.6165,
-   "meta_failure_probability": 0.4057,
-   "meta_success_probability": 0.5943,
-   "probability_adjustment": 0.0045,
-   "uncertainty_low": 0.5779,
-   "uncertainty_high": 0.6109,
+   "meta_failure_probability": 0.4011,
+   "meta_success_probability": 0.5989,
+   "probability_adjustment": 0.0091,
+   "uncertainty_low": 0.5822,
+   "uncertainty_high": 0.6163,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.548,
+   "expected_value_at_average_price": -0.0728,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 59% for the pick (the only input of the deployed platt policy)"
@@ -612,7 +657,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -632,15 +677,18 @@
    "base_win_probability": 0.5776,
    "market_probability": 0.5776,
    "model_only_probability": 0.5462,
-   "meta_failure_probability": 0.4176,
-   "meta_success_probability": 0.5824,
-   "probability_adjustment": 0.0048,
-   "uncertainty_low": 0.5666,
-   "uncertainty_high": 0.5999,
+   "meta_failure_probability": 0.413,
+   "meta_success_probability": 0.587,
+   "probability_adjustment": 0.0094,
+   "uncertainty_low": 0.5709,
+   "uncertainty_high": 0.605,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.615,
+   "expected_value_at_average_price": -0.052,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 58% for the pick (the only input of the deployed platt policy)"
@@ -651,7 +699,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -671,15 +719,18 @@
    "base_win_probability": 0.4016,
    "market_probability": 0.4016,
    "model_only_probability": 0.3632,
-   "meta_failure_probability": 0.5899,
-   "meta_success_probability": 0.4101,
-   "probability_adjustment": 0.0085,
-   "uncertainty_low": 0.3869,
-   "uncertainty_high": 0.4255,
+   "meta_failure_probability": 0.5854,
+   "meta_success_probability": 0.4146,
+   "probability_adjustment": 0.013,
+   "uncertainty_low": 0.3938,
+   "uncertainty_high": 0.4281,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.45642201834862384,
-   "historical_comparable_n": 436,
+   "average_price": 2.311,
+   "expected_value_at_average_price": -0.0417,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4377880184331797,
+   "historical_comparable_n": 434,
    "risk_factors_increasing": [
     "published probability 40% for the pick (the only input of the deployed platt policy)"
    ],
@@ -690,7 +741,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T19:10:59+00:00"
   },
   {
@@ -710,15 +761,18 @@
    "base_win_probability": 0.487,
    "market_probability": 0.487,
    "model_only_probability": 0.6035,
-   "meta_failure_probability": 0.5061,
-   "meta_success_probability": 0.4939,
-   "probability_adjustment": 0.0069,
-   "uncertainty_low": 0.4782,
-   "uncertainty_high": 0.51,
+   "meta_failure_probability": 0.5014,
+   "meta_success_probability": 0.4986,
+   "probability_adjustment": 0.0116,
+   "uncertainty_low": 0.4822,
+   "uncertainty_high": 0.5122,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "historical_comparable_accuracy": 0.5443298969072166,
-   "historical_comparable_n": 485,
+   "average_price": 1.881,
+   "expected_value_at_average_price": -0.0621,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.5466101694915254,
+   "historical_comparable_n": 472,
    "risk_factors_increasing": [
     "published probability 49% for the pick (the only input of the deployed platt policy)"
    ],
@@ -729,7 +783,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T19:10:59+00:00"
   },
   {
@@ -749,15 +803,18 @@
    "base_win_probability": 0.4562,
    "market_probability": 0.4562,
    "model_only_probability": 0.3996,
-   "meta_failure_probability": 0.5362,
-   "meta_success_probability": 0.4638,
-   "probability_adjustment": 0.0076,
-   "uncertainty_low": 0.4451,
-   "uncertainty_high": 0.4779,
+   "meta_failure_probability": 0.5316,
+   "meta_success_probability": 0.4684,
+   "probability_adjustment": 0.0122,
+   "uncertainty_low": 0.4514,
+   "uncertainty_high": 0.4793,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.3862660944206009,
-   "historical_comparable_n": 466,
+   "average_price": 2.042,
+   "expected_value_at_average_price": -0.0433,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4229166666666667,
+   "historical_comparable_n": 480,
    "risk_factors_increasing": [
     "published probability 46% for the pick (the only input of the deployed platt policy)"
    ],
@@ -768,7 +825,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T19:10:59+00:00"
   },
   {
@@ -788,15 +845,18 @@
    "base_win_probability": 0.571,
    "market_probability": 0.571,
    "model_only_probability": 0.3189,
-   "meta_failure_probability": 0.424,
-   "meta_success_probability": 0.576,
-   "probability_adjustment": 0.005,
-   "uncertainty_low": 0.5605,
-   "uncertainty_high": 0.5939,
+   "meta_failure_probability": 0.4194,
+   "meta_success_probability": 0.5806,
+   "probability_adjustment": 0.0096,
+   "uncertainty_low": 0.565,
+   "uncertainty_high": 0.5988,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "historical_comparable_accuracy": 0.6193548387096774,
-   "historical_comparable_n": 465,
+   "average_price": 1.634,
+   "expected_value_at_average_price": -0.0511,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6145610278372591,
+   "historical_comparable_n": 467,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 57% for the pick (the only input of the deployed platt policy)"
@@ -807,7 +867,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "8adbc7e23e58",
+   "artifact_version": "bddc3695cfc8",
    "last_updated": "2026-12-03T20:35:44+00:00"
   },
   {
@@ -834,6 +894,9 @@
    "uncertainty_high": 0.5094,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -847,7 +910,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -874,6 +937,9 @@
    "uncertainty_high": 0.6913,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -887,7 +953,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -914,6 +980,9 @@
    "uncertainty_high": 0.4917,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -927,7 +996,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -954,6 +1023,9 @@
    "uncertainty_high": 0.6238,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -967,7 +1039,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -994,6 +1066,9 @@
    "uncertainty_high": 0.5599,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -1007,7 +1082,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1034,6 +1109,9 @@
    "uncertainty_high": 0.7542,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -1047,7 +1125,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1074,6 +1152,9 @@
    "uncertainty_high": 0.4837,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1087,7 +1168,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1114,6 +1195,9 @@
    "uncertainty_high": 0.4546,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1127,7 +1211,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1154,6 +1238,9 @@
    "uncertainty_high": 0.7009,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -1167,7 +1254,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1194,6 +1281,9 @@
    "uncertainty_high": 0.4404,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1207,7 +1297,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1234,6 +1324,9 @@
    "uncertainty_high": 0.4195,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1247,7 +1340,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1274,6 +1367,9 @@
    "uncertainty_high": 0.4668,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1287,7 +1383,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1314,6 +1410,9 @@
    "uncertainty_high": 0.411,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1327,7 +1426,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1354,6 +1453,9 @@
    "uncertainty_high": 0.588,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -1367,7 +1469,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1394,6 +1496,9 @@
    "uncertainty_high": 0.4228,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1407,7 +1512,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1434,6 +1539,9 @@
    "uncertainty_high": 0.4689,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1447,7 +1555,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1474,6 +1582,9 @@
    "uncertainty_high": 0.4651,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1487,7 +1598,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1514,6 +1625,9 @@
    "uncertainty_high": 0.4844,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1527,7 +1641,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1554,6 +1668,9 @@
    "uncertainty_high": 0.4294,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1567,7 +1684,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1594,6 +1711,9 @@
    "uncertainty_high": 0.616,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -1607,7 +1727,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1634,6 +1754,9 @@
    "uncertainty_high": 0.4018,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1647,7 +1770,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1674,6 +1797,9 @@
    "uncertainty_high": 0.3971,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1687,7 +1813,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1714,6 +1840,9 @@
    "uncertainty_high": 0.5007,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1727,7 +1856,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1754,6 +1883,9 @@
    "uncertainty_high": 0.5612,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -1767,7 +1899,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1794,6 +1926,9 @@
    "uncertainty_high": 0.4769,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1807,7 +1942,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1834,6 +1969,9 @@
    "uncertainty_high": 0.5332,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -1847,7 +1985,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1874,6 +2012,9 @@
    "uncertainty_high": 0.5141,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -1887,7 +2028,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1914,6 +2055,9 @@
    "uncertainty_high": 0.4493,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -1927,7 +2071,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1954,6 +2098,9 @@
    "uncertainty_high": 0.4338,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -1967,7 +2114,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -1994,6 +2141,9 @@
    "uncertainty_high": 0.5735,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -2007,7 +2157,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2034,6 +2184,9 @@
    "uncertainty_high": 0.5089,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -2047,7 +2200,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2074,6 +2227,9 @@
    "uncertainty_high": 0.6149,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -2087,7 +2243,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2114,6 +2270,9 @@
    "uncertainty_high": 0.8757,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -2127,7 +2286,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2154,6 +2313,9 @@
    "uncertainty_high": 0.5868,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -2167,7 +2329,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2194,6 +2356,9 @@
    "uncertainty_high": 0.7402,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -2207,7 +2372,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2234,6 +2399,9 @@
    "uncertainty_high": 0.466,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -2247,7 +2415,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2274,6 +2442,9 @@
    "uncertainty_high": 0.4077,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2287,7 +2458,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2314,6 +2485,9 @@
    "uncertainty_high": 0.5119,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -2327,7 +2501,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2354,6 +2528,9 @@
    "uncertainty_high": 0.4549,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -2367,7 +2544,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2394,6 +2571,9 @@
    "uncertainty_high": 0.5928,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -2407,7 +2587,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2434,6 +2614,9 @@
    "uncertainty_high": 0.6267,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -2447,7 +2630,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2474,6 +2657,9 @@
    "uncertainty_high": 0.4773,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -2487,7 +2673,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2514,6 +2700,9 @@
    "uncertainty_high": 0.4347,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2527,7 +2716,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2554,6 +2743,9 @@
    "uncertainty_high": 0.4807,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -2567,7 +2759,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2594,6 +2786,9 @@
    "uncertainty_high": 0.4977,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -2607,7 +2802,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2634,6 +2829,9 @@
    "uncertainty_high": 0.4108,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2647,7 +2845,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2674,6 +2872,9 @@
    "uncertainty_high": 0.4141,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2687,7 +2888,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2714,6 +2915,9 @@
    "uncertainty_high": 0.4283,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2727,7 +2931,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2754,6 +2958,9 @@
    "uncertainty_high": 0.4156,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2767,7 +2974,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2794,6 +3001,9 @@
    "uncertainty_high": 0.46,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -2807,7 +3017,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2834,6 +3044,9 @@
    "uncertainty_high": 0.4458,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -2847,7 +3060,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2874,6 +3087,9 @@
    "uncertainty_high": 0.5176,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -2887,7 +3103,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2914,6 +3130,9 @@
    "uncertainty_high": 0.5494,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -2927,7 +3146,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2954,6 +3173,9 @@
    "uncertainty_high": 0.6758,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -2967,7 +3189,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -2994,6 +3216,9 @@
    "uncertainty_high": 0.5858,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -3007,7 +3232,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3034,6 +3259,9 @@
    "uncertainty_high": 0.4574,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3047,7 +3275,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3074,6 +3302,9 @@
    "uncertainty_high": 0.514,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -3087,7 +3318,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3114,6 +3345,9 @@
    "uncertainty_high": 0.7599,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -3127,7 +3361,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3154,6 +3388,9 @@
    "uncertainty_high": 0.4304,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3167,7 +3404,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3194,6 +3431,9 @@
    "uncertainty_high": 0.4098,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3207,7 +3447,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3234,6 +3474,9 @@
    "uncertainty_high": 0.4477,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3247,7 +3490,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3274,6 +3517,9 @@
    "uncertainty_high": 0.4641,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3287,7 +3533,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3314,6 +3560,9 @@
    "uncertainty_high": 0.6556,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -3327,7 +3576,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3354,6 +3603,9 @@
    "uncertainty_high": 0.4131,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3367,7 +3619,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3394,6 +3646,9 @@
    "uncertainty_high": 0.4246,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3407,7 +3662,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3434,6 +3689,9 @@
    "uncertainty_high": 0.4063,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3447,7 +3705,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3474,6 +3732,9 @@
    "uncertainty_high": 0.4099,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3487,7 +3748,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3514,6 +3775,9 @@
    "uncertainty_high": 0.5223,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -3527,7 +3791,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3554,6 +3818,9 @@
    "uncertainty_high": 0.4761,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3567,7 +3834,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3594,6 +3861,9 @@
    "uncertainty_high": 0.4917,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3607,7 +3877,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3634,6 +3904,9 @@
    "uncertainty_high": 0.6113,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -3647,7 +3920,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3674,6 +3947,9 @@
    "uncertainty_high": 0.7122,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -3687,7 +3963,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3714,6 +3990,9 @@
    "uncertainty_high": 0.4197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3727,7 +4006,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3754,6 +4033,9 @@
    "uncertainty_high": 0.4559,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3767,7 +4049,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3794,6 +4076,9 @@
    "uncertainty_high": 0.5496,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -3807,7 +4092,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3834,6 +4119,9 @@
    "uncertainty_high": 0.5057,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3847,7 +4135,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3874,6 +4162,9 @@
    "uncertainty_high": 0.4825,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -3887,7 +4178,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3914,6 +4205,9 @@
    "uncertainty_high": 0.5185,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -3927,7 +4221,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3954,6 +4248,9 @@
    "uncertainty_high": 0.406,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -3967,7 +4264,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -3994,6 +4291,9 @@
    "uncertainty_high": 0.5633,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -4007,7 +4307,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4034,6 +4334,9 @@
    "uncertainty_high": 0.5371,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -4047,7 +4350,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4074,6 +4377,9 @@
    "uncertainty_high": 0.5849,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -4087,7 +4393,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4114,6 +4420,9 @@
    "uncertainty_high": 0.5533,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -4127,7 +4436,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4154,6 +4463,9 @@
    "uncertainty_high": 0.4491,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -4167,7 +4479,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4194,6 +4506,9 @@
    "uncertainty_high": 0.4701,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -4207,7 +4522,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4234,6 +4549,9 @@
    "uncertainty_high": 0.5224,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -4247,7 +4565,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4274,6 +4592,9 @@
    "uncertainty_high": 0.4271,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4287,7 +4608,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4314,6 +4635,9 @@
    "uncertainty_high": 0.4542,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -4327,7 +4651,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4354,6 +4678,9 @@
    "uncertainty_high": 0.4375,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4367,7 +4694,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4394,6 +4721,9 @@
    "uncertainty_high": 0.393,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4407,7 +4737,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4434,6 +4764,9 @@
    "uncertainty_high": 0.4063,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4447,7 +4780,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4474,6 +4807,9 @@
    "uncertainty_high": 0.6172,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -4487,7 +4823,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4514,6 +4850,9 @@
    "uncertainty_high": 0.4519,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -4527,7 +4866,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4554,6 +4893,9 @@
    "uncertainty_high": 0.4031,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4567,7 +4909,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4594,6 +4936,9 @@
    "uncertainty_high": 0.4333,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4607,7 +4952,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4634,6 +4979,9 @@
    "uncertainty_high": 0.4597,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -4647,7 +4995,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4674,6 +5022,9 @@
    "uncertainty_high": 0.7295,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -4687,7 +5038,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4714,6 +5065,9 @@
    "uncertainty_high": 0.4381,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4727,7 +5081,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4754,6 +5108,9 @@
    "uncertainty_high": 0.4446,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4767,7 +5124,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4794,6 +5151,9 @@
    "uncertainty_high": 0.4424,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -4807,7 +5167,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4834,6 +5194,9 @@
    "uncertainty_high": 0.6306,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -4847,7 +5210,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4874,6 +5237,9 @@
    "uncertainty_high": 0.6327,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -4887,7 +5253,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4914,6 +5280,9 @@
    "uncertainty_high": 0.6874,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -4927,7 +5296,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4954,6 +5323,9 @@
    "uncertainty_high": 0.5183,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -4967,7 +5339,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -4994,6 +5366,9 @@
    "uncertainty_high": 0.6985,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -5007,7 +5382,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5034,6 +5409,9 @@
    "uncertainty_high": 0.4836,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -5047,7 +5425,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5074,6 +5452,9 @@
    "uncertainty_high": 0.6061,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -5087,7 +5468,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5114,6 +5495,9 @@
    "uncertainty_high": 0.6166,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -5127,7 +5511,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5154,6 +5538,9 @@
    "uncertainty_high": 0.4879,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -5167,7 +5554,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5194,6 +5581,9 @@
    "uncertainty_high": 0.4094,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -5207,7 +5597,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5234,6 +5624,9 @@
    "uncertainty_high": 0.4672,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -5247,7 +5640,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5274,6 +5667,9 @@
    "uncertainty_high": 0.5514,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -5287,7 +5683,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5314,6 +5710,9 @@
    "uncertainty_high": 0.4438,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -5327,7 +5726,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5354,6 +5753,9 @@
    "uncertainty_high": 0.4212,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -5367,7 +5769,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5394,6 +5796,9 @@
    "uncertainty_high": 0.3893,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -5407,7 +5812,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5434,6 +5839,9 @@
    "uncertainty_high": 0.4987,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -5447,7 +5855,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5474,6 +5882,9 @@
    "uncertainty_high": 0.6296,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -5487,7 +5898,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5514,6 +5925,9 @@
    "uncertainty_high": 0.55,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -5527,7 +5941,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5554,6 +5968,9 @@
    "uncertainty_high": 0.4332,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -5567,7 +5984,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5594,6 +6011,9 @@
    "uncertainty_high": 0.4202,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -5607,7 +6027,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5634,6 +6054,9 @@
    "uncertainty_high": 0.5038,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -5647,7 +6070,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5674,6 +6097,9 @@
    "uncertainty_high": 0.7251,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -5687,7 +6113,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5714,6 +6140,9 @@
    "uncertainty_high": 0.7172,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -5727,7 +6156,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5754,6 +6183,9 @@
    "uncertainty_high": 0.5509,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -5767,7 +6199,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5794,6 +6226,9 @@
    "uncertainty_high": 0.6296,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -5807,7 +6242,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5834,6 +6269,9 @@
    "uncertainty_high": 0.5214,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -5847,7 +6285,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5874,6 +6312,9 @@
    "uncertainty_high": 0.5762,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -5887,7 +6328,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5914,6 +6355,9 @@
    "uncertainty_high": 0.6285,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -5927,7 +6371,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5954,6 +6398,9 @@
    "uncertainty_high": 0.4779,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -5967,7 +6414,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -5994,6 +6441,9 @@
    "uncertainty_high": 0.4166,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6007,7 +6457,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6034,6 +6484,9 @@
    "uncertainty_high": 0.5356,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -6047,7 +6500,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6074,6 +6527,9 @@
    "uncertainty_high": 0.5128,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -6087,7 +6543,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6114,6 +6570,9 @@
    "uncertainty_high": 0.526,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -6127,7 +6586,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6154,6 +6613,9 @@
    "uncertainty_high": 0.6193,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -6167,7 +6629,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6194,6 +6656,9 @@
    "uncertainty_high": 0.3987,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6207,7 +6672,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6234,6 +6699,9 @@
    "uncertainty_high": 0.4076,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6247,7 +6715,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6274,6 +6742,9 @@
    "uncertainty_high": 0.776,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -6287,7 +6758,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6314,6 +6785,9 @@
    "uncertainty_high": 0.4571,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -6327,7 +6801,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6354,6 +6828,9 @@
    "uncertainty_high": 0.4195,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6367,7 +6844,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6394,6 +6871,9 @@
    "uncertainty_high": 0.4555,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -6407,7 +6887,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6434,6 +6914,9 @@
    "uncertainty_high": 0.6746,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -6447,7 +6930,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6474,6 +6957,9 @@
    "uncertainty_high": 0.434,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6487,7 +6973,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6514,6 +7000,9 @@
    "uncertainty_high": 0.6932,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -6527,7 +7016,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6554,6 +7043,9 @@
    "uncertainty_high": 0.4029,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6567,7 +7059,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6594,6 +7086,9 @@
    "uncertainty_high": 0.4479,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6607,7 +7102,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6634,6 +7129,9 @@
    "uncertainty_high": 0.4156,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6647,7 +7145,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6674,6 +7172,9 @@
    "uncertainty_high": 0.4504,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -6687,7 +7188,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6714,6 +7215,9 @@
    "uncertainty_high": 0.6629,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -6727,7 +7231,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6754,6 +7258,9 @@
    "uncertainty_high": 0.4013,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6767,7 +7274,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6794,6 +7301,9 @@
    "uncertainty_high": 0.4635,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -6807,7 +7317,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6834,6 +7344,9 @@
    "uncertainty_high": 0.404,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6847,7 +7360,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6874,6 +7387,9 @@
    "uncertainty_high": 0.4056,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -6887,7 +7403,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6914,6 +7430,9 @@
    "uncertainty_high": 0.4735,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -6927,7 +7446,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6954,6 +7473,9 @@
    "uncertainty_high": 0.6567,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -6967,7 +7489,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -6994,6 +7516,9 @@
    "uncertainty_high": 0.4343,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7007,7 +7532,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7034,6 +7559,9 @@
    "uncertainty_high": 0.4783,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -7047,7 +7575,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7074,6 +7602,9 @@
    "uncertainty_high": 0.613,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -7087,7 +7618,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7114,6 +7645,9 @@
    "uncertainty_high": 0.4803,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -7127,7 +7661,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7154,6 +7688,9 @@
    "uncertainty_high": 0.5758,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -7167,7 +7704,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7194,6 +7731,9 @@
    "uncertainty_high": 0.4477,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7207,7 +7747,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7234,6 +7774,9 @@
    "uncertainty_high": 0.6446,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -7247,7 +7790,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7274,6 +7817,9 @@
    "uncertainty_high": 0.4469,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7287,7 +7833,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7314,6 +7860,9 @@
    "uncertainty_high": 0.5481,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -7327,7 +7876,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7354,6 +7903,9 @@
    "uncertainty_high": 0.4305,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7367,7 +7919,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7394,6 +7946,9 @@
    "uncertainty_high": 0.4803,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -7407,7 +7962,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7434,6 +7989,9 @@
    "uncertainty_high": 0.5505,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -7447,7 +8005,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7474,6 +8032,9 @@
    "uncertainty_high": 0.5102,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -7487,7 +8048,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7514,6 +8075,9 @@
    "uncertainty_high": 0.7021,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -7527,7 +8091,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7554,6 +8118,9 @@
    "uncertainty_high": 0.4301,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7567,7 +8134,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7594,6 +8161,9 @@
    "uncertainty_high": 0.4415,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7607,7 +8177,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7634,6 +8204,9 @@
    "uncertainty_high": 0.4359,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7647,7 +8220,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7674,6 +8247,9 @@
    "uncertainty_high": 0.6319,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -7687,7 +8263,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7714,6 +8290,9 @@
    "uncertainty_high": 0.5097,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -7727,7 +8306,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7754,6 +8333,9 @@
    "uncertainty_high": 0.4779,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -7767,7 +8349,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7794,6 +8376,9 @@
    "uncertainty_high": 0.427,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7807,7 +8392,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7834,6 +8419,9 @@
    "uncertainty_high": 0.3987,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -7847,7 +8435,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7874,6 +8462,9 @@
    "uncertainty_high": 0.5295,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -7887,7 +8478,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7914,6 +8505,9 @@
    "uncertainty_high": 0.6941,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -7927,7 +8521,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7954,6 +8548,9 @@
    "uncertainty_high": 0.5157,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [
@@ -7967,7 +8564,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -7994,6 +8591,9 @@
    "uncertainty_high": 0.4879,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8007,7 +8607,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8034,6 +8634,9 @@
    "uncertainty_high": 0.6007,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8047,7 +8650,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8074,6 +8677,9 @@
    "uncertainty_high": 0.5456,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -8087,7 +8693,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8114,6 +8720,9 @@
    "uncertainty_high": 0.4531,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8127,7 +8736,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8154,6 +8763,9 @@
    "uncertainty_high": 0.4226,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -8167,7 +8779,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8194,6 +8806,9 @@
    "uncertainty_high": 0.459,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8207,7 +8822,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8234,6 +8849,9 @@
    "uncertainty_high": 0.429,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -8247,7 +8865,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8274,6 +8892,9 @@
    "uncertainty_high": 0.5629,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -8287,7 +8908,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8314,6 +8935,9 @@
    "uncertainty_high": 0.6129,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8327,7 +8951,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8354,6 +8978,9 @@
    "uncertainty_high": 0.5965,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8367,7 +8994,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8394,6 +9021,9 @@
    "uncertainty_high": 0.4057,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -8407,7 +9037,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8434,6 +9064,9 @@
    "uncertainty_high": 0.5753,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8447,7 +9080,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8474,6 +9107,9 @@
    "uncertainty_high": 0.4955,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8487,7 +9123,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8514,6 +9150,9 @@
    "uncertainty_high": 0.6012,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8527,7 +9166,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8554,6 +9193,9 @@
    "uncertainty_high": 0.4585,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8567,7 +9209,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8594,6 +9236,9 @@
    "uncertainty_high": 0.6425,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8607,7 +9252,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8634,6 +9279,9 @@
    "uncertainty_high": 0.4455,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -8647,7 +9295,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8674,6 +9322,9 @@
    "uncertainty_high": 0.4873,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8687,7 +9338,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8714,6 +9365,9 @@
    "uncertainty_high": 0.6148,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8727,7 +9381,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8754,6 +9408,9 @@
    "uncertainty_high": 0.5499,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -8767,7 +9424,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8794,6 +9451,9 @@
    "uncertainty_high": 0.4812,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8807,7 +9467,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8834,6 +9494,9 @@
    "uncertainty_high": 0.629,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -8847,7 +9510,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8874,6 +9537,9 @@
    "uncertainty_high": 0.4712,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8887,7 +9553,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8914,6 +9580,9 @@
    "uncertainty_high": 0.4901,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8927,7 +9596,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8954,6 +9623,9 @@
    "uncertainty_high": 0.4774,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -8967,7 +9639,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -8994,6 +9666,9 @@
    "uncertainty_high": 0.4956,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -9007,7 +9682,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9034,6 +9709,9 @@
    "uncertainty_high": 0.4215,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9047,7 +9725,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9074,6 +9752,9 @@
    "uncertainty_high": 0.7072,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.7430167597765363,
    "historical_comparable_n": 179,
    "risk_factors_increasing": [],
@@ -9087,7 +9768,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9114,6 +9795,9 @@
    "uncertainty_high": 0.5586,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9127,7 +9811,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9154,6 +9838,9 @@
    "uncertainty_high": 0.4072,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9167,7 +9854,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9194,6 +9881,9 @@
    "uncertainty_high": 0.4406,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9207,7 +9897,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9234,6 +9924,9 @@
    "uncertainty_high": 0.5283,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9247,7 +9940,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9274,6 +9967,9 @@
    "uncertainty_high": 0.5237,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9287,7 +9983,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9314,6 +10010,9 @@
    "uncertainty_high": 0.4368,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9327,7 +10026,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9354,6 +10053,9 @@
    "uncertainty_high": 0.5434,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9367,7 +10069,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9394,6 +10096,9 @@
    "uncertainty_high": 0.5767,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -9407,7 +10112,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9434,6 +10139,9 @@
    "uncertainty_high": 0.5487,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9447,7 +10155,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9474,6 +10182,9 @@
    "uncertainty_high": 0.5999,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -9487,7 +10198,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9514,6 +10225,9 @@
    "uncertainty_high": 0.5536,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9527,7 +10241,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9554,6 +10268,9 @@
    "uncertainty_high": 0.6658,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.6324786324786325,
    "historical_comparable_n": 234,
    "risk_factors_increasing": [],
@@ -9567,7 +10284,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9594,6 +10311,9 @@
    "uncertainty_high": 0.4953,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -9607,7 +10327,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9634,6 +10354,9 @@
    "uncertainty_high": 0.5518,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -9647,7 +10370,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9674,6 +10397,9 @@
    "uncertainty_high": 0.4574,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -9687,7 +10413,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9714,6 +10440,9 @@
    "uncertainty_high": 0.4382,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9727,7 +10456,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9754,6 +10483,9 @@
    "uncertainty_high": 0.4677,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -9767,7 +10499,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9794,6 +10526,9 @@
    "uncertainty_high": 0.4341,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9807,7 +10542,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9834,6 +10569,9 @@
    "uncertainty_high": 0.4153,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9847,7 +10585,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9874,6 +10612,9 @@
    "uncertainty_high": 0.4848,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -9887,7 +10628,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9914,6 +10655,9 @@
    "uncertainty_high": 0.503,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.41056910569105687,
    "historical_comparable_n": 246,
    "risk_factors_increasing": [
@@ -9927,7 +10671,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9954,6 +10698,9 @@
    "uncertainty_high": 0.439,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.4453125,
    "historical_comparable_n": 256,
    "risk_factors_increasing": [
@@ -9967,7 +10714,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   },
   {
@@ -9994,6 +10741,9 @@
    "uncertainty_high": 0.5327,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
+   "average_price": null,
+   "expected_value_at_average_price": null,
+   "line_movement": null,
    "historical_comparable_accuracy": 0.5384615384615384,
    "historical_comparable_n": 221,
    "risk_factors_increasing": [],
@@ -10007,7 +10757,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "f90b89fac4f2",
+   "artifact_version": "2b1455173f5c",
    "last_updated": "2026-12-02T23:10:23+00:00"
   }
  ],

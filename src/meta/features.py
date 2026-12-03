@@ -25,12 +25,18 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src.meta.config import US
+from src.meta import matchup
+from src.meta.config import SOCCER_DOMESTIC, US
 
 CONFIDENCE = ["p_sel", "p_gap", "entropy", "p_draw", "sel_home"]
 DISAGREEMENT = ["model_minus_published", "model_agrees"]
 CONTEXT_ALL = ["team_games", "early_season"]
 CONTEXT_US = ["neutral", "rest_diff", "sel_b2b", "opp_b2b"]
+# v2 (proposal filters 2 and 5): line movement toward/against the pick,
+# bookmaker dispersion, Elo disagreement and spread across models.
+MOVEMENT, DISPERSION = ["movement"], ["dispersion"]
+ELO = ["elo_minus_published", "ensemble_sd"]
+MOVEMENT_LEAGUES = set(SOCCER_DOMESTIC) | {"nba", "ncaab"}  # leagues with a real earlier price in history
 
 
 def feature_families(league_id: str, regime: str) -> dict[str, list[str]]:
@@ -39,6 +45,16 @@ def feature_families(league_id: str, regime: str) -> dict[str, list[str]]:
     if regime == "market" and league_id != "ucl":
         fams["disagreement"] = DISAGREEMENT
     fams["context"] = CONTEXT_ALL + (CONTEXT_US if league_id in US else [])
+    market_signals = []
+    if regime == "market" and league_id in MOVEMENT_LEAGUES:
+        market_signals += MOVEMENT
+    if regime == "market" and league_id in SOCCER_DOMESTIC:
+        market_signals += DISPERSION
+    if market_signals:
+        fams["market_signals"] = market_signals
+    if league_id in US:
+        fams["model_spread"] = ELO
+    fams["matchup"] = matchup.features_for(league_id)
     return fams
 
 
@@ -61,7 +77,18 @@ def team_games_before(rows: pd.DataFrame, games: pd.DataFrame) -> np.ndarray:
     return out
 
 
-def add_features(df: pd.DataFrame, league_id: str, games: pd.DataFrame) -> pd.DataFrame:
+def _pick(arr: np.ndarray, idx: np.ndarray) -> np.ndarray:
+    return arr[np.arange(len(idx)), idx]
+
+
+def _cols(d: pd.DataFrame, prefix: str) -> np.ndarray:
+    names = [f"{prefix}_home", f"{prefix}_draw", f"{prefix}_away"]
+    if not all(c in d for c in names):
+        return np.full((len(d), 3), np.nan)
+    return d[names].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+
+
+def add_features(df: pd.DataFrame, league_id: str, games: pd.DataFrame, team_profile_games: pd.DataFrame | None = None) -> pd.DataFrame:
     """df needs p_home/p_draw/p_away (published), optional m_* (model-only),
     season/date/home_team/away_team, and for US neutral/home_rest/away_rest."""
     d = df.copy()
@@ -82,6 +109,24 @@ def add_features(df: pd.DataFrame, league_id: str, games: pd.DataFrame) -> pd.Da
     d["model_minus_published"] = np.where(np.isnan(m_sel), 0.0, m_sel - d["p_sel"])
     d["model_agrees"] = np.where(np.isnan(m_sel), 1.0, (np.nan_to_num(m).argmax(axis=1) == idx).astype(float))
     d["model_available"] = ~np.isnan(m_sel)
+    # v2 market signals (NaN where the league has no such history; the
+    # estimator fills NaN with its training median)
+    e = _cols(d, "e")
+    # capped: a few recorded opening prices are clearly wrong (50-point moves)
+    d["movement"] = np.clip(_pick(p, idx) - _pick(e, idx), -0.25, 0.25)
+    d["dispersion"] = _pick(_cols(d, "disp"), idx)
+    odds = _cols(d, "odds")
+    d["odds_sel"] = _pick(odds, idx)
+    if league_id in US and "elo_home" in d:
+        eh = pd.to_numeric(d["elo_home"], errors="coerce").to_numpy(float)
+        elo_sel = np.where(idx == 0, eh, 1 - eh)
+        d["elo_minus_published"] = elo_sel - d["p_sel"].to_numpy()
+        stack = np.column_stack([d["p_sel"].to_numpy(), m_sel, elo_sel])
+        with np.errstate(invalid="ignore"):
+            d["ensemble_sd"] = np.nanstd(stack, axis=1)
+    else:
+        d["elo_minus_published"], d["ensemble_sd"] = np.nan, np.nan
+    d = matchup.add_matchup_features(d, league_id, team_profile_games)
     d["team_games"] = team_games_before(d, games)
     d["early_season"] = (d["team_games"] < 5).astype(float)
     if league_id in US:

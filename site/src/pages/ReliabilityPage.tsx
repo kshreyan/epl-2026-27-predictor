@@ -56,8 +56,10 @@ export function ReliabilityPage({ leagueId }: { leagueId: string }) {
         <h2 className="text-[13px] font-medium">Pick reliability — {LEAGUE_NAMES[leagueId] ?? leagueId}</h2>
         <p className="max-w-3xl text-[11px] text-[var(--color-text-dim)]">
           For each upcoming game: the original pick, unchanged, and an estimate of how likely it is to be wrong, learned from
-          walk-forward backtests. These are statistical estimates, not guarantees. A second-stage meta-model was tested in every
-          league and did not beat the published probability, so the deployed estimate is the recalibrated published probability.
+          walk-forward backtests. These are statistical estimates, not guarantees.{' '}
+          {(['market', 'model'] as const).some((rg) => data.policies[rg]?.meta_validated)
+            ? `A second-stage meta-model passed validation here for ${(['market', 'model'] as const).filter((rg) => data.policies[rg]?.meta_validated).map((rg) => REGIME_LABEL[rg].toLowerCase()).join(' and ')}; elsewhere the estimate is the recalibrated published probability.`
+            : 'A second-stage meta-model was tested here and did not beat the published probability, so the estimate is the recalibrated published probability.'}
         </p>
         <div className="flex flex-wrap gap-2 text-[10px]">
           {(['market', 'model'] as const).map((rg) => {
@@ -226,6 +228,7 @@ function HistoricalSection({ ev, title }: { ev: Eval; title: string }) {
           </tbody>
         </table>
       </div>
+      {ev.betting?.available && <BettingTable b={ev.betting} />}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-[11px]">
           <thead><tr>{['Picks per group', 'Groups', 'All correct (observed)', 'Predicted', 'Avg. wrong'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
@@ -241,6 +244,39 @@ function HistoricalSection({ ev, title }: { ev: Eval; title: string }) {
         </table>
       </div>
     </section>
+  )
+}
+
+function BettingTable({ b }: { b: Eval }) {
+  const legs = [2, 3, 5]
+  return (
+    <div className="space-y-1">
+      <h4 className="text-[11px] text-[var(--color-text-dim)]">
+        Strategies on the same dates at the recorded price ({b.n_priced} priced picks, bookmaker margin included)
+      </h4>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[760px] text-[11px]">
+          <thead>
+            <tr>{['Strategy', 'Picks', 'Won', 'Losers removed', 'Return / unit (95% CI)', ...legs.map((k) => `${k}-leg hit / return`)].map((h) => <th key={h} className={th}>{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {Object.entries(b.strategies as Record<string, any>).map(([name, st]) => (
+              <tr key={name} className="border-t border-[var(--color-border)]">
+                <td className="px-2 py-1">{name}</td>
+                <td className={td}>{st.n ?? 0}</td>
+                <td className={td}>{st.n ? pct(st.win_rate) : '—'}</td>
+                <td className={td}>{st.n ? st.losers_rejected : '—'}</td>
+                <td className={td}>{st.n ? `${st.single_roi.toFixed(3)} (${st.single_roi_ci_low.toFixed(3)}, ${st.single_roi_ci_high.toFixed(3)})` : '—'}</td>
+                {legs.map((k) => {
+                  const p = (st.parlays ?? []).find((x: any) => x.legs === k)
+                  return <td key={k} className={td}>{p ? `${pct(p.hit_rate, 0)} / ${p.net_return_per_unit.toFixed(2)}${p.reliable ? '' : ' (few)'}` : '—'}</td>
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   )
 }
 

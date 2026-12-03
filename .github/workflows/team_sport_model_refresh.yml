@@ -132,6 +132,14 @@ jobs:
           python -m src.evaluation.cfbd_prior_test
           python -m src.evaluation.propline_test
 
+      # NCAA football matchup profiles (CollegeFootballData advanced game
+      # stats + starting QBs) for the current season, about 35 calls a week.
+      - name: Collect NCAA football matchup profiles
+        continue-on-error: true
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: python -m src.data_collection.collect_football_matchup_profiles --league ncaaf --current
+
       # NFL: real de-vig method selection + model/market blend (both
       # use nflverse's real embedded closing moneylines, already on
       # disk from the daily fixture refresh -- no new real API cost).

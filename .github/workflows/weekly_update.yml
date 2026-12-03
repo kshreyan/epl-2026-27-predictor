@@ -244,6 +244,14 @@ jobs:
           python -m src.data_collection.collect_espn_team_boxscores --league nba || {
             echo "::warning::NBA box-score collection failed -- over/under uses the box scores already on disk"; }
 
+      # Matchup-volatility profiles for the pick-reliability engine
+      # (src/meta/matchup.py): new finished games only; failures only warn.
+      - name: Collect matchup profiles
+        run: |
+          python -m src.data_collection.collect_espn_shooting_profiles --league nba || echo "::warning::NBA shooting profiles not updated"
+          python -m src.data_collection.collect_espn_shooting_profiles --league ncaab --workers 6 || echo "::warning::NCAAB shooting profiles not updated"
+          python -m src.data_collection.collect_football_matchup_profiles --league nfl --current || echo "::warning::NFL matchup profiles not updated"
+
       - name: Refresh NFL/NBA/NCAA Football/NCAA Basketball predictions
         run: |
           for league in nfl nba ncaaf ncaab; do

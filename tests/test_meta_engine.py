@@ -153,3 +153,58 @@ def test_a_failing_league_never_stops_the_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(live, "assess_league", lambda lg: (_ for _ in ()).throw(RuntimeError("boom")))
     live.main(["nba"])
     assert "meta assessment failed for nba" in capsys.readouterr().out and (tmp_path / "meta_performance.json").exists()
+
+
+# ---------------------------------------------------------------- v2
+from src.meta import matchup  # noqa: E402
+from src.meta.models import Standardized  # noqa: E402
+
+
+def test_profiles_use_only_strictly_earlier_games():
+    g = pd.DataFrame({"team": ["A"] * 4, "date": pd.to_datetime(["2026-01-01", "2026-01-03", "2026-01-05", "2026-01-07"]),
+                      "xgf": [1.0, 1.0, 1.0, 9.0], "xga": [1.0] * 4, "finishing": [0.0] * 4})
+    prof = matchup.rolling_profiles(g, 10)
+    at = matchup.asof(prof, pd.Series(["A", "A"]), pd.Series(pd.to_datetime(["2026-01-07", "2026-01-08"])))
+    assert at.loc[0, "xgf"] == pytest.approx(1.0) and at.loc[0, "n_games"] == 3   # the 9.0 on the same day is excluded
+    assert at.loc[1, "xgf"] > 1.0 and at.loc[1, "n_games"] == 4
+
+
+def test_qb_change_flags_only_a_new_starter():
+    t = pd.DataFrame({"team": ["A"] * 3, "date": pd.to_datetime(["2026-01-01", "2026-01-08", "2026-01-15"]),
+                      "starting_qb": ["x", "x", "y"]})
+    assert list(matchup._qb_changes(t)["qb_change"]) == [0.0, 0.0, 1.0]
+
+
+def test_missing_values_are_filled_with_the_training_median():
+    from sklearn.linear_model import LogisticRegression
+    train = pd.DataFrame({"a": [1.0, 2.0, 3.0, np.nan] * 25})
+    y = np.array([0, 1] * 50)
+    m = Standardized(["a"], LogisticRegression()).fit(train, y)
+    assert m.fill[0] == 2.0
+    assert m.predict(pd.DataFrame({"a": [np.nan]}))[0] == pytest.approx(m.predict(pd.DataFrame({"a": [2.0]}))[0])
+
+
+def test_first_seen_market_is_append_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(live, "OUT", tmp_path)
+    f = pd.DataFrame({"match_id": ["M1"], "regime": ["market"], "p_home": [0.6], "p_draw": [0.0], "p_away": [0.4]})
+    live.first_seen_market("nba", f)
+    e = live.first_seen_market("nba", f.assign(p_home=0.7, p_away=0.3))
+    assert e.loc[0, "e_home"] == 0.6 and len(pd.read_csv(tmp_path / "nba_first_market_seen.csv")) == 1
+
+
+def test_betting_strategy_arithmetic():
+    d = pd.DataFrame({"date": pd.to_datetime(["2026-01-01", "2026-01-01", "2026-01-02", "2026-01-02"]),
+                      "model_error": [0.0, 1.0, 0.0, 0.0], "odds_sel": [2.0, 2.0, 1.5, 3.0], "p_sel": [0.5, 0.5, 0.6, 0.3]})
+    s = ev._strategy_stats(d, np.ones(4, bool), np.full(4, 0.4), all_losers=1)
+    assert s["single_roi"] == pytest.approx((1 - 1 + 0.5 + 2) / 4)
+    two = [p for p in s["parlays"] if p["legs"] == 2][0]
+    assert two["n_parlays"] == 2 and two["hit_rate"] == 0.5 and two["avg_payout_when_hit"] == pytest.approx(4.5)
+
+
+def test_football_profile_merge_never_replaces_data_with_nothing(tmp_path):
+    from src.data_collection.collect_football_matchup_profiles import _merge
+    path = tmp_path / "p.csv"
+    pd.DataFrame({"season": [2025, 2026], "x": [1, 2]}).to_csv(path, index=False)
+    assert len(_merge(path, pd.DataFrame(), 2027)) == 2
+    merged = _merge(path, pd.DataFrame({"season": [2026], "x": [3]}), 2026)
+    assert list(merged["x"]) == [1, 3]
