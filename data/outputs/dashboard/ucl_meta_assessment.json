@@ -1,0 +1,2179 @@
+{
+ "league": "ucl",
+ "generated_at": "2026-12-03T20:56:47+00:00",
+ "policies": {
+  "market": {
+   "policy": "bucket",
+   "meta_validated": false,
+   "filter_validated": true,
+   "version": "44c87f95e496",
+   "trained_through": "2026-01-28",
+   "thresholds": [
+    0.22720157690300888,
+    0.3190972633574221,
+    0.4399675343498174,
+    0.4825207258391791
+   ]
+  },
+  "model": {
+   "policy": "bucket",
+   "meta_validated": false,
+   "filter_validated": false,
+   "version": "9a894bd33fcd",
+   "trained_through": "2026-01-28",
+   "thresholds": [
+    0.29601970286803847,
+    0.3935806784777946,
+    0.4284201954397394,
+    0.49114165408755067
+   ]
+  }
+ },
+ "rows": [
+  {
+   "match_id": "UCL2627_MW06_019_Villarreal_SabahFK",
+   "kickoff_utc": "2026-12-08T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Villarreal",
+   "away_team": "Sabah FK",
+   "regime": "market",
+   "original_pick": "Villarreal",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.785,
+    "draw": 0.1286,
+    "away_win": 0.0864
+   },
+   "base_win_probability": 0.785,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2495,
+   "meta_success_probability": 0.7505,
+   "probability_adjustment": -0.0345,
+   "uncertainty_low": 0.7398,
+   "uncertainty_high": 0.8748,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.7674418604651163,
+   "historical_comparable_n": 43,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 78% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_020_VikingFK_Feyenoord",
+   "kickoff_utc": "2026-12-08T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Viking FK",
+   "away_team": "Feyenoord",
+   "regime": "market",
+   "original_pick": "Feyenoord",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3817,
+    "draw": 0.2344,
+    "away_win": 0.3839
+   },
+   "base_win_probability": 0.3839,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4495,
+   "meta_success_probability": 0.5505,
+   "probability_adjustment": 0.1666,
+   "uncertainty_low": 0.5113,
+   "uncertainty_high": 0.6161,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.4893617021276596,
+   "historical_comparable_n": 47,
+   "risk_factors_increasing": [
+    "published probability 38% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_021_BayernMunich_SlaviaPraha",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Bayern Munich",
+   "away_team": "Slavia Praha",
+   "regime": "market",
+   "original_pick": "Bayern Munich",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.821,
+    "draw": 0.11630000000000001,
+    "away_win": 0.0627
+   },
+   "base_win_probability": 0.821,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.1029,
+   "meta_success_probability": 0.8971,
+   "probability_adjustment": 0.0761,
+   "uncertainty_low": 0.8442,
+   "uncertainty_high": 0.9255,
+   "risk_level": "Very Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.8461538461538461,
+   "historical_comparable_n": 39,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 82% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_022_Barcelona_ManchesterCity",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Barcelona",
+   "away_team": "Manchester City",
+   "regime": "market",
+   "original_pick": "Barcelona",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.527,
+    "draw": 0.2018,
+    "away_win": 0.2712
+   },
+   "base_win_probability": 0.527,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4962,
+   "meta_success_probability": 0.5038,
+   "probability_adjustment": -0.0232,
+   "uncertainty_low": 0.4651,
+   "uncertainty_high": 0.6731,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 53% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_023_ASRoma_SportingCP",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "AS Roma",
+   "away_team": "Sporting CP",
+   "regime": "market",
+   "original_pick": "AS Roma",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5799,
+    "draw": 0.2236,
+    "away_win": 0.1965
+   },
+   "base_win_probability": 0.5799,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3745,
+   "meta_success_probability": 0.6255,
+   "probability_adjustment": 0.0456,
+   "uncertainty_low": 0.568,
+   "uncertainty_high": 0.6821,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "historical_comparable_accuracy": 0.6842105263157895,
+   "historical_comparable_n": 76,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 58% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_024_AstonVilla_ParisSaint-Germain",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Aston Villa",
+   "away_team": "Paris Saint-Germain",
+   "regime": "market",
+   "original_pick": "Paris Saint-Germain",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2755,
+    "draw": 0.2334,
+    "away_win": 0.4911
+   },
+   "base_win_probability": 0.4911,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4962,
+   "meta_success_probability": 0.5038,
+   "probability_adjustment": 0.0127,
+   "uncertainty_low": 0.4478,
+   "uncertainty_high": 0.5787,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [
+    "published probability 49% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_025_ManchesterUnited_RBLeipzig",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Manchester United",
+   "away_team": "RB Leipzig",
+   "regime": "market",
+   "original_pick": "Manchester United",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5004,
+    "draw": 0.2209,
+    "away_win": 0.2787
+   },
+   "base_win_probability": 0.5004,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4962,
+   "meta_success_probability": 0.5038,
+   "probability_adjustment": 0.0034,
+   "uncertainty_low": 0.4478,
+   "uncertainty_high": 0.5787,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 50% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_026_Napoli_ClubBrugge",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Napoli",
+   "away_team": "Club Brugge",
+   "regime": "market",
+   "original_pick": "Napoli",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5195,
+    "draw": 0.22502250225022502,
+    "away_win": 0.2554
+   },
+   "base_win_probability": 0.5196,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4962,
+   "meta_success_probability": 0.5038,
+   "probability_adjustment": -0.0157,
+   "uncertainty_low": 0.4581,
+   "uncertainty_high": 0.5861,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 52% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_027_AEKAthens_Galatasaray",
+   "kickoff_utc": "2026-12-08T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "AEK Athens",
+   "away_team": "Galatasaray",
+   "regime": "market",
+   "original_pick": "AEK Athens",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.374,
+    "draw": 0.25822582258225824,
+    "away_win": 0.3677
+   },
+   "base_win_probability": 0.374,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4495,
+   "meta_success_probability": 0.5505,
+   "probability_adjustment": 0.1764,
+   "uncertainty_low": 0.5113,
+   "uncertainty_high": 0.6161,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.4893617021276596,
+   "historical_comparable_n": 47,
+   "risk_factors_increasing": [
+    "published probability 37% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_028_RealBetis_Como",
+   "kickoff_utc": "2026-12-09T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Real Betis",
+   "away_team": "Como",
+   "regime": "market",
+   "original_pick": "Como",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3574,
+    "draw": 0.25082508250825086,
+    "away_win": 0.3917
+   },
+   "base_win_probability": 0.3917,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4495,
+   "meta_success_probability": 0.5505,
+   "probability_adjustment": 0.1587,
+   "uncertainty_low": 0.5113,
+   "uncertainty_high": 0.6161,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.4893617021276596,
+   "historical_comparable_n": 47,
+   "risk_factors_increasing": [
+    "published probability 39% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_029_SlovanBratislava_ShakhtarDonetsk",
+   "kickoff_utc": "2026-12-09T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Slovan Bratislava",
+   "away_team": "Shakhtar Donetsk",
+   "regime": "market",
+   "original_pick": "Shakhtar Donetsk",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2032,
+    "draw": 0.2284228422842284,
+    "away_win": 0.5683
+   },
+   "base_win_probability": 0.5684,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3029,
+   "meta_success_probability": 0.6971,
+   "probability_adjustment": 0.1288,
+   "uncertainty_low": 0.6307,
+   "uncertainty_high": 0.7344,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.7674418604651163,
+   "historical_comparable_n": 43,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 57% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_030_Liverpool_Porto",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Liverpool",
+   "away_team": "Porto",
+   "regime": "market",
+   "original_pick": "Liverpool",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.643,
+    "draw": 0.1934,
+    "away_win": 0.1636
+   },
+   "base_win_probability": 0.643,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3695,
+   "meta_success_probability": 0.6305,
+   "probability_adjustment": -0.0125,
+   "uncertainty_low": 0.5476,
+   "uncertainty_high": 0.7,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "historical_comparable_accuracy": 0.6842105263157895,
+   "historical_comparable_n": 76,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 64% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_031_Arsenal_RealMadrid",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Arsenal",
+   "away_team": "Real Madrid",
+   "regime": "market",
+   "original_pick": "Arsenal",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4435,
+    "draw": 0.2336,
+    "away_win": 0.3229
+   },
+   "base_win_probability": 0.4435,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5429,
+   "meta_success_probability": 0.4571,
+   "probability_adjustment": 0.0136,
+   "uncertainty_low": 0.3669,
+   "uncertainty_high": 0.5197,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [
+    "published probability 44% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_032_BorussiaDortmund_InterMilan",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Borussia Dortmund",
+   "away_team": "Inter Milan",
+   "regime": "market",
+   "original_pick": "Borussia Dortmund",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.3776,
+    "draw": 0.25087491250874916,
+    "away_win": 0.3716
+   },
+   "base_win_probability": 0.3776,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4495,
+   "meta_success_probability": 0.5505,
+   "probability_adjustment": 0.1729,
+   "uncertainty_low": 0.5113,
+   "uncertainty_high": 0.6161,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.4893617021276596,
+   "historical_comparable_n": 47,
+   "risk_factors_increasing": [
+    "published probability 38% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_033_PSVEindhoven_Atl\u00e9ticoMadrid",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "PSV Eindhoven",
+   "away_team": "Atl\u00e9tico Madrid",
+   "regime": "market",
+   "original_pick": "Atl\u00e9tico Madrid",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2848,
+    "draw": 0.2345,
+    "away_win": 0.4807
+   },
+   "base_win_probability": 0.4807,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5429,
+   "meta_success_probability": 0.4571,
+   "probability_adjustment": -0.0236,
+   "uncertainty_low": 0.3962,
+   "uncertainty_high": 0.5299,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [
+    "published probability 48% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_034_VfBStuttgart_Lille",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "VfB Stuttgart",
+   "away_team": "Lille",
+   "regime": "market",
+   "original_pick": "VfB Stuttgart",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5469,
+    "draw": 0.2299229922992299,
+    "away_win": 0.2231
+   },
+   "base_win_probability": 0.547,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3029,
+   "meta_success_probability": 0.6971,
+   "probability_adjustment": 0.1502,
+   "uncertainty_low": 0.6307,
+   "uncertainty_high": 0.7344,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.7674418604651163,
+   "historical_comparable_n": 43,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 55% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_035_LASK_Fenerbahce",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "LASK",
+   "away_team": "Fenerbahce",
+   "regime": "market",
+   "original_pick": "Fenerbahce",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3587,
+    "draw": 0.252,
+    "away_win": 0.3893
+   },
+   "base_win_probability": 0.3893,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4495,
+   "meta_success_probability": 0.5505,
+   "probability_adjustment": 0.1612,
+   "uncertainty_low": 0.5113,
+   "uncertainty_high": 0.6161,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.4893617021276596,
+   "historical_comparable_n": 47,
+   "risk_factors_increasing": [
+    "published probability 39% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW06_036_RCLens_Bod\u00f8/Glimt",
+   "kickoff_utc": "2026-12-09T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "RC Lens",
+   "away_team": "Bod\u00f8/Glimt",
+   "regime": "market",
+   "original_pick": "RC Lens",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.421,
+    "draw": 0.2338,
+    "away_win": 0.3452
+   },
+   "base_win_probability": 0.421,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5772,
+   "meta_success_probability": 0.4228,
+   "probability_adjustment": 0.0018,
+   "uncertainty_low": 0.3479,
+   "uncertainty_high": 0.4995,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [
+    "published probability 42% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "44c87f95e496",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_037_Bod\u00f8/Glimt_Atl\u00e9ticoMadrid",
+   "kickoff_utc": "2027-01-19T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Bod\u00f8/Glimt",
+   "away_team": "Atl\u00e9tico Madrid",
+   "regime": "model",
+   "original_pick": "Atl\u00e9tico Madrid",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3786,
+    "draw": 0.23502350235023503,
+    "away_win": 0.3863
+   },
+   "base_win_probability": 0.3863,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.6004,
+   "meta_success_probability": 0.3996,
+   "probability_adjustment": 0.0133,
+   "uncertainty_low": 0.3072,
+   "uncertainty_high": 0.4642,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 39% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_038_Galatasaray_Feyenoord",
+   "kickoff_utc": "2027-01-19T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Galatasaray",
+   "away_team": "Feyenoord",
+   "regime": "model",
+   "original_pick": "Galatasaray",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5534,
+    "draw": 0.2115,
+    "away_win": 0.2351
+   },
+   "base_win_probability": 0.5534,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3277,
+   "meta_success_probability": 0.6723,
+   "probability_adjustment": 0.1189,
+   "uncertainty_low": 0.5832,
+   "uncertainty_high": 0.7152,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 55% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_039_RealMadrid_LASK",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Real Madrid",
+   "away_team": "LASK",
+   "regime": "model",
+   "original_pick": "Real Madrid",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.7731,
+    "draw": 0.114,
+    "away_win": 0.1129
+   },
+   "base_win_probability": 0.7731,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.0644,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.8049,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 77% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_040_InterMilan_Liverpool",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Inter Milan",
+   "away_team": "Liverpool",
+   "regime": "model",
+   "original_pick": "Liverpool",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3868,
+    "draw": 0.21442144214421444,
+    "away_win": 0.3987
+   },
+   "base_win_probability": 0.3987,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.6004,
+   "meta_success_probability": 0.3996,
+   "probability_adjustment": 0.0009,
+   "uncertainty_low": 0.3072,
+   "uncertainty_high": 0.4642,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 40% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_041_AstonVilla_BorussiaDortmund",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Aston Villa",
+   "away_team": "Borussia Dortmund",
+   "regime": "model",
+   "original_pick": "Aston Villa",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5494,
+    "draw": 0.20267973202679732,
+    "away_win": 0.248
+   },
+   "base_win_probability": 0.5493,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3277,
+   "meta_success_probability": 0.6723,
+   "probability_adjustment": 0.123,
+   "uncertainty_low": 0.5794,
+   "uncertainty_high": 0.7152,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 55% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_042_Porto_SlaviaPraha",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Porto",
+   "away_team": "Slavia Praha",
+   "regime": "model",
+   "original_pick": "Porto",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6178,
+    "draw": 0.1906190619061906,
+    "away_win": 0.1915
+   },
+   "base_win_probability": 0.6179,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3893,
+   "meta_success_probability": 0.6107,
+   "probability_adjustment": -0.0072,
+   "uncertainty_low": 0.5674,
+   "uncertainty_high": 0.7112,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 62% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_043_Lille_SlovanBratislava",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Lille",
+   "away_team": "Slovan Bratislava",
+   "regime": "model",
+   "original_pick": "Lille",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.8208,
+    "draw": 0.1161,
+    "away_win": 0.0631
+   },
+   "base_win_probability": 0.8208,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.1121,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.8222,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 82% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_044_VfBStuttgart_ClubBrugge",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "VfB Stuttgart",
+   "away_team": "Club Brugge",
+   "regime": "model",
+   "original_pick": "VfB Stuttgart",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5152,
+    "draw": 0.19828017198280173,
+    "away_win": 0.2866
+   },
+   "base_win_probability": 0.5151,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4634,
+   "meta_success_probability": 0.5366,
+   "probability_adjustment": 0.0215,
+   "uncertainty_low": 0.4754,
+   "uncertainty_high": 0.6374,
+   "risk_level": "High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.55,
+   "historical_comparable_n": 40,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 52% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_045_AEKAthens_ASRoma",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "AEK Athens",
+   "away_team": "AS Roma",
+   "regime": "model",
+   "original_pick": "AS Roma",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2536,
+    "draw": 0.204,
+    "away_win": 0.5424
+   },
+   "base_win_probability": 0.5424,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3277,
+   "meta_success_probability": 0.6723,
+   "probability_adjustment": 0.1299,
+   "uncertainty_low": 0.5569,
+   "uncertainty_high": 0.7087,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 54% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_046_Fenerbahce_Villarreal",
+   "kickoff_utc": "2027-01-20T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Fenerbahce",
+   "away_team": "Villarreal",
+   "regime": "model",
+   "original_pick": "Fenerbahce",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.579,
+    "draw": 0.1902,
+    "away_win": 0.2308
+   },
+   "base_win_probability": 0.579,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3277,
+   "meta_success_probability": 0.6723,
+   "probability_adjustment": 0.0933,
+   "uncertainty_low": 0.5685,
+   "uncertainty_high": 0.72,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 58% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_047_SabahFK_Napoli",
+   "kickoff_utc": "2027-01-20T17:45:00+00:00",
+   "league": "ucl",
+   "home_team": "Sabah FK",
+   "away_team": "Napoli",
+   "regime": "model",
+   "original_pick": "Napoli",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3377,
+    "draw": 0.2015,
+    "away_win": 0.4608
+   },
+   "base_win_probability": 0.4608,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4186,
+   "meta_success_probability": 0.5814,
+   "probability_adjustment": 0.1206,
+   "uncertainty_low": 0.478,
+   "uncertainty_high": 0.6248,
+   "risk_level": "Moderate Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6153846153846154,
+   "historical_comparable_n": 13,
+   "risk_factors_increasing": [
+    "published probability 46% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_048_SportingCP_Barcelona",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Sporting CP",
+   "away_team": "Barcelona",
+   "regime": "model",
+   "original_pick": "Barcelona",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3399,
+    "draw": 0.2033,
+    "away_win": 0.4568
+   },
+   "base_win_probability": 0.4568,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4186,
+   "meta_success_probability": 0.5814,
+   "probability_adjustment": 0.1246,
+   "uncertainty_low": 0.4745,
+   "uncertainty_high": 0.6309,
+   "risk_level": "Moderate Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6153846153846154,
+   "historical_comparable_n": 13,
+   "risk_factors_increasing": [
+    "published probability 46% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_049_ManchesterUnited_BayernMunich",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Manchester United",
+   "away_team": "Bayern Munich",
+   "regime": "model",
+   "original_pick": "Bayern Munich",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2876,
+    "draw": 0.19151915191519153,
+    "away_win": 0.5208
+   },
+   "base_win_probability": 0.5209,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4634,
+   "meta_success_probability": 0.5366,
+   "probability_adjustment": 0.0158,
+   "uncertainty_low": 0.4754,
+   "uncertainty_high": 0.6395,
+   "risk_level": "High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.55,
+   "historical_comparable_n": 40,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 52% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_050_RealBetis_Arsenal",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Real Betis",
+   "away_team": "Arsenal",
+   "regime": "model",
+   "original_pick": "Arsenal",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2849,
+    "draw": 0.2357235723572357,
+    "away_win": 0.4793
+   },
+   "base_win_probability": 0.4793,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5004,
+   "meta_success_probability": 0.4996,
+   "probability_adjustment": 0.0202,
+   "uncertainty_low": 0.4525,
+   "uncertainty_high": 0.5509,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 48% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_051_RBLeipzig_ShakhtarDonetsk",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "RB Leipzig",
+   "away_team": "Shakhtar Donetsk",
+   "regime": "model",
+   "original_pick": "RB Leipzig",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4542,
+    "draw": 0.2513,
+    "away_win": 0.2945
+   },
+   "base_win_probability": 0.4542,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4186,
+   "meta_success_probability": 0.5814,
+   "probability_adjustment": 0.1272,
+   "uncertainty_low": 0.4745,
+   "uncertainty_high": 0.6309,
+   "risk_level": "Moderate Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6153846153846154,
+   "historical_comparable_n": 13,
+   "risk_factors_increasing": [
+    "published probability 45% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_052_Como_ParisSaint-Germain",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Como",
+   "away_team": "Paris Saint-Germain",
+   "regime": "model",
+   "original_pick": "Como",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4611,
+    "draw": 0.1855814418558144,
+    "away_win": 0.3534
+   },
+   "base_win_probability": 0.4611,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4186,
+   "meta_success_probability": 0.5814,
+   "probability_adjustment": 0.1204,
+   "uncertainty_low": 0.478,
+   "uncertainty_high": 0.6248,
+   "risk_level": "Moderate Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6153846153846154,
+   "historical_comparable_n": 13,
+   "risk_factors_increasing": [
+    "published probability 46% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_053_RCLens_ManchesterCity",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "RC Lens",
+   "away_team": "Manchester City",
+   "regime": "model",
+   "original_pick": "Manchester City",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.1228,
+    "draw": 0.1268,
+    "away_win": 0.7504
+   },
+   "base_win_probability": 0.7504,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.0417,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.791,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 75% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_054_VikingFK_PSVEindhoven",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Viking FK",
+   "away_team": "PSV Eindhoven",
+   "regime": "model",
+   "original_pick": "Viking FK",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4971,
+    "draw": 0.1936,
+    "away_win": 0.3093
+   },
+   "base_win_probability": 0.4971,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5004,
+   "meta_success_probability": 0.4996,
+   "probability_adjustment": 0.0025,
+   "uncertainty_low": 0.4525,
+   "uncertainty_high": 0.5709,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 50% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_055_ParisSaint-Germain_Galatasaray",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Paris Saint-Germain",
+   "away_team": "Galatasaray",
+   "regime": "model",
+   "original_pick": "Paris Saint-Germain",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.7605,
+    "draw": 0.1279,
+    "away_win": 0.1116
+   },
+   "base_win_probability": 0.7605,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.0518,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.8049,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 76% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_056_BayernMunich_RealBetis",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Bayern Munich",
+   "away_team": "Real Betis",
+   "regime": "model",
+   "original_pick": "Bayern Munich",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6835,
+    "draw": 0.1585,
+    "away_win": 0.158
+   },
+   "base_win_probability": 0.6835,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2004,
+   "meta_success_probability": 0.7996,
+   "probability_adjustment": 0.1161,
+   "uncertainty_low": 0.6549,
+   "uncertainty_high": 0.7727,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 68% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_057_Liverpool_RCLens",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Liverpool",
+   "away_team": "RC Lens",
+   "regime": "model",
+   "original_pick": "Liverpool",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.9159,
+    "draw": 0.05119488051194881,
+    "away_win": 0.033
+   },
+   "base_win_probability": 0.9158,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.2071,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.8222,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 92% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_058_ManchesterCity_SportingCP",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Manchester City",
+   "away_team": "Sporting CP",
+   "regime": "model",
+   "original_pick": "Manchester City",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5222,
+    "draw": 0.2103,
+    "away_win": 0.2675
+   },
+   "base_win_probability": 0.5222,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4634,
+   "meta_success_probability": 0.5366,
+   "probability_adjustment": 0.0144,
+   "uncertainty_low": 0.4754,
+   "uncertainty_high": 0.6395,
+   "risk_level": "High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.55,
+   "historical_comparable_n": 40,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 52% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_059_Arsenal_SabahFK",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Arsenal",
+   "away_team": "Sabah FK",
+   "regime": "model",
+   "original_pick": "Arsenal",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.8814,
+    "draw": 0.0788,
+    "away_win": 0.0398
+   },
+   "base_win_probability": 0.8814,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.1727,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.8222,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 88% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_060_Barcelona_Como",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Barcelona",
+   "away_team": "Como",
+   "regime": "model",
+   "original_pick": "Barcelona",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5429,
+    "draw": 0.1798,
+    "away_win": 0.2773
+   },
+   "base_win_probability": 0.5429,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3277,
+   "meta_success_probability": 0.6723,
+   "probability_adjustment": 0.1294,
+   "uncertainty_low": 0.5569,
+   "uncertainty_high": 0.7152,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 54% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_061_Atl\u00e9ticoMadrid_Fenerbahce",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Atl\u00e9tico Madrid",
+   "away_team": "Fenerbahce",
+   "regime": "model",
+   "original_pick": "Atl\u00e9tico Madrid",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6535,
+    "draw": 0.16670000000000001,
+    "away_win": 0.1798
+   },
+   "base_win_probability": 0.6535,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2004,
+   "meta_success_probability": 0.7996,
+   "probability_adjustment": 0.1461,
+   "uncertainty_low": 0.7055,
+   "uncertainty_high": 0.8508,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 65% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_062_BorussiaDortmund_AEKAthens",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Borussia Dortmund",
+   "away_team": "AEK Athens",
+   "regime": "model",
+   "original_pick": "Borussia Dortmund",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6923,
+    "draw": 0.1669,
+    "away_win": 0.1408
+   },
+   "base_win_probability": 0.6923,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2782,
+   "meta_success_probability": 0.7218,
+   "probability_adjustment": 0.0295,
+   "uncertainty_low": 0.6603,
+   "uncertainty_high": 0.7714,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 69% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_063_ASRoma_Lille",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "AS Roma",
+   "away_team": "Lille",
+   "regime": "model",
+   "original_pick": "AS Roma",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5903,
+    "draw": 0.1909,
+    "away_win": 0.2188
+   },
+   "base_win_probability": 0.5903,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3893,
+   "meta_success_probability": 0.6107,
+   "probability_adjustment": 0.0204,
+   "uncertainty_low": 0.5669,
+   "uncertainty_high": 0.7152,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 59% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_064_ClubBrugge_Bod\u00f8/Glimt",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Club Brugge",
+   "away_team": "Bod\u00f8/Glimt",
+   "regime": "model",
+   "original_pick": "Club Brugge",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4713,
+    "draw": 0.2033,
+    "away_win": 0.3254
+   },
+   "base_win_probability": 0.4713,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5004,
+   "meta_success_probability": 0.4996,
+   "probability_adjustment": 0.0283,
+   "uncertainty_low": 0.4525,
+   "uncertainty_high": 0.5754,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 47% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_065_PSVEindhoven_VfBStuttgart",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "PSV Eindhoven",
+   "away_team": "VfB Stuttgart",
+   "regime": "model",
+   "original_pick": "PSV Eindhoven",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4205,
+    "draw": 0.2223222322232223,
+    "away_win": 0.3571
+   },
+   "base_win_probability": 0.4205,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.556,
+   "meta_success_probability": 0.444,
+   "probability_adjustment": 0.0235,
+   "uncertainty_low": 0.3793,
+   "uncertainty_high": 0.5559,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 42% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_066_Feyenoord_RBLeipzig",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Feyenoord",
+   "away_team": "RB Leipzig",
+   "regime": "model",
+   "original_pick": "Feyenoord",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.436,
+    "draw": 0.2343,
+    "away_win": 0.3297
+   },
+   "base_win_probability": 0.436,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4186,
+   "meta_success_probability": 0.5814,
+   "probability_adjustment": 0.1454,
+   "uncertainty_low": 0.4166,
+   "uncertainty_high": 0.6298,
+   "risk_level": "Moderate Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6153846153846154,
+   "historical_comparable_n": 13,
+   "risk_factors_increasing": [
+    "published probability 44% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_067_Napoli_VikingFK",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Napoli",
+   "away_team": "Viking FK",
+   "regime": "model",
+   "original_pick": "Napoli",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4179,
+    "draw": 0.2006,
+    "away_win": 0.3815
+   },
+   "base_win_probability": 0.4179,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.556,
+   "meta_success_probability": 0.444,
+   "probability_adjustment": 0.0261,
+   "uncertainty_low": 0.3793,
+   "uncertainty_high": 0.5559,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 42% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_068_Villarreal_ManchesterUnited",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Villarreal",
+   "away_team": "Manchester United",
+   "regime": "model",
+   "original_pick": "Manchester United",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2887,
+    "draw": 0.1952,
+    "away_win": 0.5161
+   },
+   "base_win_probability": 0.5161,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.4634,
+   "meta_success_probability": 0.5366,
+   "probability_adjustment": 0.0205,
+   "uncertainty_low": 0.4754,
+   "uncertainty_high": 0.6374,
+   "risk_level": "High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.55,
+   "historical_comparable_n": 40,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 52% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_069_ShakhtarDonetsk_RealMadrid",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Shakhtar Donetsk",
+   "away_team": "Real Madrid",
+   "regime": "model",
+   "original_pick": "Real Madrid",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2191,
+    "draw": 0.1972,
+    "away_win": 0.5837
+   },
+   "base_win_probability": 0.5837,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3893,
+   "meta_success_probability": 0.6107,
+   "probability_adjustment": 0.027,
+   "uncertainty_low": 0.5568,
+   "uncertainty_high": 0.7152,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 58% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_070_SlaviaPraha_AstonVilla",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Slavia Praha",
+   "away_team": "Aston Villa",
+   "regime": "model",
+   "original_pick": "Aston Villa",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.1906,
+    "draw": 0.17311731173117312,
+    "away_win": 0.6362
+   },
+   "base_win_probability": 0.6363,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3893,
+   "meta_success_probability": 0.6107,
+   "probability_adjustment": -0.0256,
+   "uncertainty_low": 0.5967,
+   "uncertainty_high": 0.8285,
+   "risk_level": "Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.6799999999999999,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 64% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_071_SlovanBratislava_InterMilan",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Slovan Bratislava",
+   "away_team": "Inter Milan",
+   "regime": "model",
+   "original_pick": "Inter Milan",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.0913,
+    "draw": 0.1382,
+    "away_win": 0.7705
+   },
+   "base_win_probability": 0.7705,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.2913,
+   "meta_success_probability": 0.7087,
+   "probability_adjustment": -0.0618,
+   "uncertainty_low": 0.6346,
+   "uncertainty_high": 0.8049,
+   "risk_level": "Very Low Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.84,
+   "historical_comparable_n": 25,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 77% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW08_072_LASK_Porto",
+   "kickoff_utc": "2027-01-27T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "LASK",
+   "away_team": "Porto",
+   "regime": "model",
+   "original_pick": "LASK",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4703,
+    "draw": 0.2109,
+    "away_win": 0.3188
+   },
+   "base_win_probability": 0.4703,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5004,
+   "meta_success_probability": 0.4996,
+   "probability_adjustment": 0.0293,
+   "uncertainty_low": 0.4525,
+   "uncertainty_high": 0.5754,
+   "risk_level": "Very High Risk",
+   "filter_status": "MODEL NOT VALIDATED",
+   "historical_comparable_accuracy": 0.5142857142857142,
+   "historical_comparable_n": 35,
+   "risk_factors_increasing": [
+    "published probability 47% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)",
+    "no bookmaker price yet -- rating model only"
+   ],
+   "data_quality": "model only (no market price)",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "9a894bd33fcd",
+   "last_updated": "2026-12-03T20:36:05+00:00"
+  }
+ ],
+ "prospective": {
+  "n": 0
+ }
+}

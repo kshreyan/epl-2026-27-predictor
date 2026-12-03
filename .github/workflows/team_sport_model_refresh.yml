@@ -193,6 +193,16 @@ jobs:
             python -m src.evaluation.drift_detection --league "$league"
           done
 
+      # Weekly walk-forward re-evaluation of the meta-prediction engine
+      # (all ten leagues); the previous artifact stays in
+      # model_registry/meta/history/ for rollback.
+      - name: Re-evaluate pick-reliability engine
+        continue-on-error: true
+        run: |
+          python -m src.meta.evaluate
+          python -m src.meta.report
+          python -m src.meta.live
+
       - name: Commit and push if anything changed
         run: |
           git config user.name "github-actions[bot]"

@@ -14,18 +14,21 @@ const SINGLE_TABLE_NAV = [
   { to: 'races', label: 'Races' },
   { to: 'fixtures', label: 'Fixtures' },
   { to: 'performance', label: 'Model' },
+  { to: 'reliability', label: 'Reliability' },
   { to: 'plus2', label: '+2 Board' },
 ]
 const SWISS_NAV = [
   { to: 'fixtures', label: 'Fixtures' },
   { to: 'knockout', label: 'Knockout' },
   { to: 'performance', label: 'Model' },
+  { to: 'reliability', label: 'Reliability' },
   { to: 'plus2', label: '+2 Board' },
 ]
 const POINTS_NAV = [
   { to: 'fixtures', label: 'Fixtures' },
   { to: 'standings', label: 'Standings' },
   { to: 'performance', label: 'Model' },
+  { to: 'reliability', label: 'Reliability' },
   { to: 'plus2', label: '+2 Board' },
 ]
 const NAV_BY_FORMAT: Record<LeagueEntry['format'], typeof SINGLE_TABLE_NAV> = {

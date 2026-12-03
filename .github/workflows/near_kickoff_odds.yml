@@ -114,6 +114,11 @@ jobs:
             python -m src.dashboard.build_dashboard_json --league "$league"
           done
 
+      - name: Assess pick reliability
+        if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
+        continue-on-error: true
+        run: python -m src.meta.live ${{ steps.pick.outputs.leagues }}
+
       - name: Commit and push if anything changed
         id: commit
         if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'

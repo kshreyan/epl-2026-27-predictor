@@ -17,6 +17,7 @@ const ModelPerformancePage = lazy(() =>
 const Plus2BoardPage = lazy(() => import('./pages/Plus2BoardPage').then((m) => ({ default: m.Plus2BoardPage })))
 const KnockoutPage = lazy(() => import('./pages/KnockoutPage').then((m) => ({ default: m.KnockoutPage })))
 const StandingsPage = lazy(() => import('./pages/StandingsPage').then((m) => ({ default: m.StandingsPage })))
+const ReliabilityPage = lazy(() => import('./pages/ReliabilityPage').then((m) => ({ default: m.ReliabilityPage })))
 const MarketTailRiskPage = lazy(() =>
   import('./pages/MarketTailRiskPage').then((m) => ({ default: m.MarketTailRiskPage })),
 )
@@ -57,6 +58,7 @@ function LeagueRoutes() {
             <Route path="races" element={<RacesPage leagueId={leagueId} />} />
             <Route path="fixtures" element={<FixturesPage leagueId={leagueId} />} />
             <Route path="performance" element={<ModelPerformancePage leagueId={leagueId} />} />
+            <Route path="reliability" element={<ReliabilityPage leagueId={leagueId} />} />
             {/* Cross-league: the +2 board spans every covered competition,
                 not just the current leagueId. */}
             <Route path="plus2" element={<Plus2BoardPage />} />
