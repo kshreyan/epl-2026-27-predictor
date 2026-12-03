@@ -285,6 +285,12 @@ jobs:
           python -m src.models.compute_margin_survival
           python -m src.dashboard.build_margin_survival_json
 
+      # Pick-reliability (meta-prediction) layer: never blocks the
+      # primary predictions above (src/meta/live.py).
+      - name: Assess pick reliability
+        continue-on-error: true
+        run: python -m src.meta.live
+
       - name: Commit and push if anything changed
         id: commit
         run: |

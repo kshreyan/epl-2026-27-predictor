@@ -1,0 +1,466 @@
+{
+ "league": "ncaaf",
+ "generated_at": "2026-12-03T20:56:47+00:00",
+ "policies": {
+  "market": {
+   "policy": "platt",
+   "meta_validated": false,
+   "filter_validated": true,
+   "version": "82123c7be234",
+   "trained_through": "2025-12-13",
+   "thresholds": [
+    0.09223933595565117,
+    0.19638965693254573,
+    0.3162985910237733,
+    0.45683993498847264
+   ]
+  },
+  "model": {
+   "policy": "platt",
+   "meta_validated": false,
+   "filter_validated": true,
+   "version": "d8e3baa11430",
+   "trained_through": "2025-12-13",
+   "thresholds": [
+    0.23727686158490285,
+    0.31998691757924896,
+    0.39185969076776433,
+    0.44972872407032133
+   ]
+  }
+ },
+ "rows": [
+  {
+   "match_id": "NCAAF2627_W14_401869535_LibertyFlames_JacksonvilleStateGamecocks",
+   "kickoff_utc": "2026-12-04T23:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Liberty Flames",
+   "away_team": "Jacksonville State Gamecocks",
+   "regime": "market",
+   "original_pick": "Liberty Flames",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.8081,
+    "draw": 0.0,
+    "away_win": 0.1919
+   },
+   "base_win_probability": 0.8081,
+   "market_probability": 0.8081,
+   "model_only_probability": 0.76,
+   "meta_failure_probability": 0.1621,
+   "meta_success_probability": 0.8379,
+   "probability_adjustment": 0.0298,
+   "uncertainty_low": 0.8278,
+   "uncertainty_high": 0.85,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.8211009174311926,
+   "historical_comparable_n": 218,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 81% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869546_GeorgiaSouthernEagles_LouisianaTechBulldogs",
+   "kickoff_utc": "2026-12-05T00:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Georgia Southern Eagles",
+   "away_team": "Louisiana Tech Bulldogs",
+   "regime": "market",
+   "original_pick": "Georgia Southern Eagles",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5921,
+    "draw": 0.0,
+    "away_win": 0.4079
+   },
+   "base_win_probability": 0.5921,
+   "market_probability": 0.5921,
+   "model_only_probability": 0.6198,
+   "meta_failure_probability": 0.4292,
+   "meta_success_probability": 0.5708,
+   "probability_adjustment": -0.0213,
+   "uncertainty_low": 0.5516,
+   "uncertainty_high": 0.5829,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.6199261992619927,
+   "historical_comparable_n": 271,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 59% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869533_UtahUtes_TexasTechRedRaiders",
+   "kickoff_utc": "2026-12-05T01:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Utah Utes",
+   "away_team": "Texas Tech Red Raiders",
+   "regime": "market",
+   "original_pick": "Utah Utes",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5544,
+    "draw": 0.0,
+    "away_win": 0.4456
+   },
+   "base_win_probability": 0.5544,
+   "market_probability": 0.5544,
+   "model_only_probability": 0.5194,
+   "meta_failure_probability": 0.4779,
+   "meta_success_probability": 0.5221,
+   "probability_adjustment": -0.0323,
+   "uncertainty_low": 0.5004,
+   "uncertainty_high": 0.5358,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.5048543689320388,
+   "historical_comparable_n": 206,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 55% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869542_BoiseStateBroncos_SanDiegoStateAztecs",
+   "kickoff_utc": "2026-12-05T01:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Boise State Broncos",
+   "away_team": "San Diego State Aztecs",
+   "regime": "market",
+   "original_pick": "Boise State Broncos",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.8468,
+    "draw": 0.0,
+    "away_win": 0.1532
+   },
+   "base_win_probability": 0.8468,
+   "market_probability": 0.8468,
+   "model_only_probability": 0.8253,
+   "meta_failure_probability": 0.1203,
+   "meta_success_probability": 0.8797,
+   "probability_adjustment": 0.0329,
+   "uncertainty_low": 0.8703,
+   "uncertainty_high": 0.8913,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.8211009174311926,
+   "historical_comparable_n": 218,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 85% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401874049_NewMexicoLobos_NorthDakotaStateBison",
+   "kickoff_utc": "2026-12-05T02:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "New Mexico Lobos",
+   "away_team": "North Dakota State Bison",
+   "regime": "market",
+   "original_pick": "New Mexico Lobos",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.7491,
+    "draw": 0.0,
+    "away_win": 0.2509
+   },
+   "base_win_probability": 0.7491,
+   "market_probability": 0.7491,
+   "model_only_probability": 0.6466,
+   "meta_failure_probability": 0.2307,
+   "meta_success_probability": 0.7693,
+   "probability_adjustment": 0.0202,
+   "uncertainty_low": 0.7596,
+   "uncertainty_high": 0.7783,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "historical_comparable_accuracy": 0.7268907563025211,
+   "historical_comparable_n": 238,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 75% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401858318_MiamiHurricanes_WakeForestDemonDeacons",
+   "kickoff_utc": "2026-12-05T17:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Miami Hurricanes",
+   "away_team": "Wake Forest Demon Deacons",
+   "regime": "market",
+   "original_pick": "Miami Hurricanes",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5906,
+    "draw": 0.0,
+    "away_win": 0.4094
+   },
+   "base_win_probability": 0.5906,
+   "market_probability": 0.5906,
+   "model_only_probability": 0.5587,
+   "meta_failure_probability": 0.4312,
+   "meta_success_probability": 0.5688,
+   "probability_adjustment": -0.0218,
+   "uncertainty_low": 0.5497,
+   "uncertainty_high": 0.5811,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.6199261992619927,
+   "historical_comparable_n": 271,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 59% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869536_BuffaloBulls_ToledoRockets",
+   "kickoff_utc": "2026-12-05T17:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Buffalo Bulls",
+   "away_team": "Toledo Rockets",
+   "regime": "market",
+   "original_pick": "Toledo Rockets",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.2837,
+    "draw": 0.0,
+    "away_win": 0.7163
+   },
+   "base_win_probability": 0.7163,
+   "market_probability": 0.7163,
+   "model_only_probability": 0.6252,
+   "meta_failure_probability": 0.2708,
+   "meta_success_probability": 0.7292,
+   "probability_adjustment": 0.0129,
+   "uncertainty_low": 0.7187,
+   "uncertainty_high": 0.7393,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "historical_comparable_accuracy": 0.7268907563025211,
+   "historical_comparable_n": 238,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 72% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869545_GeorgiaBulldogs_TexasLonghorns",
+   "kickoff_utc": "2026-12-05T21:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Georgia Bulldogs",
+   "away_team": "Texas Longhorns",
+   "regime": "market",
+   "original_pick": "Georgia Bulldogs",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.7415,
+    "draw": 0.0,
+    "away_win": 0.2585
+   },
+   "base_win_probability": 0.7415,
+   "market_probability": 0.7415,
+   "model_only_probability": 0.6556,
+   "meta_failure_probability": 0.2399,
+   "meta_success_probability": 0.7601,
+   "probability_adjustment": 0.0186,
+   "uncertainty_low": 0.7506,
+   "uncertainty_high": 0.7694,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "historical_comparable_accuracy": 0.7268907563025211,
+   "historical_comparable_n": 238,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 74% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869532_UTSARoadrunners_NorthTexasMeanGreen",
+   "kickoff_utc": "2026-12-06T01:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "UTSA Roadrunners",
+   "away_team": "North Texas Mean Green",
+   "regime": "market",
+   "original_pick": "UTSA Roadrunners",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6851,
+    "draw": 0.0,
+    "away_win": 0.3149
+   },
+   "base_win_probability": 0.6851,
+   "market_probability": 0.6851,
+   "model_only_probability": 0.4835,
+   "meta_failure_probability": 0.3098,
+   "meta_success_probability": 0.6902,
+   "probability_adjustment": 0.0051,
+   "uncertainty_low": 0.6769,
+   "uncertainty_high": 0.6991,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "historical_comparable_accuracy": 0.7268907563025211,
+   "historical_comparable_n": 238,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 69% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W14_401869534_IndianaHoosiers_UCLABruins",
+   "kickoff_utc": "2026-12-06T01:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Indiana Hoosiers",
+   "away_team": "UCLA Bruins",
+   "regime": "market",
+   "original_pick": "Indiana Hoosiers",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.8312,
+    "draw": 0.0,
+    "away_win": 0.1688
+   },
+   "base_win_probability": 0.8312,
+   "market_probability": 0.8312,
+   "model_only_probability": 0.754,
+   "meta_failure_probability": 0.1368,
+   "meta_success_probability": 0.8632,
+   "probability_adjustment": 0.032,
+   "uncertainty_low": 0.8533,
+   "uncertainty_high": 0.8752,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.8211009174311926,
+   "historical_comparable_n": 218,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 83% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  },
+  {
+   "match_id": "NCAAF2627_W15_401862844_ArmyBlackKnights_NavyMidshipmen",
+   "kickoff_utc": "2026-12-12T20:00:00+00:00",
+   "league": "ncaaf",
+   "home_team": "Army Black Knights",
+   "away_team": "Navy Midshipmen",
+   "regime": "market",
+   "original_pick": "Army Black Knights",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5087,
+    "draw": 0.0,
+    "away_win": 0.4913
+   },
+   "base_win_probability": 0.5087,
+   "market_probability": 0.5087,
+   "model_only_probability": 0.5344,
+   "meta_failure_probability": 0.5363,
+   "meta_success_probability": 0.4637,
+   "probability_adjustment": -0.045,
+   "uncertainty_low": 0.4381,
+   "uncertainty_high": 0.4788,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "historical_comparable_accuracy": 0.5048543689320388,
+   "historical_comparable_n": 206,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 51% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "82123c7be234",
+   "last_updated": "2026-12-03T20:37:18+00:00"
+  }
+ ],
+ "prospective": {
+  "n": 0
+ }
+}

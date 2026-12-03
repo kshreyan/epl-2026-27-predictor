@@ -1,0 +1,170 @@
+"""Point-in-time historical predictions for the meta-model.
+
+Every row is a pregame prediction that was produced walk-forward (the
+primary model was fitted only on games before that date) by the
+project's existing backtests, plus the real pregame market price where
+one was recorded. Nothing here refits a primary model on its own test
+games.
+
+Two regimes, matching the live site (src/meta/config.py):
+
+market -- the published probability is the de-vigged bookmaker price
+  (blend weight 1.0; UCL 0.9 market / 0.1 model):
+    * domestic soccer: football-data.co.uk pre-match all-bookmaker
+      average (Avg*) prices, 2019-20..2025-26, model = Dixon-Coles;
+    * UCL: The Odds API pre-match snapshots + ESPN, 2020-21..2025-26,
+      published = 0.9/0.1 log-odds pool of market and Dixon-Coles;
+    * NBA / NCAAB: ESPN closing moneylines, 2025-26 only;
+    * NFL: nflverse closing moneylines, 2021-2025;
+    * NCAAF: The Odds API pre-match snapshot, 2023-2025.
+model -- no price: the league's deployed rating model alone:
+    * domestic soccer: 50/50 log-odds pool of Dixon-Coles and the
+      expected-goals ratings (xg_model.py), 2022-23..2025-26 -- the live
+      model additionally applies isotonic calibration to Dixon-Coles,
+      which cannot be reproduced point-in-time, so it is left out here
+      (documented gap);
+    * UCL: the same pool from UCL's own xG ratings, 2022-23..2025-26;
+    * US: the deployed rating (margin rating; NFL Elo) from
+      {league}_team_rating_backtest.csv.
+
+Results are 90-minute / final-score results as recorded by each source.
+An NFL tie is a void (push) for a two-way moneyline: kept with
+actual_result = "tie" and excluded from training and scoring.
+"""
+from __future__ import annotations
+
+import sys
+
+import numpy as np
+import pandas as pd
+
+from src.meta.config import REPO_ROOT, SOCCER_DOMESTIC, UCL_MARKET_WEIGHT
+
+sys.path.insert(0, str(REPO_ROOT))
+OUTPUTS = REPO_ROOT / "data" / "outputs"
+RAW = REPO_ROOT / "data" / "raw"
+
+COLUMNS = ["league", "season", "date", "home_team", "away_team", "regime", "p_home", "p_draw", "p_away",
+           "m_home", "m_draw", "m_away", "neutral", "home_rest", "away_rest", "actual_result", "source"]
+
+
+def _frame(df: pd.DataFrame, **const) -> pd.DataFrame:
+    out = df.assign(**const)
+    for c in COLUMNS:
+        if c not in out:
+            out[c] = np.nan
+    out["date"] = pd.to_datetime(out["date"]).dt.tz_localize(None)
+    out["season"] = out["season"].astype(str)
+    return out[COLUMNS]
+
+
+# ---------------------------------------------------------------- soccer
+def soccer_market(league_id: str) -> pd.DataFrame:
+    d = pd.read_csv(OUTPUTS / f"{league_id}_market_blend_backtest.csv").dropna(subset=["market_home_win", "market_draw", "market_away_win"])
+    if league_id == "ucl":
+        from src.models.blend_weight import weighted_pool
+        mk = d[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
+        md = d[["dc_home_win", "dc_draw", "dc_away_win"]].to_numpy(float)
+        pub = weighted_pool(md, mk, UCL_MARKET_WEIGHT)
+        # The live UCL model-only column is a dc+xG pool, the historical one
+        # Dixon-Coles alone, so model-vs-market disagreement is not used.
+        model = np.full_like(md, np.nan)
+        src = "the-odds-api/espn pre-match + Dixon-Coles (0.9/0.1 pool)"
+    else:
+        pub = d[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
+        model = d[["dc_home_win", "dc_draw", "dc_away_win"]].to_numpy(float)
+        src = "football-data.co.uk pre-match average odds"
+    out = d[["season", "date", "home_team", "away_team", "actual_result"]].copy()
+    out[["p_home", "p_draw", "p_away"]] = pub
+    out[["m_home", "m_draw", "m_away"]] = model
+    return _frame(out, league=league_id, regime="market", neutral=False, source=src)
+
+
+def soccer_model(league_id: str) -> pd.DataFrame:
+    """Walk-forward dc + xG pool, recomputed exactly as xg_model.backtest_league."""
+    from src.features.build_market_features import log_odds_average
+    from src.leagues import league_path
+    from src.models.xg_model import TEST_FROM, load_xg, match_probabilities, team_ratings
+    xg = load_xg(league_id)
+    bt = pd.read_csv(OUTPUTS / league_path(league_id, "backtest_match_results.csv"), parse_dates=["date"])
+    bt = bt[(bt["date"] >= TEST_FROM) & (bt["date"] < "2026-07-01")]
+    rows = []
+    for date, day in bt.groupby("date"):
+        ratings = team_ratings(xg, date)
+        for m in day.itertuples(index=False):
+            if m.home_team not in ratings["teams"] or m.away_team not in ratings["teams"]:
+                continue
+            xp, _, _ = match_probabilities(ratings, m.home_team, m.away_team)
+            pooled = log_odds_average([(m.dc_home_win, m.dc_draw, m.dc_away_win), xp])
+            rows.append({"season": m.season, "date": date, "home_team": m.home_team, "away_team": m.away_team,
+                         "actual_result": m.actual_result, "p_home": pooled[0], "p_draw": pooled[1], "p_away": pooled[2]})
+    return _frame(pd.DataFrame(rows), league=league_id, regime="model", neutral=False,
+                  source="walk-forward Dixon-Coles + xG ratings pool (uncalibrated)")
+
+
+# ---------------------------------------------------------------- US
+def _us_base(league_id: str) -> pd.DataFrame:
+    from src.evaluation.team_rating_test import model_choice
+    col = "mr_home_win" if model_choice(league_id)["base"] == "margin" else "elo_home_win"
+    b = pd.read_csv(OUTPUTS / f"{league_id}_team_rating_backtest.csv", parse_dates=["date"]).dropna(subset=[col])
+    b = b.drop_duplicates(subset=["date", "home_team", "away_team"], keep=False)
+    b["model_home"] = b[col]
+    b["actual_result"] = np.where(b["is_tie"].astype(bool), "tie", np.where(b["home_won"].astype(bool), "home_win", "away_win"))
+    return b
+
+
+def us_model(league_id: str) -> pd.DataFrame:
+    b = _us_base(league_id)
+    out = b[["season", "date", "home_team", "away_team", "neutral", "home_rest", "away_rest", "actual_result"]].copy()
+    out["p_home"], out["p_away"], out["p_draw"] = b["model_home"], 1 - b["model_home"], 0.0
+    return _frame(out, league=league_id, regime="model", source=f"walk-forward {league_id} rating backtest")
+
+
+def _us_market_prices(league_id: str) -> pd.DataFrame:
+    """match_id -> (home decimal, away decimal) from the real recorded prices."""
+    from src.evaluation.backtest_market_devig import american_to_decimal
+    if league_id in ("nba", "ncaab"):
+        o = pd.read_csv(RAW / f"{league_id}_historical_closing_odds.csv").dropna(subset=["home_moneyline_close", "away_moneyline_close"])
+        o["home_dec"] = o["home_moneyline_close"].map(american_to_decimal)
+        o["away_dec"] = o["away_moneyline_close"].map(american_to_decimal)
+        return o[["match_id", "home_dec", "away_dec"]].assign(source="ESPN closing moneyline")
+    if league_id == "nfl":
+        h = pd.read_csv(RAW / "nfl_historical_matches.csv").dropna(subset=["home_moneyline", "away_moneyline"])
+        h["home_dec"] = h["home_moneyline"].map(american_to_decimal)
+        h["away_dec"] = h["away_moneyline"].map(american_to_decimal)
+        return h[["match_id", "home_dec", "away_dec"]].assign(source="nflverse closing moneyline")
+    o = pd.read_csv(RAW / "ncaaf_historical_odds_api.csv").dropna(subset=["home_odds", "away_odds"])
+    return o.rename(columns={"home_odds": "home_dec", "away_odds": "away_dec"})[["match_id", "home_dec", "away_dec"]].assign(
+        source="The Odds API pre-match snapshot")
+
+
+def us_market(league_id: str) -> pd.DataFrame:
+    from src.features.market_devig import DEVIG_METHODS, select_devig_method
+    b = _us_base(league_id)
+    h = pd.read_csv(RAW / f"{league_id}_historical_matches.csv", parse_dates=["date"])[["match_id", "date", "home_team", "away_team"]]
+    prices = _us_market_prices(league_id).merge(h, on="match_id")
+    prices = prices[(prices["home_dec"] > 1) & (prices["away_dec"] > 1)]
+    d = prices.merge(b, on=["date", "home_team", "away_team"], how="inner")
+    devig = DEVIG_METHODS[select_devig_method(league_id)]
+    ph = np.array([devig((x, y))[0] for x, y in zip(d["home_dec"], d["away_dec"])])
+    out = d[["season", "date", "home_team", "away_team", "neutral", "home_rest", "away_rest", "actual_result", "source"]].copy()
+    out["p_home"], out["p_away"], out["p_draw"] = ph, 1 - ph, 0.0
+    out["m_home"], out["m_away"], out["m_draw"] = d["model_home"].to_numpy(), 1 - d["model_home"].to_numpy(), 0.0
+    return _frame(out, league=league_id, regime="market")
+
+
+def build(league_id: str) -> pd.DataFrame:
+    if league_id in SOCCER_DOMESTIC or league_id == "ucl":
+        parts = [soccer_market(league_id), soccer_model(league_id)]
+    else:
+        parts = [us_market(league_id), us_model(league_id)]
+    return pd.concat(parts, ignore_index=True).sort_values(["regime", "date", "home_team"], kind="stable").reset_index(drop=True)
+
+
+def games_list(league_id: str) -> pd.DataFrame:
+    """Every recorded real game (season, date, home, away) -- used only to
+    count each side's earlier games in the same season."""
+    path = RAW / f"{league_id}_historical_matches.csv"
+    g = pd.read_csv(path, usecols=["season", "date", "home_team", "away_team"], parse_dates=["date"])
+    g["season"] = g["season"].astype(str)
+    return g

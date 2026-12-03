@@ -8,6 +8,7 @@ import { FinalScore } from '../components/FinalScore'
 import { Plus2Section } from '../components/Plus2Panel'
 import { PageState } from '../components/PageState'
 import { PickMoneylineBadge } from '../components/MarginBar'
+import { MetaDetail, RiskChip, type MetaAssessment, type MetaRow } from '../lib/meta'
 
 function ProbBar({ home, draw, away }: { home: number; draw: number; away: number }) {
   return (
@@ -61,8 +62,8 @@ function PredictionSourceNote({ source }: { source?: string }) {
 }
 
 function MatchRow({
-  match, margin, highlighted,
-}: { match: MatchPredictionRow; margin?: { home?: MarginSurvivalRow; away?: MarginSurvivalRow }; highlighted?: boolean }) {
+  match, margin, highlighted, meta,
+}: { match: MatchPredictionRow; margin?: { home?: MarginSurvivalRow; away?: MarginSurvivalRow }; highlighted?: boolean; meta?: MetaRow }) {
   const [open, setOpen] = useState(false)
   const rowRef = useRef<HTMLDivElement>(null)
 
@@ -113,6 +114,7 @@ function MatchRow({
         <PickChip label="Spread" value={match.spread_pick} />
         <PickChip label="Total" value={match.totals_pick} />
         <PredictionSourceNote source={match.prediction_source} />
+        {meta && <RiskChip row={meta} />}
       </button>
       {open && (
         <div className="grid grid-cols-1 gap-4 border-t border-[var(--color-border)] bg-[var(--color-panel)] px-3 py-3 md:grid-cols-2">
@@ -194,6 +196,7 @@ function MatchRow({
               </div>
             </div>
           </div>
+          {meta && <MetaDetail row={meta} />}
           <Plus2Section home={margin?.home} away={margin?.away} />
         </div>
       )}
@@ -210,6 +213,9 @@ export function FixturesPage({ leagueId }: { leagueId: string }) {
   // backtest sample). A 404 for MLS is expected and handled gracefully
   // below (marginByMatch just stays empty).
   const { data: marginData } = useDashboardJson<MarginSurvivalPayload>(`${leagueId}_margin_survival.json`)
+  // Optional: a missing file (pipeline not yet run) just leaves no chips.
+  const { data: metaData } = useDashboardJson<MetaAssessment>(`${leagueId}_meta_assessment.json`)
+  const metaByMatch = useMemo(() => new Map((metaData?.rows ?? []).map((r) => [r.match_id, r])), [metaData])
   const [pickedMatchweek, setPickedMatchweek] = useState<number | null>(null)
   const [searchText, setSearchText] = useState('')
   const [searchError, setSearchError] = useState<string | null>(null)
@@ -367,7 +373,13 @@ export function FixturesPage({ leagueId }: { leagueId: string }) {
       </div>
       <div className="border border-[var(--color-border)]">
         {matches.map((m) => (
-          <MatchRow key={m.match_id} match={m} margin={marginByMatch.get(m.match_id)} highlighted={m.match_id === highlightMatchId} />
+          <MatchRow
+            key={m.match_id}
+            match={m}
+            margin={marginByMatch.get(m.match_id)}
+            highlighted={m.match_id === highlightMatchId}
+            meta={metaByMatch.get(m.match_id)}
+          />
         ))}
       </div>
     </div>
