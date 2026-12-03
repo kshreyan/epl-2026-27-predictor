@@ -1,7 +1,7 @@
 {
  "league": "nfl",
  "regime": "market",
- "generated_at": "2026-12-03T20:54:39+00:00",
+ "generated_at": "2026-12-03T22:03:10+00:00",
  "n_rows": 1324,
  "seasons": [
   "2021",
@@ -27,11 +27,13 @@
    "bucket": 0.6221346425124085,
    "logit_conf": 0.6157646355422476,
    "logit_conf_ctx": 0.614706209586835,
-   "logit_full": 0.6204666803309818,
-   "hgb_full": 0.6382039304936266,
+   "logit_full": 0.6256271066560857,
+   "hgb_full": 0.652169282253545,
    "logit_conf_dis": 0.6212516687470774,
-   "family_logit": 0.620647802214784,
-   "hybrid": 0.618068102873476
+   "logit_signals": 0.6222773439080707,
+   "logit_matchup": 0.6193994679423187,
+   "family_logit": 0.6216278034612488,
+   "hybrid": 0.6201457245105014
   },
   "best_baseline": "raw",
   "best_deployable_baseline": "platt",
@@ -187,25 +189,25 @@
     "n": 815,
     "error_rate": 0.31533742331288345,
     "accuracy": 0.6846625766871166,
-    "brier": 0.215781259961364,
-    "log_loss": 0.6200505615248353,
-    "ece": 0.05257716505994584,
-    "auroc": 0.5822141332998619,
-    "auprc": 0.3675870715855767,
-    "calibration_intercept": -0.40846351166137485,
-    "calibration_slope": 0.5928351185909585
+    "brier": 0.21749735028317985,
+    "log_loss": 0.6247427145920633,
+    "ece": 0.05476407911247099,
+    "auroc": 0.5821862404641368,
+    "auprc": 0.3653928369662605,
+    "calibration_intercept": -0.4429984917350295,
+    "calibration_slope": 0.48903623185308426
    },
    "holdout": {
     "n": 271,
     "error_rate": 0.34317343173431736,
     "accuracy": 0.6568265682656826,
-    "brier": 0.2164822004540443,
-    "log_loss": 0.6192152529250434,
-    "ece": 0.0400853594255944,
-    "auroc": 0.6201522290685031,
-    "auprc": 0.4145934533990579,
-    "calibration_intercept": 0.06554169403486831,
-    "calibration_slope": 0.9206089060791804
+    "brier": 0.21775556366892748,
+    "log_loss": 0.6229674035853174,
+    "ece": 0.06266265660582887,
+    "auroc": 0.6220852966050503,
+    "auprc": 0.4351565279783952,
+    "calibration_intercept": 0.040115650288288625,
+    "calibration_slope": 0.8145202854436971
    }
   },
   "hgb_full": {
@@ -213,25 +215,25 @@
     "n": 815,
     "error_rate": 0.31533742331288345,
     "accuracy": 0.6846625766871166,
-    "brier": 0.22008184482493592,
-    "log_loss": 0.6346866445255669,
-    "ece": 0.06694963693826562,
-    "auroc": 0.5787658814833411,
-    "auprc": 0.3839440632259632,
-    "calibration_intercept": -0.5183152450700005,
-    "calibration_slope": 0.3995208294018128
+    "brier": 0.2250472979883489,
+    "log_loss": 0.6463355214209832,
+    "ece": 0.09311496640152399,
+    "auroc": 0.5710221329651479,
+    "auprc": 0.36818088231888957,
+    "calibration_intercept": -0.5507887252183735,
+    "calibration_slope": 0.31593175545921515
    },
    "holdout": {
     "n": 271,
     "error_rate": 0.34317343173431736,
     "accuracy": 0.6568265682656826,
-    "brier": 0.21812217004369164,
-    "log_loss": 0.6276261147594252,
-    "ece": 0.05758638891028192,
-    "auroc": 0.6268575570859006,
-    "auprc": 0.43747232573897565,
-    "calibration_intercept": -0.11506197362816183,
-    "calibration_slope": 0.6594410978202805
+    "brier": 0.2218992829169724,
+    "log_loss": 0.6346249461703799,
+    "ece": 0.07589879567445679,
+    "auroc": 0.6057146309049173,
+    "auprc": 0.43573274587567873,
+    "calibration_intercept": -0.09166299454672666,
+    "calibration_slope": 0.6206761014197328
    }
   },
   "logit_conf_dis": {
@@ -260,30 +262,82 @@
     "calibration_slope": 1.132761475711748
    }
   },
-  "family_logit": {
+  "logit_signals": {
    "all_test_periods": {
     "n": 815,
     "error_rate": 0.31533742331288345,
     "accuracy": 0.6846625766871166,
-    "brier": 0.21621796979079375,
-    "log_loss": 0.6202551906783461,
-    "ece": 0.06026567052464722,
-    "auroc": 0.5856728449297799,
-    "auprc": 0.3688373014996902,
-    "calibration_intercept": -0.4236454477155952,
-    "calibration_slope": 0.5507445266639931
+    "brier": 0.21471938469311927,
+    "log_loss": 0.6175038127174421,
+    "ece": 0.05541084767560638,
+    "auroc": 0.5937059816186212,
+    "auprc": 0.37267288545168276,
+    "calibration_intercept": -0.390240440190228,
+    "calibration_slope": 0.618831837875309
    },
    "holdout": {
     "n": 271,
     "error_rate": 0.34317343173431736,
     "accuracy": 0.6568265682656826,
-    "brier": 0.2171309916888118,
-    "log_loss": 0.6194670701033564,
-    "ece": 0.05232211501292897,
-    "auroc": 0.6188836534976441,
-    "auprc": 0.4123530435263032,
-    "calibration_intercept": -0.035199216804496516,
-    "calibration_slope": 0.7404614788611839
+    "brier": 0.21122166533774736,
+    "log_loss": 0.6079215213237084,
+    "ece": 0.054405695122429674,
+    "auroc": 0.6559743868551408,
+    "auprc": 0.4650390567661842,
+    "calibration_intercept": 0.24161856658168432,
+    "calibration_slope": 1.1397817863500772
+   }
+  },
+  "logit_matchup": {
+   "all_test_periods": {
+    "n": 815,
+    "error_rate": 0.31533742331288345,
+    "accuracy": 0.6846625766871166,
+    "brier": 0.2148559294129443,
+    "log_loss": 0.6184221708228549,
+    "ece": 0.0530653240056635,
+    "auroc": 0.5852683988117652,
+    "auprc": 0.3670863902909811,
+    "calibration_intercept": -0.3759419504401785,
+    "calibration_slope": 0.5675321959502573
+   },
+   "holdout": {
+    "n": 271,
+    "error_rate": 0.34317343173431736,
+    "accuracy": 0.6568265682656826,
+    "brier": 0.21516848744371866,
+    "log_loss": 0.61646036405906,
+    "ece": 0.04369152641551285,
+    "auroc": 0.632717168056059,
+    "auprc": 0.4325481229106731,
+    "calibration_intercept": 0.1323359846357309,
+    "calibration_slope": 0.9413473459040798
+   }
+  },
+  "family_logit": {
+   "all_test_periods": {
+    "n": 815,
+    "error_rate": 0.31533742331288345,
+    "accuracy": 0.6846625766871166,
+    "brier": 0.21706675704058762,
+    "log_loss": 0.6231842513334199,
+    "ece": 0.06426090373412145,
+    "auroc": 0.5821513744194803,
+    "auprc": 0.366494138928726,
+    "calibration_intercept": -0.4266773416609009,
+    "calibration_slope": 0.4945294235555258
+   },
+   "holdout": {
+    "n": 271,
+    "error_rate": 0.34317343173431736,
+    "accuracy": 0.6568265682656826,
+    "brier": 0.21993726494091814,
+    "log_loss": 0.6263086337779259,
+    "ece": 0.06287845921675578,
+    "auroc": 0.605593814183883,
+    "auprc": 0.41466859247911503,
+    "calibration_intercept": -0.03025865683550771,
+    "calibration_slope": 0.6999638882665068
    }
   },
   "hybrid": {
@@ -291,33 +345,35 @@
     "n": 815,
     "error_rate": 0.31533742331288345,
     "accuracy": 0.6846625766871166,
-    "brier": 0.21485393730233385,
-    "log_loss": 0.6174904797364491,
-    "ece": 0.05024571834009232,
-    "auroc": 0.5831276236698604,
-    "auprc": 0.36732713758030566,
-    "calibration_intercept": -0.3844556930200727,
-    "calibration_slope": 0.6234303713052677
+    "brier": 0.2161224501724016,
+    "log_loss": 0.6210579241605372,
+    "ece": 0.05462304723620494,
+    "auroc": 0.5811751251691003,
+    "auprc": 0.3654161012715628,
+    "calibration_intercept": -0.40966992202538544,
+    "calibration_slope": 0.5295548962590391
    },
    "holdout": {
     "n": 271,
     "error_rate": 0.34317343173431736,
     "accuracy": 0.6568265682656826,
-    "brier": 0.21564276466999793,
-    "log_loss": 0.6163309705610149,
-    "ece": 0.043952896356109224,
-    "auroc": 0.6188836534976441,
-    "auprc": 0.4123530435263032,
-    "calibration_intercept": 0.10851341421460102,
-    "calibration_slope": 0.9591276023532115
+    "brier": 0.2185027990980391,
+    "log_loss": 0.6228890555613467,
+    "ece": 0.057721107570349484,
+    "auroc": 0.605593814183883,
+    "auprc": 0.41466859247911503,
+    "calibration_intercept": 0.04568091539032083,
+    "calibration_slope": 0.8189716928678638
    }
   }
  },
  "ablation": {
   "logit_conf": 0.6144151970775262,
   "logit_conf_ctx": 0.6164924851802118,
-  "logit_full": 0.6200505615248353,
-  "logit_conf_dis": 0.6175352221844136
+  "logit_full": 0.6247427145920633,
+  "logit_conf_dis": 0.6175352221844136,
+  "logit_signals": 0.6175038127174421,
+  "logit_matchup": 0.6184221708228549
  },
  "selective": {
   "policy": [
@@ -1498,5 +1554,242 @@
    "accuracy": 0.6915113871635611
   }
  ],
- "artifact_version": "171d0ec0da93"
+ "betting": {
+  "available": true,
+  "n_priced": 815,
+  "price_source": "closing or last pre-match price recorded for the pick",
+  "strategies": {
+   "all picks": {
+    "n": 815,
+    "coverage": 1.0,
+    "win_rate": 0.6846625766871166,
+    "losers_rejected": 0,
+    "brier": 0.21275316116753373,
+    "avg_odds": 1.4892106006493262,
+    "single_roi": 0.0023403578663132524,
+    "single_roi_ci_low": -0.04752148793485764,
+    "single_roi_ci_high": 0.050073521327805265,
+    "days_with_no_eligible_pick": 0.0,
+    "parlays": [
+     {
+      "legs": 2,
+      "n_parlays": 407,
+      "hit_rate": 0.47665847665847666,
+      "avg_payout_when_hit": 2.1803195884910482,
+      "net_return_per_unit": 0.03926781367877956,
+      "reliable": true
+     },
+     {
+      "legs": 3,
+      "n_parlays": 271,
+      "hit_rate": 0.33210332103321033,
+      "avg_payout_when_hit": 3.264610574942931,
+      "net_return_per_unit": 0.08418801381868568,
+      "reliable": true
+     },
+     {
+      "legs": 4,
+      "n_parlays": 203,
+      "hit_rate": 0.26108374384236455,
+      "avg_payout_when_hit": 4.978099659072746,
+      "net_return_per_unit": 0.2997008962111114,
+      "reliable": true
+     },
+     {
+      "legs": 5,
+      "n_parlays": 163,
+      "hit_rate": 0.1656441717791411,
+      "avg_payout_when_hit": 7.391533659781684,
+      "net_return_per_unit": 0.22436447125218079,
+      "reliable": true
+     }
+    ]
+   },
+   "highest probability (same coverage)": {
+    "n": 355,
+    "coverage": 0.43558282208588955,
+    "win_rate": 0.7605633802816901,
+    "losers_rejected": 172,
+    "brier": 0.17869594183623932,
+    "avg_odds": 1.2784015628244034,
+    "single_roi": -0.0338803297119858,
+    "single_roi_ci_low": -0.09846861835509058,
+    "single_roi_ci_high": 0.025273699896279107,
+    "days_with_no_eligible_pick": 0.29824561403508776,
+    "parlays": [
+     {
+      "legs": 2,
+      "n_parlays": 177,
+      "hit_rate": 0.5819209039548022,
+      "avg_payout_when_hit": 1.632484628921383,
+      "net_return_per_unit": -0.05002306904574912,
+      "reliable": true
+     },
+     {
+      "legs": 3,
+      "n_parlays": 118,
+      "hit_rate": 0.4661016949152542,
+      "avg_payout_when_hit": 2.082950846904613,
+      "net_return_per_unit": -0.029133079832595634,
+      "reliable": true
+     },
+     {
+      "legs": 4,
+      "n_parlays": 88,
+      "hit_rate": 0.375,
+      "avg_payout_when_hit": 2.783986247778316,
+      "net_return_per_unit": 0.043994842916868476,
+      "reliable": true
+     },
+     {
+      "legs": 5,
+      "n_parlays": 71,
+      "hit_rate": 0.22535211267605634,
+      "avg_payout_when_hit": 3.751252380902591,
+      "net_return_per_unit": -0.1546473507825148,
+      "reliable": true
+     }
+    ]
+   },
+   "risk filter: pass only": {
+    "n": 355,
+    "coverage": 0.43558282208588955,
+    "win_rate": 0.752112676056338,
+    "losers_rejected": 169,
+    "brier": 0.18147491162235646,
+    "avg_odds": 1.2788057828579695,
+    "single_roi": -0.04593908475966762,
+    "single_roi_ci_low": -0.10987187916182223,
+    "single_roi_ci_high": 0.016484398391012876,
+    "days_with_no_eligible_pick": 0.30409356725146197,
+    "parlays": [
+     {
+      "legs": 2,
+      "n_parlays": 177,
+      "hit_rate": 0.5649717514124294,
+      "avg_payout_when_hit": 1.6337602630792967,
+      "net_return_per_unit": -0.07697160278005842,
+      "reliable": true
+     },
+     {
+      "legs": 3,
+      "n_parlays": 118,
+      "hit_rate": 0.4491525423728814,
+      "avg_payout_when_hit": 2.084923361694988,
+      "net_return_per_unit": -0.06355137144208166,
+      "reliable": true
+     },
+     {
+      "legs": 4,
+      "n_parlays": 88,
+      "hit_rate": 0.29545454545454547,
+      "avg_payout_when_hit": 2.7782985814096204,
+      "net_return_per_unit": -0.17913905549261233,
+      "reliable": true
+     },
+     {
+      "legs": 5,
+      "n_parlays": 71,
+      "hit_rate": 0.2676056338028169,
+      "avg_payout_when_hit": 3.742155569092512,
+      "net_return_per_unit": 0.0014219128557428063,
+      "reliable": true
+     }
+    ]
+   },
+   "best meta-model (logit_conf_ctx, same coverage)": {
+    "n": 355,
+    "coverage": 0.43558282208588955,
+    "win_rate": 0.7323943661971831,
+    "losers_rejected": 162,
+    "brier": 0.18736888521141137,
+    "avg_odds": 1.2827338519129587,
+    "single_roi": -0.07272603685291189,
+    "single_roi_ci_low": -0.13651430201346448,
+    "single_roi_ci_high": -0.00835819770400972,
+    "days_with_no_eligible_pick": 0.3157894736842105,
+    "parlays": [
+     {
+      "legs": 2,
+      "n_parlays": 177,
+      "hit_rate": 0.5480225988700564,
+      "avg_payout_when_hit": 1.6170106927786119,
+      "net_return_per_unit": -0.11384159774279466,
+      "reliable": true
+     },
+     {
+      "legs": 3,
+      "n_parlays": 118,
+      "hit_rate": 0.3898305084745763,
+      "avg_payout_when_hit": 2.087847485374597,
+      "net_return_per_unit": -0.18609335315905526,
+      "reliable": true
+     },
+     {
+      "legs": 4,
+      "n_parlays": 88,
+      "hit_rate": 0.3181818181818182,
+      "avg_payout_when_hit": 2.6549543821797195,
+      "net_return_per_unit": -0.15524178748827122,
+      "reliable": true
+     },
+     {
+      "legs": 5,
+      "n_parlays": 71,
+      "hit_rate": 0.22535211267605634,
+      "avg_payout_when_hit": 3.690396538892811,
+      "net_return_per_unit": -0.16836134334809888,
+      "reliable": true
+     }
+    ]
+   },
+   "positive expected value (deployed probability x price)": {
+    "n": 19,
+    "coverage": 0.023312883435582823,
+    "win_rate": 0.8947368421052632,
+    "losers_rejected": 255,
+    "brier": 0.09245902424317175,
+    "avg_odds": 1.107273801823256,
+    "single_roi": -0.010547066136116176,
+    "single_roi_ci_low": -0.15606724286785906,
+    "single_roi_ci_high": 0.11273517993368652,
+    "days_with_no_eligible_pick": 0.9122807017543859,
+    "parlays": [
+     {
+      "legs": 2,
+      "n_parlays": 9,
+      "hit_rate": 0.7777777777777778,
+      "avg_payout_when_hit": 1.2236409928139251,
+      "net_return_per_unit": -0.048279227811391615,
+      "reliable": false
+     },
+     {
+      "legs": 3,
+      "n_parlays": 6,
+      "hit_rate": 0.6666666666666666,
+      "avg_payout_when_hit": 1.3551076555023922,
+      "net_return_per_unit": -0.09659489633173853,
+      "reliable": false
+     },
+     {
+      "legs": 4,
+      "n_parlays": 4,
+      "hit_rate": 0.75,
+      "avg_payout_when_hit": 1.488563011063011,
+      "net_return_per_unit": 0.11642225829725822,
+      "reliable": false
+     },
+     {
+      "legs": 5,
+      "n_parlays": 3,
+      "hit_rate": 0.6666666666666666,
+      "avg_payout_when_hit": 1.63325213861099,
+      "net_return_per_unit": 0.08883475907399323,
+      "reliable": false
+     }
+    ]
+   }
+  }
+ },
+ "artifact_version": "7aa7182812e1"
 }

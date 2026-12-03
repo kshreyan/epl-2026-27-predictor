@@ -24,6 +24,9 @@ export interface MetaRow {
   uncertainty_high: number
   risk_level: string
   filter_status: string
+  average_price?: number | null
+  expected_value_at_average_price?: number | null
+  line_movement?: number | null
   historical_comparable_accuracy: number | null
   historical_comparable_n: number
   risk_factors_increasing: string[]
@@ -103,6 +106,13 @@ export function MetaDetail({ row }: { row: MetaRow }) {
           value={row.historical_comparable_accuracy == null ? '—' : `${pct(row.historical_comparable_accuracy)} won (n=${row.historical_comparable_n})`}
         />
         <Stat label="Data" value={row.data_quality} />
+        {row.average_price != null && <Stat label="Average price" value={row.average_price.toFixed(2)} />}
+        {row.expected_value_at_average_price != null && (
+          <Stat label="Exp. value per unit" value={`${row.expected_value_at_average_price >= 0 ? '+' : ''}${row.expected_value_at_average_price.toFixed(3)}`} />
+        )}
+        {row.line_movement != null && (
+          <Stat label="Price move since first seen" value={`${row.line_movement >= 0 ? '+' : ''}${(row.line_movement * 100).toFixed(1)} pts`} />
+        )}
       </div>
       <div className="tnum text-[var(--color-text-dim)]">
         Published probabilities: home {pct(p.home_win)}
@@ -117,6 +127,8 @@ export function MetaDetail({ row }: { row: MetaRow }) {
         Policy: {row.policy === 'platt' || row.policy === 'bucket' ? 'recalibrated published probability' : row.policy}
         {row.meta_model_validated ? '' : ' (no second-stage meta-model passed validation for this league)'} · version {row.artifact_version}.
         The range is the 10th–90th percentile across bootstrap refits: uncertainty in the estimate, not a guaranteed range for this game.
+        Expected value uses the estimated success chance and the average bookmaker price; historically no strategy here earned a
+        reliably positive return after the bookmaker margin.
       </p>
     </div>
   )

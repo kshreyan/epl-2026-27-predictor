@@ -14,25 +14,38 @@ def logit(p):
 
 
 
+def _matrix(df, cols, fill):
+    X = df.reindex(columns=cols).to_numpy(float)
+    return np.where(np.isnan(X), fill, X)
+
+
 class Standardized:
+    """Standardize, fill missing values with the TRAINING median (stored,
+    so live rows are filled identically), then fit."""
+
     def __init__(self, cols, model):
         self.cols, self.model = cols, model
 
     def fit(self, df, y):
-        X = df[self.cols].to_numpy(float)
+        raw = df.reindex(columns=self.cols).to_numpy(float)
+        with np.errstate(all="ignore"):
+            med = np.nanmedian(raw, axis=0) if len(raw) else np.zeros(len(self.cols))
+        self.fill = np.where(np.isnan(med), 0.0, med)
+        X = np.where(np.isnan(raw), self.fill, raw)
         self.mu, self.sd = X.mean(axis=0), X.std(axis=0)
         self.sd[self.sd == 0] = 1.0
         self.model.fit((X - self.mu) / self.sd, y)
         return self
 
+    def _z(self, df):
+        return (_matrix(df, self.cols, getattr(self, "fill", 0.0)) - self.mu) / self.sd
+
     def predict(self, df):
-        X = (df[self.cols].to_numpy(float) - self.mu) / self.sd
-        return self.model.predict_proba(X)[:, 1]
+        return self.model.predict_proba(self._z(df))[:, 1]
 
     def contributions(self, df):
         """Per-row additive log-odds contributions (linear models only)."""
-        X = (df[self.cols].to_numpy(float) - self.mu) / self.sd
-        return X * self.model.coef_[0]
+        return self._z(df) * self.model.coef_[0]
 
 
 class Raw:
@@ -80,7 +93,11 @@ class Family:
         self.cols, self.leagues = cols, leagues
 
     def _X(self, df):
-        X = df.reindex(columns=self.cols).fillna(0.0).to_numpy(float)
+        if not hasattr(self, "fill"):
+            with np.errstate(all="ignore"):
+                med = np.nanmedian(df.reindex(columns=self.cols).to_numpy(float), axis=0)
+            self.fill = np.where(np.isnan(med), 0.0, med)
+        X = _matrix(df, self.cols, self.fill)
         D = np.column_stack([(df["league"] == lg).to_numpy(float) for lg in self.leagues[1:]]) if len(self.leagues) > 1 else np.zeros((len(df), 0))
         return np.hstack([X, D])
 
