@@ -37,6 +37,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from src.leagues import league_path, load_league_config  # noqa: E402
 from src.models.blend_weight import load_market_weight, pool_one  # noqa: E402
 from src.models.prediction_freeze import PRE_KICKOFF, has_kicked_off, write_csv_like_original  # noqa: E402
+from src.utils.probability_guard import guard_row  # noqa: E402
 from src.models.scoreline_models import moneyline_pick  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, make_run_metadata, now_utc_iso  # noqa: E402
 
@@ -147,7 +148,7 @@ def reblend_league(league_id: str, now: str | None = None) -> int:
         mkt = market.get(row["match_id"])
         if mkt is None or row["status"] != "scheduled" or has_kicked_off(row["kickoff_utc"], now):
             continue
-        new = reblend_row(row.to_dict(), mkt, apply_blend, weight, league_id)
+        new = guard_row(reblend_row(row.to_dict(), mkt, apply_blend, weight, league_id), two_way=False)
         if all(_same(str(row.get(f, "")), str(new.get(f, ""))) for f in ODDS_FIELDS if f in df.columns):
             continue
         new.update(generated_at=now, run_id=meta.run_id, model_version=MODEL_VERSION, prediction_source=PRE_KICKOFF)

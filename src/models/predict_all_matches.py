@@ -49,6 +49,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.calibration.calibrate_probabilities import apply_calibration, fit_calibrators  # noqa: E402
 from src.evaluation.backtest import team_rolling_goal_avgs  # noqa: E402
+from src.utils.probability_guard import guard_rows  # noqa: E402
 from src.evaluation.prediction_ledger import (  # noqa: E402
     append_to_ledger,
     load_combined_match_odds,
@@ -538,7 +539,8 @@ def predict_fixtures(
             "model_version": MODEL_VERSION, "generated_at": generated_at,
         })
 
-    return pred_rows, expl_rows
+    # No published outcome below 0.5% (src/utils/probability_guard.py).
+    return guard_rows(pred_rows, two_way=False), expl_rows
 
 
 def main(league_id: str = "epl") -> None:
