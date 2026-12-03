@@ -30,11 +30,14 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DASHBOARD = REPO_ROOT / "data" / "outputs" / "dashboard"
+# A game that kicked off less than this long ago may still be in play, so a
+# missing result is expected, not a pipeline failure.
+LIVE_GRACE = timedelta(hours=4)
 REPORT_PATH = REPO_ROOT / "reports" / "epl_2026_27_prediction_health_report.md"
 
 TOL = 1e-3
@@ -133,14 +136,14 @@ def check_freshness(league: str, payload: dict, rows: list[dict], now: datetime)
     stuck = []
     for r in rows:
         if r.get("status") == "scheduled" and r.get("kickoff_utc"):
-            if parse_iso(r["kickoff_utc"]) < now:
+            if parse_iso(r["kickoff_utc"]) < now - LIVE_GRACE:
                 stuck.append(r["match_id"])
     if stuck:
         flag(
             "2. Freshness & provenance",
             "FAIL",
             league,
-            f"{len(stuck)} match(es) still 'scheduled' with kickoff already in the past (pipeline hasn't picked up the result): "
+            f"{len(stuck)} match(es) still 'scheduled' with kickoff more than {LIVE_GRACE.seconds // 3600}h ago (pipeline hasn't picked up the result): "
             + ", ".join(stuck[:5]) + (" ..." if len(stuck) > 5 else ""),
         )
 
