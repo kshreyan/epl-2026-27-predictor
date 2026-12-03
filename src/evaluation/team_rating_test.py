@@ -181,10 +181,15 @@ def _elo_pre_ratings(games: pd.DataFrame, league_id: str) -> pd.DataFrame:
     return games.merge(h, on=["date", "home_team", "away_team"], how="left")
 
 
-def walk_forward(league_id: str) -> pd.DataFrame:
+def walk_forward(league_id: str, games: pd.DataFrame | None = None) -> pd.DataFrame:
     """One row per historical game with both models' out-of-sample
-    probabilities (and the NBA rest candidate's)."""
-    games = pd.read_csv(REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_matches.csv"), parse_dates=["date"])
+    probabilities (and the NBA rest candidate's). `games` (optional)
+    replaces {league}_historical_matches.csv, e.g. the extended NFL
+    history used only by the pick-reliability engine."""
+    if games is None:
+        games = pd.read_csv(REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_matches.csv"), parse_dates=["date"])
+    else:
+        games = games.assign(date=pd.to_datetime(games["date"]))
     games = games.dropna(subset=["home_score", "away_score"]).sort_values("date", kind="stable").reset_index(drop=True)
     venues = mr.home_venues(games)
     games["neutral"] = [mr.is_neutral(h, v, venues) for h, v in zip(games["home_team"], games["venue"])]
