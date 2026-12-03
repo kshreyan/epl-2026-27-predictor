@@ -207,6 +207,8 @@ jobs:
       - name: Re-evaluate pick-reliability engine
         continue-on-error: true
         run: |
+          python -m src.data_collection.collect_nfl_extended_history
+          python -m src.meta.history --build-nfl-extended
           python -m src.meta.evaluate
           python -m src.meta.report
           python -m src.meta.live

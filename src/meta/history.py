@@ -141,10 +141,38 @@ def soccer_model(league_id: str) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- US
+# NFL: the reliability engine validates on 2006-2025 (5,199 games) rather
+# than the live model's 2021+ window -- same Elo walk-forward code
+# (team_rating_test.walk_forward), more seasons. Built by
+# `python -m src.meta.history --build-nfl-extended`.
+NFL_EXTENDED_GAMES = RAW / "nfl_extended_history.csv"
+NFL_EXTENDED_BACKTEST = OUTPUTS / "meta" / "nfl_extended_rating_backtest.csv"
+
+
+def build_nfl_extended_backtest() -> pd.DataFrame:
+    from src.evaluation.team_rating_test import walk_forward
+    games = pd.read_csv(NFL_EXTENDED_GAMES)
+    games["date"] = pd.to_datetime(games["date"])
+    out = walk_forward("nfl", games=games.dropna(subset=["home_score", "away_score"]).sort_values("date", kind="stable").reset_index(drop=True))
+    # Neutral site straight from nflverse's own `location` field: the
+    # venue-name inference used elsewhere misfires across 20 years of
+    # stadium renames (it flagged 1,523 games instead of the real ~75).
+    loc = games.drop_duplicates(["date", "home_team", "away_team"]).set_index(["date", "home_team", "away_team"])["location"]
+    out["neutral"] = loc.reindex(pd.MultiIndex.from_frame(out[["date", "home_team", "away_team"]])).to_numpy() == "Neutral"
+    NFL_EXTENDED_BACKTEST.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(NFL_EXTENDED_BACKTEST, index=False)
+    return out
+
+
+def _use_nfl_extended(league_id: str) -> bool:
+    return league_id == "nfl" and NFL_EXTENDED_BACKTEST.exists() and NFL_EXTENDED_GAMES.exists()
+
+
 def _us_base(league_id: str) -> pd.DataFrame:
     from src.evaluation.team_rating_test import model_choice
     col = "mr_home_win" if model_choice(league_id)["base"] == "margin" else "elo_home_win"
-    b = pd.read_csv(OUTPUTS / f"{league_id}_team_rating_backtest.csv", parse_dates=["date"]).dropna(subset=[col])
+    path = NFL_EXTENDED_BACKTEST if _use_nfl_extended(league_id) else OUTPUTS / f"{league_id}_team_rating_backtest.csv"
+    b = pd.read_csv(path, parse_dates=["date"]).dropna(subset=[col])
     b = b.drop_duplicates(subset=["date", "home_team", "away_team"], keep=False)
     b["model_home"] = b[col]
     b["elo_home"] = b["elo_home_win"]
@@ -170,7 +198,8 @@ def _us_market_prices(league_id: str) -> pd.DataFrame:
         o["away_open"] = o["away_moneyline_open"].map(american_to_decimal)
         return o[["match_id", "home_dec", "away_dec", "home_open", "away_open"]].assign(source="ESPN closing moneyline (opening for movement)")
     if league_id == "nfl":
-        h = pd.read_csv(RAW / "nfl_historical_matches.csv").dropna(subset=["home_moneyline", "away_moneyline"])
+        h = pd.read_csv(NFL_EXTENDED_GAMES if _use_nfl_extended("nfl") else RAW / "nfl_historical_matches.csv").dropna(
+            subset=["home_moneyline", "away_moneyline"])
         h["home_dec"] = h["home_moneyline"].map(american_to_decimal)
         h["away_dec"] = h["away_moneyline"].map(american_to_decimal)
         return h[["match_id", "home_dec", "away_dec"]].assign(source="nflverse closing moneyline")
@@ -182,7 +211,8 @@ def _us_market_prices(league_id: str) -> pd.DataFrame:
 def us_market(league_id: str) -> pd.DataFrame:
     from src.features.market_devig import DEVIG_METHODS, select_devig_method
     b = _us_base(league_id)
-    h = pd.read_csv(RAW / f"{league_id}_historical_matches.csv", parse_dates=["date"])[["match_id", "date", "home_team", "away_team"]]
+    h_path = NFL_EXTENDED_GAMES if _use_nfl_extended(league_id) else RAW / f"{league_id}_historical_matches.csv"
+    h = pd.read_csv(h_path, parse_dates=["date"])[["match_id", "date", "home_team", "away_team"]]
     prices = _us_market_prices(league_id).merge(h, on="match_id")
     prices = prices[(prices["home_dec"] > 1) & (prices["away_dec"] > 1)]
     d = prices.merge(b, on=["date", "home_team", "away_team"], how="inner")
@@ -210,7 +240,16 @@ def build(league_id: str) -> pd.DataFrame:
 def games_list(league_id: str) -> pd.DataFrame:
     """Every recorded real game (season, date, home, away) -- used only to
     count each side's earlier games in the same season."""
-    path = RAW / f"{league_id}_historical_matches.csv"
+    path = NFL_EXTENDED_GAMES if _use_nfl_extended(league_id) else RAW / f"{league_id}_historical_matches.csv"
     g = pd.read_csv(path, usecols=["season", "date", "home_team", "away_team"], parse_dates=["date"])
     g["season"] = g["season"].astype(str)
     return g
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--build-nfl-extended", action="store_true")
+    if ap.parse_args().build_nfl_extended:
+        b = build_nfl_extended_backtest()
+        print(f"Wrote {len(b)} NFL walk-forward rows ({b['season'].min()}-{b['season'].max()}) to {NFL_EXTENDED_BACKTEST}")

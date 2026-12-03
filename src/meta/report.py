@@ -327,6 +327,10 @@ def main() -> None:
               "deployed by passing the same bar; each artifact is versioned by content hash and kept in "
               "`model_registry/meta/history/`. Roll back by copying a history file over `model_registry/meta/<league>_<regime>.pkl`.",
               "", "## Limitations", "",
+              "* NFL is validated on 2006-2025 (5,199 games; src/data_collection/collect_nfl_extended_history.py) with the same "
+              "Elo walk-forward code as the live model, which itself still trains on 2021+. With 2021-2025 alone (815 test games) the "
+              "NFL filter could not be validated either way; with 18 test seasons it is. NFL matchup and QB features exist only from "
+              "2021 (play-by-play), so earlier seasons carry them as missing.",
               "* Historical model-only soccer probabilities omit the live isotonic calibration step (it cannot be reproduced point-in-time).",
               "* UCL market-regime history pools market with Dixon-Coles at 0.9/0.1, while the live model side is a Dixon-Coles + xG pool.",
               "* Historical 'pre-match' prices are snapshots of varying timing (football-data pre-match, ESPN/nflverse closing); live prices are "

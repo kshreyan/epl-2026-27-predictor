@@ -208,3 +208,17 @@ def test_football_profile_merge_never_replaces_data_with_nothing(tmp_path):
     assert len(_merge(path, pd.DataFrame(), 2027)) == 2
     merged = _merge(path, pd.DataFrame({"season": [2026], "x": [3]}), 2026)
     assert list(merged["x"]) == [1, 3]
+
+
+def test_nfl_extended_neutral_comes_from_nflverse_location(tmp_path, monkeypatch):
+    from src.meta import history
+    games = pd.DataFrame({"season": [2010] * 40, "match_id": [f"M{i}" for i in range(40)],
+                          "date": pd.date_range("2010-09-01", periods=40, freq="D").strftime("%Y-%m-%d"),
+                          "home_team": ["A", "B"] * 20, "away_team": ["B", "A"] * 20, "home_score": [20, 17] * 20,
+                          "away_score": [10, 24] * 20, "venue": [f"Stadium {i}" for i in range(40)],  # every venue differs
+                          "location": ["Home"] * 39 + ["Neutral"], "home_moneyline": -150, "away_moneyline": 130})
+    games.to_csv(tmp_path / "g.csv", index=False)
+    monkeypatch.setattr(history, "NFL_EXTENDED_GAMES", tmp_path / "g.csv")
+    monkeypatch.setattr(history, "NFL_EXTENDED_BACKTEST", tmp_path / "b.csv")
+    out = history.build_nfl_extended_backtest()
+    assert int(out["neutral"].sum()) == 1  # not 39 from venue-name inference

@@ -1,6 +1,6 @@
 # Meta-prediction engine: research report
 
-Generated 2026-12-03T22:04:38+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
+Generated 2026-12-03T23:25:17+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
 
 ## Bottom line
 
@@ -30,8 +30,8 @@ Original accuracy = every published pick in the walk-forward test periods; Filte
 | Ligue 1 | model | 52.2% | 61.5% | 41% | 66.7% | platt (best meta: family_logit) | 916 | Meta-model NOT validated; calibrated-probability filter validated |
 | Champions League | market | 62.4% | 80.5% | 29% | 84.8% | bucket (best meta: logit_conf) | 279 | Meta-model NOT validated; calibrated-probability filter validated |
 | Champions League | model | 62.3% | 76.0% | 36% | 76.9% | bucket (best meta: logit_full) | 138 | Meta-model NOT validated; calibrated-probability filter NOT validated |
-| NFL | market | 68.5% | 75.2% | 44% | 65.8% | platt (best meta: logit_conf_ctx) | 815 | Meta-model NOT validated; calibrated-probability filter NOT validated |
-| NFL | model | 64.3% | 70.9% | 42% | 65.6% | platt (best meta: hgb_full) | 815 | Meta-model NOT validated; calibrated-probability filter NOT validated |
+| NFL | market | 66.8% | 78.2% | 40% | 73.5% | platt (best meta: logit_conf) | 4587 | Meta-model NOT validated; calibrated-probability filter validated |
+| NFL | model | 64.7% | 74.9% | 40% | 71.5% | platt (best meta: logit_conf) | 4673 | Meta-model NOT validated; calibrated-probability filter validated |
 | NBA | market | 73.6% | 86.4% | 48% | 75.5% | platt (best meta: family_logit) | 617 | Meta-model NOT validated; calibrated-probability filter validated |
 | NBA | model | 65.7% | 76.9% | 42% | 72.1% | platt (best meta: hybrid) | 4921 | Meta-model NOT validated; calibrated-probability filter validated |
 | NCAA Football | market | 71.7% | 88.3% | 36% | 84.9% | platt (best meta: family_logit) | 1125 | Meta-model NOT validated; calibrated-probability filter validated |
@@ -78,7 +78,7 @@ Original accuracy = every published pick in the walk-forward test periods; Filte
 
 ### Premier League
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 129 scored games, accuracy 49.6% (with a market price 49.6% on 129; model only n/a on 0).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 130 scored games, accuracy 49.2% (with a market price 49.2% on 130; model only n/a on 0).
 
 **Games with a market price (published = de-vigged market)** -- 2660 historical games, seasons 2019-20..2025-26; source: football-data.co.uk closing average odds (pre-match average for movement).
 
@@ -713,108 +713,104 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6426, logit_ma
 
 *Prospective 2026-27 (frozen pre-kickoff picks):* 0 scored games, accuracy n/a.
 
-**Games with a market price (published = de-vigged market)** -- 1324 historical games, seasons 2021..2025; source: nflverse closing moneyline.
+**Games with a market price (published = de-vigged market)** -- 5051 historical games, seasons 2006..2025; source: nflverse closing moneyline.
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| raw | 0.6075 | 0.2102 | 0.604 | 0.391 | 0.042 | 0.78 | 0.6095 |
-| platt | 0.6129 | 0.2128 | 0.593 | 0.373 | 0.049 | 0.68 | 0.6104 |
-| logit_conf | 0.6144 | 0.2133 | 0.591 | 0.370 | 0.055 | 0.67 | 0.6117 |
-| logit_conf_ctx | 0.6165 | 0.2142 | 0.587 | 0.368 | 0.058 | 0.63 | 0.6201 |
-| logit_signals | 0.6175 | 0.2147 | 0.594 | 0.373 | 0.055 | 0.62 | 0.6079 |
-| logit_conf_dis | 0.6175 | 0.2147 | 0.586 | 0.367 | 0.053 | 0.64 | 0.6101 |
-| bucket | 0.6179 | 0.2146 | 0.579 | 0.355 | 0.038 | 0.65 | 0.6094 |
-| logit_matchup | 0.6184 | 0.2149 | 0.585 | 0.367 | 0.053 | 0.57 | 0.6165 |
-| hybrid | 0.6211 | 0.2161 | 0.581 | 0.365 | 0.055 | 0.53 | 0.6229 |
-| family_logit | 0.6232 | 0.2171 | 0.582 | 0.366 | 0.064 | 0.49 | 0.6263 |
-| logit_full | 0.6247 | 0.2175 | 0.582 | 0.365 | 0.055 | 0.49 | 0.6230 |
-| hgb_full | 0.6463 | 0.2250 | 0.571 | 0.368 | 0.093 | 0.32 | 0.6346 |
+| raw | 0.6069 | 0.2100 | 0.640 | 0.434 | 0.009 | 1.04 | 0.6095 |
+| platt | 0.6078 | 0.2104 | 0.639 | 0.430 | 0.015 | 0.97 | 0.6087 |
+| logit_conf | 0.6078 | 0.2103 | 0.639 | 0.431 | 0.015 | 0.97 | 0.6083 |
+| logit_conf_dis | 0.6083 | 0.2105 | 0.638 | 0.429 | 0.015 | 0.95 | 0.6086 |
+| logit_signals | 0.6085 | 0.2106 | 0.638 | 0.428 | 0.016 | 0.94 | 0.6109 |
+| logit_matchup | 0.6095 | 0.2110 | 0.634 | 0.426 | 0.017 | 0.94 | 0.6139 |
+| logit_conf_ctx | 0.6101 | 0.2111 | 0.635 | 0.427 | 0.017 | 0.90 | 0.6136 |
+| bucket | 0.6108 | 0.2116 | 0.627 | 0.416 | 0.016 | 0.96 | 0.6120 |
+| logit_full | 0.6126 | 0.2122 | 0.630 | 0.421 | 0.017 | 0.85 | 0.6211 |
+| hgb_full | 0.6194 | 0.2151 | 0.622 | 0.414 | 0.028 | 0.67 | 0.6264 |
 
-Chosen on validation periods: meta = **logit_conf_ctx**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: -0.0090 (95% CI -0.0140 to -0.0041), periods won 0/3, holdout (2025) gain -0.0106 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **logit_conf**, strongest baseline = **raw**. Meta gain in log loss over all 18 test periods: -0.0009 (95% CI -0.0027 to +0.0008), periods won 9/18, holdout (2025) gain +0.0013 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 69.3% | 69.6% | -0.4 pts (-2.7, +1.9) | 12.5% | 39.0% |
-| 20% | 80% | 70.9% | 71.8% | -0.6 pts (-2.9, +1.8) | 26.1% | 41.1% |
-| 30% | 70% | 71.8% | 71.8% | -0.2 pts (-3.7, +3.3) | 37.4% | 39.3% |
-| 50% | 50% | 73.7% | 73.7% | -1.5 pts (-4.7, +1.6) | 58.4% | 36.8% |
+| 10% | 90% | 68.3% | 68.3% | -0.1 pts (-0.7, +0.6) | 14.2% | 47.3% |
+| 20% | 80% | 70.1% | 70.2% | -0.1 pts (-0.8, +0.6) | 28.0% | 46.6% |
+| 30% | 70% | 71.7% | 71.6% | +0.2 pts (-0.6, +1.1) | 40.4% | 44.8% |
+| 50% | 50% | 76.0% | 76.4% | -0.3 pts (-1.4, +0.7) | 63.8% | 42.4% |
 
-Validated filter (PASS = Very Low + Low risk): 44% of picks pass, accuracy 75.2% vs 68.5% for all picks (gain CI -1.2 to +14.4 pts; holdout 73.9% vs 65.7%) -> filter **not validated**.
+Validated filter (PASS = Very Low + Low risk): 40% of picks pass, accuracy 78.2% vs 66.8% for all picks (gain CI +8.2 to +14.7 pts; holdout 76.6% vs 65.7%) -> filter **validated**.
 
 | Risk level | Historical n | Success rate (95% CI) | Holdout n | Holdout success |
 |---|---|---|---|---|
-| Very Low Risk | 190 | 77.9% (71.5%-83.2%) | 82 | 79.3% |
-| Low Risk | 165 | 72.1% (64.8%-78.4%) | 56 | 66.1% |
-| Moderate Risk | 179 | 64.8% (57.6%-71.4%) | 70 | 58.6% |
-| High Risk | 155 | 61.9% (54.1%-69.2%) | 51 | 54.9% |
-| Very High Risk | 126 | 62.7% (54.0%-70.6%) | 12 | 58.3% |
+| Very Low Risk | 941 | 82.7% (80.1%-85.0%) | 78 | 79.5% |
+| Low Risk | 908 | 73.5% (70.5%-76.2%) | 46 | 71.7% |
+| Moderate Risk | 912 | 64.4% (61.2%-67.4%) | 48 | 56.2% |
+| High Risk | 921 | 59.5% (56.3%-62.6%) | 58 | 62.1% |
+| Very High Risk | 905 | 53.4% (50.1%-56.6%) | 41 | 48.8% |
 
 | Group size | Groups (all) | All correct: observed / predicted | Groups (PASS only) | Observed / predicted |
 |---|---|---|---|---|
-| 2 | 407 | 47.7% / 43.2%  | 177 | 56.5% / 58.6% |
-| 3 | 271 | 33.2% / 28.6%  | 118 | 44.9% / 44.9% |
-| 5 | 163 | 16.6% / 12.3%  | 71 | 26.8% / 26.3% |
-| 10 | 81 | 4.9% / 1.6%  | 35 | 8.6% / 6.9% |
+| 2 | 2293 | 45.2% / 42.8%  | 924 | 60.8% / 59.4% |
+| 3 | 1529 | 29.8% / 28.0%  | 616 | 48.7% / 45.8% |
+| 5 | 917 | 13.2% / 12.0%  | 369 | 29.3% / 27.2% |
+| 10 | 458 | 1.3% / 1.5%  | 184 | 8.2% / 7.4% |
 
-Same-day error correlation (0 = independent): 0.0009.
+Same-day error correlation (0 = independent): -0.0010.
 
-Strategies on identical dates at the recorded price (815 priced picks; bookmaker margin included):
+Strategies on identical dates at the recorded price (4587 priced picks; bookmaker margin included):
 
 | Strategy | Picks | Win rate | Losers removed | Avg price | Return per unit, singles (95% CI) | 2-leg hit / return | 3-leg hit / return | 5-leg hit / return |
 |---|---|---|---|---|---|---|---|---|
-| all picks | 815 | 68.5% | 0 | 1.49 | +0.002 (-0.048, +0.050) | 47.7% / +0.04 | 33.2% / +0.08 | 16.6% / +0.22 |
-| highest probability (same coverage) | 355 | 76.1% | 172 | 1.28 | -0.034 (-0.098, +0.025) | 58.2% / -0.05 | 46.6% / -0.03 | 22.5% / -0.15 |
-| risk filter: pass only | 355 | 75.2% | 169 | 1.28 | -0.046 (-0.110, +0.016) | 56.5% / -0.08 | 44.9% / -0.06 | 26.8% / +0.00 |
-| best meta-model (logit_conf_ctx, same coverage) | 355 | 73.2% | 162 | 1.28 | -0.073 (-0.137, -0.008) | 54.8% / -0.11 | 39.0% / -0.19 | 22.5% / -0.17 |
-| positive expected value (deployed probability x price) | 19 | 89.5% | 255 | 1.11 | -0.011 (-0.156, +0.113) | 77.8% / -0.05 (few) | 66.7% / -0.10 (few) | 66.7% / +0.09 (few) |
+| all picks | 4587 | 66.8% | 0 | 1.49 | -0.027 (-0.047, -0.006) | 45.2% / -0.04 | 29.8% / -0.07 | 13.2% / -0.13 |
+| highest probability (same coverage) | 1849 | 78.4% | 1124 | 1.27 | -0.009 (-0.033, +0.015) | 62.2% / -0.00 | 47.9% / -0.02 | 33.6% / +0.11 |
+| risk filter: pass only | 1849 | 78.2% | 1120 | 1.27 | -0.012 (-0.036, +0.012) | 60.8% / -0.03 | 48.7% / -0.01 | 29.3% / -0.05 |
+| best meta-model (logit_conf, same coverage) | 1849 | 78.7% | 1130 | 1.27 | -0.004 (-0.028, +0.019) | 63.1% / +0.02 | 50.3% / +0.03 | 30.9% / +0.03 |
+| positive expected value (deployed probability x price) | 6 | 100.0% | 1524 | 1.06 | +0.058 (+0.036, +0.080) | 100.0% / +0.12 (few) | 100.0% / +0.19 (few) | 100.0% / +0.27 (few) |
 
-Feature-family ablation (log loss, lower is better): logit_conf 0.6144, logit_conf_ctx 0.6165, logit_signals 0.6175, logit_conf_dis 0.6175, logit_matchup 0.6184, logit_full 0.6247.
+Feature-family ablation (log loss, lower is better): logit_conf 0.6078, logit_conf_dis 0.6083, logit_signals 0.6085, logit_matchup 0.6095, logit_conf_ctx 0.6101, logit_full 0.6126.
 
-**Games without a price (published = rating model)** -- 1324 historical games, seasons 2021..2025; source: walk-forward nfl rating backtest.
+**Games without a price (published = rating model)** -- 5154 historical games, seasons 2006..2025; source: walk-forward nfl rating backtest.
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| logit_full | 0.6360 | 0.2226 | 0.607 | 0.432 | 0.027 | 0.98 | 0.6285 |
-| logit_matchup | 0.6369 | 0.2230 | 0.604 | 0.437 | 0.024 | 0.96 | 0.6318 |
-| logit_conf_ctx | 0.6374 | 0.2231 | 0.601 | 0.435 | 0.010 | 1.05 | 0.6361 |
-| logit_conf | 0.6375 | 0.2231 | 0.603 | 0.442 | 0.014 | 1.06 | 0.6391 |
-| logit_signals | 0.6375 | 0.2231 | 0.603 | 0.442 | 0.014 | 1.06 | 0.6391 |
-| platt | 0.6378 | 0.2233 | 0.606 | 0.453 | 0.048 | 1.11 | 0.6388 |
-| raw | 0.6379 | 0.2230 | 0.608 | 0.453 | 0.026 | 0.78 | 0.6397 |
-| hybrid | 0.6387 | 0.2236 | 0.599 | 0.439 | 0.024 | 1.03 | 0.6396 |
-| family_logit | 0.6395 | 0.2238 | 0.600 | 0.439 | 0.023 | 0.76 | 0.6408 |
-| hgb_full | 0.6404 | 0.2242 | 0.613 | 0.442 | 0.032 | 0.64 | 0.6497 |
-| bucket | 0.6420 | 0.2251 | 0.577 | 0.430 | 0.019 | 0.84 | 0.6412 |
+| raw | 0.6297 | 0.2199 | 0.615 | 0.433 | 0.010 | 0.89 | 0.6393 |
+| platt | 0.6298 | 0.2199 | 0.615 | 0.430 | 0.009 | 0.89 | 0.6381 |
+| logit_conf | 0.6301 | 0.2200 | 0.615 | 0.436 | 0.014 | 0.85 | 0.6391 |
+| logit_signals | 0.6301 | 0.2200 | 0.615 | 0.436 | 0.014 | 0.85 | 0.6391 |
+| logit_matchup | 0.6308 | 0.2203 | 0.612 | 0.433 | 0.017 | 0.82 | 0.6373 |
+| logit_conf_ctx | 0.6318 | 0.2205 | 0.612 | 0.432 | 0.017 | 0.80 | 0.6365 |
+| logit_full | 0.6325 | 0.2209 | 0.609 | 0.429 | 0.021 | 0.78 | 0.6346 |
+| bucket | 0.6329 | 0.2213 | 0.605 | 0.424 | 0.013 | 0.83 | 0.6425 |
+| hgb_full | 0.6407 | 0.2242 | 0.599 | 0.426 | 0.046 | 0.59 | 0.6461 |
 
-Chosen on validation periods: meta = **hgb_full**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: -0.0025 (95% CI -0.0201 to +0.0142), periods won 1/3, holdout (2025) gain -0.0100 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **logit_conf**, strongest baseline = **raw**. Meta gain in log loss over all 18 test periods: -0.0004 (95% CI -0.0020 to +0.0014), periods won 10/18, holdout (2025) gain +0.0002 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 66.2% | 66.2% | -1.0 pts (-3.3, +1.4) | 14.8% | 52.4% |
-| 20% | 80% | 68.1% | 67.9% | -0.8 pts (-3.1, +1.6) | 28.5% | 50.9% |
-| 30% | 70% | 70.2% | 70.1% | -1.1 pts (-4.9, +2.8) | 41.6% | 49.6% |
-| 50% | 50% | 70.8% | 70.5% | +2.0 pts (-5.0, +8.8) | 59.1% | 42.2% |
+| 10% | 90% | 65.8% | 65.8% | +0.2 pts (-0.5, +1.0) | 12.7% | 45.0% |
+| 20% | 80% | 67.5% | 67.6% | -0.0 pts (-1.0, +0.9) | 26.3% | 46.4% |
+| 30% | 70% | 69.1% | 68.9% | -0.3 pts (-1.3, +0.8) | 38.7% | 45.5% |
+| 50% | 50% | 72.6% | 72.6% | -0.1 pts (-1.2, +1.0) | 61.2% | 43.2% |
 
-Validated filter (PASS = Very Low + Low risk): 42% of picks pass, accuracy 70.9% vs 64.3% for all picks (gain CI -0.5 to +13.5 pts; holdout 69.8% vs 63.5%) -> filter **not validated**.
+Validated filter (PASS = Very Low + Low risk): 40% of picks pass, accuracy 74.9% vs 64.7% for all picks (gain CI +7.3 to +13.2 pts; holdout 73.5% vs 63.5%) -> filter **validated**.
 
 | Risk level | Historical n | Success rate (95% CI) | Holdout n | Holdout success |
 |---|---|---|---|---|
-| Very Low Risk | 196 | 73.5% (66.9%-79.2%) | 87 | 74.7% |
-| Low Risk | 148 | 67.6% (59.7%-74.6%) | 39 | 59.0% |
-| Moderate Risk | 151 | 70.2% (62.5%-76.9%) | 43 | 69.8% |
-| High Risk | 159 | 59.1% (51.4%-66.5%) | 50 | 56.0% |
-| Very High Risk | 161 | 49.7% (42.1%-57.3%) | 52 | 50.0% |
+| Very Low Risk | 936 | 78.8% (76.1%-81.3%) | 55 | 69.1% |
+| Low Risk | 938 | 71.0% (68.0%-73.8%) | 58 | 77.6% |
+| Moderate Risk | 927 | 61.7% (58.5%-64.8%) | 47 | 59.6% |
+| High Risk | 945 | 58.3% (55.1%-61.4%) | 65 | 63.1% |
+| Very High Risk | 927 | 53.5% (50.3%-56.7%) | 46 | 43.5% |
 
 | Group size | Groups (all) | All correct: observed / predicted | Groups (PASS only) | Observed / predicted |
 |---|---|---|---|---|
-| 2 | 407 | 42.0% / 41.2%  | 172 | 51.2% / 50.6% |
-| 3 | 271 | 26.2% / 26.4%  | 114 | 36.0% / 36.0% |
-| 5 | 163 | 8.6% / 10.8%  | 68 | 20.6% / 18.2% |
-| 10 | 81 | 0.0% / 1.2%  | 34 | 5.9% / 3.3% |
+| 2 | 2336 | 41.9% / 41.7%  | 937 | 56.8% / 56.6% |
+| 3 | 1557 | 27.0% / 27.0%  | 624 | 41.7% / 42.6% |
+| 5 | 934 | 11.3% / 11.3%  | 374 | 24.1% / 24.1% |
+| 10 | 467 | 1.5% / 1.3%  | 187 | 3.7% / 5.9% |
 
-Same-day error correlation (0 = independent): -0.0137.
-Where a price later existed (815 games), the market's probability detected this model's errors with AUROC 0.665 vs 0.608 for the model's own probability.
-Feature-family ablation (log loss, lower is better): logit_full 0.6360, logit_matchup 0.6369, logit_conf_ctx 0.6374, logit_conf 0.6375, logit_signals 0.6375.
+Same-day error correlation (0 = independent): -0.0036.
+Where a price later existed (4587 games), the market's probability detected this model's errors with AUROC 0.670 vs 0.616 for the model's own probability.
+Feature-family ablation (log loss, lower is better): logit_conf 0.6301, logit_signals 0.6301, logit_matchup 0.6308, logit_conf_ctx 0.6318, logit_full 0.6325.
 
 ### NBA
 
@@ -1178,6 +1174,7 @@ Feature-family ablation (log loss, lower is better): logit_full 0.5426, logit_si
 
 ## Limitations
 
+* NFL is validated on 2006-2025 (5,199 games; src/data_collection/collect_nfl_extended_history.py) with the same Elo walk-forward code as the live model, which itself still trains on 2021+. With 2021-2025 alone (815 test games) the NFL filter could not be validated either way; with 18 test seasons it is. NFL matchup and QB features exist only from 2021 (play-by-play), so earlier seasons carry them as missing.
 * Historical model-only soccer probabilities omit the live isotonic calibration step (it cannot be reproduced point-in-time).
 * UCL market-regime history pools market with Dixon-Coles at 0.9/0.1, while the live model side is a Dixon-Coles + xG pool.
 * Historical 'pre-match' prices are snapshots of varying timing (football-data pre-match, ESPN/nflverse closing); live prices are refreshed up to 25-45 minutes before kickoff.
