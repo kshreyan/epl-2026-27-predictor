@@ -151,8 +151,15 @@ def test_live_frame_uses_published_probabilities():
 def test_a_failing_league_never_stops_the_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(live, "DASHBOARD", tmp_path)
     monkeypatch.setattr(live, "assess_league", lambda lg: (_ for _ in ()).throw(RuntimeError("boom")))
-    live.main(["nba"])
+    live.main(None)
     assert "meta assessment failed for nba" in capsys.readouterr().out and (tmp_path / "meta_performance.json").exists()
+
+
+def test_a_partial_run_leaves_the_cross_league_summary_alone(tmp_path, monkeypatch):
+    monkeypatch.setattr(live, "DASHBOARD", tmp_path)
+    monkeypatch.setattr(live, "assess_league", lambda lg: (_ for _ in ()).throw(RuntimeError("boom")))
+    live.main(["nba", "ncaab"])
+    assert not (tmp_path / "meta_performance.json").exists()
 
 
 # ---------------------------------------------------------------- v2
