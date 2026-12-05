@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T23:25:06+00:00",
+ "generated_at": "2026-12-05T14:56:57+00:00",
  "leagues": {
   "epl": {
    "market": {
@@ -3332,7 +3332,17 @@
     "artifact_version": "2b1455173f5c"
    },
    "prospective": {
-    "n": 0
+    "n": 1,
+    "accuracy": 0.0,
+    "brier": 0.228484,
+    "mean_predicted_success": 0.478,
+    "by_risk_level": [
+     {
+      "risk_level": "High Risk",
+      "n": 1,
+      "success_rate": 0.0
+     }
+    ]
    }
   },
   "la_liga": {
@@ -6670,7 +6680,17 @@
     "artifact_version": "8ce55eaf1fe0"
    },
    "prospective": {
-    "n": 0
+    "n": 1,
+    "accuracy": 0.0,
+    "brier": 0.27081616,
+    "mean_predicted_success": 0.5204,
+    "by_risk_level": [
+     {
+      "risk_level": "Moderate Risk",
+      "n": 1,
+      "success_rate": 0.0
+     }
+    ]
    }
   },
   "serie_a": {
@@ -10008,7 +10028,17 @@
     "artifact_version": "aeeccdee9bfe"
    },
    "prospective": {
-    "n": 0
+    "n": 1,
+    "accuracy": 0.0,
+    "brier": 0.33907329,
+    "mean_predicted_success": 0.5823,
+    "by_risk_level": [
+     {
+      "risk_level": "Low Risk",
+      "n": 1,
+      "success_rate": 0.0
+     }
+    ]
    }
   },
   "bundesliga": {
@@ -13305,7 +13335,17 @@
     "artifact_version": "0b5867a54c78"
    },
    "prospective": {
-    "n": 0
+    "n": 1,
+    "accuracy": 1.0,
+    "brier": 0.028662490000000002,
+    "mean_predicted_success": 0.8307,
+    "by_risk_level": [
+     {
+      "risk_level": "Very Low Risk",
+      "n": 1,
+      "success_rate": 1.0
+     }
+    ]
    }
   },
   "ligue_1": {
@@ -16595,7 +16635,17 @@
     "artifact_version": "896df8157f39"
    },
    "prospective": {
-    "n": 0
+    "n": 1,
+    "accuracy": 1.0,
+    "brier": 0.11377129,
+    "mean_predicted_success": 0.6627000000000001,
+    "by_risk_level": [
+     {
+      "risk_level": "Very Low Risk",
+      "n": 1,
+      "success_rate": 1.0
+     }
+    ]
    }
   },
   "ucl": {
@@ -23294,7 +23344,17 @@
     "artifact_version": "6724ddfb56d0"
    },
    "prospective": {
-    "n": 0
+    "n": 1,
+    "accuracy": 1.0,
+    "brier": 0.2601,
+    "mean_predicted_success": 0.49,
+    "by_risk_level": [
+     {
+      "risk_level": "Very High Risk",
+      "n": 1,
+      "success_rate": 1.0
+     }
+    ]
    }
   },
   "nba": {
@@ -26567,7 +26627,27 @@
     "artifact_version": "d945f02d8c49"
    },
    "prospective": {
-    "n": 0
+    "n": 5,
+    "accuracy": 0.8,
+    "brier": 0.11083815600000002,
+    "mean_predicted_success": 0.6921999999999999,
+    "by_risk_level": [
+     {
+      "risk_level": "Moderate Risk",
+      "n": 1,
+      "success_rate": 1.0
+     },
+     {
+      "risk_level": "Very High Risk",
+      "n": 1,
+      "success_rate": 0.0
+     },
+     {
+      "risk_level": "Very Low Risk",
+      "n": 3,
+      "success_rate": 1.0
+     }
+    ]
    }
   },
   "ncaaf": {
@@ -29893,7 +29973,32 @@
     "artifact_version": "1bb97d48e7a4"
    },
    "prospective": {
-    "n": 0
+    "n": 5,
+    "accuracy": 0.8,
+    "brier": 0.23260074199999997,
+    "mean_predicted_success": 0.71658,
+    "by_risk_level": [
+     {
+      "risk_level": "High Risk",
+      "n": 1,
+      "success_rate": 1.0
+     },
+     {
+      "risk_level": "Low Risk",
+      "n": 2,
+      "success_rate": 0.5
+     },
+     {
+      "risk_level": "Moderate Risk",
+      "n": 1,
+      "success_rate": 1.0
+     },
+     {
+      "risk_level": "Very High Risk",
+      "n": 1,
+      "success_rate": 1.0
+     }
+    ]
    }
   },
   "ncaab": {
@@ -33173,7 +33278,37 @@
     "artifact_version": "2a1efa81199d"
    },
    "prospective": {
-    "n": 0
+    "n": 42,
+    "accuracy": 0.6190476190476191,
+    "brier": 0.2075909811904762,
+    "mean_predicted_success": 0.6771214285714287,
+    "by_risk_level": [
+     {
+      "risk_level": "High Risk",
+      "n": 15,
+      "success_rate": 0.6666666666666667
+     },
+     {
+      "risk_level": "Low Risk",
+      "n": 7,
+      "success_rate": 0.8571428571428572
+     },
+     {
+      "risk_level": "Moderate Risk",
+      "n": 6,
+      "success_rate": 0.6666666666666667
+     },
+     {
+      "risk_level": "Very High Risk",
+      "n": 9,
+      "success_rate": 0.2222222222222222
+     },
+     {
+      "risk_level": "Very Low Risk",
+      "n": 5,
+      "success_rate": 0.8
+     }
+    ]
    }
   }
  },
