@@ -95,6 +95,10 @@ def test_reblend_league_only_touches_upcoming_rows_whose_odds_changed(league_fil
 def test_leagues_kicking_off_within_window(tmp_path, monkeypatch):
     monkeypatch.setattr(leagues_kicking_off_soon, "REPO_ROOT", tmp_path)
     monkeypatch.setattr(leagues_kicking_off_soon, "all_league_ids", lambda: ["epl", "nba", "ucl"])
+    # Isolate from the real odds-fetch log: once real odds were fetched after
+    # NOW (2026-12-05 12:00) the real log made EPL look fetched "in the
+    # future" and this test failed every daily run from then on.
+    monkeypatch.setattr(leagues_kicking_off_soon, "MANIFEST", tmp_path / "no_manifest.csv")
     out = tmp_path / "data" / "outputs"
     out.mkdir(parents=True)
     pd.DataFrame({"kickoff_utc": ["2026-12-05T14:00:00+00:00"], "status": ["scheduled"]}).to_csv(out / "epl_2026_27_match_predictions.csv", index=False)
