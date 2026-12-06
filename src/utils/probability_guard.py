@@ -54,6 +54,14 @@ def floor_probabilities(p: dict[str, float], two_way: bool, floor: float = FLOOR
     return q
 
 
+def _like(original, value: float):
+    """Same type as the value it replaces: callers that read the CSV as
+    text (reblend_with_latest_odds.py, dtype=str) must get text back --
+    pandas 3 refuses a float in a string column."""
+    v = round(value, 4)
+    return str(v) if isinstance(original, str) else v
+
+
 def _not_started(row: dict, now: datetime) -> bool:
     k = row.get("kickoff_utc")
     if not k:
@@ -83,12 +91,13 @@ def guard_row(row: dict, two_way: bool, now: datetime | None = None) -> dict:
         if all(abs(new[o] - v) < 1e-9 for o, v in zip(OUTCOMES, vals)):
             continue
         for o in OUTCOMES:
-            out[f"{o}_prob_{kind}"] = round(new[o], 4)
+            out[f"{o}_prob_{kind}"] = _like(row.get(f"{o}_prob_{kind}"), new[o])
         conf = _num(out.get("confidence"))
         if conf is not None and abs(conf - old_max) < 1e-6:
-            out["confidence"] = round(max(new.values()), 4)
+            c = round(max(new.values()), 4)
+            out["confidence"] = _like(row.get("confidence"), c)
             if "upset_risk" in out:
-                out["upset_risk"] = round(1 - out["confidence"], 4)
+                out["upset_risk"] = _like(row.get("upset_risk"), 1 - c)
     return out
 
 

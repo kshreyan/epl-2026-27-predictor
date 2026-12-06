@@ -299,8 +299,13 @@ def main(leagues: list[str] | None = None) -> None:
             print(f"{lg:10} assessed {len(res['rows'])} upcoming games, {n_new} new log rows, prospective n={prospective[lg]['n']}")
         except Exception as e:  # never block the primary pipeline
             print(f"::warning::meta assessment failed for {lg}: {type(e).__name__}: {e}")
-    from src.meta.evaluate import _jsonable
-    (DASHBOARD / "meta_performance.json").write_text(json.dumps(_jsonable(performance_summary(prospective)), indent=1, default=str))
+    # The cross-league summary is written only by full runs (daily update,
+    # Sunday refresh). Near-kickoff refreshes cover a few leagues and can
+    # run at the same moment as a full run; both rewriting this one file
+    # made their pushes conflict (2026-12-03 23:35).
+    if leagues is None:
+        from src.meta.evaluate import _jsonable
+        (DASHBOARD / "meta_performance.json").write_text(json.dumps(_jsonable(performance_summary(prospective)), indent=1, default=str))
 
 
 if __name__ == "__main__":

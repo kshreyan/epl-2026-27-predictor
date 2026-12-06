@@ -60,3 +60,15 @@ def test_health_check_flags_an_upcoming_zero(monkeypatch):
              "home_win_prob_market_integrated": 0.82, "draw_prob_market_integrated": 0.18, "away_win_prob_market_integrated": 0.0}]
     hc.check_probability_floor("epl", rows, NOW)
     assert flags and flags[0][1] == "FAIL"
+
+
+def test_text_rows_stay_text_so_a_string_dataframe_accepts_them():
+    import pandas as pd
+    row = {k: str(v) for k, v in _soccer(FUTURE, 0.8184, 0.1816, 0.0).items()}
+    r = guard_row(row, two_way=False, now=NOW)
+    assert all(isinstance(r[k], str) for k in row) and float(r["away_win_prob_model_only"]) >= FLOOR
+    import io
+    df = pd.read_csv(io.StringIO(pd.DataFrame([row]).to_csv(index=False)), dtype=str, keep_default_na=False)
+    for c in df.columns:
+        df.at[0, c] = r[c]  # the exact write reblend_with_latest_odds.py does
+    assert float(df.at[0, "away_win_prob_market_integrated"]) >= FLOOR
