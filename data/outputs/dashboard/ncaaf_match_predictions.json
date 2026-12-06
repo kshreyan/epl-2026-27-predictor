@@ -1,6 +1,6 @@
 {
   "league": "ncaaf",
-  "generated_at": "2026-12-05T14:53:55+00:00",
+  "generated_at": "2026-12-06T21:58:09+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
   "record_count": 775,
@@ -7782,114 +7782,6 @@
       "prediction_source": "after_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W02_401858440_MichiganStateSpartans_EasternMichiganEagles",
-      "season": "2026-27",
-      "matchweek": 2,
-      "date": "2026-09-12",
-      "kickoff_utc": "2026-09-12T19:30:00+00:00",
-      "home_team": "Michigan State Spartans",
-      "away_team": "Eastern Michigan Eagles",
-      "stadium": "Spartan Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 35.0,
-      "actual_away_goals": 7.0,
-      "actual_result": "home_win",
-      "home_expected_goals_model_only": 21.3,
-      "away_expected_goals_model_only": 24.3,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "29-22",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.96,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.04,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Michigan State Spartans",
-      "btts_pick": null,
-      "totals_pick": "Under 53.5",
-      "spread_pick": "Eastern Michigan Eagles +8",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "29-22",
-          "probability": 0.000774
-        },
-        {
-          "score": "29-21",
-          "probability": 0.000774
-        },
-        {
-          "score": "30-22",
-          "probability": 0.000774
-        },
-        {
-          "score": "30-21",
-          "probability": 0.000773
-        },
-        {
-          "score": "28-22",
-          "probability": 0.000771
-        },
-        {
-          "score": "28-21",
-          "probability": 0.000771
-        },
-        {
-          "score": "29-23",
-          "probability": 0.00077
-        },
-        {
-          "score": "29-20",
-          "probability": 0.00077
-        },
-        {
-          "score": "30-23",
-          "probability": 0.00077
-        },
-        {
-          "score": "30-20",
-          "probability": 0.00077
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.4486,
-      "under_prob_model_only": 0.5514,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -8.0,
-      "home_cover_prob_model_only": 0.4975,
-      "away_cover_prob_model_only": 0.5025,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1606.8,
-      "away_elo": 1292.4,
-      "confidence": 0.96,
-      "upset_risk": 0.04,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261201T041616Z_ec0705f1",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-01T04:16:16+00:00",
-      "prediction_source": "after_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W02_401858444_UConnHuskies_MarylandTerrapins",
       "season": "2026-27",
       "matchweek": 2,
@@ -7986,6 +7878,114 @@
       "away_elo": 1598.3,
       "confidence": 0.7397,
       "upset_risk": 0.2603,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261201T041616Z_ec0705f1",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-12-01T04:16:16+00:00",
+      "prediction_source": "after_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W02_401858440_MichiganStateSpartans_EasternMichiganEagles",
+      "season": "2026-27",
+      "matchweek": 2,
+      "date": "2026-09-12",
+      "kickoff_utc": "2026-09-12T19:30:00+00:00",
+      "home_team": "Michigan State Spartans",
+      "away_team": "Eastern Michigan Eagles",
+      "stadium": "Spartan Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 35.0,
+      "actual_away_goals": 7.0,
+      "actual_result": "home_win",
+      "home_expected_goals_model_only": 21.3,
+      "away_expected_goals_model_only": 24.3,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "29-22",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.96,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.04,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Michigan State Spartans",
+      "btts_pick": null,
+      "totals_pick": "Under 53.5",
+      "spread_pick": "Eastern Michigan Eagles +8",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "29-22",
+          "probability": 0.000774
+        },
+        {
+          "score": "29-21",
+          "probability": 0.000774
+        },
+        {
+          "score": "30-22",
+          "probability": 0.000774
+        },
+        {
+          "score": "30-21",
+          "probability": 0.000773
+        },
+        {
+          "score": "28-22",
+          "probability": 0.000771
+        },
+        {
+          "score": "28-21",
+          "probability": 0.000771
+        },
+        {
+          "score": "29-23",
+          "probability": 0.00077
+        },
+        {
+          "score": "29-20",
+          "probability": 0.00077
+        },
+        {
+          "score": "30-23",
+          "probability": 0.00077
+        },
+        {
+          "score": "30-20",
+          "probability": 0.00077
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": false,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.4486,
+      "under_prob_model_only": 0.5514,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -8.0,
+      "home_cover_prob_model_only": 0.4975,
+      "away_cover_prob_model_only": 0.5025,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1606.8,
+      "away_elo": 1292.4,
+      "confidence": 0.96,
+      "upset_risk": 0.04,
       "data_quality_score": 0.3,
       "market_home_odds": null,
       "market_draw_odds": null,
@@ -61890,114 +61890,6 @@
       "prediction_source": "ledger_pre_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W11_401858296_MiamiHurricanes_DukeBlueDevils",
-      "season": "2026-27",
-      "matchweek": 11,
-      "date": "2026-11-14",
-      "kickoff_utc": "2026-11-14T17:00:00+00:00",
-      "home_team": "Miami Hurricanes",
-      "away_team": "Duke Blue Devils",
-      "stadium": "Hard Rock Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 36.0,
-      "actual_away_goals": 25.0,
-      "actual_result": "home_win",
-      "home_expected_goals_model_only": 32.9,
-      "away_expected_goals_model_only": 27.4,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "30-25",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5031,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.4969,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Miami Hurricanes",
-      "btts_pick": null,
-      "totals_pick": "Over 53.5",
-      "spread_pick": "Duke Blue Devils +5.5",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "30-25",
-          "probability": 0.000774
-        },
-        {
-          "score": "31-25",
-          "probability": 0.000774
-        },
-        {
-          "score": "30-24",
-          "probability": 0.000773
-        },
-        {
-          "score": "31-24",
-          "probability": 0.000772
-        },
-        {
-          "score": "30-26",
-          "probability": 0.000772
-        },
-        {
-          "score": "31-26",
-          "probability": 0.000772
-        },
-        {
-          "score": "29-25",
-          "probability": 0.000771
-        },
-        {
-          "score": "29-24",
-          "probability": 0.00077
-        },
-        {
-          "score": "32-25",
-          "probability": 0.000769
-        },
-        {
-          "score": "29-26",
-          "probability": 0.000769
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.5337,
-      "under_prob_model_only": 0.4663,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -5.5,
-      "home_cover_prob_model_only": 0.4988,
-      "away_cover_prob_model_only": 0.5012,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1611.4,
-      "away_elo": 1513.3,
-      "confidence": 0.5031,
-      "upset_risk": 0.4969,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261114T142307Z_a5c96aa5",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-11-14T14:23:07+00:00",
-      "prediction_source": "ledger_pre_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W11_401858301_SMUMustangs_WakeForestDemonDeacons",
       "season": "2026-27",
       "matchweek": 11,
@@ -62092,6 +61984,114 @@
       "congestion_diff": null,
       "home_elo": 1529.1,
       "away_elo": 1627.9,
+      "confidence": 0.5031,
+      "upset_risk": 0.4969,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261114T142307Z_a5c96aa5",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-11-14T14:23:07+00:00",
+      "prediction_source": "ledger_pre_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W11_401858296_MiamiHurricanes_DukeBlueDevils",
+      "season": "2026-27",
+      "matchweek": 11,
+      "date": "2026-11-14",
+      "kickoff_utc": "2026-11-14T17:00:00+00:00",
+      "home_team": "Miami Hurricanes",
+      "away_team": "Duke Blue Devils",
+      "stadium": "Hard Rock Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 36.0,
+      "actual_away_goals": 25.0,
+      "actual_result": "home_win",
+      "home_expected_goals_model_only": 32.9,
+      "away_expected_goals_model_only": 27.4,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "30-25",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.5031,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.4969,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Miami Hurricanes",
+      "btts_pick": null,
+      "totals_pick": "Over 53.5",
+      "spread_pick": "Duke Blue Devils +5.5",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "30-25",
+          "probability": 0.000774
+        },
+        {
+          "score": "31-25",
+          "probability": 0.000774
+        },
+        {
+          "score": "30-24",
+          "probability": 0.000773
+        },
+        {
+          "score": "31-24",
+          "probability": 0.000772
+        },
+        {
+          "score": "30-26",
+          "probability": 0.000772
+        },
+        {
+          "score": "31-26",
+          "probability": 0.000772
+        },
+        {
+          "score": "29-25",
+          "probability": 0.000771
+        },
+        {
+          "score": "29-24",
+          "probability": 0.00077
+        },
+        {
+          "score": "32-25",
+          "probability": 0.000769
+        },
+        {
+          "score": "29-26",
+          "probability": 0.000769
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": false,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.5337,
+      "under_prob_model_only": 0.4663,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -5.5,
+      "home_cover_prob_model_only": 0.4988,
+      "away_cover_prob_model_only": 0.5012,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1611.4,
+      "away_elo": 1513.3,
       "confidence": 0.5031,
       "upset_risk": 0.4969,
       "data_quality_score": 0.3,
@@ -62322,114 +62322,6 @@
       "prediction_source": "ledger_pre_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W11_401858520_MarylandTerrapins_WisconsinBadgers",
-      "season": "2026-27",
-      "matchweek": 11,
-      "date": "2026-11-14",
-      "kickoff_utc": "2026-11-14T17:00:00+00:00",
-      "home_team": "Maryland Terrapins",
-      "away_team": "Wisconsin Badgers",
-      "stadium": "SECU Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 24.0,
-      "actual_away_goals": 21.0,
-      "actual_result": "home_win",
-      "home_expected_goals_model_only": 25.0,
-      "away_expected_goals_model_only": 22.3,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "26-22",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5031,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.4969,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Maryland Terrapins",
-      "btts_pick": null,
-      "totals_pick": "Under 53.5",
-      "spread_pick": "Maryland Terrapins -3.5",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "26-22",
-          "probability": 0.000774
-        },
-        {
-          "score": "26-23",
-          "probability": 0.000774
-        },
-        {
-          "score": "25-22",
-          "probability": 0.000773
-        },
-        {
-          "score": "25-23",
-          "probability": 0.000772
-        },
-        {
-          "score": "27-22",
-          "probability": 0.000772
-        },
-        {
-          "score": "27-23",
-          "probability": 0.000771
-        },
-        {
-          "score": "26-21",
-          "probability": 0.000771
-        },
-        {
-          "score": "25-21",
-          "probability": 0.00077
-        },
-        {
-          "score": "26-24",
-          "probability": 0.000769
-        },
-        {
-          "score": "27-21",
-          "probability": 0.000769
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.3968,
-      "under_prob_model_only": 0.6032,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -3.5,
-      "home_cover_prob_model_only": 0.5005,
-      "away_cover_prob_model_only": 0.4995,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1598.3,
-      "away_elo": 1670.4,
-      "confidence": 0.5031,
-      "upset_risk": 0.4969,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261114T142307Z_a5c96aa5",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-11-14T14:23:07+00:00",
-      "prediction_source": "ledger_pre_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W11_401858522_OhioStateBuckeyes_NorthwesternWildcats",
       "season": "2026-27",
       "matchweek": 11,
@@ -62526,6 +62418,114 @@
       "away_elo": 1624.8,
       "confidence": 0.624,
       "upset_risk": 0.376,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261114T142307Z_a5c96aa5",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-11-14T14:23:07+00:00",
+      "prediction_source": "ledger_pre_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W11_401858520_MarylandTerrapins_WisconsinBadgers",
+      "season": "2026-27",
+      "matchweek": 11,
+      "date": "2026-11-14",
+      "kickoff_utc": "2026-11-14T17:00:00+00:00",
+      "home_team": "Maryland Terrapins",
+      "away_team": "Wisconsin Badgers",
+      "stadium": "SECU Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 24.0,
+      "actual_away_goals": 21.0,
+      "actual_result": "home_win",
+      "home_expected_goals_model_only": 25.0,
+      "away_expected_goals_model_only": 22.3,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "26-22",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.5031,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.4969,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Maryland Terrapins",
+      "btts_pick": null,
+      "totals_pick": "Under 53.5",
+      "spread_pick": "Maryland Terrapins -3.5",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "26-22",
+          "probability": 0.000774
+        },
+        {
+          "score": "26-23",
+          "probability": 0.000774
+        },
+        {
+          "score": "25-22",
+          "probability": 0.000773
+        },
+        {
+          "score": "25-23",
+          "probability": 0.000772
+        },
+        {
+          "score": "27-22",
+          "probability": 0.000772
+        },
+        {
+          "score": "27-23",
+          "probability": 0.000771
+        },
+        {
+          "score": "26-21",
+          "probability": 0.000771
+        },
+        {
+          "score": "25-21",
+          "probability": 0.00077
+        },
+        {
+          "score": "26-24",
+          "probability": 0.000769
+        },
+        {
+          "score": "27-21",
+          "probability": 0.000769
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": false,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.3968,
+      "under_prob_model_only": 0.6032,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -3.5,
+      "home_cover_prob_model_only": 0.5005,
+      "away_cover_prob_model_only": 0.4995,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1598.3,
+      "away_elo": 1670.4,
+      "confidence": 0.5031,
+      "upset_risk": 0.4969,
       "data_quality_score": 0.3,
       "market_home_odds": null,
       "market_draw_odds": null,
@@ -69234,114 +69234,6 @@
       "prediction_source": "ledger_pre_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W12_401862835_TulaneGreenWave_NorthTexasMeanGreen",
-      "season": "2026-27",
-      "matchweek": 12,
-      "date": "2026-11-21",
-      "kickoff_utc": "2026-11-21T17:00:00+00:00",
-      "home_team": "Tulane Green Wave",
-      "away_team": "North Texas Mean Green",
-      "stadium": "Yulman Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 28.0,
-      "actual_away_goals": 24.0,
-      "actual_result": "home_win",
-      "home_expected_goals_model_only": 28.5,
-      "away_expected_goals_model_only": 34.6,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "32-28",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5031,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.4969,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Tulane Green Wave",
-      "btts_pick": null,
-      "totals_pick": "Over 53.5",
-      "spread_pick": "North Texas Mean Green +4",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "32-28",
-          "probability": 0.000775
-        },
-        {
-          "score": "31-28",
-          "probability": 0.000773
-        },
-        {
-          "score": "32-27",
-          "probability": 0.000773
-        },
-        {
-          "score": "32-29",
-          "probability": 0.000773
-        },
-        {
-          "score": "33-28",
-          "probability": 0.000772
-        },
-        {
-          "score": "31-27",
-          "probability": 0.000771
-        },
-        {
-          "score": "31-29",
-          "probability": 0.000771
-        },
-        {
-          "score": "33-27",
-          "probability": 0.00077
-        },
-        {
-          "score": "33-29",
-          "probability": 0.00077
-        },
-        {
-          "score": "30-28",
-          "probability": 0.000768
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": true,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.6232,
-      "under_prob_model_only": 0.3768,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -4.0,
-      "home_cover_prob_model_only": 0.4979,
-      "away_cover_prob_model_only": 0.5021,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1396.5,
-      "away_elo": 1435.9,
-      "confidence": 0.5031,
-      "upset_risk": 0.4969,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-11-21T08:05:23+00:00",
-      "prediction_source": "ledger_pre_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W12_401862834_NavyMidshipmen_MemphisTigers",
       "season": "2026-27",
       "matchweek": 12,
@@ -69436,6 +69328,114 @@
       "congestion_diff": null,
       "home_elo": 1437.4,
       "away_elo": 1410.8,
+      "confidence": 0.5031,
+      "upset_risk": 0.4969,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-11-21T08:05:23+00:00",
+      "prediction_source": "ledger_pre_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W12_401862835_TulaneGreenWave_NorthTexasMeanGreen",
+      "season": "2026-27",
+      "matchweek": 12,
+      "date": "2026-11-21",
+      "kickoff_utc": "2026-11-21T17:00:00+00:00",
+      "home_team": "Tulane Green Wave",
+      "away_team": "North Texas Mean Green",
+      "stadium": "Yulman Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 28.0,
+      "actual_away_goals": 24.0,
+      "actual_result": "home_win",
+      "home_expected_goals_model_only": 28.5,
+      "away_expected_goals_model_only": 34.6,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "32-28",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.5031,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.4969,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Tulane Green Wave",
+      "btts_pick": null,
+      "totals_pick": "Over 53.5",
+      "spread_pick": "North Texas Mean Green +4",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "32-28",
+          "probability": 0.000775
+        },
+        {
+          "score": "31-28",
+          "probability": 0.000773
+        },
+        {
+          "score": "32-27",
+          "probability": 0.000773
+        },
+        {
+          "score": "32-29",
+          "probability": 0.000773
+        },
+        {
+          "score": "33-28",
+          "probability": 0.000772
+        },
+        {
+          "score": "31-27",
+          "probability": 0.000771
+        },
+        {
+          "score": "31-29",
+          "probability": 0.000771
+        },
+        {
+          "score": "33-27",
+          "probability": 0.00077
+        },
+        {
+          "score": "33-29",
+          "probability": 0.00077
+        },
+        {
+          "score": "30-28",
+          "probability": 0.000768
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": true,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.6232,
+      "under_prob_model_only": 0.3768,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -4.0,
+      "home_cover_prob_model_only": 0.4979,
+      "away_cover_prob_model_only": 0.5021,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1396.5,
+      "away_elo": 1435.9,
       "confidence": 0.5031,
       "upset_risk": 0.4969,
       "data_quality_score": 0.3,
@@ -69990,114 +69990,6 @@
       "prediction_source": "ledger_pre_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W12_401858533_PurdueBoilermakers_WisconsinBadgers",
-      "season": "2026-27",
-      "matchweek": 12,
-      "date": "2026-11-21",
-      "kickoff_utc": "2026-11-21T17:00:00+00:00",
-      "home_team": "Purdue Boilermakers",
-      "away_team": "Wisconsin Badgers",
-      "stadium": "Ross-Ade Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 10.0,
-      "actual_away_goals": 42.0,
-      "actual_result": "away_win",
-      "home_expected_goals_model_only": 21.9,
-      "away_expected_goals_model_only": 22.3,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "25-22",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5031,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.4969,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Purdue Boilermakers",
-      "btts_pick": null,
-      "totals_pick": "Under 53.5",
-      "spread_pick": "Wisconsin Badgers +3",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "25-22",
-          "probability": 0.000774
-        },
-        {
-          "score": "25-23",
-          "probability": 0.000774
-        },
-        {
-          "score": "26-22",
-          "probability": 0.000774
-        },
-        {
-          "score": "26-23",
-          "probability": 0.000773
-        },
-        {
-          "score": "24-22",
-          "probability": 0.000771
-        },
-        {
-          "score": "25-21",
-          "probability": 0.000771
-        },
-        {
-          "score": "24-23",
-          "probability": 0.000771
-        },
-        {
-          "score": "26-21",
-          "probability": 0.00077
-        },
-        {
-          "score": "25-24",
-          "probability": 0.000769
-        },
-        {
-          "score": "27-22",
-          "probability": 0.000769
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": true,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.3862,
-      "under_prob_model_only": 0.6138,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -3.0,
-      "home_cover_prob_model_only": 0.4997,
-      "away_cover_prob_model_only": 0.5003,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1550.3,
-      "away_elo": 1670.4,
-      "confidence": 0.5031,
-      "upset_risk": 0.4969,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-11-21T08:05:23+00:00",
-      "prediction_source": "ledger_pre_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W12_401858531_NebraskaCornhuskers_OhioStateBuckeyes",
       "season": "2026-27",
       "matchweek": 12,
@@ -70194,6 +70086,114 @@
       "away_elo": 1656.9,
       "confidence": 0.5766,
       "upset_risk": 0.4234,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-11-21T08:05:23+00:00",
+      "prediction_source": "ledger_pre_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W12_401858533_PurdueBoilermakers_WisconsinBadgers",
+      "season": "2026-27",
+      "matchweek": 12,
+      "date": "2026-11-21",
+      "kickoff_utc": "2026-11-21T17:00:00+00:00",
+      "home_team": "Purdue Boilermakers",
+      "away_team": "Wisconsin Badgers",
+      "stadium": "Ross-Ade Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 10.0,
+      "actual_away_goals": 42.0,
+      "actual_result": "away_win",
+      "home_expected_goals_model_only": 21.9,
+      "away_expected_goals_model_only": 22.3,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "25-22",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.5031,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.4969,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Purdue Boilermakers",
+      "btts_pick": null,
+      "totals_pick": "Under 53.5",
+      "spread_pick": "Wisconsin Badgers +3",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "25-22",
+          "probability": 0.000774
+        },
+        {
+          "score": "25-23",
+          "probability": 0.000774
+        },
+        {
+          "score": "26-22",
+          "probability": 0.000774
+        },
+        {
+          "score": "26-23",
+          "probability": 0.000773
+        },
+        {
+          "score": "24-22",
+          "probability": 0.000771
+        },
+        {
+          "score": "25-21",
+          "probability": 0.000771
+        },
+        {
+          "score": "24-23",
+          "probability": 0.000771
+        },
+        {
+          "score": "26-21",
+          "probability": 0.00077
+        },
+        {
+          "score": "25-24",
+          "probability": 0.000769
+        },
+        {
+          "score": "27-22",
+          "probability": 0.000769
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": true,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.3862,
+      "under_prob_model_only": 0.6138,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -3.0,
+      "home_cover_prob_model_only": 0.4997,
+      "away_cover_prob_model_only": 0.5003,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1550.3,
+      "away_elo": 1670.4,
+      "confidence": 0.5031,
+      "upset_risk": 0.4969,
       "data_quality_score": 0.3,
       "market_home_odds": null,
       "market_draw_odds": null,
@@ -72366,114 +72366,6 @@
       "prediction_source": "ledger_pre_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W12_401856755_TexasLonghorns_ArkansasRazorbacks",
-      "season": "2026-27",
-      "matchweek": 12,
-      "date": "2026-11-21",
-      "kickoff_utc": "2026-11-21T20:30:00+00:00",
-      "home_team": "Texas Longhorns",
-      "away_team": "Arkansas Razorbacks",
-      "stadium": "DKR-Texas Memorial Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 45.0,
-      "actual_away_goals": 3.0,
-      "actual_result": "home_win",
-      "home_expected_goals_model_only": 33.5,
-      "away_expected_goals_model_only": 26.8,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "30-24",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.624,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.376,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Texas Longhorns",
-      "btts_pick": null,
-      "totals_pick": "Over 53.5",
-      "spread_pick": "Texas Longhorns -5.5",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "30-24",
-          "probability": 0.000774
-        },
-        {
-          "score": "30-25",
-          "probability": 0.000774
-        },
-        {
-          "score": "31-24",
-          "probability": 0.000772
-        },
-        {
-          "score": "31-25",
-          "probability": 0.000772
-        },
-        {
-          "score": "29-24",
-          "probability": 0.000772
-        },
-        {
-          "score": "29-25",
-          "probability": 0.000772
-        },
-        {
-          "score": "30-23",
-          "probability": 0.000771
-        },
-        {
-          "score": "30-26",
-          "probability": 0.00077
-        },
-        {
-          "score": "31-23",
-          "probability": 0.000769
-        },
-        {
-          "score": "29-23",
-          "probability": 0.000769
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": true,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.5195,
-      "under_prob_model_only": 0.4805,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -5.5,
-      "home_cover_prob_model_only": 0.5007,
-      "away_cover_prob_model_only": 0.4993,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1752.7,
-      "away_elo": 1646.1,
-      "confidence": 0.624,
-      "upset_risk": 0.376,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-11-21T08:05:23+00:00",
-      "prediction_source": "ledger_pre_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W12_401856754_TennesseeVolunteers_LSUTigers",
       "season": "2026-27",
       "matchweek": 12,
@@ -72570,6 +72462,114 @@
       "away_elo": 1703.7,
       "confidence": 0.7397,
       "upset_risk": 0.2603,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-11-21T08:05:23+00:00",
+      "prediction_source": "ledger_pre_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W12_401856755_TexasLonghorns_ArkansasRazorbacks",
+      "season": "2026-27",
+      "matchweek": 12,
+      "date": "2026-11-21",
+      "kickoff_utc": "2026-11-21T20:30:00+00:00",
+      "home_team": "Texas Longhorns",
+      "away_team": "Arkansas Razorbacks",
+      "stadium": "DKR-Texas Memorial Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 45.0,
+      "actual_away_goals": 3.0,
+      "actual_result": "home_win",
+      "home_expected_goals_model_only": 33.5,
+      "away_expected_goals_model_only": 26.8,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "30-24",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.624,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.376,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Texas Longhorns",
+      "btts_pick": null,
+      "totals_pick": "Over 53.5",
+      "spread_pick": "Texas Longhorns -5.5",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "30-24",
+          "probability": 0.000774
+        },
+        {
+          "score": "30-25",
+          "probability": 0.000774
+        },
+        {
+          "score": "31-24",
+          "probability": 0.000772
+        },
+        {
+          "score": "31-25",
+          "probability": 0.000772
+        },
+        {
+          "score": "29-24",
+          "probability": 0.000772
+        },
+        {
+          "score": "29-25",
+          "probability": 0.000772
+        },
+        {
+          "score": "30-23",
+          "probability": 0.000771
+        },
+        {
+          "score": "30-26",
+          "probability": 0.00077
+        },
+        {
+          "score": "31-23",
+          "probability": 0.000769
+        },
+        {
+          "score": "29-23",
+          "probability": 0.000769
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": true,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.5195,
+      "under_prob_model_only": 0.4805,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -5.5,
+      "home_cover_prob_model_only": 0.5007,
+      "away_cover_prob_model_only": 0.4993,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1752.7,
+      "away_elo": 1646.1,
+      "confidence": 0.624,
+      "upset_risk": 0.376,
       "data_quality_score": 0.3,
       "market_home_odds": null,
       "market_draw_odds": null,
@@ -73878,114 +73878,6 @@
       "prediction_source": "ledger_pre_kickoff"
     },
     {
-      "match_id": "NCAAF2627_W12_401858308_CaliforniaGoldenBears_StanfordCardinal",
-      "season": "2026-27",
-      "matchweek": 12,
-      "date": "2026-11-21",
-      "kickoff_utc": "2026-11-22T00:30:00+00:00",
-      "home_team": "California Golden Bears",
-      "away_team": "Stanford Cardinal",
-      "stadium": "California Memorial Stadium",
-      "status": "completed",
-      "prediction_mode": "regular_season_mode",
-      "actual_home_goals": 28.0,
-      "actual_away_goals": 44.0,
-      "actual_result": "away_win",
-      "home_expected_goals_model_only": 24.7,
-      "away_expected_goals_model_only": 20.8,
-      "home_expected_goals_market_integrated": null,
-      "away_expected_goals_market_integrated": null,
-      "predicted_score_model_only": "29-25",
-      "predicted_score_market_integrated": null,
-      "predicted_result_model_only": "home_win",
-      "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5,
-      "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.5,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Stanford Cardinal",
-      "btts_pick": null,
-      "totals_pick": "Over 53.5",
-      "spread_pick": "Stanford Cardinal +4",
-      "top_10_scorelines_model_only_json": [
-        {
-          "score": "29-25",
-          "probability": 0.000775
-        },
-        {
-          "score": "29-26",
-          "probability": 0.000773
-        },
-        {
-          "score": "30-25",
-          "probability": 0.000773
-        },
-        {
-          "score": "28-25",
-          "probability": 0.000773
-        },
-        {
-          "score": "29-24",
-          "probability": 0.000772
-        },
-        {
-          "score": "30-26",
-          "probability": 0.000772
-        },
-        {
-          "score": "28-26",
-          "probability": 0.000771
-        },
-        {
-          "score": "30-24",
-          "probability": 0.00077
-        },
-        {
-          "score": "28-24",
-          "probability": 0.00077
-        },
-        {
-          "score": "29-27",
-          "probability": 0.000768
-        }
-      ],
-      "top_10_scorelines_market_integrated_json": null,
-      "market_available": true,
-      "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": null,
-      "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 53.5,
-      "over_prob_model_only": 0.5134,
-      "under_prob_model_only": 0.4866,
-      "totals_blend_applied": false,
-      "handicap_line_model_only": -4.0,
-      "home_cover_prob_model_only": 0.4978,
-      "away_cover_prob_model_only": 0.5022,
-      "handicap_blend_applied": false,
-      "squad_data_available": false,
-      "injury_data_available": false,
-      "lineup_data_available": false,
-      "rest_day_diff": null,
-      "congestion_diff": null,
-      "home_elo": 1530.8,
-      "away_elo": 1570.4,
-      "confidence": 0.5,
-      "upset_risk": 0.5,
-      "data_quality_score": 0.3,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
-      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
-      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
-      "model_version": "0.1.0-phase1",
-      "generated_at": "2026-11-21T08:05:23+00:00",
-      "prediction_source": "ledger_pre_kickoff"
-    },
-    {
       "match_id": "NCAAF2627_W12_401858307_NotreDameFightingIrish_SMUMustangs",
       "season": "2026-27",
       "matchweek": 12,
@@ -74082,6 +73974,114 @@
       "away_elo": 1529.1,
       "confidence": 0.8302,
       "upset_risk": 0.1698,
+      "data_quality_score": 0.3,
+      "market_home_odds": null,
+      "market_draw_odds": null,
+      "market_away_odds": null,
+      "moneyline_model_source": "Elo-only win probability, real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
+      "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
+      "run_id": "predict_ncaaf_20261121T080523Z_89ddfd36",
+      "model_version": "0.1.0-phase1",
+      "generated_at": "2026-11-21T08:05:23+00:00",
+      "prediction_source": "ledger_pre_kickoff"
+    },
+    {
+      "match_id": "NCAAF2627_W12_401858308_CaliforniaGoldenBears_StanfordCardinal",
+      "season": "2026-27",
+      "matchweek": 12,
+      "date": "2026-11-21",
+      "kickoff_utc": "2026-11-22T00:30:00+00:00",
+      "home_team": "California Golden Bears",
+      "away_team": "Stanford Cardinal",
+      "stadium": "California Memorial Stadium",
+      "status": "completed",
+      "prediction_mode": "regular_season_mode",
+      "actual_home_goals": 28.0,
+      "actual_away_goals": 44.0,
+      "actual_result": "away_win",
+      "home_expected_goals_model_only": 24.7,
+      "away_expected_goals_model_only": 20.8,
+      "home_expected_goals_market_integrated": null,
+      "away_expected_goals_market_integrated": null,
+      "predicted_score_model_only": "29-25",
+      "predicted_score_market_integrated": null,
+      "predicted_result_model_only": "home_win",
+      "predicted_result_market_integrated": null,
+      "home_win_prob_model_only": 0.5,
+      "draw_prob_model_only": 0.0,
+      "away_win_prob_model_only": 0.5,
+      "home_win_prob_market_integrated": null,
+      "draw_prob_market_integrated": null,
+      "away_win_prob_market_integrated": null,
+      "moneyline_pick": "Stanford Cardinal",
+      "btts_pick": null,
+      "totals_pick": "Over 53.5",
+      "spread_pick": "Stanford Cardinal +4",
+      "top_10_scorelines_model_only_json": [
+        {
+          "score": "29-25",
+          "probability": 0.000775
+        },
+        {
+          "score": "29-26",
+          "probability": 0.000773
+        },
+        {
+          "score": "30-25",
+          "probability": 0.000773
+        },
+        {
+          "score": "28-25",
+          "probability": 0.000773
+        },
+        {
+          "score": "29-24",
+          "probability": 0.000772
+        },
+        {
+          "score": "30-26",
+          "probability": 0.000772
+        },
+        {
+          "score": "28-26",
+          "probability": 0.000771
+        },
+        {
+          "score": "30-24",
+          "probability": 0.00077
+        },
+        {
+          "score": "28-24",
+          "probability": 0.00077
+        },
+        {
+          "score": "29-27",
+          "probability": 0.000768
+        }
+      ],
+      "top_10_scorelines_market_integrated_json": null,
+      "market_available": true,
+      "closing_market_available": false,
+      "market_blend_applied": false,
+      "btts_yes_prob_model_only": null,
+      "btts_no_prob_model_only": null,
+      "total_goals_line_model_only": 53.5,
+      "over_prob_model_only": 0.5134,
+      "under_prob_model_only": 0.4866,
+      "totals_blend_applied": false,
+      "handicap_line_model_only": -4.0,
+      "home_cover_prob_model_only": 0.4978,
+      "away_cover_prob_model_only": 0.5022,
+      "handicap_blend_applied": false,
+      "squad_data_available": false,
+      "injury_data_available": false,
+      "lineup_data_available": false,
+      "rest_day_diff": null,
+      "congestion_diff": null,
+      "home_elo": 1530.8,
+      "away_elo": 1570.4,
+      "confidence": 0.5,
+      "upset_risk": 0.5,
       "data_quality_score": 0.3,
       "market_home_odds": null,
       "market_draw_odds": null,
@@ -83066,11 +83066,11 @@
       "home_team": "Miami Hurricanes",
       "away_team": "Wake Forest Demon Deacons",
       "stadium": "Bank of America Stadium",
-      "status": "scheduled",
+      "status": "completed",
       "prediction_mode": "regular_season_mode",
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_result": null,
+      "actual_home_goals": 31.0,
+      "actual_away_goals": 34.0,
+      "actual_result": "away_win",
       "home_expected_goals_model_only": 28.5,
       "away_expected_goals_model_only": 26.2,
       "home_expected_goals_market_integrated": null,
@@ -83174,11 +83174,11 @@
       "home_team": "Buffalo Bulls",
       "away_team": "Toledo Rockets",
       "stadium": "Ford Field",
-      "status": "scheduled",
+      "status": "completed",
       "prediction_mode": "regular_season_mode",
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_result": null,
+      "actual_home_goals": 16.0,
+      "actual_away_goals": 17.0,
+      "actual_result": "away_win",
       "home_expected_goals_model_only": 20.3,
       "away_expected_goals_model_only": 25.5,
       "home_expected_goals_market_integrated": null,
@@ -83282,11 +83282,11 @@
       "home_team": "Georgia Bulldogs",
       "away_team": "Texas Longhorns",
       "stadium": "Mercedes-Benz Stadium",
-      "status": "scheduled",
+      "status": "completed",
       "prediction_mode": "regular_season_mode",
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_result": null,
+      "actual_home_goals": 34.0,
+      "actual_away_goals": 17.0,
+      "actual_result": "home_win",
       "home_expected_goals_model_only": 24.5,
       "away_expected_goals_model_only": 18.3,
       "home_expected_goals_market_integrated": null,
@@ -83390,11 +83390,11 @@
       "home_team": "UTSA Roadrunners",
       "away_team": "North Texas Mean Green",
       "stadium": "Alamodome",
-      "status": "scheduled",
+      "status": "completed",
       "prediction_mode": "regular_season_mode",
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_result": null,
+      "actual_home_goals": 39.0,
+      "actual_away_goals": 38.0,
+      "actual_result": "home_win",
       "home_expected_goals_model_only": 32.6,
       "away_expected_goals_model_only": 32.9,
       "home_expected_goals_market_integrated": null,
@@ -83498,11 +83498,11 @@
       "home_team": "Indiana Hoosiers",
       "away_team": "UCLA Bruins",
       "stadium": "Lucas Oil Stadium",
-      "status": "scheduled",
+      "status": "completed",
       "prediction_mode": "regular_season_mode",
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_result": null,
+      "actual_home_goals": 31.0,
+      "actual_away_goals": 21.0,
+      "actual_result": "home_win",
       "home_expected_goals_model_only": 25.6,
       "away_expected_goals_model_only": 14.3,
       "home_expected_goals_market_integrated": null,
@@ -83611,24 +83611,24 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 25.2,
-      "away_expected_goals_model_only": 24.2,
+      "home_expected_goals_model_only": 25.1,
+      "away_expected_goals_model_only": 24.1,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "25-24",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "home_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.533,
+      "home_win_prob_model_only": 0.5332,
       "draw_prob_model_only": 0.0,
-      "away_win_prob_model_only": 0.467,
-      "home_win_prob_market_integrated": 0.5145,
+      "away_win_prob_model_only": 0.4668,
+      "home_win_prob_market_integrated": 0.5083,
       "draw_prob_market_integrated": 0.0,
-      "away_win_prob_market_integrated": 0.4855,
+      "away_win_prob_market_integrated": 0.4917,
       "moneyline_pick": "Army Black Knights",
       "btts_pick": null,
-      "totals_pick": "Over 39.5",
-      "spread_pick": "Army Black Knights -1",
+      "totals_pick": "Over 37.5",
+      "spread_pick": "Navy Midshipmen +1",
       "top_10_scorelines_model_only_json": [
         {
           "score": "25-24",
@@ -83652,7 +83652,7 @@
         },
         {
           "score": "24-24",
-          "probability": 0.001142
+          "probability": 0.001143
         },
         {
           "score": "26-25",
@@ -83677,32 +83677,32 @@
       "market_blend_applied": true,
       "btts_yes_prob_model_only": null,
       "btts_no_prob_model_only": null,
-      "total_goals_line_model_only": 39.5,
+      "total_goals_line_model_only": 37.5,
       "over_prob_model_only": 0.5087,
       "under_prob_model_only": 0.4913,
       "totals_blend_applied": true,
       "handicap_line_model_only": -1.0,
-      "home_cover_prob_model_only": 0.5007,
-      "away_cover_prob_model_only": 0.4993,
+      "home_cover_prob_model_only": 0.4993,
+      "away_cover_prob_model_only": 0.5007,
       "handicap_blend_applied": true,
       "squad_data_available": false,
       "injury_data_available": false,
       "lineup_data_available": false,
       "rest_day_diff": null,
       "congestion_diff": null,
-      "home_elo": 1455.3,
-      "away_elo": 1450.8,
-      "confidence": 0.533,
-      "upset_risk": 0.467,
+      "home_elo": 1454.7,
+      "away_elo": 1451.3,
+      "confidence": 0.5332,
+      "upset_risk": 0.4668,
       "data_quality_score": 0.3,
-      "market_home_odds": 1.837,
+      "market_home_odds": 1.855,
       "market_draw_odds": null,
-      "market_away_odds": 1.948,
+      "market_away_odds": 1.917,
       "moneyline_model_source": "margin rating (recency-weighted least squares on point margins), real-backtested (winner of NCAA Football's own real moneyline backtest -- see reports/ncaaf_model_selection_report.md).",
       "derived_markets_model_source": "Simple rolling points-for/against average (NOT independently backtested as a totals model -- see reports/ncaaf_model_selection_report.md -- treat as less validated than the moneyline prediction above). No BTTS market: not a real concept in this sport, dropped rather than faked.",
-      "run_id": "predict_ncaaf_20261205T145217Z_ba582b34",
+      "run_id": "predict_ncaaf_20261206T215637Z_c4caa7f0",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-05T14:52:17+00:00",
+      "generated_at": "2026-12-06T21:56:37+00:00",
       "prediction_source": "pre_kickoff"
     }
   ]
