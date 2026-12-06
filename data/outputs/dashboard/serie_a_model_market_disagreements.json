@@ -1,6 +1,6 @@
 {
   "league": "serie_a",
-  "generated_at": "2026-12-06T21:58:08+00:00",
+  "generated_at": "2026-12-06T23:43:42+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
   "record_count": 87,
@@ -26,10 +26,10 @@
       "model_home_win_prob": 0.2008,
       "model_draw_prob": 0.243,
       "model_away_win_prob": 0.5561,
-      "market_home_win_prob": 0.4278,
-      "market_draw_prob": 0.2769,
-      "market_away_win_prob": 0.2954,
-      "max_class_disagreement": 0.2607
+      "market_home_win_prob": 0.428,
+      "market_draw_prob": 0.2761,
+      "market_away_win_prob": 0.2959,
+      "max_class_disagreement": 0.2602
     },
     {
       "match_id": "SERIEA2627_MW11_110_Venezia_Udinese",
@@ -98,10 +98,10 @@
       "model_home_win_prob": 0.5929,
       "model_draw_prob": 0.2558,
       "model_away_win_prob": 0.1513,
-      "market_home_win_prob": 0.3725,
+      "market_home_win_prob": 0.3724,
       "market_draw_prob": 0.2877,
-      "market_away_win_prob": 0.3398,
-      "max_class_disagreement": 0.2204
+      "market_away_win_prob": 0.3399,
+      "max_class_disagreement": 0.2205
     },
     {
       "match_id": "SERIEA2627_MW09_085_Monza_Napoli",
@@ -182,10 +182,10 @@
       "model_home_win_prob": 0.2902,
       "model_draw_prob": 0.2589,
       "model_away_win_prob": 0.4509,
-      "market_home_win_prob": 0.4182,
-      "market_draw_prob": 0.2739,
-      "market_away_win_prob": 0.3079,
-      "max_class_disagreement": 0.143
+      "market_home_win_prob": 0.4159,
+      "market_draw_prob": 0.2741,
+      "market_away_win_prob": 0.31,
+      "max_class_disagreement": 0.1409
     },
     {
       "match_id": "SERIEA2627_MW15_149_Parma_Fiorentina",
@@ -194,10 +194,22 @@
       "model_home_win_prob": 0.2914,
       "model_draw_prob": 0.2791,
       "model_away_win_prob": 0.4295,
-      "market_home_win_prob": 0.1998,
-      "market_draw_prob": 0.2377,
+      "market_home_win_prob": 0.1999,
+      "market_draw_prob": 0.2378,
       "market_away_win_prob": 0.5624,
       "max_class_disagreement": 0.1329
+    },
+    {
+      "match_id": "SERIEA2627_MW16_153_Frosinone_Lazio",
+      "home_team": "Frosinone",
+      "away_team": "Lazio",
+      "model_home_win_prob": 0.2711,
+      "model_draw_prob": 0.1977,
+      "model_away_win_prob": 0.5313,
+      "market_home_win_prob": 0.3427,
+      "market_draw_prob": 0.2566,
+      "market_away_win_prob": 0.4006,
+      "max_class_disagreement": 0.1307
     },
     {
       "match_id": "SERIEA2627_MW14_133_Frosinone_Internazionale",
@@ -212,6 +224,18 @@
       "max_class_disagreement": 0.1151
     },
     {
+      "match_id": "SERIEA2627_MW15_145_Juventus_Monza",
+      "home_team": "Juventus",
+      "away_team": "Monza",
+      "model_home_win_prob": 0.787,
+      "model_draw_prob": 0.1331,
+      "model_away_win_prob": 0.0799,
+      "market_home_win_prob": 0.6752,
+      "market_draw_prob": 0.193,
+      "market_away_win_prob": 0.1318,
+      "max_class_disagreement": 0.1118
+    },
+    {
       "match_id": "SERIEA2627_MW14_138_Monza_Como",
       "home_team": "Monza",
       "away_team": "Como",
@@ -222,30 +246,6 @@
       "market_draw_prob": 0.1968,
       "market_away_win_prob": 0.6703,
       "max_class_disagreement": 0.1112
-    },
-    {
-      "match_id": "SERIEA2627_MW15_145_Juventus_Monza",
-      "home_team": "Juventus",
-      "away_team": "Monza",
-      "model_home_win_prob": 0.787,
-      "model_draw_prob": 0.1331,
-      "model_away_win_prob": 0.0799,
-      "market_home_win_prob": 0.6759,
-      "market_draw_prob": 0.1929,
-      "market_away_win_prob": 0.1313,
-      "max_class_disagreement": 0.1111
-    },
-    {
-      "match_id": "SERIEA2627_MW16_153_Frosinone_Lazio",
-      "home_team": "Frosinone",
-      "away_team": "Lazio",
-      "model_home_win_prob": 0.2711,
-      "model_draw_prob": 0.1977,
-      "model_away_win_prob": 0.5313,
-      "market_home_win_prob": 0.3129,
-      "market_draw_prob": 0.2613,
-      "market_away_win_prob": 0.4257,
-      "max_class_disagreement": 0.1056
     },
     {
       "match_id": "SERIEA2627_MW10_093_Como_Venezia",
@@ -270,18 +270,6 @@
       "market_draw_prob": 0.163,
       "market_away_win_prob": 0.0977,
       "max_class_disagreement": 0.0988
-    },
-    {
-      "match_id": "SERIEA2627_MW16_152_Fiorentina_Bologna",
-      "home_team": "Fiorentina",
-      "away_team": "Bologna",
-      "model_home_win_prob": 0.3367,
-      "model_draw_prob": 0.2595,
-      "model_away_win_prob": 0.4038,
-      "market_home_win_prob": 0.4061,
-      "market_draw_prob": 0.2882,
-      "market_away_win_prob": 0.3057,
-      "max_class_disagreement": 0.0981
     },
     {
       "match_id": "SERIEA2627_MW14_137_Milan_Parma",
@@ -314,10 +302,22 @@
       "model_home_win_prob": 0.4685,
       "model_draw_prob": 0.2607,
       "model_away_win_prob": 0.2708,
-      "market_home_win_prob": 0.5621,
-      "market_draw_prob": 0.2418,
-      "market_away_win_prob": 0.1962,
-      "max_class_disagreement": 0.0936
+      "market_home_win_prob": 0.5626,
+      "market_draw_prob": 0.2415,
+      "market_away_win_prob": 0.1958,
+      "max_class_disagreement": 0.0941
+    },
+    {
+      "match_id": "SERIEA2627_MW16_152_Fiorentina_Bologna",
+      "home_team": "Fiorentina",
+      "away_team": "Bologna",
+      "model_home_win_prob": 0.3367,
+      "model_draw_prob": 0.2595,
+      "model_away_win_prob": 0.4038,
+      "market_home_win_prob": 0.4044,
+      "market_draw_prob": 0.2852,
+      "market_away_win_prob": 0.3104,
+      "max_class_disagreement": 0.0934
     },
     {
       "match_id": "SERIEA2627_MW05_042_Fiorentina_Napoli",
@@ -368,16 +368,16 @@
       "max_class_disagreement": 0.0724
     },
     {
-      "match_id": "SERIEA2627_MW16_158_Sassuolo_Parma",
-      "home_team": "Sassuolo",
-      "away_team": "Parma",
-      "model_home_win_prob": 0.4658,
-      "model_draw_prob": 0.2653,
-      "model_away_win_prob": 0.2688,
-      "market_home_win_prob": 0.5375,
-      "market_draw_prob": 0.2432,
-      "market_away_win_prob": 0.2193,
-      "max_class_disagreement": 0.0717
+      "match_id": "SERIEA2627_MW16_155_Lecce_Internazionale",
+      "home_team": "Lecce",
+      "away_team": "Internazionale",
+      "model_home_win_prob": 0.0932,
+      "model_draw_prob": 0.1487,
+      "model_away_win_prob": 0.7581,
+      "market_home_win_prob": 0.1356,
+      "market_draw_prob": 0.177,
+      "market_away_win_prob": 0.6874,
+      "max_class_disagreement": 0.0707
     },
     {
       "match_id": "SERIEA2627_MW06_052_Cagliari_Juventus",
@@ -398,10 +398,10 @@
       "model_home_win_prob": 0.5348,
       "model_draw_prob": 0.256,
       "model_away_win_prob": 0.2092,
-      "market_home_win_prob": 0.6035,
-      "market_draw_prob": 0.2304,
+      "market_home_win_prob": 0.6034,
+      "market_draw_prob": 0.2305,
       "market_away_win_prob": 0.166,
-      "max_class_disagreement": 0.0687
+      "max_class_disagreement": 0.0686
     },
     {
       "match_id": "SERIEA2627_MW10_096_Lazio_Cagliari",
@@ -476,18 +476,6 @@
       "max_class_disagreement": 0.0632
     },
     {
-      "match_id": "SERIEA2627_MW16_151_Atalanta_Napoli",
-      "home_team": "Atalanta",
-      "away_team": "Napoli",
-      "model_home_win_prob": 0.3626,
-      "model_draw_prob": 0.2603,
-      "model_away_win_prob": 0.3771,
-      "market_home_win_prob": 0.3173,
-      "market_draw_prob": 0.2464,
-      "market_away_win_prob": 0.4363,
-      "max_class_disagreement": 0.0592
-    },
-    {
       "match_id": "SERIEA2627_MW13_128_Torino_Lazio",
       "home_team": "Torino",
       "away_team": "Lazio",
@@ -506,10 +494,10 @@
       "model_home_win_prob": 0.3813,
       "model_draw_prob": 0.2085,
       "model_away_win_prob": 0.4102,
-      "market_home_win_prob": 0.325,
-      "market_draw_prob": 0.2486,
-      "market_away_win_prob": 0.4265,
-      "max_class_disagreement": 0.0563
+      "market_home_win_prob": 0.3249,
+      "market_draw_prob": 0.2487,
+      "market_away_win_prob": 0.4264,
+      "max_class_disagreement": 0.0564
     },
     {
       "match_id": "SERIEA2627_MW07_063_Frosinone_Sassuolo",
@@ -524,6 +512,30 @@
       "max_class_disagreement": 0.0527
     },
     {
+      "match_id": "SERIEA2627_MW16_158_Sassuolo_Parma",
+      "home_team": "Sassuolo",
+      "away_team": "Parma",
+      "model_home_win_prob": 0.4658,
+      "model_draw_prob": 0.2653,
+      "model_away_win_prob": 0.2688,
+      "market_home_win_prob": 0.5176,
+      "market_draw_prob": 0.2521,
+      "market_away_win_prob": 0.2303,
+      "max_class_disagreement": 0.0518
+    },
+    {
+      "match_id": "SERIEA2627_MW16_151_Atalanta_Napoli",
+      "home_team": "Atalanta",
+      "away_team": "Napoli",
+      "model_home_win_prob": 0.3626,
+      "model_draw_prob": 0.2603,
+      "model_away_win_prob": 0.3771,
+      "market_home_win_prob": 0.328,
+      "market_draw_prob": 0.2461,
+      "market_away_win_prob": 0.4259,
+      "max_class_disagreement": 0.0488
+    },
+    {
       "match_id": "SERIEA2627_MW14_135_Juventus_Udinese",
       "home_team": "Juventus",
       "away_team": "Udinese",
@@ -534,18 +546,6 @@
       "market_draw_prob": 0.2066,
       "market_away_win_prob": 0.1303,
       "max_class_disagreement": 0.0467
-    },
-    {
-      "match_id": "SERIEA2627_MW16_159_Torino_Cagliari",
-      "home_team": "Torino",
-      "away_team": "Cagliari",
-      "model_home_win_prob": 0.433,
-      "model_draw_prob": 0.2721,
-      "model_away_win_prob": 0.2949,
-      "market_home_win_prob": 0.4468,
-      "market_draw_prob": 0.304,
-      "market_away_win_prob": 0.2493,
-      "max_class_disagreement": 0.0456
     },
     {
       "match_id": "SERIEA2627_MW11_107_Parma_Bologna",
@@ -566,10 +566,10 @@
       "model_home_win_prob": 0.5648,
       "model_draw_prob": 0.2278,
       "model_away_win_prob": 0.2074,
-      "market_home_win_prob": 0.52,
+      "market_home_win_prob": 0.5199,
       "market_draw_prob": 0.2501,
-      "market_away_win_prob": 0.2299,
-      "max_class_disagreement": 0.0448
+      "market_away_win_prob": 0.23,
+      "max_class_disagreement": 0.0449
     },
     {
       "match_id": "SERIEA2627_MW13_129_Udinese_Fiorentina",
@@ -608,16 +608,16 @@
       "max_class_disagreement": 0.0386
     },
     {
-      "match_id": "SERIEA2627_MW16_155_Lecce_Internazionale",
-      "home_team": "Lecce",
-      "away_team": "Internazionale",
-      "model_home_win_prob": 0.0932,
-      "model_draw_prob": 0.1487,
-      "model_away_win_prob": 0.7581,
-      "market_home_win_prob": 0.1199,
-      "market_draw_prob": 0.1598,
-      "market_away_win_prob": 0.7203,
-      "max_class_disagreement": 0.0378
+      "match_id": "SERIEA2627_MW16_159_Torino_Cagliari",
+      "home_team": "Torino",
+      "away_team": "Cagliari",
+      "model_home_win_prob": 0.433,
+      "model_draw_prob": 0.2721,
+      "model_away_win_prob": 0.2949,
+      "market_home_win_prob": 0.4477,
+      "market_draw_prob": 0.2959,
+      "market_away_win_prob": 0.2564,
+      "max_class_disagreement": 0.0385
     },
     {
       "match_id": "SERIEA2627_MW13_122_Como_Juventus",
@@ -674,7 +674,7 @@
       "model_home_win_prob": 0.3358,
       "model_draw_prob": 0.2668,
       "model_away_win_prob": 0.3975,
-      "market_home_win_prob": 0.3648,
+      "market_home_win_prob": 0.3649,
       "market_draw_prob": 0.271,
       "market_away_win_prob": 0.3641,
       "max_class_disagreement": 0.0334
@@ -690,18 +690,6 @@
       "market_draw_prob": 0.2556,
       "market_away_win_prob": 0.5649,
       "max_class_disagreement": 0.0333
-    },
-    {
-      "match_id": "SERIEA2627_MW16_156_Milan_Como",
-      "home_team": "Milan",
-      "away_team": "Como",
-      "model_home_win_prob": 0.3695,
-      "model_draw_prob": 0.2725,
-      "model_away_win_prob": 0.358,
-      "market_home_win_prob": 0.3368,
-      "market_draw_prob": 0.2787,
-      "market_away_win_prob": 0.3845,
-      "max_class_disagreement": 0.0327
     },
     {
       "match_id": "SERIEA2627_MW10_099_Sassuolo_Fiorentina",
@@ -738,6 +726,18 @@
       "market_draw_prob": 0.2933,
       "market_away_win_prob": 0.281,
       "max_class_disagreement": 0.0287
+    },
+    {
+      "match_id": "SERIEA2627_MW16_156_Milan_Como",
+      "home_team": "Milan",
+      "away_team": "Como",
+      "model_home_win_prob": 0.3695,
+      "model_draw_prob": 0.2725,
+      "model_away_win_prob": 0.358,
+      "market_home_win_prob": 0.3409,
+      "market_draw_prob": 0.2778,
+      "market_away_win_prob": 0.3813,
+      "max_class_disagreement": 0.0286
     },
     {
       "match_id": "SERIEA2627_MW08_072_Cagliari_Bologna",
@@ -824,6 +824,30 @@
       "max_class_disagreement": 0.0255
     },
     {
+      "match_id": "SERIEA2627_MW15_148_Napoli_Milan",
+      "home_team": "Napoli",
+      "away_team": "Milan",
+      "model_home_win_prob": 0.3929,
+      "model_draw_prob": 0.274,
+      "model_away_win_prob": 0.3331,
+      "market_home_win_prob": 0.4159,
+      "market_draw_prob": 0.273,
+      "market_away_win_prob": 0.3111,
+      "max_class_disagreement": 0.023
+    },
+    {
+      "match_id": "SERIEA2627_MW16_157_Roma_Juventus",
+      "home_team": "Roma",
+      "away_team": "Juventus",
+      "model_home_win_prob": 0.5048,
+      "model_draw_prob": 0.2477,
+      "model_away_win_prob": 0.2476,
+      "market_home_win_prob": 0.4819,
+      "market_draw_prob": 0.2637,
+      "market_away_win_prob": 0.2544,
+      "max_class_disagreement": 0.0229
+    },
+    {
       "match_id": "SERIEA2627_MW09_089_Torino_Como",
       "home_team": "Torino",
       "away_team": "Como",
@@ -833,18 +857,6 @@
       "market_home_win_prob": 0.2057,
       "market_draw_prob": 0.2497,
       "market_away_win_prob": 0.5446,
-      "max_class_disagreement": 0.0228
-    },
-    {
-      "match_id": "SERIEA2627_MW15_148_Napoli_Milan",
-      "home_team": "Napoli",
-      "away_team": "Milan",
-      "model_home_win_prob": 0.3929,
-      "model_draw_prob": 0.274,
-      "model_away_win_prob": 0.3331,
-      "market_home_win_prob": 0.4157,
-      "market_draw_prob": 0.2732,
-      "market_away_win_prob": 0.3111,
       "max_class_disagreement": 0.0228
     },
     {
@@ -908,18 +920,6 @@
       "max_class_disagreement": 0.017
     },
     {
-      "match_id": "SERIEA2627_MW16_154_Genoa_Udinese",
-      "home_team": "Genoa",
-      "away_team": "Udinese",
-      "model_home_win_prob": 0.443,
-      "model_draw_prob": 0.2664,
-      "model_away_win_prob": 0.2905,
-      "market_home_win_prob": 0.4365,
-      "market_draw_prob": 0.2828,
-      "market_away_win_prob": 0.2808,
-      "max_class_disagreement": 0.0164
-    },
-    {
       "match_id": "SERIEA2627_MW12_115_Lazio_Lecce",
       "home_team": "Lazio",
       "away_team": "Lecce",
@@ -968,16 +968,28 @@
       "max_class_disagreement": 0.0152
     },
     {
+      "match_id": "SERIEA2627_MW16_154_Genoa_Udinese",
+      "home_team": "Genoa",
+      "away_team": "Udinese",
+      "model_home_win_prob": 0.443,
+      "model_draw_prob": 0.2664,
+      "model_away_win_prob": 0.2905,
+      "market_home_win_prob": 0.4366,
+      "market_draw_prob": 0.2815,
+      "market_away_win_prob": 0.2819,
+      "max_class_disagreement": 0.0151
+    },
+    {
       "match_id": "SERIEA2627_MW15_146_Lazio_Roma",
       "home_team": "Lazio",
       "away_team": "Roma",
       "model_home_win_prob": 0.2956,
       "model_draw_prob": 0.2506,
       "model_away_win_prob": 0.4538,
-      "market_home_win_prob": 0.2876,
-      "market_draw_prob": 0.2646,
-      "market_away_win_prob": 0.4478,
-      "max_class_disagreement": 0.014
+      "market_home_win_prob": 0.2867,
+      "market_draw_prob": 0.264,
+      "market_away_win_prob": 0.4494,
+      "max_class_disagreement": 0.0134
     },
     {
       "match_id": "SERIEA2627_MW09_088_Sassuolo_Lazio",
@@ -990,18 +1002,6 @@
       "market_draw_prob": 0.2643,
       "market_away_win_prob": 0.4561,
       "max_class_disagreement": 0.0132
-    },
-    {
-      "match_id": "SERIEA2627_MW15_144_Internazionale_Torino",
-      "home_team": "Internazionale",
-      "away_team": "Torino",
-      "model_home_win_prob": 0.7764,
-      "model_draw_prob": 0.1315,
-      "model_away_win_prob": 0.0921,
-      "market_home_win_prob": 0.7644,
-      "market_draw_prob": 0.144,
-      "market_away_win_prob": 0.0916,
-      "max_class_disagreement": 0.0125
     },
     {
       "match_id": "SERIEA2627_MW07_069_Udinese_Lecce",
@@ -1028,6 +1028,18 @@
       "max_class_disagreement": 0.0123
     },
     {
+      "match_id": "SERIEA2627_MW15_144_Internazionale_Torino",
+      "home_team": "Internazionale",
+      "away_team": "Torino",
+      "model_home_win_prob": 0.7764,
+      "model_draw_prob": 0.1315,
+      "model_away_win_prob": 0.0921,
+      "market_home_win_prob": 0.7647,
+      "market_draw_prob": 0.1437,
+      "market_away_win_prob": 0.0917,
+      "max_class_disagreement": 0.0122
+    },
+    {
       "match_id": "SERIEA2627_MW11_106_Napoli_Lazio",
       "home_team": "Napoli",
       "away_team": "Lazio",
@@ -1038,18 +1050,6 @@
       "market_draw_prob": 0.2632,
       "market_away_win_prob": 0.3018,
       "max_class_disagreement": 0.0081
-    },
-    {
-      "match_id": "SERIEA2627_MW16_157_Roma_Juventus",
-      "home_team": "Roma",
-      "away_team": "Juventus",
-      "model_home_win_prob": 0.5048,
-      "model_draw_prob": 0.2477,
-      "model_away_win_prob": 0.2476,
-      "market_home_win_prob": 0.5078,
-      "market_draw_prob": 0.2513,
-      "market_away_win_prob": 0.2409,
-      "max_class_disagreement": 0.0067
     }
   ]
 }
