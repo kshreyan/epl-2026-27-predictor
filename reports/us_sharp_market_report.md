@@ -4,9 +4,9 @@ Every finished 2026/27 game with a pre-kickoff odds snapshot in git history: the
 
 | League | Games | With Pinnacle | Average | Pinnacle-where-quoted |
 |---|---|---|---|---|
-| nba | 89 | 5 | 0.5857 | 0.5857 |
-| ncaab | 280 | 11 | 0.4336 | 0.4336 |
-| ncaaf | 316 | 47 | 0.5687 | 0.5687 |
-| nfl | 72 | 1 | 0.5222 | 0.5223 |
+| nba | 108 | 20 | 0.5881 | 0.5875 |
+| ncaab | 472 | 160 | 0.4831 | 0.4834 |
+| ncaaf | 326 | 57 | 0.5676 | 0.5673 |
+| nfl | 80 | 1 | 0.5324 | 0.5325 |
 
-All: CI on the gain [-0.0002, +0.0002], better in 1/20 league-blocks. **Not adopted**.
+All: CI on the gain [-0.0010, +0.0009], better in 4/20 league-blocks. **Not adopted**.

@@ -1,6 +1,6 @@
 # NCAAF Calibration Report
 
-Generated: 2026-12-01T20:24:10+00:00
+Generated: 2026-12-07T01:19:01+00:00
 
 Calibration method: **isotonic** (isotonic regression per outcome class, fit on 3680 real backtest games; minimum 500 real samples required).
 

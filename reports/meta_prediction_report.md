@@ -1,6 +1,6 @@
 # Meta-prediction engine: research report
 
-Generated 2026-12-03T23:25:17+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
+Generated 2026-12-07T01:21:22+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
 
 ## Bottom line
 
@@ -78,7 +78,7 @@ Original accuracy = every published pick in the walk-forward test periods; Filte
 
 ### Premier League
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 130 scored games, accuracy 49.2% (with a market price 49.2% on 130; model only n/a on 0).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 140 scored games, accuracy 47.1% (with a market price 47.1% on 140; model only n/a on 0).
 
 **Games with a market price (published = de-vigged market)** -- 2660 historical games, seasons 2019-20..2025-26; source: football-data.co.uk closing average odds (pre-match average for movement).
 
@@ -184,7 +184,7 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6628, logit_co
 
 ### La Liga
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 57 scored games, accuracy 59.6% (with a market price 46.4% on 28; model only 72.4% on 29).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 66 scored games, accuracy 57.6% (with a market price 45.9% on 37; model only 72.4% on 29).
 
 **Games with a market price (published = de-vigged market)** -- 2660 historical games, seasons 2019-20..2025-26; source: football-data.co.uk closing average odds (pre-match average for movement).
 
@@ -290,7 +290,7 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6461, logit_co
 
 ### Serie A
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 90 scored games, accuracy 60.0% (with a market price 56.1% on 57; model only 66.7% on 33).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 98 scored games, accuracy 57.1% (with a market price 52.3% on 65; model only 66.7% on 33).
 
 **Games with a market price (published = de-vigged market)** -- 2659 historical games, seasons 2019-20..2025-26; source: football-data.co.uk closing average odds (pre-match average for movement).
 
@@ -396,7 +396,7 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6676, logit_ma
 
 ### Bundesliga
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 71 scored games, accuracy 50.7% (with a market price 56.2% on 32; model only 46.2% on 39).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 80 scored games, accuracy 51.2% (with a market price 56.1% on 41; model only 46.2% on 39).
 
 **Games with a market price (published = de-vigged market)** -- 2142 historical games, seasons 2019-20..2025-26; source: football-data.co.uk closing average odds (pre-match average for movement).
 
@@ -502,7 +502,7 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6628, logit_co
 
 ### Ligue 1
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 71 scored games, accuracy 60.6% (with a market price 59.7% on 62; model only 66.7% on 9).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 80 scored games, accuracy 60.0% (with a market price 59.2% on 71; model only 66.7% on 9).
 
 **Games with a market price (published = de-vigged market)** -- 2337 historical games, seasons 2019-20..2025-26; source: football-data.co.uk closing average odds (pre-match average for movement).
 
@@ -711,7 +711,7 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6426, logit_ma
 
 ### NFL
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 0 scored games, accuracy n/a.
+*Prospective 2026-27 (frozen pre-kickoff picks):* 8 scored games, accuracy 75.0% (with a market price 75.0% on 8; model only n/a on 0).
 
 **Games with a market price (published = de-vigged market)** -- 5051 historical games, seasons 2006..2025; source: nflverse closing moneyline.
 
@@ -814,7 +814,7 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6301, logit_si
 
 ### NBA
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 19 scored games, accuracy 47.4% (with a market price 50.0% on 16; model only 33.3% on 3).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 27 scored games, accuracy 55.6% (with a market price 58.3% on 24; model only 33.3% on 3).
 
 **Games with a market price (published = de-vigged market)** -- 972 historical games, seasons 2025-26..2025-26; source: ESPN closing moneyline (opening for movement).
 
@@ -921,16 +921,16 @@ Feature-family ablation (log loss, lower is better): logit_conf_ctx 0.6163, logi
 
 ### NCAA Football
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 0 scored games, accuracy n/a.
+*Prospective 2026-27 (frozen pre-kickoff picks):* 10 scored games, accuracy 80.0% (with a market price 80.0% on 10; model only n/a on 0).
 
 **Games with a market price (published = de-vigged market)** -- 1699 historical games, seasons 2023..2025; source: The Odds API pre-match snapshot.
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
 | logit_matchup | 0.5346 | 0.1803 | 0.717 | 0.452 | 0.034 | 0.85 | 0.5120 |
-| family_logit | 0.5346 | 0.1808 | 0.713 | 0.435 | 0.021 | 0.93 | 0.5155 |
+| family_logit | 0.5354 | 0.1808 | 0.711 | 0.448 | 0.032 | 1.01 | 0.5158 |
 | raw | 0.5361 | 0.1810 | 0.711 | 0.453 | 0.032 | 1.20 | 0.5201 |
-| hybrid | 0.5369 | 0.1814 | 0.714 | 0.438 | 0.029 | 0.81 | 0.5162 |
+| hybrid | 0.5376 | 0.1812 | 0.712 | 0.450 | 0.041 | 0.82 | 0.5159 |
 | platt | 0.5376 | 0.1817 | 0.709 | 0.448 | 0.028 | 0.86 | 0.5196 |
 | logit_conf | 0.5381 | 0.1817 | 0.709 | 0.447 | 0.025 | 0.86 | 0.5196 |
 | logit_conf_dis | 0.5397 | 0.1825 | 0.706 | 0.442 | 0.029 | 0.83 | 0.5193 |
@@ -940,14 +940,14 @@ Feature-family ablation (log loss, lower is better): logit_conf_ctx 0.6163, logi
 | bucket | 0.5424 | 0.1834 | 0.699 | 0.424 | 0.028 | 0.94 | 0.5219 |
 | hgb_full | 0.5636 | 0.1882 | 0.692 | 0.444 | 0.058 | 0.61 | 0.5252 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 2 test periods: +0.0015 (95% CI -0.0053 to +0.0078), periods won 1/2, holdout (2025) gain +0.0046 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 2 test periods: +0.0006 (95% CI -0.0057 to +0.0061), periods won 1/2, holdout (2025) gain +0.0043 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 73.9% | 73.9% | -0.1 pts (-1.8, +1.4) | 17.0% | 48.2% |
-| 20% | 80% | 76.9% | 77.3% | -0.9 pts (-2.8, +1.0) | 34.6% | 48.9% |
-| 30% | 70% | 78.8% | 78.9% | +0.9 pts (-1.6, +3.8) | 47.5% | 44.7% |
-| 50% | 50% | 83.5% | 83.5% | -0.2 pts (-2.3, +2.1) | 70.8% | 40.0% |
+| 10% | 90% | 73.9% | 73.9% | -0.2 pts (-1.6, +1.3) | 17.0% | 48.2% |
+| 20% | 80% | 76.9% | 77.3% | -0.8 pts (-2.7, +1.2) | 34.6% | 48.9% |
+| 30% | 70% | 78.8% | 78.9% | +1.0 pts (-1.6, +3.6) | 47.5% | 44.7% |
+| 50% | 50% | 83.5% | 83.5% | -0.2 pts (-3.1, +3.0) | 70.8% | 40.0% |
 
 Validated filter (PASS = Very Low + Low risk): 36% of picks pass, accuracy 88.3% vs 71.7% for all picks (gain CI +8.7 to +25.6 pts; holdout 92.1% vs 74.1%) -> filter **validated**.
 
@@ -975,7 +975,7 @@ Strategies on identical dates at the recorded price (1125 priced picks; bookmake
 | all picks | 1125 | 71.7% | 0 | 1.38 | -0.047 (-0.083, -0.015) | 51.8% / -0.09 | 35.5% / -0.19 | 17.3% / -0.39 |
 | highest probability (same coverage) | 410 | 89.3% | 274 | 1.12 | -0.008 (-0.046, +0.029) | 79.5% / -0.02 | 73.5% / +0.01 | 61.0% / +0.03 |
 | risk filter: pass only | 410 | 88.3% | 270 | 1.12 | -0.020 (-0.057, +0.016) | 78.5% / -0.03 | 70.6% / -0.03 | 59.8% / +0.00 |
-| best meta-model (family_logit, same coverage) | 410 | 89.3% | 274 | 1.12 | -0.005 (-0.039, +0.031) | 79.5% / -0.01 | 70.6% / -0.02 | 56.1% / -0.03 |
+| best meta-model (family_logit, same coverage) | 410 | 89.0% | 273 | 1.12 | -0.007 (-0.042, +0.030) | 80.0% / -0.00 | 72.1% / +0.00 | 57.3% / +0.00 |
 | positive expected value (deployed probability x price) | 271 | 79.7% | 263 | 1.18 | -0.070 (-0.128, -0.023) | 65.9% / -0.10 | 54.4% / -0.13 | 37.0% / -0.22 |
 
 Feature-family ablation (log loss, lower is better): logit_matchup 0.5346, logit_conf 0.5381, logit_conf_dis 0.5397, logit_conf_ctx 0.5400, logit_full 0.5405, logit_signals 0.5409.
@@ -987,10 +987,10 @@ Feature-family ablation (log loss, lower is better): logit_matchup 0.5346, logit
 | logit_signals | 0.5570 | 0.1894 | 0.683 | 0.418 | 0.038 | 0.91 | 0.5428 |
 | raw | 0.5572 | 0.1891 | 0.683 | 0.418 | 0.030 | 1.25 | 0.5478 |
 | logit_full | 0.5584 | 0.1900 | 0.681 | 0.414 | 0.031 | 0.89 | 0.5404 |
+| hybrid | 0.5604 | 0.1909 | 0.675 | 0.399 | 0.021 | 0.91 | 0.5483 |
+| family_logit | 0.5604 | 0.1908 | 0.675 | 0.401 | 0.020 | 0.92 | 0.5482 |
 | logit_matchup | 0.5604 | 0.1904 | 0.678 | 0.412 | 0.029 | 1.02 | 0.5451 |
-| family_logit | 0.5616 | 0.1913 | 0.675 | 0.400 | 0.025 | 0.92 | 0.5464 |
 | logit_conf | 0.5616 | 0.1905 | 0.682 | 0.418 | 0.044 | 1.17 | 0.5463 |
-| hybrid | 0.5618 | 0.1915 | 0.675 | 0.400 | 0.026 | 0.89 | 0.5466 |
 | platt | 0.5621 | 0.1909 | 0.679 | 0.415 | 0.045 | 1.33 | 0.5460 |
 | logit_conf_ctx | 0.5660 | 0.1927 | 0.672 | 0.410 | 0.050 | 1.03 | 0.5471 |
 | bucket | 0.5661 | 0.1921 | 0.669 | 0.408 | 0.041 | 1.10 | 0.5498 |
@@ -1028,7 +1028,7 @@ Feature-family ablation (log loss, lower is better): logit_signals 0.5570, logit
 
 ### NCAA Basketball
 
-*Prospective 2026-27 (frozen pre-kickoff picks):* 115 scored games, accuracy 74.8% (with a market price 71.3% on 94; model only 90.5% on 21).
+*Prospective 2026-27 (frozen pre-kickoff picks):* 298 scored games, accuracy 71.1% (with a market price 69.3% on 225; model only 76.7% on 73).
 
 **Games with a market price (published = de-vigged market)** -- 4519 historical games, seasons 2025-26..2025-26; source: ESPN closing moneyline (opening for movement).
 

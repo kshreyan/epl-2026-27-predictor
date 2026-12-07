@@ -1,6 +1,6 @@
 # NBA Box-Score APM Adjustment Signal Report
 
-Generated: 2026-11-22T17:16:06+00:00
+Generated: 2026-12-07T01:18:49+00:00
 
 Real within-season test (2025-26): real player ratings fit via Ridge regression on the real earlier portion of the season (by date), tested against the real later portion, on top of Elo-only (this league's own real moneyline backtest winner). Run on 2 real, different split points -- a single-slice bootstrap CI that happens to exclude zero is exactly the kind of fragile, noise-driven finding this project's own recalibration_gate.py requires confirmation on multiple real slices to guard against; both splits must independently show a real significant edge before this signal is wired into live predictions, never acted on from one slice alone.
 
@@ -8,8 +8,8 @@ Real within-season test (2025-26): real player ratings fit via Ridge regression 
 
 | train_fraction | split date | n | coefficient | 95% CI | significant |
 |---|---|---|---|---|---|
-| 0.7 | 2026-02-25 | 370 | 24.4250 | [+0.0108, +52.7156] | True |
-| 0.8 | 2026-03-12 | 247 | 24.9466 | [-11.2353, +60.6786] | False |
+| 0.7 | 2026-02-25 | 370 | 24.4010 | [+0.0104, +52.6653] | True |
+| 0.8 | 2026-03-12 | 247 | 24.9488 | [-11.1647, +60.8038] | False |
 
 ## Verdict
 
