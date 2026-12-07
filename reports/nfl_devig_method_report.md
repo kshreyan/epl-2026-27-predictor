@@ -1,6 +1,6 @@
 # NFL De-Vig Method Selection Report
 
-Generated: 2026-12-07T01:16:44+00:00
+Generated: 2026-12-07T03:24:15+00:00
 
 Real backtest on 1359 real historical closing moneylines (American, converted to decimal) against real game outcomes -- each method's own fair probability for the team that actually won, scored by log loss, no model blended in.
 

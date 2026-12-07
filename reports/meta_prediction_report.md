@@ -1,6 +1,6 @@
 # Meta-prediction engine: research report
 
-Generated 2026-12-07T01:21:22+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
+Generated 2026-12-07T03:28:10+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
 
 ## Bottom line
 

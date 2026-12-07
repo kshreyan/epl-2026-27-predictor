@@ -1,6 +1,6 @@
 # NFL Calibration Report
 
-Generated: 2026-12-07T01:18:53+00:00
+Generated: 2026-12-07T03:25:54+00:00
 
 Calibration method: **isotonic** (isotonic regression per outcome class, fit on 1310 real non-tie backtest games; minimum 500 real samples required).
 

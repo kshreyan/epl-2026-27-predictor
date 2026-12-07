@@ -1,6 +1,6 @@
 # NBA Rest-Day Adjustment Signal Report
 
-Generated: 2026-12-07T01:17:20+00:00
+Generated: 2026-12-07T03:24:44+00:00
 
 Real held-out-season test: real rest-day differential (capped at 5, derived purely from real game dates) tested against real season 2025-26's outcomes, on top of Elo-only (this league's own real moneyline backtest winner). n=1245 real games.
 

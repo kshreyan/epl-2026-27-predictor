@@ -1,12 +1,12 @@
 {
  "league": "nfl",
- "generated_at": "2026-12-07T01:19:10+00:00",
+ "generated_at": "2026-12-07T03:28:13+00:00",
  "policies": {
   "market": {
    "policy": "platt",
    "meta_validated": false,
    "filter_validated": true,
-   "version": "9244f2e857f7",
+   "version": "26d22712d0c4",
    "trained_through": "2026-01-04",
    "thresholds": [
     0.24357386636892162,
@@ -19,7 +19,7 @@
    "policy": "platt",
    "meta_validated": false,
    "filter_validated": true,
-   "version": "6724ddfb56d0",
+   "version": "4f2aef9b47a8",
    "trained_through": "2026-01-04",
    "thresholds": [
     0.2581531944757864,
@@ -30,48 +30,6 @@
   }
  },
  "rows": [
-  {
-   "match_id": "NFL2627_W13_2026_13_HOU_PIT",
-   "kickoff_utc": "2026-12-07T01:20:00+00:00",
-   "league": "nfl",
-   "home_team": "Pittsburgh Steelers",
-   "away_team": "Houston Texans",
-   "regime": "market",
-   "original_pick": "Houston Texans",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.4548,
-    "draw": 0.005,
-    "away_win": 0.5402
-   },
-   "base_win_probability": 0.5402,
-   "market_probability": 0.5402,
-   "model_only_probability": 0.4257,
-   "meta_failure_probability": 0.4759,
-   "meta_success_probability": 0.5241,
-   "probability_adjustment": -0.0161,
-   "uncertainty_low": 0.5109,
-   "uncertainty_high": 0.5374,
-   "risk_level": "Very High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.772,
-   "expected_value_at_average_price": -0.0715,
-   "line_movement": -0.0143,
-   "historical_comparable_accuracy": 0.5337016574585636,
-   "historical_comparable_n": 905,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 54% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
-   "last_updated": "2026-12-07T01:18:16+00:00"
-  },
   {
    "match_id": "NFL2627_W13_2026_13_DAL_SEA",
    "kickoff_utc": "2026-12-08T01:15:00+00:00",
@@ -111,7 +69,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T00:49:05+00:00"
   },
   {
@@ -153,7 +111,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -195,7 +153,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -237,7 +195,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -279,7 +237,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -321,7 +279,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -363,7 +321,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -405,7 +363,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -447,7 +405,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -489,7 +447,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -531,7 +489,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T00:49:05+00:00"
   },
   {
@@ -573,7 +531,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -615,7 +573,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -657,7 +615,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -699,7 +657,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -741,7 +699,7 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "9244f2e857f7",
+   "artifact_version": "26d22712d0c4",
    "last_updated": "2026-12-07T01:18:16+00:00"
   },
   {
@@ -784,7 +742,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -827,7 +785,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -870,7 +828,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -913,7 +871,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -956,7 +914,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -999,7 +957,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1042,7 +1000,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1085,7 +1043,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1128,7 +1086,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1171,7 +1129,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1214,7 +1172,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1257,7 +1215,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1300,7 +1258,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1343,7 +1301,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1386,7 +1344,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1429,7 +1387,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1472,7 +1430,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1515,7 +1473,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1558,7 +1516,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1601,7 +1559,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1644,7 +1602,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1687,7 +1645,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1730,7 +1688,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1773,7 +1731,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1816,7 +1774,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1859,7 +1817,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1902,7 +1860,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1945,7 +1903,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -1988,7 +1946,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2031,7 +1989,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2074,7 +2032,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2117,7 +2075,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2160,7 +2118,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2203,7 +2161,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2246,7 +2204,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2289,7 +2247,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2332,7 +2290,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2375,7 +2333,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2418,7 +2376,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2461,7 +2419,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2504,7 +2462,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2547,7 +2505,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2590,7 +2548,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2633,7 +2591,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2676,7 +2634,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2719,7 +2677,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2762,7 +2720,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2805,7 +2763,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2848,7 +2806,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2891,7 +2849,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2934,7 +2892,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -2977,7 +2935,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3020,7 +2978,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3063,7 +3021,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3106,7 +3064,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3149,7 +3107,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3192,7 +3150,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3235,7 +3193,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3278,7 +3236,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3321,7 +3279,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3364,7 +3322,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3407,7 +3365,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3450,7 +3408,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   },
   {
@@ -3493,7 +3451,7 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "6724ddfb56d0",
+   "artifact_version": "4f2aef9b47a8",
    "last_updated": "2026-12-06T23:42:31+00:00"
   }
  ],

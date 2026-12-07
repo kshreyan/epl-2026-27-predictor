@@ -1,6 +1,6 @@
 # NCAAB Model+Market Blend Report
 
-Generated: 2026-12-07T01:19:19+00:00
+Generated: 2026-12-07T03:26:14+00:00
 
 Real backtest on 4519 real historical games (one real recent season -- see collect_espn_college_basketball_odds.py for the real closing-line collection's own deliberate scope limit): this league's own real primary moneyline model (mr_home_win) vs. a 50/50 logit-space blend with the real closing moneyline, de-vigged by this league's own real backtested-best method (**multiplicative**).
 
