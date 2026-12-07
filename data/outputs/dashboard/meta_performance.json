@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T03:28:18+00:00",
+ "generated_at": "2026-12-07T06:02:11+00:00",
  "leagues": {
   "epl": {
    "market": {
@@ -23419,10 +23419,10 @@
     "artifact_version": "4f2aef9b47a8"
    },
    "prospective": {
-    "n": 8,
-    "accuracy": 0.75,
-    "brier": 0.215614865,
-    "mean_predicted_success": 0.672425,
+    "n": 13,
+    "accuracy": 0.6153846153846154,
+    "brier": 0.24185365384615382,
+    "mean_predicted_success": 0.6956307692307693,
     "by_risk_level": [
      {
       "risk_level": "High Risk",
@@ -23431,23 +23431,23 @@
      },
      {
       "risk_level": "Low Risk",
-      "n": 4,
+      "n": 5,
       "success_rate": 1.0
      },
      {
       "risk_level": "Moderate Risk",
-      "n": 1,
+      "n": 2,
       "success_rate": 0.0
      },
      {
       "risk_level": "Very High Risk",
-      "n": 1,
-      "success_rate": 1.0
+      "n": 2,
+      "success_rate": 0.5
      },
      {
       "risk_level": "Very Low Risk",
-      "n": 1,
-      "success_rate": 0.0
+      "n": 3,
+      "success_rate": 0.33333333333333337
      }
     ]
    }
@@ -26722,11 +26722,21 @@
     "artifact_version": "16a77cfba56e"
    },
    "prospective": {
-    "n": 8,
-    "accuracy": 0.75,
-    "brier": 0.13627261875,
-    "mean_predicted_success": 0.6863625,
+    "n": 14,
+    "accuracy": 0.6428571428571428,
+    "brier": 0.17851324142857136,
+    "mean_predicted_success": 0.6702,
     "by_risk_level": [
+     {
+      "risk_level": "High Risk",
+      "n": 1,
+      "success_rate": 1.0
+     },
+     {
+      "risk_level": "Low Risk",
+      "n": 1,
+      "success_rate": 1.0
+     },
      {
       "risk_level": "Moderate Risk",
       "n": 3,
@@ -26734,13 +26744,13 @@
      },
      {
       "risk_level": "Very High Risk",
-      "n": 1,
+      "n": 3,
       "success_rate": 0.0
      },
      {
       "risk_level": "Very Low Risk",
-      "n": 4,
-      "success_rate": 1.0
+      "n": 6,
+      "success_rate": 0.8333333333333334
      }
     ]
    }
@@ -33373,25 +33383,25 @@
     "artifact_version": "6ae00b45252e"
    },
    "prospective": {
-    "n": 183,
-    "accuracy": 0.6885245901639344,
-    "brier": 0.2018991181967213,
-    "mean_predicted_success": 0.700787431693989,
+    "n": 188,
+    "accuracy": 0.6914893617021276,
+    "brier": 0.19971792005319147,
+    "mean_predicted_success": 0.7032069148936171,
     "by_risk_level": [
      {
       "risk_level": "High Risk",
-      "n": 39,
-      "success_rate": 0.6923076923076923
+      "n": 40,
+      "success_rate": 0.675
      },
      {
       "risk_level": "Low Risk",
-      "n": 31,
-      "success_rate": 0.7419354838709677
+      "n": 33,
+      "success_rate": 0.7575757575757576
      },
      {
       "risk_level": "Moderate Risk",
-      "n": 34,
-      "success_rate": 0.7647058823529411
+      "n": 35,
+      "success_rate": 0.7714285714285715
      },
      {
       "risk_level": "Very High Risk",
@@ -33400,8 +33410,8 @@
      },
      {
       "risk_level": "Very Low Risk",
-      "n": 33,
-      "success_rate": 0.8181818181818181
+      "n": 34,
+      "success_rate": 0.8235294117647058
      }
     ]
    }
