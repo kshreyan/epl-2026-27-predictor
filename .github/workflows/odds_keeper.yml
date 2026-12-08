@@ -60,7 +60,9 @@ jobs:
 
           gh workflow run near_kickoff_odds.yml -R "$REPO" --ref main && echo "Started the near-kickoff odds refresh"
 
-          if [ "$now_hm" -ge 0530 ] && [ "$(runs weekly_update.yml ">=$today")" -eq 0 ]; then
+          # Day starts at 05:30 UTC (see weekly_update.yml's guard): a late
+          # slot from the previous day must not count as today's update.
+          if [ "$now_hm" -ge 0530 ] && [ "$(runs weekly_update.yml ">=${today}T05:30:00Z")" -eq 0 ]; then
             gh workflow run weekly_update.yml -R "$REPO" --ref main && echo "No daily update today yet -- started one"
           fi
 
