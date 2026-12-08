@@ -1,6 +1,6 @@
 {
  "league": "nfl",
- "generated_at": "2026-12-08T00:07:40+00:00",
+ "generated_at": "2026-12-08T00:54:10+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -40,23 +40,23 @@
    "original_pick": "Seattle Seahawks",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7092,
-    "draw": 0.005,
-    "away_win": 0.2858
+    "home_win": 0.7086,
+    "draw": 0.0032,
+    "away_win": 0.2882
    },
-   "base_win_probability": 0.7092,
-   "market_probability": 0.7092,
-   "model_only_probability": 0.7437,
-   "meta_failure_probability": 0.2984,
-   "meta_success_probability": 0.7016,
+   "base_win_probability": 0.7086,
+   "market_probability": 0.7086,
+   "model_only_probability": 0.745,
+   "meta_failure_probability": 0.299,
+   "meta_success_probability": 0.701,
    "probability_adjustment": -0.0076,
-   "uncertainty_low": 0.6905,
-   "uncertainty_high": 0.7116,
+   "uncertainty_low": 0.6898,
+   "uncertainty_high": 0.7109,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.369,
-   "expected_value_at_average_price": -0.0394,
-   "line_movement": -0.0267,
+   "average_price": 1.371,
+   "expected_value_at_average_price": -0.0387,
+   "line_movement": -0.0273,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
@@ -70,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_MIN_NE",
@@ -82,107 +82,23 @@
    "original_pick": "Minnesota Vikings",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3101,
-    "draw": 0.005,
-    "away_win": 0.6849
+    "home_win": 0.3107,
+    "draw": 0.0032,
+    "away_win": 0.6861
    },
-   "base_win_probability": 0.6849,
-   "market_probability": 0.6849,
-   "model_only_probability": 0.5573,
-   "meta_failure_probability": 0.324,
-   "meta_success_probability": 0.676,
+   "base_win_probability": 0.6861,
+   "market_probability": 0.6861,
+   "model_only_probability": 0.5583,
+   "meta_failure_probability": 0.3228,
+   "meta_success_probability": 0.6772,
    "probability_adjustment": -0.0089,
-   "uncertainty_low": 0.6654,
-   "uncertainty_high": 0.6844,
-   "risk_level": "Moderate Risk",
-   "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.413,
-   "expected_value_at_average_price": -0.045,
-   "line_movement": -0.0369,
-   "historical_comparable_accuracy": 0.643640350877193,
-   "historical_comparable_n": 912,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 68% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
-  },
-  {
-   "match_id": "NFL2627_W14_2026_14_TB_BAL",
-   "kickoff_utc": "2026-12-13T18:00:00+00:00",
-   "league": "nfl",
-   "home_team": "Baltimore Ravens",
-   "away_team": "Tampa Bay Buccaneers",
-   "regime": "market",
-   "original_pick": "Baltimore Ravens",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.5477,
-    "draw": 0.005,
-    "away_win": 0.4473
-   },
-   "base_win_probability": 0.5477,
-   "market_probability": 0.5477,
-   "model_only_probability": 0.5135,
-   "meta_failure_probability": 0.4681,
-   "meta_success_probability": 0.5319,
-   "probability_adjustment": -0.0158,
-   "uncertainty_low": 0.5188,
-   "uncertainty_high": 0.5446,
-   "risk_level": "Very High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.743,
-   "expected_value_at_average_price": -0.0729,
-   "line_movement": -0.0045,
-   "historical_comparable_accuracy": 0.5337016574585636,
-   "historical_comparable_n": 905,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 55% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
-  },
-  {
-   "match_id": "NFL2627_W14_2026_14_NO_CAR",
-   "kickoff_utc": "2026-12-13T18:00:00+00:00",
-   "league": "nfl",
-   "home_team": "Carolina Panthers",
-   "away_team": "New Orleans Saints",
-   "regime": "market",
-   "original_pick": "Carolina Panthers",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.6912,
-    "draw": 0.005,
-    "away_win": 0.3038
-   },
-   "base_win_probability": 0.6912,
-   "market_probability": 0.6912,
-   "model_only_probability": 0.6655,
-   "meta_failure_probability": 0.3174,
-   "meta_success_probability": 0.6826,
-   "probability_adjustment": -0.0086,
-   "uncertainty_low": 0.6715,
-   "uncertainty_high": 0.6915,
+   "uncertainty_low": 0.6665,
+   "uncertainty_high": 0.6857,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.399,
-   "expected_value_at_average_price": -0.0452,
-   "line_movement": -0.0356,
+   "average_price": 1.413,
+   "expected_value_at_average_price": -0.0432,
+   "line_movement": -0.0357,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
@@ -196,7 +112,91 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
+  },
+  {
+   "match_id": "NFL2627_W14_2026_14_TB_BAL",
+   "kickoff_utc": "2026-12-13T18:00:00+00:00",
+   "league": "nfl",
+   "home_team": "Baltimore Ravens",
+   "away_team": "Tampa Bay Buccaneers",
+   "regime": "market",
+   "original_pick": "Baltimore Ravens",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.549,
+    "draw": 0.0032,
+    "away_win": 0.4478
+   },
+   "base_win_probability": 0.549,
+   "market_probability": 0.549,
+   "model_only_probability": 0.5144,
+   "meta_failure_probability": 0.4667,
+   "meta_success_probability": 0.5333,
+   "probability_adjustment": -0.0157,
+   "uncertainty_low": 0.5202,
+   "uncertainty_high": 0.5458,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 1.741,
+   "expected_value_at_average_price": -0.0717,
+   "line_movement": -0.0032,
+   "historical_comparable_accuracy": 0.5337016574585636,
+   "historical_comparable_n": 905,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 55% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "26d22712d0c4",
+   "last_updated": "2026-12-08T00:50:42+00:00"
+  },
+  {
+   "match_id": "NFL2627_W14_2026_14_NO_CAR",
+   "kickoff_utc": "2026-12-13T18:00:00+00:00",
+   "league": "nfl",
+   "home_team": "Carolina Panthers",
+   "away_team": "New Orleans Saints",
+   "regime": "market",
+   "original_pick": "Carolina Panthers",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6923,
+    "draw": 0.0032,
+    "away_win": 0.3045
+   },
+   "base_win_probability": 0.6923,
+   "market_probability": 0.6923,
+   "model_only_probability": 0.6667,
+   "meta_failure_probability": 0.3162,
+   "meta_success_probability": 0.6838,
+   "probability_adjustment": -0.0085,
+   "uncertainty_low": 0.6726,
+   "uncertainty_high": 0.6927,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": 1.399,
+   "expected_value_at_average_price": -0.0432,
+   "line_movement": -0.0345,
+   "historical_comparable_accuracy": 0.7345814977973568,
+   "historical_comparable_n": 908,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 69% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "26d22712d0c4",
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_KC_CIN",
@@ -208,23 +208,23 @@
    "original_pick": "Kansas City Chiefs",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4288,
-    "draw": 0.005,
-    "away_win": 0.5662
+    "home_win": 0.4297,
+    "draw": 0.0032,
+    "away_win": 0.5671
    },
-   "base_win_probability": 0.5662,
-   "market_probability": 0.5662,
-   "model_only_probability": 0.527,
-   "meta_failure_probability": 0.4487,
-   "meta_success_probability": 0.5513,
+   "base_win_probability": 0.5671,
+   "market_probability": 0.5671,
+   "model_only_probability": 0.528,
+   "meta_failure_probability": 0.4478,
+   "meta_success_probability": 0.5522,
    "probability_adjustment": -0.0149,
-   "uncertainty_low": 0.5385,
-   "uncertainty_high": 0.5624,
+   "uncertainty_low": 0.5395,
+   "uncertainty_high": 0.5632,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 1.693,
-   "expected_value_at_average_price": -0.0666,
-   "line_movement": 0.0919,
+   "expected_value_at_average_price": -0.0649,
+   "line_movement": 0.0928,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -238,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_ATL_CLE",
@@ -250,23 +250,23 @@
    "original_pick": "Cleveland Browns",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6695,
-    "draw": 0.005,
-    "away_win": 0.3255
+    "home_win": 0.6707,
+    "draw": 0.0032,
+    "away_win": 0.3261
    },
-   "base_win_probability": 0.6695,
-   "market_probability": 0.6695,
-   "model_only_probability": 0.6406,
-   "meta_failure_probability": 0.3402,
-   "meta_success_probability": 0.6598,
+   "base_win_probability": 0.6707,
+   "market_probability": 0.6707,
+   "model_only_probability": 0.6418,
+   "meta_failure_probability": 0.339,
+   "meta_success_probability": 0.661,
    "probability_adjustment": -0.0097,
-   "uncertainty_low": 0.65,
-   "uncertainty_high": 0.6671,
+   "uncertainty_low": 0.6513,
+   "uncertainty_high": 0.6683,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.442,
-   "expected_value_at_average_price": -0.0488,
-   "line_movement": 0.1478,
+   "expected_value_at_average_price": -0.047,
+   "line_movement": 0.149,
    "historical_comparable_accuracy": 0.643640350877193,
    "historical_comparable_n": 912,
    "risk_factors_increasing": [],
@@ -280,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_TEN_DET",
@@ -292,23 +292,23 @@
    "original_pick": "Detroit Lions",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.8055,
-    "draw": 0.005,
-    "away_win": 0.1895
+    "home_win": 0.807,
+    "draw": 0.0032,
+    "away_win": 0.1898
    },
-   "base_win_probability": 0.8055,
-   "market_probability": 0.8055,
-   "model_only_probability": 0.8834,
-   "meta_failure_probability": 0.1971,
-   "meta_success_probability": 0.8029,
-   "probability_adjustment": -0.0026,
-   "uncertainty_low": 0.7908,
-   "uncertainty_high": 0.8098,
+   "base_win_probability": 0.807,
+   "market_probability": 0.807,
+   "model_only_probability": 0.885,
+   "meta_failure_probability": 0.1955,
+   "meta_success_probability": 0.8045,
+   "probability_adjustment": -0.0025,
+   "uncertainty_low": 0.7924,
+   "uncertainty_high": 0.8113,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.212,
-   "expected_value_at_average_price": -0.0271,
-   "line_movement": -0.0833,
+   "expected_value_at_average_price": -0.0252,
+   "line_movement": -0.0818,
    "historical_comparable_accuracy": 0.8267800212539851,
    "historical_comparable_n": 941,
    "risk_factors_increasing": [],
@@ -322,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_CHI_MIA",
@@ -334,28 +334,28 @@
    "original_pick": "Chicago Bears",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.0502,
-    "draw": 0.005,
-    "away_win": 0.9448
+    "home_win": 0.0493,
+    "draw": 0.0032,
+    "away_win": 0.9475
    },
-   "base_win_probability": 0.9448,
-   "market_probability": 0.9448,
-   "model_only_probability": 0.8671,
-   "meta_failure_probability": 0.0532,
-   "meta_success_probability": 0.9468,
+   "base_win_probability": 0.9475,
+   "market_probability": 0.9475,
+   "model_only_probability": 0.8687,
+   "meta_failure_probability": 0.0505,
+   "meta_success_probability": 0.9495,
    "probability_adjustment": 0.002,
-   "uncertainty_low": 0.9367,
-   "uncertainty_high": 0.9508,
+   "uncertainty_low": 0.9397,
+   "uncertainty_high": 0.9534,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.045,
-   "expected_value_at_average_price": -0.0105,
-   "line_movement": 0.0141,
+   "average_price": 1.044,
+   "expected_value_at_average_price": -0.0084,
+   "line_movement": 0.0168,
    "historical_comparable_accuracy": 0.8267800212539851,
    "historical_comparable_n": 941,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 94% for the pick (the only input of the deployed platt policy)"
+    "published probability 95% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -364,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_DEN_NYJ",
@@ -376,23 +376,23 @@
    "original_pick": "Denver Broncos",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3981,
-    "draw": 0.005,
-    "away_win": 0.5969
+    "home_win": 0.3977,
+    "draw": 0.0032,
+    "away_win": 0.5991
    },
-   "base_win_probability": 0.5969,
-   "market_probability": 0.5969,
-   "model_only_probability": 0.7956,
-   "meta_failure_probability": 0.4166,
-   "meta_success_probability": 0.5834,
-   "probability_adjustment": -0.0135,
-   "uncertainty_low": 0.5714,
-   "uncertainty_high": 0.5934,
+   "base_win_probability": 0.5991,
+   "market_probability": 0.5991,
+   "model_only_probability": 0.797,
+   "meta_failure_probability": 0.4143,
+   "meta_success_probability": 0.5857,
+   "probability_adjustment": -0.0134,
+   "uncertainty_low": 0.5738,
+   "uncertainty_high": 0.5957,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.609,
-   "expected_value_at_average_price": -0.0614,
-   "line_movement": -0.016,
+   "average_price": 1.605,
+   "expected_value_at_average_price": -0.0599,
+   "line_movement": -0.0138,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -406,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_IND_PHI",
@@ -418,23 +418,23 @@
    "original_pick": "Philadelphia Eagles",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5992,
-    "draw": 0.005,
-    "away_win": 0.3958
+    "home_win": 0.6003,
+    "draw": 0.0032,
+    "away_win": 0.3965
    },
-   "base_win_probability": 0.5992,
-   "market_probability": 0.5992,
-   "model_only_probability": 0.6208,
-   "meta_failure_probability": 0.4142,
-   "meta_success_probability": 0.5858,
-   "probability_adjustment": -0.0134,
-   "uncertainty_low": 0.5739,
-   "uncertainty_high": 0.5958,
+   "base_win_probability": 0.6003,
+   "market_probability": 0.6003,
+   "model_only_probability": 0.6219,
+   "meta_failure_probability": 0.413,
+   "meta_success_probability": 0.587,
+   "probability_adjustment": -0.0133,
+   "uncertainty_low": 0.5751,
+   "uncertainty_high": 0.5969,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 1.602,
-   "expected_value_at_average_price": -0.0617,
-   "line_movement": -0.0349,
+   "expected_value_at_average_price": -0.0598,
+   "line_movement": -0.0338,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -448,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_HOU_WAS",
@@ -460,23 +460,23 @@
    "original_pick": "Houston Texans",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4192,
-    "draw": 0.005,
-    "away_win": 0.5758
+    "home_win": 0.4193,
+    "draw": 0.0032,
+    "away_win": 0.5775
    },
-   "base_win_probability": 0.5758,
-   "market_probability": 0.5758,
-   "model_only_probability": 0.6089,
-   "meta_failure_probability": 0.4387,
-   "meta_success_probability": 0.5613,
-   "probability_adjustment": -0.0145,
-   "uncertainty_low": 0.5488,
-   "uncertainty_high": 0.572,
+   "base_win_probability": 0.5775,
+   "market_probability": 0.5775,
+   "model_only_probability": 0.61,
+   "meta_failure_probability": 0.4369,
+   "meta_success_probability": 0.5631,
+   "probability_adjustment": -0.0144,
+   "uncertainty_low": 0.5506,
+   "uncertainty_high": 0.5737,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.664,
-   "expected_value_at_average_price": -0.0661,
-   "line_movement": 0.0248,
+   "average_price": 1.662,
+   "expected_value_at_average_price": -0.0639,
+   "line_movement": 0.0265,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -490,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_LAC_LV",
@@ -502,23 +502,23 @@
    "original_pick": "Las Vegas Raiders",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6227,
-    "draw": 0.005,
-    "away_win": 0.3723
+    "home_win": 0.6239,
+    "draw": 0.0032,
+    "away_win": 0.3729
    },
-   "base_win_probability": 0.6227,
-   "market_probability": 0.6227,
-   "model_only_probability": 0.5888,
-   "meta_failure_probability": 0.3895,
-   "meta_success_probability": 0.6105,
-   "probability_adjustment": -0.0122,
-   "uncertainty_low": 0.5992,
-   "uncertainty_high": 0.6196,
+   "base_win_probability": 0.6239,
+   "market_probability": 0.6239,
+   "model_only_probability": 0.5899,
+   "meta_failure_probability": 0.3882,
+   "meta_success_probability": 0.6118,
+   "probability_adjustment": -0.0121,
+   "uncertainty_low": 0.6005,
+   "uncertainty_high": 0.6208,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.547,
-   "expected_value_at_average_price": -0.0554,
-   "line_movement": 0.0033,
+   "expected_value_at_average_price": -0.0535,
+   "line_movement": 0.0045,
    "historical_comparable_accuracy": 0.643640350877193,
    "historical_comparable_n": 912,
    "risk_factors_increasing": [],
@@ -532,7 +532,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_NYG_SEA",
@@ -544,23 +544,23 @@
    "original_pick": "Seattle Seahawks",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7377,
-    "draw": 0.005,
-    "away_win": 0.2573
+    "home_win": 0.7388,
+    "draw": 0.0032,
+    "away_win": 0.258
    },
-   "base_win_probability": 0.7377,
-   "market_probability": 0.7377,
-   "model_only_probability": 0.7165,
-   "meta_failure_probability": 0.2684,
-   "meta_success_probability": 0.7316,
-   "probability_adjustment": -0.0061,
-   "uncertainty_low": 0.7205,
-   "uncertainty_high": 0.741,
+   "base_win_probability": 0.7388,
+   "market_probability": 0.7388,
+   "model_only_probability": 0.7178,
+   "meta_failure_probability": 0.2672,
+   "meta_success_probability": 0.7328,
+   "probability_adjustment": -0.006,
+   "uncertainty_low": 0.7216,
+   "uncertainty_high": 0.7421,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.315,
-   "expected_value_at_average_price": -0.038,
-   "line_movement": -0.0187,
+   "expected_value_at_average_price": -0.0367,
+   "line_movement": -0.0176,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
@@ -574,7 +574,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_LA_SF",
@@ -586,23 +586,23 @@
    "original_pick": "San Francisco 49ers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7098,
-    "draw": 0.005,
-    "away_win": 0.2852
+    "home_win": 0.7111,
+    "draw": 0.0032,
+    "away_win": 0.2857
    },
-   "base_win_probability": 0.7098,
-   "market_probability": 0.7098,
-   "model_only_probability": 0.6535,
-   "meta_failure_probability": 0.2978,
-   "meta_success_probability": 0.7022,
-   "probability_adjustment": -0.0076,
-   "uncertainty_low": 0.6911,
-   "uncertainty_high": 0.7122,
+   "base_win_probability": 0.7111,
+   "market_probability": 0.7111,
+   "model_only_probability": 0.6547,
+   "meta_failure_probability": 0.2964,
+   "meta_success_probability": 0.7036,
+   "probability_adjustment": -0.0075,
+   "uncertainty_low": 0.6925,
+   "uncertainty_high": 0.7137,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.365,
-   "expected_value_at_average_price": -0.0415,
-   "line_movement": 0.0704,
+   "expected_value_at_average_price": -0.0394,
+   "line_movement": 0.0717,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
@@ -616,7 +616,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_BUF_GB",
@@ -628,23 +628,23 @@
    "original_pick": "Buffalo Bills",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4283,
-    "draw": 0.005,
-    "away_win": 0.5667
+    "home_win": 0.4295,
+    "draw": 0.0032,
+    "away_win": 0.5673
    },
-   "base_win_probability": 0.5667,
-   "market_probability": 0.5667,
-   "model_only_probability": 0.6734,
-   "meta_failure_probability": 0.4482,
-   "meta_success_probability": 0.5518,
+   "base_win_probability": 0.5673,
+   "market_probability": 0.5673,
+   "model_only_probability": 0.6746,
+   "meta_failure_probability": 0.4476,
+   "meta_success_probability": 0.5524,
    "probability_adjustment": -0.0149,
-   "uncertainty_low": 0.5391,
-   "uncertainty_high": 0.5628,
+   "uncertainty_low": 0.5397,
+   "uncertainty_high": 0.5634,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.689,
-   "expected_value_at_average_price": -0.0679,
-   "line_movement": -0.0229,
+   "average_price": 1.69,
+   "expected_value_at_average_price": -0.0663,
+   "line_movement": -0.0223,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -658,7 +658,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_PIT_JAX",
@@ -670,23 +670,23 @@
    "original_pick": "Jacksonville Jaguars",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7194,
-    "draw": 0.005,
-    "away_win": 0.2756
+    "home_win": 0.7204,
+    "draw": 0.0032,
+    "away_win": 0.2764
    },
-   "base_win_probability": 0.7194,
-   "market_probability": 0.7194,
-   "model_only_probability": 0.5526,
-   "meta_failure_probability": 0.2876,
-   "meta_success_probability": 0.7124,
+   "base_win_probability": 0.7204,
+   "market_probability": 0.7204,
+   "model_only_probability": 0.5536,
+   "meta_failure_probability": 0.2866,
+   "meta_success_probability": 0.7134,
    "probability_adjustment": -0.007,
-   "uncertainty_low": 0.7015,
-   "uncertainty_high": 0.7229,
+   "uncertainty_low": 0.7026,
+   "uncertainty_high": 0.724,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.345,
-   "expected_value_at_average_price": -0.042,
-   "line_movement": -0.0193,
+   "expected_value_at_average_price": -0.0404,
+   "line_movement": -0.0183,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
@@ -700,7 +700,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "26d22712d0c4",
-   "last_updated": "2026-12-08T00:06:22+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_SF_LAC",
@@ -743,7 +743,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_SEA_PHI",
@@ -786,7 +786,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_CHI_BUF",
@@ -829,7 +829,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_CIN_CAR",
@@ -872,7 +872,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_MIA_GB",
@@ -915,7 +915,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_JAX_HOU",
@@ -958,7 +958,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_CLE_NYG",
@@ -1001,7 +1001,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_BAL_PIT",
@@ -1044,7 +1044,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_NO_TB",
@@ -1087,7 +1087,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_IND_TEN",
@@ -1130,7 +1130,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_ATL_WAS",
@@ -1173,7 +1173,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_NYJ_ARI",
@@ -1216,7 +1216,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_DAL_LA",
@@ -1259,7 +1259,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_DEN_LV",
@@ -1302,7 +1302,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_DET_MIN",
@@ -1345,7 +1345,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_NE_KC",
@@ -1388,7 +1388,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_HOU_PHI",
@@ -1431,7 +1431,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_GB_CHI",
@@ -1474,7 +1474,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_BUF_DEN",
@@ -1517,7 +1517,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_LA_SEA",
@@ -1560,7 +1560,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_TB_ATL",
@@ -1603,7 +1603,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_CLE_BAL",
@@ -1646,7 +1646,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_CIN_IND",
@@ -1689,7 +1689,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_LAC_MIA",
@@ -1732,7 +1732,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_WAS_MIN",
@@ -1775,7 +1775,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_ARI_NO",
@@ -1818,7 +1818,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_NE_NYJ",
@@ -1861,7 +1861,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_CAR_PIT",
@@ -1904,7 +1904,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_TEN_LV",
@@ -1947,7 +1947,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_SF_KC",
@@ -1990,7 +1990,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_JAX_DAL",
@@ -2033,7 +2033,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W16_2026_16_NYG_DET",
@@ -2076,7 +2076,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_BAL_CIN",
@@ -2119,7 +2119,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_NO_ATL",
@@ -2162,7 +2162,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_SEA_CAR",
@@ -2205,7 +2205,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_IND_CLE",
@@ -2248,7 +2248,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_NYG_DAL",
@@ -2291,7 +2291,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_WAS_JAX",
@@ -2334,7 +2334,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_KC_LAC",
@@ -2377,7 +2377,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_BUF_MIA",
@@ -2420,7 +2420,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_DEN_NE",
@@ -2463,7 +2463,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_MIN_NYJ",
@@ -2506,7 +2506,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_LA_TB",
@@ -2549,7 +2549,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_PIT_TEN",
@@ -2592,7 +2592,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_LV_ARI",
@@ -2635,7 +2635,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_DET_CHI",
@@ -2678,7 +2678,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_PHI_SF",
@@ -2721,7 +2721,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W17_2026_17_HOU_GB",
@@ -2764,7 +2764,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_SF_ARI",
@@ -2807,7 +2807,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_PIT_BAL",
@@ -2850,7 +2850,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_NYJ_BUF",
@@ -2893,7 +2893,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_ATL_CAR",
@@ -2936,7 +2936,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_CLE_CIN",
@@ -2979,7 +2979,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_LAC_DEN",
@@ -3022,7 +3022,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_DET_GB",
@@ -3065,7 +3065,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_TEN_HOU",
@@ -3108,7 +3108,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_JAX_IND",
@@ -3151,7 +3151,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_LV_KC",
@@ -3194,7 +3194,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_SEA_LA",
@@ -3237,7 +3237,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_CHI_MIN",
@@ -3280,7 +3280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_MIA_NE",
@@ -3323,7 +3323,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_TB_NO",
@@ -3366,7 +3366,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_PHI_NYG",
@@ -3409,7 +3409,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   },
   {
    "match_id": "NFL2627_W18_2026_18_DAL_WAS",
@@ -3452,7 +3452,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "4f2aef9b47a8",
-   "last_updated": "2026-12-07T17:36:08+00:00"
+   "last_updated": "2026-12-08T00:50:42+00:00"
   }
  ],
  "prospective": {

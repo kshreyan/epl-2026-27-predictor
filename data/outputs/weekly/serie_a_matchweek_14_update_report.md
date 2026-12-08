@@ -1,46 +1,46 @@
 # SERIE_A Matchweek 14 Update Report
 
-Generated: 2026-12-06T21:51:10+00:00
+Generated: 2026-12-08T00:48:22+00:00
 
-Locked 8 real result(s). 242 fixtures remain to be predicted/simulated.
+Locked 10 real result(s). 240 fixtures remain to be predicted/simulated.
 
 ## Biggest title-probability movers
 
-| team     |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
-|:---------|---------------------------:|---------------------------:|--------------------------------:|
-| Roma     |                    0.07271 |                    0.01537 |                         0       |
-| Milan    |                    0.02511 |                    0.09052 |                         0       |
-| Lazio    |                    0.00857 |                    0.0167  |                         0       |
-| Juventus |                    0.00305 |                    0.07834 |                        -2e-05   |
-| Atalanta |                    5e-05   |                    0.00275 |                        -2e-05   |
-| Udinese  |                    0       |                    0       |                         0.11347 |
-| Monza    |                    0       |                    2e-05   |                        -0.09984 |
-| Bologna  |                    0       |                    0.00482 |                         0.0001  |
-| Cagliari |                    0       |                    0.00012 |                         0.00835 |
-| Genoa    |                    0       |                   -0.00016 |                         0.00558 |
+| team           |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
+|:---------------|---------------------------:|---------------------------:|--------------------------------:|
+| Internazionale |                    0.00375 |                    0.00023 |                         0       |
+| Como           |                    0.00062 |                    0.00235 |                         0       |
+| Napoli         |                    0.00012 |                    0.0015  |                         1e-05   |
+| Bologna        |                    7e-05   |                   -0.00023 |                         5e-05   |
+| Frosinone      |                    1e-05   |                    4e-05   |                        -0.00145 |
+| Lecce          |                    0       |                    0       |                         0.00431 |
+| Sassuolo       |                    0       |                   -1e-05   |                         0.0916  |
+| Fiorentina     |                    0       |                    7e-05   |                        -0.04994 |
+| Genoa          |                    0       |                    2e-05   |                         0.00102 |
+| Atalanta       |                    0       |                    1e-05   |                        -0.00011 |
 
 ## Scoring
 
 Two tracks, never pooled: **preseason** is the frozen `preseason-2026-27-v2` tag's forecast (no dc_raw baseline available for it -- that field didn't exist yet when v2 was tagged); **operational** is the model's latest pre-kickoff prediction at any point in the season.
 
-This matchweek (8 scored match(es)):
+This matchweek (10 scored match(es)):
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |           8 |     1.2905 |   0.788 | 0.2704 |
-| operational | dc_raw     |           8 |     1.4876 |   0.889 | 0.3161 |
-| operational | market     |           8 |     1.3362 |   0.814 | 0.2878 |
+| operational | production |          10 |     1.204  |  0.73   | 0.2588 |
+| operational | dc_raw     |          10 |     1.4265 |  0.8542 | 0.3181 |
+| operational | market     |          10 |     1.2141 |  0.7311 | 0.2632 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
 
-Cumulative, all 98 real match(es) scored so far this season:
+Cumulative, all 100 real match(es) scored so far this season:
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |          98 |     0.9289 |  0.543  | 0.1906 |
-| operational | dc_raw     |          98 |     0.9571 |  0.5584 | 0.2001 |
-| operational | market     |          65 |     0.9804 |  0.5793 | 0.2097 |
+| operational | production |         100 |     0.9275 |  0.5421 | 0.191  |
+| operational | dc_raw     |         100 |     0.9616 |  0.5616 | 0.2026 |
+| operational | market     |          67 |     0.9728 |  0.5739 | 0.2083 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
@@ -59,6 +59,8 @@ Matches where the actual outcome sat furthest into the model's predicted tail (l
 | Bologna     | Roma           | home_win        |                                    0.2349 |
 | Lazio       | Atalanta       | draw            |                                    0.2476 |
 | Genoa       | Torino         | draw            |                                    0.2863 |
+| Venezia     | Sassuolo       | home_win        |                                    0.3688 |
+| Fiorentina  | Cagliari       | home_win        |                                    0.4875 |
 | Juventus    | Udinese        | home_win        |                                    0.6418 |
 | Milan       | Parma          | home_win        |                                    0.6766 |
 
