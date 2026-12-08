@@ -127,6 +127,18 @@ def first_seen_market(league_id: str, frame: pd.DataFrame) -> pd.DataFrame:
     return prev.rename(columns={"p_home": "e_home", "p_draw": "e_draw", "p_away": "e_away"})[["match_id", "e_home", "e_draw", "e_away"]]
 
 
+def postseason_stages(league_id: str) -> dict[str, str]:
+    """match_id -> stage for bowl / College Football Playoff fixtures."""
+    p = history.RAW / f"{league_id}_2026_27_fixtures.csv"
+    if not p.exists():
+        return {}
+    f = pd.read_csv(p)
+    if "stage" not in f:
+        return {}
+    f = f[f["stage"].notna() & (f["stage"] != "regular_season")]
+    return dict(zip(f["match_id"], f["stage"]))
+
+
 def load_artifact(league_id: str, regime: str) -> dict | None:
     path = REGISTRY / f"{league_id}_{regime}.pkl"
     if not path.exists():
@@ -159,6 +171,7 @@ def assess_league(league_id: str, now: pd.Timestamp | None = None) -> dict:
     now = now or pd.Timestamp.now(tz="UTC")
     rows = load_rows(league_id)
     frame = live_frame(league_id, rows)
+    postseason = postseason_stages(league_id)
     frame = frame.merge(market_inputs(league_id, rows), on="match_id", how="left")
     frame = frame.merge(first_seen_market(league_id, frame), on="match_id", how="left")
     frame.loc[frame["regime"] != "market", ["e_home", "e_draw", "e_away", "disp_home", "disp_draw", "disp_away"]] = np.nan
@@ -193,7 +206,9 @@ def assess_league(league_id: str, now: pd.Timestamp | None = None) -> dict:
                 quality += f"; prediction {age_h:.0f}h old"
             if r["early_season"]:
                 missing.append(f"early season: a side has played {int(r['team_games'])} game(s)")
-            if not art["filter_validated"]:
+            if s["match_id"] in postseason:
+                missing.append(f"postseason game ({postseason[s['match_id']]}): risk levels were learned on regular-season games only")
+            if not art["filter_validated"] or s["match_id"] in postseason:
                 status = STATUS_UNVALIDATED
             elif regime == "model" and r["team_games"] < MIN_TEAM_GAMES:
                 status = STATUS_INSUFFICIENT

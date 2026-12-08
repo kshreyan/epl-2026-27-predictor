@@ -69,7 +69,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.data_collection.espn_api import fetch_real_season_games  # noqa: E402
+from src.data_collection.espn_api import POSTSEASON_GROUP, fetch_postseason_games, fetch_real_season_games  # noqa: E402
 from src.leagues import league_path, load_league_config  # noqa: E402
 from src.utils.team_names import is_known_team, normalize_team_name  # noqa: E402
 from src.utils.versioning import log_data_version, now_utc_iso  # noqa: E402
@@ -84,6 +84,9 @@ FIXTURES_COLUMNS = [
     "home_team", "away_team", "stadium", "city", "status",
     "source_name", "source_url_or_page_title", "source_timestamp",
     "is_real_data", "data_status", "notes",
+    # "regular_season", or the postseason game's name (bowl / College
+    # Football Playoff round) -- added 2026-12-08 with postseason coverage.
+    "stage",
 ]
 REAL_RESULTS_COLUMNS = ["match_id", "home_goals", "away_goals", "source_name", "source_timestamp"]
 
@@ -107,6 +110,13 @@ def main(league_id: str) -> None:
     espn_season = ESPN_CURRENT_SEASON[league_id]
     fetch_ts = now_utc_iso()
     games = fetch_real_season_games(league_id, espn_season)
+    if league_id in POSTSEASON_GROUP:
+        # Bowls and the College Football Playoff (ESPN season type 3) --
+        # predicted but labelled untested: no backtest covers them yet.
+        post = fetch_postseason_games(league_id, espn_season)
+        seen = {g["event_id"] for g in games}
+        games += [g for g in post if g["event_id"] not in seen]
+        print(f"  {len(post)} postseason game(s) with both teams known")
 
     season_start = datetime.fromisoformat(games[0]["date"].replace("Z", "+00:00")) if games else None
 
@@ -129,7 +139,7 @@ def main(league_id: str) -> None:
         dt_utc = datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
         dt_local = dt_utc.astimezone(local_tz)
 
-        if g["week_number"] is not None:
+        if g["week_number"] is not None and not g.get("stage"):
             matchweek = g["week_number"]
         else:
             matchweek = ((dt_utc - season_start).days // 7) + 1
@@ -148,6 +158,7 @@ def main(league_id: str) -> None:
                 "Real schedule from ESPN's site API; kickoff time can move with broadcast scheduling -- "
                 "re-collect before using kickoff_utc for a leakage-safe cutoff close to game day."
             ),
+            "stage": g.get("stage") or "regular_season",
         })
         if g["completed"] and g["home_score"] is not None and g["away_score"] is not None:
             result_rows.append({
