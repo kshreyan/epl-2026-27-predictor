@@ -309,7 +309,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Eintracht Frankfurt": ["Frankfurt"],
         "Fenerbahce": ["Fenerbahçe"],
         "Ferencváros": ["Ferencvarosi"],
-        "Feyenoord": [],
+        "Feyenoord": ["Feyenoord Rotterdam"],  # ESPN
         "Galatasaray": [],
         "Genk": ["KRC Genk"],
         "Girona": [],
@@ -319,7 +319,7 @@ CANONICAL_TEAMS: dict[str, dict[str, list[str]]] = {
         "Juventus": [],
         "Kairat Almaty": [],
         "Krasnodar": ["FC Krasnodar"],
-        "LASK": [],
+        "LASK": ["LASK Linz"],  # ESPN
         "Lazio": ["SS Lazio"],
         "Bayer Leverkusen": ["Leverkusen"],
         "RB Leipzig": ["Leipzig"],
