@@ -215,7 +215,7 @@ def fetch_all_live_results(fixtures_path: Path = FIXTURES_PATH, league_id: str =
 ESPN_LOOKBACK_DAYS = 14
 
 
-def add_espn_results(fd: pd.DataFrame, fixtures_df: pd.DataFrame, league_id: str) -> pd.DataFrame:
+def add_espn_results(fd: pd.DataFrame, fixtures_df: pd.DataFrame, league_id: str, primary: str = "football-data.co.uk") -> pd.DataFrame:
     """football-data.co.uk results plus ESPN's for matches football-data has
     not published yet (it lags 2-3 days; ESPN posts within hours -- added
     2026-12-02 after checking the two agree on all 596 results both had
@@ -228,18 +228,18 @@ def add_espn_results(fd: pd.DataFrame, fixtures_df: pd.DataFrame, league_id: str
     try:
         espn, report = fetch_espn_results(league_id, fixtures_df, days=ESPN_LOOKBACK_DAYS)
     except Exception as e:  # noqa: BLE001 -- a second source must never break the primary one
-        print(f"WARNING: ESPN results unavailable for {league_id} ({e.__class__.__name__}: {e}) -- football-data.co.uk only this run.")
+        print(f"WARNING: ESPN results unavailable for {league_id} ({e.__class__.__name__}: {e}) -- {primary} only this run.")
         return fd
     if report["unknown_names"] or report["unmatched"]:
         print(f"WARNING: ESPN {league_id}: skipped unknown team names {report['unknown_names']}, unmatched {report['unmatched']}")
     both = espn.merge(fd, on="match_id", suffixes=("_espn", "_fd"))
     disagree = both[(both["home_goals_espn"] != both["home_goals_fd"]) | (both["away_goals_espn"] != both["away_goals_fd"])]
     for _, r in disagree.iterrows():
-        print(f"WARNING: {r['match_id']}: ESPN {r['home_goals_espn']}-{r['away_goals_espn']} vs football-data "
-              f"{r['home_goals_fd']}-{r['away_goals_fd']} -- keeping football-data's.")
+        print(f"WARNING: {r['match_id']}: ESPN {r['home_goals_espn']}-{r['away_goals_espn']} vs {primary} "
+              f"{r['home_goals_fd']}-{r['away_goals_fd']} -- keeping {primary}'s.")
     extra = espn[~espn["match_id"].isin(fd["match_id"])]
     if len(extra):
-        print(f"{league_id}: {len(extra)} result(s) from ESPN not yet on football-data.co.uk: {list(extra['match_id'])}")
+        print(f"{league_id}: {len(extra)} result(s) from ESPN not yet on {primary}: {list(extra['match_id'])}")
     return pd.concat([fd, extra], ignore_index=True)
 
 

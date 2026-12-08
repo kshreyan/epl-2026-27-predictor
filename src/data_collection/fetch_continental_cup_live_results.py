@@ -6,8 +6,12 @@ Not fetch_live_results.py: that script is football-data.co.uk's
 dedicated live-results feed, which only covers domestic leagues
 (LeagueConfig.football_data_code required). No such dedicated feed
 exists for UEFA club competitions -- fixturedownload.com's own feed is
-the only real source, and it has been observed to lag real-world
-completion by up to a day. Writing a
+the primary source, and it has been observed to lag real-world
+completion by up to a day -- so ESPN's scoreboard fills results it has
+not posted yet (added 2026-12-08, after the two agreed on all 90
+2026-27 results both had; same rules as the domestic leagues'
+fetch_live_results.add_espn_results: fixturedownload's score wins any
+disagreement, an ESPN outage leaves fixturedownload's results). Writing a
 separate ledger (rather than trusting collect_fixtures.py's own
 `status` column, which this project's domestic collectors deliberately
 always set to "scheduled" and leave for the domestic live-results
@@ -58,6 +62,8 @@ def main(league_id: str) -> None:
             "source_name": SOURCE_NAME, "source_timestamp": fetch_ts,
         })
 
+    rows = with_espn_fallback(rows, league_id)
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)
@@ -65,6 +71,18 @@ def main(league_id: str) -> None:
         writer.writerows(rows)
 
     print(f"Wrote {len(rows)} real completed league-phase results to {output_path}")
+
+
+def with_espn_fallback(rows: list[dict], league_id: str) -> list[dict]:
+    """fixturedownload.com rows plus ESPN results it has not published yet."""
+    import pandas as pd
+    from src.data_collection.fetch_live_results import add_espn_results
+    fixtures_path = REPO_ROOT / "data" / "raw" / league_path(league_id, "2026_27_fixtures.csv")
+    if not fixtures_path.exists():
+        return rows
+    fd = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
+    combined = add_espn_results(fd, pd.read_csv(fixtures_path), league_id, primary=SOURCE_NAME)
+    return combined[OUTPUT_COLUMNS].to_dict("records")
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ def test_espn_fills_only_what_football_data_lacks_and_football_data_wins_disagre
     out = flr.add_espn_results(fd, _fixtures(), "epl").set_index("match_id")
     assert out.loc["M_CHE_ARS", "home_goals"] == 1 and out.loc["M_CHE_ARS", "source_name"] == "football-data"
     assert out.loc["M_COV_IPS", "home_goals"] == 2 and out.loc["M_COV_IPS", "source_name"] == "espn"
-    assert "keeping football-data's" in capsys.readouterr().out
+    assert "keeping football-data.co.uk's" in capsys.readouterr().out
 
 
 def test_espn_outage_leaves_football_data_results(monkeypatch, capsys):
@@ -52,9 +52,9 @@ def test_espn_outage_leaves_football_data_results(monkeypatch, capsys):
     assert "football-data.co.uk only" in capsys.readouterr().out
 
 
-def test_non_domestic_league_is_untouched():
+def test_league_without_an_espn_feed_is_untouched():
     fd = pd.DataFrame(columns=flr.RESULTS_COLUMNS)
-    assert flr.add_espn_results(fd, _fixtures(), "ucl") is fd
+    assert flr.add_espn_results(fd, _fixtures(), "uel") is fd
 
 
 def test_fetch_maps_scoreboard_to_fixture_ids(monkeypatch):
