@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T22:03:14+00:00",
+ "generated_at": "2026-12-08T22:28:09+00:00",
  "leagues": {
   "epl": {
    "market": {
@@ -19957,7 +19957,37 @@
     "artifact_version": "33f54e69ecf4"
    },
    "prospective": {
-    "n": 0
+    "n": 9,
+    "accuracy": 0.4444444444444444,
+    "brier": 0.29091147111111115,
+    "mean_predicted_success": 0.6000888888888889,
+    "by_risk_level": [
+     {
+      "risk_level": "High Risk",
+      "n": 1,
+      "success_rate": 0.0
+     },
+     {
+      "risk_level": "Low Risk",
+      "n": 2,
+      "success_rate": 1.0
+     },
+     {
+      "risk_level": "Moderate Risk",
+      "n": 1,
+      "success_rate": 0.0
+     },
+     {
+      "risk_level": "Very High Risk",
+      "n": 4,
+      "success_rate": 0.5
+     },
+     {
+      "risk_level": "Very Low Risk",
+      "n": 1,
+      "success_rate": 0.0
+     }
+    ]
    }
   },
   "nfl": {
