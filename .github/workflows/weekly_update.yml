@@ -70,7 +70,12 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          since="$(date -u +%Y-%m-%d)"
+          # A "day" for this workflow starts at 05:30 UTC, not midnight: on
+          # 2026-12-08 the previous day's 17:37 slot fired 7 hours late
+          # (00:44), counted as that day's run, and the real 05:46 and 17:07
+          # runs skipped themselves -- last night's results never came in.
+          if [ "$(date -u +%H%M)" -ge 0530 ]; then day="$(date -u +%Y-%m-%d)"; else day="$(date -u -d '-1 day' +%Y-%m-%d)"; fi
+          since="${day}T05:30:00Z"
           n="$(gh api "repos/${{ github.repository }}/actions/workflows/weekly_update.yml/runs?event=schedule&status=success&branch=main&created=>=${since}" \
                 --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')"
           if [ "$n" -gt 0 ]; then
