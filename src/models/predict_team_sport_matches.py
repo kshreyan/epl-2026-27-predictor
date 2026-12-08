@@ -260,6 +260,17 @@ def frozen_row(existing: dict, fx: pd.Series, rr: dict | None, allows_ties: bool
     )
 
 
+def postseason_note(fx) -> str:
+    """Bowls / College Football Playoff (fixtures `stage`, 2026-12-08): the
+    same model predicts them, but no backtest covers postseason games."""
+    stage = fx.get("stage") if hasattr(fx, "get") else None
+    if not isinstance(stage, str) or stage in ("", "regular_season"):
+        return ""
+    return (f" POSTSEASON ({stage}): not covered by the model-selection backtests. A separate check on 212 FBS bowl and "
+            "Playoff games (2021-2025) found its probabilities roughly calibrated there but less accurate than in the regular "
+            "season (bowls pair closer teams; opt-outs are not modelled) -- see reports/ncaaf_postseason_check.md.")
+
+
 def main(league_id: str) -> None:
     cfg = load_league_config(league_id)
     allows_ties = ALLOWS_TIES[league_id]
@@ -555,7 +566,7 @@ def main(league_id: str) -> None:
             # No real draw price exists for these sports' h2h market (confirmed directly, see load_market_odds).
             "market_draw_odds": "",
             "market_away_odds": odds["away"] if odds else "",
-            "moneyline_model_source": moneyline_source_note, "derived_markets_model_source": derived_markets_source_note,
+            "moneyline_model_source": moneyline_source_note + postseason_note(fx), "derived_markets_model_source": derived_markets_source_note,
             "run_id": meta.run_id, "model_version": MODEL_VERSION, "generated_at": generated_at,
             # Only reachable for a kicked-off game with no earlier row
             # (e.g. a fixture first seen after it started).

@@ -137,6 +137,55 @@ def fetch_real_teams(league_id: str) -> list[dict]:
     return [{"id": t["team"]["id"], "display_name": t["team"]["displayName"]} for t in teams]
 
 
+POSTSEASON_GROUP = {"ncaaf": "80"}  # FBS
+
+
+def fetch_postseason_games(league_id: str, season: int) -> list[dict]:
+    """Bowl and College Football Playoff games (ESPN season type 3) for an
+    FBS season, from the scoreboard (`dates=<season>` with seasontype=3 --
+    ESPN ignores `year`/`season` here and would silently return the
+    current season). Same dict
+    shape as fetch_real_season_games plus `stage` (ESPN's headline, e.g.
+    "Myrtle Beach Bowl", "College Football Playoff First Round Game")
+    and `neutral_site`. A game with an undecided side ("TBD") is left out
+    until ESPN names both teams."""
+    sport_path = ESPN_SPORT_PATH[league_id]
+    games: dict[str, dict] = {}
+    for extra in ({"week": "1"}, {}):  # `dates`+`week=1` works for every season; without week for 2024+; merged
+        data = espn_get(f"https://site.api.espn.com/apis/site/v2/sports/{sport_path}/scoreboard",
+                        params={"groups": POSTSEASON_GROUP[league_id], "seasontype": "3", "dates": str(season),
+                                "limit": "300", **extra}).json()
+        for ev in data.get("events", []):
+            comp = ev["competitions"][0]
+            sides = {c["homeAway"]: c for c in comp["competitors"]}
+            if set(sides) != {"home", "away"}:
+                continue
+            names = {k: v["team"].get("displayName", "") for k, v in sides.items()}
+            if any(n in ("", "TBD") for n in names.values()):
+                continue
+            status = comp.get("status", {}).get("type", {})
+            done = bool(status.get("completed"))
+
+            def _score(side: dict) -> int | None:
+                s = side.get("score")
+                if isinstance(s, dict):
+                    s = s.get("value")
+                return int(float(s)) if s not in (None, "") else None
+            games[ev["id"]] = {
+                "event_id": ev["id"], "date": ev["date"], "home_team": names["home"], "away_team": names["away"],
+                "home_score": _score(sides["home"]) if done else None, "away_score": _score(sides["away"]) if done else None,
+                "completed": done, "status_name": status.get("name", ""), "week_number": None,
+                "venue": comp.get("venue", {}).get("fullName", ""),
+                "stage": ((comp.get("notes") or [{}])[0].get("headline") or "Postseason").strip(),
+                "neutral_site": bool(comp.get("neutralSite")),
+            }
+    # ESPN's `dates=<year>` is not consistent across seasons (2021 returned
+    # January-September 2021 games); keep only this season's postseason
+    # window, December through mid-February.
+    lo, hi = f"{season}-12-01", f"{season + 1}-02-15"
+    return sorted((g for g in games.values() if lo <= g["date"][:10] <= hi), key=lambda g: g["date"])
+
+
 def fetch_real_season_games(league_id: str, season: int) -> list[dict]:
     """Every real regular-season game for `season` (ESPN's year
     convention -- see module docstring), deduplicated across all teams'
