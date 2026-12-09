@@ -1,9 +1,9 @@
 {
   "league": "ligue_1",
-  "generated_at": "2026-12-09T06:01:04+00:00",
+  "generated_at": "2026-12-09T19:32:57+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
-  "record_count": 81,
+  "record_count": 90,
   "status": "real",
   "note": "model_* is the raw (uncalibrated) Dixon-Coles probability; market_* is the real, de-vigged market-consensus probability. Sorted by max_class_disagreement descending.",
   "data": [
@@ -62,10 +62,10 @@
       "model_home_win_prob": 0.701,
       "model_draw_prob": 0.1819,
       "model_away_win_prob": 0.117,
-      "market_home_win_prob": 0.5341,
+      "market_home_win_prob": 0.5342,
       "market_draw_prob": 0.2503,
-      "market_away_win_prob": 0.2156,
-      "max_class_disagreement": 0.1669
+      "market_away_win_prob": 0.2155,
+      "max_class_disagreement": 0.1668
     },
     {
       "match_id": "LIGUE12627_MW05_041_OlympiquedeMarseille_ParisSaint-Germain",
@@ -116,6 +116,18 @@
       "max_class_disagreement": 0.1409
     },
     {
+      "match_id": "LIGUE12627_MW15_135_EstacTroyes_StadeRennaisFC",
+      "home_team": "Estac Troyes",
+      "away_team": "Stade Rennais FC",
+      "model_home_win_prob": 0.1634,
+      "model_draw_prob": 0.1857,
+      "model_away_win_prob": 0.6509,
+      "market_home_win_prob": 0.2461,
+      "market_draw_prob": 0.2415,
+      "market_away_win_prob": 0.5124,
+      "max_class_disagreement": 0.1385
+    },
+    {
       "match_id": "LIGUE12627_MW07_062_RCStrasbourgAlsace_ParisSaint-Germain",
       "home_team": "RC Strasbourg Alsace",
       "away_team": "Paris Saint-Germain",
@@ -140,6 +152,18 @@
       "max_class_disagreement": 0.1168
     },
     {
+      "match_id": "LIGUE12627_MW14_119_AJAuxerre_ToulouseFC",
+      "home_team": "AJ Auxerre",
+      "away_team": "Toulouse FC",
+      "model_home_win_prob": 0.3223,
+      "model_draw_prob": 0.2737,
+      "model_away_win_prob": 0.404,
+      "market_home_win_prob": 0.2321,
+      "market_draw_prob": 0.256,
+      "market_away_win_prob": 0.5119,
+      "max_class_disagreement": 0.1079
+    },
+    {
       "match_id": "LIGUE12627_MW06_053_StadeRennaisFC_AJAuxerre",
       "home_team": "Stade Rennais FC",
       "away_team": "AJ Auxerre",
@@ -150,18 +174,6 @@
       "market_draw_prob": 0.1916,
       "market_away_win_prob": 0.1433,
       "max_class_disagreement": 0.1065
-    },
-    {
-      "match_id": "LIGUE12627_MW14_119_AJAuxerre_ToulouseFC",
-      "home_team": "AJ Auxerre",
-      "away_team": "Toulouse FC",
-      "model_home_win_prob": 0.3223,
-      "model_draw_prob": 0.2737,
-      "model_away_win_prob": 0.404,
-      "market_home_win_prob": 0.2358,
-      "market_draw_prob": 0.2558,
-      "market_away_win_prob": 0.5084,
-      "max_class_disagreement": 0.1044
     },
     {
       "match_id": "LIGUE12627_MW06_051_OGCNice_RCStrasbourgAlsace",
@@ -296,6 +308,18 @@
       "max_class_disagreement": 0.0854
     },
     {
+      "match_id": "LIGUE12627_MW14_124_OGCNice_RCLens",
+      "home_team": "OGC Nice",
+      "away_team": "RC Lens",
+      "model_home_win_prob": 0.3258,
+      "model_draw_prob": 0.2544,
+      "model_away_win_prob": 0.4198,
+      "market_home_win_prob": 0.4037,
+      "market_draw_prob": 0.2619,
+      "market_away_win_prob": 0.3344,
+      "max_class_disagreement": 0.0854
+    },
+    {
       "match_id": "LIGUE12627_MW10_088_ParisSaint-Germain_EstacTroyes",
       "home_team": "Paris Saint-Germain",
       "away_team": "Estac Troyes",
@@ -320,18 +344,6 @@
       "max_class_disagreement": 0.0816
     },
     {
-      "match_id": "LIGUE12627_MW14_124_OGCNice_RCLens",
-      "home_team": "OGC Nice",
-      "away_team": "RC Lens",
-      "model_home_win_prob": 0.3258,
-      "model_draw_prob": 0.2544,
-      "model_away_win_prob": 0.4198,
-      "market_home_win_prob": 0.3975,
-      "market_draw_prob": 0.2623,
-      "market_away_win_prob": 0.3401,
-      "max_class_disagreement": 0.0797
-    },
-    {
       "match_id": "LIGUE12627_MW13_116_ToulouseFC_ParisSaint-Germain",
       "home_team": "Toulouse FC",
       "away_team": "Paris Saint-Germain",
@@ -354,6 +366,18 @@
       "market_draw_prob": 0.1396,
       "market_away_win_prob": 0.7704,
       "max_class_disagreement": 0.0784
+    },
+    {
+      "match_id": "LIGUE12627_MW15_129_RCLens_ParisSaint-Germain",
+      "home_team": "RC Lens",
+      "away_team": "Paris Saint-Germain",
+      "model_home_win_prob": 0.2569,
+      "model_draw_prob": 0.2393,
+      "model_away_win_prob": 0.5039,
+      "market_home_win_prob": 0.2109,
+      "market_draw_prob": 0.2123,
+      "market_away_win_prob": 0.5768,
+      "max_class_disagreement": 0.0729
     },
     {
       "match_id": "LIGUE12627_MW07_057_LeMansFC_ToulouseFC",
@@ -536,18 +560,6 @@
       "max_class_disagreement": 0.0467
     },
     {
-      "match_id": "LIGUE12627_MW14_123_OlympiqueLyonnais_OlympiquedeMarseille",
-      "home_team": "Olympique Lyonnais",
-      "away_team": "Olympique de Marseille",
-      "model_home_win_prob": 0.4195,
-      "model_draw_prob": 0.2451,
-      "model_away_win_prob": 0.3354,
-      "market_home_win_prob": 0.4523,
-      "market_draw_prob": 0.2586,
-      "market_away_win_prob": 0.2891,
-      "max_class_disagreement": 0.0463
-    },
-    {
       "match_id": "LIGUE12627_MW09_077_OlympiquedeMarseille_ToulouseFC",
       "home_team": "Olympique de Marseille",
       "away_team": "Toulouse FC",
@@ -584,18 +596,6 @@
       "max_class_disagreement": 0.0447
     },
     {
-      "match_id": "LIGUE12627_MW14_126_StadeRennaisFC_ASMonaco",
-      "home_team": "Stade Rennais FC",
-      "away_team": "AS Monaco",
-      "model_home_win_prob": 0.4082,
-      "model_draw_prob": 0.218,
-      "model_away_win_prob": 0.3739,
-      "market_home_win_prob": 0.3923,
-      "market_draw_prob": 0.261,
-      "market_away_win_prob": 0.3467,
-      "max_class_disagreement": 0.043
-    },
-    {
       "match_id": "LIGUE12627_MW05_044_ParisFC_RCStrasbourgAlsace",
       "home_team": "Paris FC",
       "away_team": "RC Strasbourg Alsace",
@@ -605,6 +605,18 @@
       "market_home_win_prob": 0.4707,
       "market_draw_prob": 0.2581,
       "market_away_win_prob": 0.2712,
+      "max_class_disagreement": 0.0429
+    },
+    {
+      "match_id": "LIGUE12627_MW14_126_StadeRennaisFC_ASMonaco",
+      "home_team": "Stade Rennais FC",
+      "away_team": "AS Monaco",
+      "model_home_win_prob": 0.4082,
+      "model_draw_prob": 0.218,
+      "model_away_win_prob": 0.3739,
+      "market_home_win_prob": 0.3924,
+      "market_draw_prob": 0.2609,
+      "market_away_win_prob": 0.3467,
       "max_class_disagreement": 0.0429
     },
     {
@@ -620,6 +632,30 @@
       "max_class_disagreement": 0.0407
     },
     {
+      "match_id": "LIGUE12627_MW14_118_AngersSCO_RCStrasbourgAlsace",
+      "home_team": "Angers SCO",
+      "away_team": "RC Strasbourg Alsace",
+      "model_home_win_prob": 0.2163,
+      "model_draw_prob": 0.2353,
+      "model_away_win_prob": 0.5485,
+      "market_home_win_prob": 0.2427,
+      "market_draw_prob": 0.2486,
+      "market_away_win_prob": 0.5087,
+      "max_class_disagreement": 0.0398
+    },
+    {
+      "match_id": "LIGUE12627_MW15_133_ParisFC_HavreAthleticClub",
+      "home_team": "Paris FC",
+      "away_team": "Havre Athletic Club",
+      "model_home_win_prob": 0.6446,
+      "model_draw_prob": 0.2197,
+      "model_away_win_prob": 0.1357,
+      "market_home_win_prob": 0.6842,
+      "market_draw_prob": 0.1937,
+      "market_away_win_prob": 0.1221,
+      "max_class_disagreement": 0.0396
+    },
+    {
       "match_id": "LIGUE12627_MW10_084_StadeBrestois29_OlympiqueLyonnais",
       "home_team": "Stade Brestois 29",
       "away_team": "Olympique Lyonnais",
@@ -632,16 +668,16 @@
       "max_class_disagreement": 0.0387
     },
     {
-      "match_id": "LIGUE12627_MW14_118_AngersSCO_RCStrasbourgAlsace",
-      "home_team": "Angers SCO",
-      "away_team": "RC Strasbourg Alsace",
-      "model_home_win_prob": 0.2163,
-      "model_draw_prob": 0.2353,
-      "model_away_win_prob": 0.5485,
-      "market_home_win_prob": 0.2395,
-      "market_draw_prob": 0.2495,
-      "market_away_win_prob": 0.511,
-      "max_class_disagreement": 0.0375
+      "match_id": "LIGUE12627_MW15_134_ToulouseFC_AngersSCO",
+      "home_team": "Toulouse FC",
+      "away_team": "Angers SCO",
+      "model_home_win_prob": 0.632,
+      "model_draw_prob": 0.2243,
+      "model_away_win_prob": 0.1437,
+      "market_home_win_prob": 0.6052,
+      "market_draw_prob": 0.2137,
+      "market_away_win_prob": 0.1811,
+      "max_class_disagreement": 0.0374
     },
     {
       "match_id": "LIGUE12627_MW05_045_ToulouseFC_HavreAthleticClub",
@@ -654,6 +690,18 @@
       "market_draw_prob": 0.2557,
       "market_away_win_prob": 0.209,
       "max_class_disagreement": 0.037
+    },
+    {
+      "match_id": "LIGUE12627_MW14_123_OlympiqueLyonnais_OlympiquedeMarseille",
+      "home_team": "Olympique Lyonnais",
+      "away_team": "Olympique de Marseille",
+      "model_home_win_prob": 0.4195,
+      "model_draw_prob": 0.2451,
+      "model_away_win_prob": 0.3354,
+      "market_home_win_prob": 0.4382,
+      "market_draw_prob": 0.2624,
+      "market_away_win_prob": 0.2995,
+      "max_class_disagreement": 0.0359
     },
     {
       "match_id": "LIGUE12627_MW08_066_StadeBrestois29_OGCNice",
@@ -692,6 +740,18 @@
       "max_class_disagreement": 0.0323
     },
     {
+      "match_id": "LIGUE12627_MW14_125_ParisSaint-Germain_ParisFC",
+      "home_team": "Paris Saint-Germain",
+      "away_team": "Paris FC",
+      "model_home_win_prob": 0.6297,
+      "model_draw_prob": 0.2161,
+      "model_away_win_prob": 0.1542,
+      "market_home_win_prob": 0.6617,
+      "market_draw_prob": 0.186,
+      "market_away_win_prob": 0.1522,
+      "max_class_disagreement": 0.032
+    },
+    {
       "match_id": "LIGUE12627_MW10_082_AngersSCO_OGCNice",
       "home_team": "Angers SCO",
       "away_team": "OGC Nice",
@@ -728,6 +788,18 @@
       "max_class_disagreement": 0.0308
     },
     {
+      "match_id": "LIGUE12627_MW15_131_FCLorient_AJAuxerre",
+      "home_team": "FC Lorient",
+      "away_team": "AJ Auxerre",
+      "model_home_win_prob": 0.492,
+      "model_draw_prob": 0.2771,
+      "model_away_win_prob": 0.2309,
+      "market_home_win_prob": 0.5228,
+      "market_draw_prob": 0.2622,
+      "market_away_win_prob": 0.2149,
+      "max_class_disagreement": 0.0308
+    },
+    {
       "match_id": "LIGUE12627_MW09_079_ParisFC_ASMonaco",
       "home_team": "Paris FC",
       "away_team": "AS Monaco",
@@ -752,18 +824,6 @@
       "max_class_disagreement": 0.0294
     },
     {
-      "match_id": "LIGUE12627_MW14_125_ParisSaint-Germain_ParisFC",
-      "home_team": "Paris Saint-Germain",
-      "away_team": "Paris FC",
-      "model_home_win_prob": 0.6297,
-      "model_draw_prob": 0.2161,
-      "model_away_win_prob": 0.1542,
-      "market_home_win_prob": 0.6583,
-      "market_draw_prob": 0.1879,
-      "market_away_win_prob": 0.1538,
-      "max_class_disagreement": 0.0286
-    },
-    {
       "match_id": "LIGUE12627_MW07_060_OlympiqueLyonnais_OGCNice",
       "home_team": "Olympique Lyonnais",
       "away_team": "OGC Nice",
@@ -786,6 +846,18 @@
       "market_draw_prob": 0.2536,
       "market_away_win_prob": 0.2777,
       "max_class_disagreement": 0.0278
+    },
+    {
+      "match_id": "LIGUE12627_MW15_127_StadeBrestois29_OlympiquedeMarseille",
+      "home_team": "Stade Brestois 29",
+      "away_team": "Olympique de Marseille",
+      "model_home_win_prob": 0.3376,
+      "model_draw_prob": 0.2364,
+      "model_away_win_prob": 0.426,
+      "market_home_win_prob": 0.3283,
+      "market_draw_prob": 0.2631,
+      "market_away_win_prob": 0.4086,
+      "max_class_disagreement": 0.0267
     },
     {
       "match_id": "LIGUE12627_MW06_050_ASMonaco_ToulouseFC",
@@ -848,18 +920,6 @@
       "max_class_disagreement": 0.0221
     },
     {
-      "match_id": "LIGUE12627_MW14_122_FCLorient_LOSCLille",
-      "home_team": "FC Lorient",
-      "away_team": "LOSC Lille",
-      "model_home_win_prob": 0.3013,
-      "model_draw_prob": 0.321,
-      "model_away_win_prob": 0.3778,
-      "market_home_win_prob": 0.3106,
-      "market_draw_prob": 0.3,
-      "market_away_win_prob": 0.3893,
-      "max_class_disagreement": 0.021
-    },
-    {
       "match_id": "LIGUE12627_MW10_085_HavreAthleticClub_FCLorient",
       "home_team": "Havre Athletic Club",
       "away_team": "FC Lorient",
@@ -884,15 +944,39 @@
       "max_class_disagreement": 0.0205
     },
     {
+      "match_id": "LIGUE12627_MW14_122_FCLorient_LOSCLille",
+      "home_team": "FC Lorient",
+      "away_team": "LOSC Lille",
+      "model_home_win_prob": 0.3013,
+      "model_draw_prob": 0.321,
+      "model_away_win_prob": 0.3778,
+      "market_home_win_prob": 0.3123,
+      "market_draw_prob": 0.3009,
+      "market_away_win_prob": 0.3869,
+      "max_class_disagreement": 0.0201
+    },
+    {
       "match_id": "LIGUE12627_MW14_121_HavreAthleticClub_LeMansFC",
       "home_team": "Havre Athletic Club",
       "away_team": "Le Mans FC",
       "model_home_win_prob": 0.3648,
       "model_draw_prob": 0.2677,
       "model_away_win_prob": 0.3675,
-      "market_home_win_prob": 0.3469,
-      "market_draw_prob": 0.2751,
-      "market_away_win_prob": 0.3781,
+      "market_home_win_prob": 0.3468,
+      "market_draw_prob": 0.2756,
+      "market_away_win_prob": 0.3777,
+      "max_class_disagreement": 0.018
+    },
+    {
+      "match_id": "LIGUE12627_MW15_128_LeMansFC_OlympiqueLyonnais",
+      "home_team": "Le Mans FC",
+      "away_team": "Olympique Lyonnais",
+      "model_home_win_prob": 0.2514,
+      "model_draw_prob": 0.2447,
+      "model_away_win_prob": 0.5039,
+      "market_home_win_prob": 0.2335,
+      "market_draw_prob": 0.2516,
+      "market_away_win_prob": 0.5149,
       "max_class_disagreement": 0.0179
     },
     {
@@ -930,6 +1014,30 @@
       "market_draw_prob": 0.2771,
       "market_away_win_prob": 0.3954,
       "max_class_disagreement": 0.0155
+    },
+    {
+      "match_id": "LIGUE12627_MW15_132_ASMonaco_OGCNice",
+      "home_team": "AS Monaco",
+      "away_team": "OGC Nice",
+      "model_home_win_prob": 0.5273,
+      "model_draw_prob": 0.2324,
+      "model_away_win_prob": 0.2403,
+      "market_home_win_prob": 0.5152,
+      "market_draw_prob": 0.2472,
+      "market_away_win_prob": 0.2377,
+      "max_class_disagreement": 0.0148
+    },
+    {
+      "match_id": "LIGUE12627_MW15_130_LOSCLille_RCStrasbourgAlsace",
+      "home_team": "LOSC Lille",
+      "away_team": "RC Strasbourg Alsace",
+      "model_home_win_prob": 0.5116,
+      "model_draw_prob": 0.2555,
+      "model_away_win_prob": 0.2328,
+      "market_home_win_prob": 0.526,
+      "market_draw_prob": 0.2467,
+      "market_away_win_prob": 0.2273,
+      "max_class_disagreement": 0.0144
     },
     {
       "match_id": "LIGUE12627_MW13_109_RCLens_HavreAthleticClub",
