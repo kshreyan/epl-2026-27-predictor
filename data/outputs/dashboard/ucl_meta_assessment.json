@@ -1,6 +1,6 @@
 {
  "league": "ucl",
- "generated_at": "2026-12-09T06:03:05+00:00",
+ "generated_at": "2026-12-09T15:04:27+00:00",
  "policies": {
   "market": {
    "policy": "bucket",
@@ -54,8 +54,8 @@
    "uncertainty_high": 0.6161,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.56,
-   "expected_value_at_average_price": 0.4092,
+   "average_price": 2.476,
+   "expected_value_at_average_price": 0.3627,
    "line_movement": -0.0103,
    "historical_comparable_accuracy": 0.4893617021276596,
    "historical_comparable_n": 47,
@@ -96,8 +96,8 @@
    "uncertainty_high": 0.7344,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.656,
-   "expected_value_at_average_price": 0.0356,
+   "average_price": 1.635,
+   "expected_value_at_average_price": 0.0227,
    "line_movement": 0.0029,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
@@ -124,28 +124,28 @@
    "original_pick": "Liverpool",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6438,
-    "draw": 0.1932,
-    "away_win": 0.163
+    "home_win": 0.6315,
+    "draw": 0.19680000000000003,
+    "away_win": 0.1717
    },
-   "base_win_probability": 0.6438,
+   "base_win_probability": 0.6315,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.3695,
    "meta_success_probability": 0.6305,
-   "probability_adjustment": -0.0133,
+   "probability_adjustment": -0.001,
    "uncertainty_low": 0.5476,
    "uncertainty_high": 0.7,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.473,
-   "expected_value_at_average_price": -0.071,
-   "line_movement": 0.0008,
+   "average_price": 1.521,
+   "expected_value_at_average_price": -0.0411,
+   "line_movement": -0.0115,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 64% for the pick (the only input of the deployed bucket policy)"
+    "published probability 63% for the pick (the only input of the deployed bucket policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -154,7 +154,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-09T05:58:11+00:00"
+   "last_updated": "2026-12-09T15:03:51+00:00"
   },
   {
    "match_id": "UCL2627_MW06_031_Arsenal_RealMadrid",
@@ -166,27 +166,27 @@
    "original_pick": "Arsenal",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4241,
-    "draw": 0.2558,
-    "away_win": 0.3201
+    "home_win": 0.4329,
+    "draw": 0.2467,
+    "away_win": 0.3204
    },
-   "base_win_probability": 0.4241,
+   "base_win_probability": 0.4329,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.5772,
    "meta_success_probability": 0.4228,
-   "probability_adjustment": -0.0013,
-   "uncertainty_low": 0.3479,
-   "uncertainty_high": 0.4995,
+   "probability_adjustment": -0.0101,
+   "uncertainty_low": 0.3292,
+   "uncertainty_high": 0.4988,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.25,
-   "expected_value_at_average_price": -0.0489,
-   "line_movement": -0.0194,
+   "average_price": 2.241,
+   "expected_value_at_average_price": -0.0527,
+   "line_movement": -0.0106,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
    "risk_factors_increasing": [
-    "published probability 42% for the pick (the only input of the deployed bucket policy)"
+    "published probability 43% for the pick (the only input of the deployed bucket policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -196,7 +196,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-09T05:58:11+00:00"
+   "last_updated": "2026-12-09T15:03:51+00:00"
   },
   {
    "match_id": "UCL2627_MW06_032_BorussiaDortmund_InterMilan",
@@ -205,26 +205,26 @@
    "home_team": "Borussia Dortmund",
    "away_team": "Inter Milan",
    "regime": "market",
-   "original_pick": "Borussia Dortmund",
-   "original_outcome": "home_win",
+   "original_pick": "Inter Milan",
+   "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3838,
-    "draw": 0.2556255625562556,
-    "away_win": 0.3605
+    "home_win": 0.3653,
+    "draw": 0.2557,
+    "away_win": 0.379
    },
-   "base_win_probability": 0.3838,
+   "base_win_probability": 0.379,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.4495,
    "meta_success_probability": 0.5505,
-   "probability_adjustment": 0.1666,
+   "probability_adjustment": 0.1715,
    "uncertainty_low": 0.5113,
    "uncertainty_high": 0.6161,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.491,
-   "expected_value_at_average_price": 0.371,
-   "line_movement": 0.0062,
+   "average_price": 2.394,
+   "expected_value_at_average_price": 0.3179,
+   "line_movement": 0.0074,
    "historical_comparable_accuracy": 0.4893617021276596,
    "historical_comparable_n": 47,
    "risk_factors_increasing": [
@@ -238,7 +238,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-09T05:58:11+00:00"
+   "last_updated": "2026-12-09T15:03:51+00:00"
   },
   {
    "match_id": "UCL2627_MW06_033_PSVEindhoven_Atl\u00e9ticoMadrid",
@@ -250,29 +250,29 @@
    "original_pick": "Atl\u00e9tico Madrid",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2718,
-    "draw": 0.23557644235576444,
-    "away_win": 0.4927
+    "home_win": 0.2602,
+    "draw": 0.2338,
+    "away_win": 0.506
    },
-   "base_win_probability": 0.4927,
+   "base_win_probability": 0.506,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.4962,
    "meta_success_probability": 0.5038,
-   "probability_adjustment": 0.0112,
+   "probability_adjustment": -0.0022,
    "uncertainty_low": 0.4478,
    "uncertainty_high": 0.5787,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.877,
-   "expected_value_at_average_price": -0.0541,
-   "line_movement": 0.012,
+   "average_price": 1.823,
+   "expected_value_at_average_price": -0.0817,
+   "line_movement": 0.0253,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
-   "risk_factors_increasing": [
-    "published probability 49% for the pick (the only input of the deployed bucket policy)"
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 51% for the pick (the only input of the deployed bucket policy)"
    ],
-   "risk_factors_decreasing": [],
    "missing_information": [
     "injuries / lineups (not available to the model)"
    ],
@@ -280,7 +280,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-09T05:58:11+00:00"
+   "last_updated": "2026-12-09T15:03:51+00:00"
   },
   {
    "match_id": "UCL2627_MW06_034_VfBStuttgart_Lille",
@@ -292,27 +292,27 @@
    "original_pick": "VfB Stuttgart",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4994,
-    "draw": 0.2416,
-    "away_win": 0.259
+    "home_win": 0.4739,
+    "draw": 0.2412,
+    "away_win": 0.2849
    },
-   "base_win_probability": 0.4994,
+   "base_win_probability": 0.4739,
    "market_probability": null,
    "model_only_probability": null,
-   "meta_failure_probability": 0.4962,
-   "meta_success_probability": 0.5038,
-   "probability_adjustment": 0.0044,
-   "uncertainty_low": 0.4478,
-   "uncertainty_high": 0.5787,
+   "meta_failure_probability": 0.5429,
+   "meta_success_probability": 0.4571,
+   "probability_adjustment": -0.0168,
+   "uncertainty_low": 0.3592,
+   "uncertainty_high": 0.5197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.891,
-   "expected_value_at_average_price": -0.047,
-   "line_movement": -0.0475,
+   "average_price": 2.032,
+   "expected_value_at_average_price": -0.0713,
+   "line_movement": -0.073,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
    "risk_factors_increasing": [
-    "published probability 50% for the pick (the only input of the deployed bucket policy)"
+    "published probability 47% for the pick (the only input of the deployed bucket policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -322,7 +322,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-09T05:58:11+00:00"
+   "last_updated": "2026-12-09T15:03:51+00:00"
   },
   {
    "match_id": "UCL2627_MW06_035_LASK_Fenerbahce",
@@ -348,8 +348,8 @@
    "uncertainty_high": 0.6161,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.302,
-   "expected_value_at_average_price": 0.267,
+   "average_price": 2.269,
+   "expected_value_at_average_price": 0.2487,
    "line_movement": 0.0014,
    "historical_comparable_accuracy": 0.4893617021276596,
    "historical_comparable_n": 47,
@@ -376,8 +376,8 @@
    "original_pick": "Bod\u00f8/Glimt",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3802,
-    "draw": 0.2338766123387661,
+    "home_win": 0.3661,
+    "draw": 0.24797520247975202,
     "away_win": 0.386
    },
    "base_win_probability": 0.386,
@@ -390,8 +390,8 @@
    "uncertainty_high": 0.6161,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.666,
-   "expected_value_at_average_price": 0.4674,
+   "average_price": 2.644,
+   "expected_value_at_average_price": 0.4552,
    "line_movement": 0.0408,
    "historical_comparable_accuracy": 0.4893617021276596,
    "historical_comparable_n": 47,
@@ -406,7 +406,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-09T05:58:11+00:00"
+   "last_updated": "2026-12-09T15:03:51+00:00"
   },
   {
    "match_id": "UCL2627_MW07_037_Bod\u00f8/Glimt_Atl\u00e9ticoMadrid",
