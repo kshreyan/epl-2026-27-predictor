@@ -24,6 +24,12 @@ on:
   push:
     branches: [add-uel-uecl]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = original backfill; uecl-odds-gaps = re-fetch only UECL dates on/after 2022-10-01 still missing odds, plus two pre-coverage probe dates"
+        type: choice
+        options: [full, uecl-odds-gaps]
+        default: full
 
 permissions:
   contents: write
@@ -34,6 +40,11 @@ concurrency:
 
 env:
   CREDIT_RESERVE: "4000"
+  MODE: ${{ inputs.mode || 'full' }}
+  # uecl-odds-gaps: The Odds API's first UECL prices are on 2022-10-27;
+  # these two earlier dates only confirm that (see the unmatched CSV).
+  UECL_GAPS_SINCE: "2022-10-01"
+  UECL_PROBE_DATES: "2021-10-21 2022-09-08"
 
 jobs:
   backfill:
@@ -53,7 +64,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Snapshots cost credits and are not committed (.gitignore); keep
+      # them between runs so a re-run after a name fix is free.
+      - name: Restore Odds API snapshot cache
+        uses: actions/cache@v4
+        with:
+          path: data/external/odds_api_historical
+          key: odds-api-historical-${{ github.run_id }}
+          restore-keys: odds-api-historical-
+
       - name: Collect expected goals (PitchAPI)
+        if: env.MODE == 'full'
         env:
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
         run: |
@@ -66,11 +87,18 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           needed="$(python - <<'EOF'
+          import os
           import pandas as pd
           n = 0
-          for league, since in (("uel", "2020-07-01"), ("uecl", "2021-07-01")):
-              h = pd.read_csv(f"data/raw/{league}_historical_matches.csv")
-              n += h.loc[h["date"] >= since, "date"].nunique()
+          if os.environ["MODE"] == "full":
+              for league, since in (("uel", "2020-07-01"), ("uecl", "2021-07-01")):
+                  h = pd.read_csv(f"data/raw/{league}_historical_matches.csv")
+                  n += h.loc[h["date"] >= since, "date"].nunique()
+          else:
+              h = pd.read_csv("data/raw/uecl_historical_matches.csv")
+              have = set(pd.read_csv("data/raw/uecl_historical_odds_api.csv")["match_id"])
+              gaps = set(h.loc[(h["date"] >= os.environ["UECL_GAPS_SINCE"]) & ~h["match_id"].isin(have), "date"])
+              n = len(gaps | set(os.environ["UECL_PROBE_DATES"].split()))
           print(n * 10)
           EOF
           )"
@@ -84,8 +112,13 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          python -m src.data_collection.collect_historical_odds_api --league uel --since 2020-07-01
-          python -m src.data_collection.collect_historical_odds_api --league uecl --since 2021-07-01
+          if [ "$MODE" = "full" ]; then
+            python -m src.data_collection.collect_historical_odds_api --league uel --since 2020-07-01
+            python -m src.data_collection.collect_historical_odds_api --league uecl --since 2021-07-01
+          else
+            python -m src.data_collection.collect_historical_odds_api --league uecl --since "$UECL_GAPS_SINCE" \
+              --only-unmatched --extra-dates $UECL_PROBE_DATES
+          fi
 
       - name: Re-run the tests that read the new data
         run: |
@@ -112,6 +145,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "UEL/UECL paid-data backfill: xG, historical odds, re-run tests and predictions"
+            git commit -m "UEL/UECL paid-data backfill ($MODE): re-run tests and predictions"
             git push
           fi
