@@ -26,9 +26,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full = original backfill; uecl-odds-gaps = re-fetch only UECL dates on/after 2022-10-01 still missing odds, plus two pre-coverage probe dates"
+        description: "full = original backfill; uecl-odds-gaps = re-fetch only UECL dates on/after 2022-10-01 still missing odds, plus two pre-coverage probe dates; uecl-xg = top up UEL/UECL xG (no Odds API credits) and re-run the UECL xG test"
         type: choice
-        options: [full, uecl-odds-gaps]
+        options: [full, uecl-odds-gaps, uecl-xg]
         default: full
 
 permissions:
@@ -74,7 +74,7 @@ jobs:
           restore-keys: odds-api-historical-
 
       - name: Collect expected goals (PitchAPI)
-        if: env.MODE == 'full'
+        if: env.MODE == 'full' || env.MODE == 'uecl-xg'
         env:
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
         run: |
@@ -83,6 +83,7 @@ jobs:
           done
 
       - name: Check Odds API credits against the backfill's cost
+        if: env.MODE != 'uecl-xg'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
@@ -109,6 +110,7 @@ jobs:
           fi
 
       - name: Backfill historical pre-match odds (The Odds API)
+        if: env.MODE != 'uecl-xg'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
@@ -120,7 +122,12 @@ jobs:
               --only-unmatched --extra-dates $UECL_PROBE_DATES
           fi
 
+      - name: Re-run the UECL xG test
+        if: env.MODE == 'uecl-xg'
+        run: python -m src.models.xg_model --league uecl
+
       - name: Re-run the tests that read the new data
+        if: env.MODE != 'uecl-xg'
         run: |
           for league in uel uecl; do
             python -m src.models.xg_model --league "$league"
