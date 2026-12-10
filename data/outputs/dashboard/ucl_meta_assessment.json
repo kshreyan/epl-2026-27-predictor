@@ -1,6 +1,6 @@
 {
  "league": "ucl",
- "generated_at": "2026-12-10T05:46:11+00:00",
+ "generated_at": "2026-12-10T07:15:17+00:00",
  "policies": {
   "market": {
    "policy": "bucket",
@@ -54,8 +54,8 @@
    "uncertainty_high": 0.5197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.014,
-   "expected_value_at_average_price": -0.0793,
+   "average_price": 1.992,
+   "expected_value_at_average_price": -0.0893,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -70,7 +70,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_038_Galatasaray_Feyenoord",
@@ -96,8 +96,8 @@
    "uncertainty_high": 0.7344,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.626,
-   "expected_value_at_average_price": 0.1334,
+   "average_price": 1.619,
+   "expected_value_at_average_price": 0.1286,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.7674418604651163,
    "historical_comparable_n": 43,
@@ -112,7 +112,133 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_040_InterMilan_Liverpool",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Inter Milan",
+   "away_team": "Liverpool",
+   "regime": "market",
+   "original_pick": "Inter Milan",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4287,
+    "draw": 0.2358,
+    "away_win": 0.3355
+   },
+   "base_win_probability": 0.4287,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5772,
+   "meta_success_probability": 0.4228,
+   "probability_adjustment": -0.0059,
+   "uncertainty_low": 0.3479,
+   "uncertainty_high": 0.4995,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 2.175,
+   "expected_value_at_average_price": -0.0804,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [
+    "published probability 43% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "42dafc0a4376",
+   "last_updated": "2026-12-10T07:10:19+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_041_AstonVilla_BorussiaDortmund",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Aston Villa",
+   "away_team": "Borussia Dortmund",
+   "regime": "market",
+   "original_pick": "Aston Villa",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4783,
+    "draw": 0.2472,
+    "away_win": 0.2745
+   },
+   "base_win_probability": 0.4783,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.5429,
+   "meta_success_probability": 0.4571,
+   "probability_adjustment": -0.0212,
+   "uncertainty_low": 0.3592,
+   "uncertainty_high": 0.4977,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 1.9,
+   "expected_value_at_average_price": -0.1315,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.44594594594594594,
+   "historical_comparable_n": 74,
+   "risk_factors_increasing": [
+    "published probability 48% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "42dafc0a4376",
+   "last_updated": "2026-12-10T07:10:19+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_042_Porto_SlaviaPraha",
+   "kickoff_utc": "2027-01-19T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Porto",
+   "away_team": "Slavia Praha",
+   "regime": "market",
+   "original_pick": "Porto",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.5992,
+    "draw": 0.20890000000000003,
+    "away_win": 0.1919
+   },
+   "base_win_probability": 0.5992,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3745,
+   "meta_success_probability": 0.6255,
+   "probability_adjustment": 0.0263,
+   "uncertainty_low": 0.568,
+   "uncertainty_high": 0.6782,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "average_price": 1.549,
+   "expected_value_at_average_price": -0.0309,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6842105263157895,
+   "historical_comparable_n": 76,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 60% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "42dafc0a4376",
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_043_Lille_SlovanBratislava",
@@ -138,8 +264,8 @@
    "uncertainty_high": 0.8748,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.198,
-   "expected_value_at_average_price": -0.1013,
+   "average_price": 1.197,
+   "expected_value_at_average_price": -0.1019,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.7674418604651163,
    "historical_comparable_n": 43,
@@ -154,7 +280,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_044_VfBStuttgart_ClubBrugge",
@@ -180,8 +306,8 @@
    "uncertainty_high": 0.5197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.984,
-   "expected_value_at_average_price": -0.093,
+   "average_price": 1.941,
+   "expected_value_at_average_price": -0.1127,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -196,7 +322,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_045_AEKAthens_ASRoma",
@@ -222,8 +348,8 @@
    "uncertainty_high": 0.6827,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.793,
-   "expected_value_at_average_price": -0.0964,
+   "average_price": 1.778,
+   "expected_value_at_average_price": -0.104,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -238,7 +364,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_039_RealMadrid_LASK",
@@ -281,136 +407,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
-  },
-  {
-   "match_id": "UCL2627_MW07_040_InterMilan_Liverpool",
-   "kickoff_utc": "2027-01-19T20:00:00+00:00",
-   "league": "ucl",
-   "home_team": "Inter Milan",
-   "away_team": "Liverpool",
-   "regime": "model",
-   "original_pick": "Inter Milan",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.397,
-    "draw": 0.2186,
-    "away_win": 0.3844
-   },
-   "base_win_probability": 0.397,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.6004,
-   "meta_success_probability": 0.3996,
-   "probability_adjustment": 0.0026,
-   "uncertainty_low": 0.3072,
-   "uncertainty_high": 0.4642,
-   "risk_level": "Very High Risk",
-   "filter_status": "MODEL NOT VALIDATED",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5142857142857142,
-   "historical_comparable_n": 35,
-   "risk_factors_increasing": [
-    "published probability 40% for the pick (the only input of the deployed bucket policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
-   ],
-   "data_quality": "model only (no market price)",
-   "policy": "bucket",
-   "meta_model_validated": false,
-   "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
-  },
-  {
-   "match_id": "UCL2627_MW07_041_AstonVilla_BorussiaDortmund",
-   "kickoff_utc": "2027-01-19T20:00:00+00:00",
-   "league": "ucl",
-   "home_team": "Aston Villa",
-   "away_team": "Borussia Dortmund",
-   "regime": "model",
-   "original_pick": "Aston Villa",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.5399,
-    "draw": 0.2106,
-    "away_win": 0.2495
-   },
-   "base_win_probability": 0.5399,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.3277,
-   "meta_success_probability": 0.6723,
-   "probability_adjustment": 0.1324,
-   "uncertainty_low": 0.5779,
-   "uncertainty_high": 0.6903,
-   "risk_level": "Low Risk",
-   "filter_status": "MODEL NOT VALIDATED",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.6799999999999999,
-   "historical_comparable_n": 25,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 54% for the pick (the only input of the deployed bucket policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
-   ],
-   "data_quality": "model only (no market price)",
-   "policy": "bucket",
-   "meta_model_validated": false,
-   "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
-  },
-  {
-   "match_id": "UCL2627_MW07_042_Porto_SlaviaPraha",
-   "kickoff_utc": "2027-01-19T20:00:00+00:00",
-   "league": "ucl",
-   "home_team": "Porto",
-   "away_team": "Slavia Praha",
-   "regime": "model",
-   "original_pick": "Porto",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.5783,
-    "draw": 0.2007,
-    "away_win": 0.221
-   },
-   "base_win_probability": 0.5783,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.3277,
-   "meta_success_probability": 0.6723,
-   "probability_adjustment": 0.094,
-   "uncertainty_low": 0.5685,
-   "uncertainty_high": 0.72,
-   "risk_level": "Low Risk",
-   "filter_status": "MODEL NOT VALIDATED",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.6799999999999999,
-   "historical_comparable_n": 25,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 58% for the pick (the only input of the deployed bucket policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
-   ],
-   "data_quality": "model only (no market price)",
-   "policy": "bucket",
-   "meta_model_validated": false,
-   "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_046_Fenerbahce_Villarreal",
@@ -436,8 +433,8 @@
    "uncertainty_high": 0.5197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.197,
-   "expected_value_at_average_price": 0.0042,
+   "average_price": 2.166,
+   "expected_value_at_average_price": -0.01,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -452,7 +449,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_047_SabahFK_Napoli",
@@ -460,42 +457,83 @@
    "league": "ucl",
    "home_team": "Sabah FK",
    "away_team": "Napoli",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Napoli",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3017,
-    "draw": 0.1971,
-    "away_win": 0.5012
+    "home_win": 0.1479,
+    "draw": 0.1906,
+    "away_win": 0.6615
    },
-   "base_win_probability": 0.5012,
+   "base_win_probability": 0.6615,
    "market_probability": null,
    "model_only_probability": null,
-   "meta_failure_probability": 0.5004,
-   "meta_success_probability": 0.4996,
-   "probability_adjustment": -0.0016,
-   "uncertainty_low": 0.4525,
-   "uncertainty_high": 0.5966,
-   "risk_level": "Very High Risk",
-   "filter_status": "MODEL NOT VALIDATED",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5142857142857142,
-   "historical_comparable_n": 35,
+   "meta_failure_probability": 0.3695,
+   "meta_success_probability": 0.6305,
+   "probability_adjustment": -0.031,
+   "uncertainty_low": 0.5476,
+   "uncertainty_high": 0.7,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "average_price": 1.389,
+   "expected_value_at_average_price": -0.124,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6842105263157895,
+   "historical_comparable_n": 76,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 50% for the pick (the only input of the deployed bucket policy)"
+    "published probability 66% for the pick (the only input of the deployed bucket policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "bucket",
    "meta_model_validated": false,
-   "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "artifact_version": "42dafc0a4376",
+   "last_updated": "2026-12-10T07:10:19+00:00"
+  },
+  {
+   "match_id": "UCL2627_MW07_048_SportingCP_Barcelona",
+   "kickoff_utc": "2027-01-20T20:00:00+00:00",
+   "league": "ucl",
+   "home_team": "Sporting CP",
+   "away_team": "Barcelona",
+   "regime": "market",
+   "original_pick": "Barcelona",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.1877,
+    "draw": 0.1941,
+    "away_win": 0.6182
+   },
+   "base_win_probability": 0.6182,
+   "market_probability": null,
+   "model_only_probability": null,
+   "meta_failure_probability": 0.3745,
+   "meta_success_probability": 0.6255,
+   "probability_adjustment": 0.0073,
+   "uncertainty_low": 0.5656,
+   "uncertainty_high": 0.6632,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "average_price": 1.523,
+   "expected_value_at_average_price": -0.0476,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6842105263157895,
+   "historical_comparable_n": 76,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 62% for the pick (the only input of the deployed bucket policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "bucket",
+   "meta_model_validated": false,
+   "artifact_version": "42dafc0a4376",
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_049_ManchesterUnited_BayernMunich",
@@ -507,27 +545,27 @@
    "original_pick": "Bayern Munich",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2932,
-    "draw": 0.2364,
-    "away_win": 0.4704
+    "home_win": 0.2968,
+    "draw": 0.24102410241024103,
+    "away_win": 0.4621
    },
-   "base_win_probability": 0.4704,
+   "base_win_probability": 0.4621,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.5429,
    "meta_success_probability": 0.4571,
-   "probability_adjustment": -0.0133,
+   "probability_adjustment": -0.005,
    "uncertainty_low": 0.3592,
    "uncertainty_high": 0.5197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.973,
-   "expected_value_at_average_price": -0.0979,
-   "line_movement": 0.0,
+   "average_price": 1.967,
+   "expected_value_at_average_price": -0.1007,
+   "line_movement": -0.0083,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
    "risk_factors_increasing": [
-    "published probability 47% for the pick (the only input of the deployed bucket policy)"
+    "published probability 46% for the pick (the only input of the deployed bucket policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -537,7 +575,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_050_RealBetis_Arsenal",
@@ -549,23 +587,23 @@
    "original_pick": "Arsenal",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2232,
-    "draw": 0.2496,
-    "away_win": 0.5272
+    "home_win": 0.2252,
+    "draw": 0.2455,
+    "away_win": 0.5293
    },
-   "base_win_probability": 0.5272,
+   "base_win_probability": 0.5293,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.4962,
    "meta_success_probability": 0.5038,
-   "probability_adjustment": -0.0234,
-   "uncertainty_low": 0.4651,
-   "uncertainty_high": 0.6827,
+   "probability_adjustment": -0.0255,
+   "uncertainty_low": 0.4783,
+   "uncertainty_high": 0.6854,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.666,
-   "expected_value_at_average_price": -0.1607,
-   "line_movement": 0.0,
+   "average_price": 1.651,
+   "expected_value_at_average_price": -0.168,
+   "line_movement": 0.0021,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
    "risk_factors_increasing": [],
@@ -579,7 +617,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_051_RBLeipzig_ShakhtarDonetsk",
@@ -591,23 +629,23 @@
    "original_pick": "RB Leipzig",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5975,
-    "draw": 0.2131,
-    "away_win": 0.1894
+    "home_win": 0.6022,
+    "draw": 0.21810000000000002,
+    "away_win": 0.1797
    },
-   "base_win_probability": 0.5975,
+   "base_win_probability": 0.6022,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.3745,
    "meta_success_probability": 0.6255,
-   "probability_adjustment": 0.028,
+   "probability_adjustment": 0.0233,
    "uncertainty_low": 0.568,
    "uncertainty_high": 0.6782,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.454,
-   "expected_value_at_average_price": -0.0908,
-   "line_movement": 0.0,
+   "average_price": 1.441,
+   "expected_value_at_average_price": -0.0989,
+   "line_movement": 0.0047,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
    "risk_factors_increasing": [],
@@ -621,7 +659,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_052_Como_ParisSaint-Germain",
@@ -647,8 +685,8 @@
    "uncertainty_high": 0.4977,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.905,
-   "expected_value_at_average_price": -0.1294,
+   "average_price": 1.884,
+   "expected_value_at_average_price": -0.139,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -663,7 +701,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_053_RCLens_ManchesterCity",
@@ -675,23 +713,23 @@
    "original_pick": "Manchester City",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.1692,
-    "draw": 0.1985,
-    "away_win": 0.6323
+    "home_win": 0.1714,
+    "draw": 0.1968,
+    "away_win": 0.6318
    },
-   "base_win_probability": 0.6323,
+   "base_win_probability": 0.6318,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.3695,
    "meta_success_probability": 0.6305,
-   "probability_adjustment": -0.0018,
+   "probability_adjustment": -0.0013,
    "uncertainty_low": 0.5476,
    "uncertainty_high": 0.7,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.418,
-   "expected_value_at_average_price": -0.1058,
-   "line_movement": 0.0,
+   "average_price": 1.412,
+   "expected_value_at_average_price": -0.1098,
+   "line_movement": -0.0005,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
    "risk_factors_increasing": [],
@@ -705,7 +743,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW07_054_VikingFK_PSVEindhoven",
@@ -714,30 +752,30 @@
    "home_team": "Viking FK",
    "away_team": "PSV Eindhoven",
    "regime": "market",
-   "original_pick": "Viking FK",
-   "original_outcome": "home_win",
+   "original_pick": "PSV Eindhoven",
+   "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3832,
-    "draw": 0.24842484248424843,
-    "away_win": 0.3683
+    "home_win": 0.3837,
+    "draw": 0.2291,
+    "away_win": 0.3872
    },
-   "base_win_probability": 0.3832,
+   "base_win_probability": 0.3872,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.4495,
    "meta_success_probability": 0.5505,
-   "probability_adjustment": 0.1672,
+   "probability_adjustment": 0.1633,
    "uncertainty_low": 0.5113,
    "uncertainty_high": 0.6161,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.519,
-   "expected_value_at_average_price": 0.3867,
-   "line_movement": 0.0,
+   "average_price": 2.385,
+   "expected_value_at_average_price": 0.313,
+   "line_movement": 0.0189,
    "historical_comparable_accuracy": 0.4893617021276596,
    "historical_comparable_n": 47,
    "risk_factors_increasing": [
-    "published probability 38% for the pick (the only input of the deployed bucket policy)"
+    "published probability 39% for the pick (the only input of the deployed bucket policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -747,50 +785,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-10T05:42:36+00:00"
-  },
-  {
-   "match_id": "UCL2627_MW07_048_SportingCP_Barcelona",
-   "kickoff_utc": "2027-01-20T20:00:00+00:00",
-   "league": "ucl",
-   "home_team": "Sporting CP",
-   "away_team": "Barcelona",
-   "regime": "model",
-   "original_pick": "Barcelona",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.3469,
-    "draw": 0.2196,
-    "away_win": 0.4335
-   },
-   "base_win_probability": 0.4335,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.556,
-   "meta_success_probability": 0.444,
-   "probability_adjustment": 0.0105,
-   "uncertainty_low": 0.3793,
-   "uncertainty_high": 0.6028,
-   "risk_level": "Very High Risk",
-   "filter_status": "MODEL NOT VALIDATED",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5142857142857142,
-   "historical_comparable_n": 35,
-   "risk_factors_increasing": [
-    "published probability 43% for the pick (the only input of the deployed bucket policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
-   ],
-   "data_quality": "model only (no market price)",
-   "policy": "bucket",
-   "meta_model_validated": false,
-   "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_055_ParisSaint-Germain_Galatasaray",
@@ -833,7 +828,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_056_BayernMunich_RealBetis",
@@ -876,7 +871,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_057_Liverpool_RCLens",
@@ -919,7 +914,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_058_ManchesterCity_SportingCP",
@@ -962,7 +957,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_059_Arsenal_SabahFK",
@@ -1005,7 +1000,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_060_Barcelona_Como",
@@ -1048,7 +1043,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_061_Atl\u00e9ticoMadrid_Fenerbahce",
@@ -1091,7 +1086,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_062_BorussiaDortmund_AEKAthens",
@@ -1134,7 +1129,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_063_ASRoma_Lille",
@@ -1177,7 +1172,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_064_ClubBrugge_Bod\u00f8/Glimt",
@@ -1220,7 +1215,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_065_PSVEindhoven_VfBStuttgart",
@@ -1263,7 +1258,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_066_Feyenoord_RBLeipzig",
@@ -1306,7 +1301,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_067_Napoli_VikingFK",
@@ -1349,7 +1344,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_068_Villarreal_ManchesterUnited",
@@ -1392,7 +1387,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_069_ShakhtarDonetsk_RealMadrid",
@@ -1435,7 +1430,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_070_SlaviaPraha_AstonVilla",
@@ -1478,7 +1473,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_071_SlovanBratislava_InterMilan",
@@ -1521,7 +1516,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   },
   {
    "match_id": "UCL2627_MW08_072_LASK_Porto",
@@ -1564,7 +1559,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-10T05:42:36+00:00"
+   "last_updated": "2026-12-10T07:10:19+00:00"
   }
  ],
  "prospective": {
