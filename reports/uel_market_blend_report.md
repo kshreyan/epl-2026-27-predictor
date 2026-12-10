@@ -1,14 +1,10 @@
 # UEFA Europa League Model+Market Blend Report
 
-**Genuinely thin -- read with real caution.** Only 2025-26 has a real collected ESPN closing line for this competition (see collect_espn_continental_cup_odds.py), so this backtest spans one real season and 54 real games, versus 2,660+ for a domestic league's own market-blend backtest. The 1-season breakdown below is real, not a typo -- there is only one.
+Real backtest on 686 real historical games with pre-match odds from The Odds API historical endpoint (bookmaker median, pre-match snapshot) (see src/data_collection/collect_historical_odds_api.py), each paired with the walk-forward model probability from uel_backtest_match_results.csv.
 
-## Model comparison (lower log loss is better)
+- Model-only mean log loss: 0.95855
+- 50/50 blend mean log loss: 0.91731
+- Bootstrap 95% CI on the edge (positive favors the blend): [+0.02888, +0.05378]
+- Seasons won by the blend: 6/6
 
-| model | n_matches | log_loss | brier | rps |
-|---|---:|---:|---:|---:|
-| Model-only (Elo + pooled Dixon-Coles, 50/50 pool) | 54 | 0.8701 | 0.5041 | 0.1787 |
-| Model + market blend | 54 | 0.8330 | 0.4790 | 0.1666 |
-
-Paired bootstrap (10,000 resamples): point estimate +0.0371 (positive = blend better), 95% CI [+0.0079, +0.0683]. Season wins: blend beats model-only in 1/1 season(s).
-
-**Blend significantly better than model-only: True**
+The blend's edge is statistically significant -- blending real market odds in for fixtures with real current market data. The market's share is cross-validated separately (reports/market_blend_weights_report.md).
