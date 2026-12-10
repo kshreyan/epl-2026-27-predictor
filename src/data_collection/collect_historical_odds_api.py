@@ -16,7 +16,19 @@ bookmaker-median decimal price per outcome is stored.
 Raw snapshots are cached under data/external/odds_api_historical/, so a
 re-run costs nothing for dates already fetched.
 
+Every unmatched match is also written, with the names of every event
+the snapshot had that day, to data/raw/{league}_historical_odds_api_
+unmatched.csv -- so a missing club spelling can be fixed without spending
+credits to find it ("no events that day" there means the API had no
+coverage, not a naming problem).
+
+--only-unmatched (added 2026-12-10 for UECL): keep every row already in
+the output and fetch only the dates on or after --since where some match
+still has none, plus any --extra-dates (e.g. coverage probes). Costs 10
+credits per date fetched, nothing for dates in the snapshot cache.
+
 Run: python -m src.data_collection.collect_historical_odds_api --league ucl --since 2020-07-01
+     python -m src.data_collection.collect_historical_odds_api --league uecl --since 2022-10-01 --only-unmatched --extra-dates 2021-10-21 2022-09-08
 """
 from __future__ import annotations
 
@@ -122,24 +134,40 @@ def match_events(day_matches: pd.DataFrame, events: list[dict], league_id: str) 
     return out
 
 
-def main(league_id: str, since: str) -> None:
-    hist = pd.read_csv(REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_matches.csv"))
-    hist = hist[hist["date"] >= since]
-    rows, n_unmatched = [], 0
+def main(league_id: str, since: str, only_unmatched: bool = False, extra_dates: list[str] | None = None) -> None:
+    all_hist = pd.read_csv(REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_matches.csv"))
+    out = REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_odds_api.csv")
+    kept = pd.DataFrame()
+    if only_unmatched and out.exists():
+        kept = pd.read_csv(out)
+        missing = all_hist[(all_hist["date"] >= since) & ~all_hist["match_id"].isin(kept["match_id"])]
+        dates = set(missing["date"]) | set(extra_dates or [])
+        hist = all_hist[all_hist["date"].isin(dates)]
+        kept = kept[~kept["date"].isin(dates)]
+        print(f"{league_id}: re-fetching {len(dates)} dates ({len(missing)} matches without odds on/after {since}; "
+              f"extra dates {sorted(extra_dates or [])}) -- up to {10 * len(dates)} credits")
+    else:
+        hist = all_hist[all_hist["date"] >= since]
+    rows, unmatched_rows, n_unmatched = [], [], 0
     for date, day in hist.groupby("date"):
         payload = fetch_snapshot(league_id, date)
         events = [e for e in payload.get("data", [])
                   if pd.Timestamp(e["commence_time"]).tz_convert(EVENT_DATE_TZ[league_id]).strftime("%Y-%m-%d") == date]
         matched = match_events(day, events, league_id)
         n_unmatched += len(day) - len(matched)
+        day_events = "; ".join(sorted(f"{e['home_team']} v {e['away_team']}" for e in events)) or "no events that day"
         for _, m in day.iterrows():
             e = matched.get(m["match_id"])
             if e is None:
+                unmatched_rows.append({"date": date, "match_id": m["match_id"], "home_team": m["home_team"],
+                                       "away_team": m["away_team"], "snapshot_events_that_day": day_events})
                 continue
             prices = _median_prices(e)
             home, away = prices.get(e["home_team"]), prices.get(e["away_team"])
             if home is None or away is None:
                 n_unmatched += 1
+                unmatched_rows.append({"date": date, "match_id": m["match_id"], "home_team": m["home_team"],
+                                       "away_team": m["away_team"], "snapshot_events_that_day": "matched event had no h2h price"})
                 continue
             rows.append({
                 "match_id": m["match_id"], "season": m["season"], "date": date,
@@ -149,15 +177,24 @@ def main(league_id: str, since: str) -> None:
                 "n_bookmakers": len(e.get("bookmakers", [])),
                 "home_odds": home, "draw_odds": prices.get("Draw", ""), "away_odds": away,
             })
-    out = REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_odds_api.csv")
-    pd.DataFrame(rows).to_csv(out, index=False)
-    print(f"{league_id}: {len(rows)} matches with real pre-match odds from {hist['date'].nunique()} snapshots; "
-          f"{n_unmatched} unmatched (dropped, not guessed) -> {out}")
+    combined = pd.concat([kept, pd.DataFrame(rows)], ignore_index=True)
+    combined = combined.sort_values(["date", "match_id"]).reset_index(drop=True) if not combined.empty else combined
+    combined.to_csv(out, index=False)
+    unmatched_path = REPO_ROOT / "data" / "raw" / league_path(league_id, "historical_odds_api_unmatched.csv")
+    if only_unmatched and unmatched_path.exists():
+        prev = pd.read_csv(unmatched_path)
+        unmatched_rows = prev[~prev["date"].isin(set(hist["date"]))].to_dict("records") + unmatched_rows
+    pd.DataFrame(unmatched_rows, columns=["date", "match_id", "home_team", "away_team", "snapshot_events_that_day"]).sort_values(
+        ["date", "match_id"]).to_csv(unmatched_path, index=False)
+    print(f"{league_id}: {len(rows)} matches with real pre-match odds from {hist['date'].nunique()} snapshots "
+          f"({len(combined)} in all); {n_unmatched} unmatched this run (dropped, not guessed; listed in {unmatched_path.name}) -> {out}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--league", required=True, choices=sorted(SNAPSHOT_HOUR_UTC), dest="league_id")
     parser.add_argument("--since", required=True)
+    parser.add_argument("--only-unmatched", action="store_true")
+    parser.add_argument("--extra-dates", nargs="*", default=[])
     args = parser.parse_args()
-    main(args.league_id, args.since)
+    main(args.league_id, args.since, only_unmatched=args.only_unmatched, extra_dates=args.extra_dates)
