@@ -4,8 +4,8 @@ Walk-forward on every 2022/23-2025/26 UEFA Conference League league-phase match,
 
 | League | Matches | Selected model | xG model | 50/50 pool |
 |---|---|---|---|---|
-| uecl | 303 | 1.0099 | 0.9994 | 1.0003 |
+| uecl | 357 | 1.0163 | 1.0035 | 1.0053 |
 
-All leagues: Dixon-Coles 1.0099, xG 0.9994, pool 1.0003; paired-bootstrap 95% CI on the pool's gain [-0.0004, +0.0199], pool better in 4/4 league-seasons.
+All leagues: Dixon-Coles 1.0163, xG 1.0035, pool 1.0053; paired-bootstrap 95% CI on the pool's gain [+0.0017, +0.0203], pool better in 4/4 league-seasons.
 
-**Not adopted**: the pool does not clear the bar; UEFA Conference League's selected model alone stays.
+**Adopted**: live UEFA Conference League model-only probabilities are pooled with the xG model.
