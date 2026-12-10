@@ -195,6 +195,7 @@ def evaluate(scope: str = "domestic") -> dict:
                     f"{name}'s selected backtest model (shown in the 'Dixon-Coles' column below). Bar: CI excludes zero "
                     "AND the pool wins at least 3 of 4 seasons. Log loss, lower is better.")
         lines[4] = "| League | Matches | Selected model | xG model | 50/50 pool |"
+        lines[-3] = lines[-3].replace("All leagues: Dixon-Coles", f"{name}: selected model")
         lines[-1] = (f"**Adopted**: live {name} model-only probabilities are pooled with the xG model." if adopted else
                      f"**Not adopted**: the pool does not clear the bar; {name}'s selected model alone stays.")
     (REPO_ROOT / "reports" / f"{prefix}xg_model_report.md").write_text("\n".join(lines) + "\n")
