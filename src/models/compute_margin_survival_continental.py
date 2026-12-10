@@ -45,8 +45,9 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
-from src.evaluation.backtest_continental_cup import HALF_LIFE_DAYS, L2_REG  # noqa: E402
-from src.leagues import league_path, load_league_config  # noqa: E402
+from src.evaluation.backtest_continental_cup import HALF_LIFE_DAYS, L2_REG, POOLED_CANDIDATE_LEAGUES, load_pooled_uefa_history  # noqa: E402
+from src.models.dixon_coles_fast import fit_dixon_coles_model_fast  # noqa: E402
+from src.leagues import continental_cup_league_ids, league_path, load_league_config  # noqa: E402
 from src.models.compute_margin_survival import (  # noqa: E402
     ELIGIBLE_DRAWS_AND,
     OUTPUT_COLUMNS,
@@ -61,6 +62,11 @@ from src.models.compute_margin_survival import (  # noqa: E402
 from src.models.scoreline_models import asian_handicap_home_cover_probability, fit_dixon_coles_model, match_lambdas, score_matrix  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, log_experiment, make_run_metadata, now_utc_iso  # noqa: E402
 
+POOLED_NOTE = (
+    "Built on a Dixon-Coles scoreline model fit on every UCL, UEL and UECL match (the pooled-UEFA-history fit, "
+    "which beat {league}'s own-history Dixon-Coles in its backtest but is not on its own the selected moneyline "
+    "model -- see reports/{league_id}_model_selection_report.md) -- read this verdict with real caution."
+)
 LESS_VALIDATED_NOTE = (
     "Built on {league}'s own separately-fit Dixon-Coles scoreline model, which real backtesting found "
     "clearly weaker than the Elo model used for this match's moneyline prediction (see "
@@ -76,7 +82,7 @@ def why_text_continental(league_display: str, league_id: str, team: str, opponen
     win_prob_gap = abs(lam - mu)
     gap_desc = "small" if win_prob_gap < 0.3 else ("moderate" if win_prob_gap < 0.8 else "large")
     parts = [
-        LESS_VALIDATED_NOTE.format(league=league_display, league_id=league_id),
+        (POOLED_NOTE if league_id in POOLED_CANDIDATE_LEAGUES else LESS_VALIDATED_NOTE).format(league=league_display, league_id=league_id),
         f"Projected total-goal environment is {total_desc} ({total_goals:.2f} expected goals combined), "
         f"and the modeled attacking gap between {team} and {opponent} is {gap_desc} "
         f"({lam:.2f} vs {mu:.2f} expected goals).",
@@ -127,7 +133,16 @@ def compute_for_league(league_id: str) -> pd.DataFrame:
     universe = sorted(set(df["home_team"]) | set(df["away_team"]) | set(teams_2627))
 
     as_of_date = pd.Timestamp(now_utc_iso()[:10])
-    fit = fit_dixon_coles_model(df, universe, as_of_date, half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
+    if league_id in POOLED_CANDIDATE_LEAGUES:
+        # UEL/UECL (2026-12-10): the pooled-UEFA-history Dixon-Coles, which
+        # beat the own-history fit on log loss and RPS in both backtests.
+        # Its history (every competition, 2026-27 results included) also
+        # feeds the team tail rates below.
+        df = load_pooled_uefa_history(include_current_season=True)
+        universe = sorted(set(df["home_team"]) | set(df["away_team"]) | set(teams_2627))
+        fit = fit_dixon_coles_model_fast(df, universe, as_of_date, half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
+    else:
+        fit = fit_dixon_coles_model(df, universe, as_of_date, half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
 
     real_spread_by_match: dict[str, pd.Series] = {}
     if not real_odds_df.empty:
@@ -242,6 +257,6 @@ def main(league_id: str) -> None:
 if __name__ == "__main__":
     import argparse
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)

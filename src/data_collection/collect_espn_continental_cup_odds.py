@@ -40,7 +40,7 @@ from src.utils.versioning import log_data_version, now_utc_iso  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_NAME = "site.api.espn.com (game summary)"
-ESPN_SLUG = {"ucl": "uefa.champions"}
+ESPN_SLUG = {"ucl": "uefa.champions", "uel": "uefa.europa", "uecl": "uefa.europa.conf"}
 MOST_RECENT_SEASON = "2025-26"
 SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={date}"
 SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={event_id}"
@@ -148,7 +148,8 @@ def main(league_id: str) -> None:
 
 if __name__ == "__main__":
     import argparse
+    from src.leagues import continental_cup_league_ids
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)

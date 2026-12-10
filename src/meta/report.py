@@ -16,7 +16,7 @@ from src.meta.config import DASHBOARD, LEAGUES, OUT, REPO_ROOT, US
 from src.utils.versioning import now_utc_iso
 
 NAMES = {"epl": "Premier League", "la_liga": "La Liga", "serie_a": "Serie A", "bundesliga": "Bundesliga", "ligue_1": "Ligue 1",
-         "ucl": "Champions League", "nfl": "NFL", "nba": "NBA", "ncaaf": "NCAA Football", "ncaab": "NCAA Basketball"}
+         "ucl": "Champions League", "uel": "Europa League", "uecl": "Conference League", "nfl": "NFL", "nba": "NBA", "ncaaf": "NCAA Football", "ncaab": "NCAA Basketball"}
 REPORT = REPO_ROOT / "reports" / "meta_prediction_report.md"
 
 

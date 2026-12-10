@@ -157,11 +157,55 @@ python run_pipeline.py --season 2026-27 --mode weekly_update --matchweek 1 --res
 - `reports/epl_2026_27_data_audit.md` -- what's real vs. flagged
 - `reports/epl_2026_27_model_report.md` -- methodology and limitations
 
+## UEFA Europa League and Conference League
+
+Re-added 2026-12-10 on the same pipeline as the Champions League
+(`src/models/predict_continental_cup_matches.py` and friends, all
+`--league ucl|uel|uecl`), with three additions:
+
+- **Deeper history.** fixturedownload.com only reaches back to 2019-20
+  (UEL) and 2024-25 (UECL); ESPN's scoreboard fills UEL 2017-18/2018-19
+  and UECL's first three seasons (2021-22..2023-24). Checked against
+  fixturedownload.com where both cover a season: 0 score disagreements
+  in 294 matched matches. UEL: 1,611 matches over 9 seasons; UECL: 729
+  over 5.
+- **Pooled UEFA history.** The three competitions share one club-name
+  table, so a club's UCL/UEL/UECL matches can be fit together. The
+  backtest scores a pooled Dixon-Coles (`src/models/dixon_coles_fast.py`,
+  exact-gradient fit), a pooled Elo, and a 50/50 pool of Elo with the
+  pooled Dixon-Coles alongside the original four candidates. A new
+  candidate is only selected if it beats the best original one on a
+  paired bootstrap (CI excludes zero, majority of seasons).
+
+  | | Selected model | Log loss | Best original model |
+  |---|---|---|---|
+  | UEL (1,128 league-phase matches) | Elo + pooled Dixon-Coles, 50/50 pool | 0.9870 | Elo, flat start: 1.0110 (CI on the gain [+0.007, +0.041], 7/9 seasons) |
+  | UECL (488) | Elo, flat start | 1.0208 | (the pool's 1.0132 did not clear the bar: CI [-0.024, +0.037], 2/5 seasons) |
+
+- **Honest record for matches played while they were out.** Both were
+  re-added mid-league-phase. `scripts/restore_continental_pre_kickoff_predictions.py`
+  recovers, from git history, the last prediction actually published
+  before each kickoff (54 matches each); the rest of the finished
+  matches are labelled `after_kickoff` and never scored.
+
+Also per competition, like UCL: ESPN-closing-line and The Odds API
+historical-odds market-blend tests and a cross-validated market weight,
+a PitchAPI xG test (xG pooled across the three competitions), +2 Margin
+Survival (on the pooled Dixon-Coles), a daily knockout-bracket
+simulation, and the pick-reliability layer. The paid-data parts (xG,
+historical odds) are backfilled once by
+`.github/workflows/uefa_secondary_backfill.yml`. Reports:
+`reports/{uel,uecl}_model_selection_report.md`,
+`reports/{uel,uecl}_market_blend_report.md`,
+`reports/{uel,uecl}_xg_model_report.md`.
+
 ## Multi-sport expansion: NFL, NBA, NCAA Football, NCAA Basketball
 
-Beyond EPL and the other five soccer competitions this repo covers
-(La Liga, Serie A, Bundesliga, Ligue 1 and the UEFA Champions League --
-see `config/leagues.yaml`), four American team
+Beyond EPL and the other seven soccer competitions this repo covers
+(La Liga, Serie A, Bundesliga, Ligue 1, and the three UEFA club
+competitions -- Champions League, Europa League and Conference League;
+see `config/leagues.yaml` and "UEFA Europa League and Conference League"
+below), four American team
 sports share this same real-data-only pipeline, each with its own
 real backtested model, real "+2 Margin Survival" equivalent, and a
 real heavy-stack layer (de-vig methods, player-level signals,

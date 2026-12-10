@@ -18,8 +18,17 @@
 # simulate_continental_cup_knockout.py for the separate rough bracket
 # simulation). Match predictions and (only where its own real backtest
 # supports it -- see reports/ucl_model_selection_report.md) +2 Margin
-# Survival cover the 144 real league-phase matches only. UEFA Europa
-# League removed 2026-11-26; Conference League 2026-11-14.
+# Survival cover the 144 real league-phase matches only.
+#
+# UEFA Europa League and UEFA Conference League (re-added 2026-12-10,
+# after removals on 2026-11-26 and 2026-11-14): the same `swiss`
+# pipeline as UCL, end to end. UEL's league phase is 8 games each (144
+# matches), UECL's 6 (108). Both share a club-name table with UCL
+# (src/utils/team_names.py) so their models can be fit on pooled UEFA
+# club history -- whether that pooled fit is used is decided by each
+# competition's own backtest. UECL's own history is deepened past
+# fixturedownload.com's 2024-25 floor with ESPN's scoreboard
+# (2021-22 onward -- see collect_continental_cup_historical.py).
 #
 # NFL, NBA, and NCAA Football (re-added 2026-10-28, after a prior
 # removal on 2026-10-26; removed again 2026-11-26 and restored from git
@@ -122,6 +131,28 @@ leagues:
     match_id_prefix: UCL
     format: swiss
     expected_fixture_count: 144
+
+  - league_id: uel
+    display_name: UEFA Europa League
+    country: Europe
+    fixturedownload_slug: europa-league
+    odds_api_sport_key: soccer_uefa_europa_league
+    timezone: UTC
+    n_teams: 36
+    match_id_prefix: UEL
+    format: swiss
+    expected_fixture_count: 144
+
+  - league_id: uecl
+    display_name: UEFA Conference League
+    country: Europe
+    fixturedownload_slug: conference-league
+    odds_api_sport_key: soccer_uefa_europa_conference_league
+    timezone: UTC
+    n_teams: 36
+    match_id_prefix: UECL
+    format: swiss
+    expected_fixture_count: 108
 
   - league_id: nfl
     display_name: NFL

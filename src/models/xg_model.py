@@ -33,8 +33,17 @@ the pool wins at least 3 of the 4 seasons. Only this one variant is
 tested. Written to ucl_xg_model_comparison.csv; the UCL predictor reads
 xg_adopted("ucl").
 
-Run: python -m src.models.xg_model            (domestic leagues)
-     python -m src.models.xg_model --ucl      (Champions League)
+Europa League / Conference League (design fixed 2026-12-10, BEFORE any
+UEL/UECL xG was collected): the same model, settings and untuned 50/50
+pool, but pooled with each competition's own SELECTED backtest model
+(the primary_* columns backtest_continental_cup.py writes), and the xG
+ratings built from all three UEFA club competitions' xG together (the
+same pooled-history idea as the pooled Dixon-Coles -- a UECL club's
+UEL/UCL matches count). Same bar as UCL. Written to
+{league}_xg_model_comparison.csv; the predictor reads xg_adopted(league).
+
+Run: python -m src.models.xg_model                 (domestic leagues)
+     python -m src.models.xg_model --league ucl    (or uel / uecl; --ucl still works)
 """
 from __future__ import annotations
 
@@ -60,12 +69,21 @@ DOMESTIC = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1"]
 OUT = REPO_ROOT / "data" / "outputs"
 
 
+POOLED_XG_LEAGUES = {"uel": ("ucl", "uel", "uecl"), "uecl": ("ucl", "uel", "uecl")}
+
+
 def load_xg(league_id: str) -> pd.DataFrame:
-    path = REPO_ROOT / "data" / "raw" / league_path(league_id, "xg_pitchapi.csv")
-    if not path.exists():
+    """This competition's PitchAPI xG -- for UEL/UECL, all three UEFA
+    club competitions' xG together (see module docstring)."""
+    frames = []
+    for lid in POOLED_XG_LEAGUES.get(league_id, (league_id,)):
+        path = REPO_ROOT / "data" / "raw" / league_path(lid, "xg_pitchapi.csv")
+        if path.exists():
+            frames.append(pd.read_csv(path, parse_dates=["date"]))
+    if not frames:
         return pd.DataFrame()
-    df = pd.read_csv(path, parse_dates=["date"])
-    return df.dropna(subset=["home_xg", "away_xg"])
+    df = pd.concat(frames, ignore_index=True).drop_duplicates(subset=["pitch_match_id"])
+    return df.dropna(subset=["home_xg", "away_xg"]).sort_values("date").reset_index(drop=True)
 
 
 def team_ratings(xg: pd.DataFrame, as_of: pd.Timestamp) -> dict:
@@ -117,7 +135,10 @@ def backtest_league(league_id: str) -> pd.DataFrame:
             if m["home_team"] not in ratings["teams"] or m["away_team"] not in ratings["teams"]:
                 continue
             xg_probs, _, _ = match_probabilities(ratings, m["home_team"], m["away_team"])
-            dc = (m["dc_home_win"], m["dc_draw"], m["dc_away_win"])
+            # The competition's selected model where the backtest records
+            # one (primary_*, UEL/UECL); Dixon-Coles otherwise (domestic, UCL).
+            base = "primary" if "primary_home_win" in m.index else "dc"
+            dc = (m[f"{base}_home_win"], m[f"{base}_draw"], m[f"{base}_away_win"])
             pooled = log_odds_average([dc, xg_probs])
             y = {"home_win": 0, "draw": 1, "away_win": 2}[m["actual_result"]]
             rows.append({"league_id": league_id, "season": m["season"], "date": date.strftime("%Y-%m-%d"), "home_team": m["home_team"],
@@ -128,8 +149,8 @@ def backtest_league(league_id: str) -> pd.DataFrame:
 
 
 def evaluate(scope: str = "domestic") -> dict:
-    leagues = DOMESTIC if scope == "domestic" else ["ucl"]
-    prefix = "" if scope == "domestic" else "ucl_"
+    leagues = DOMESTIC if scope == "domestic" else [scope]
+    prefix = "" if scope == "domestic" else f"{scope}_"
     detail = pd.concat([backtest_league(lg) for lg in leagues], ignore_index=True)
     if detail.empty:
         raise RuntimeError("no xG backtest rows -- collect xG first (collect_pitchapi_xg.py)")
@@ -158,24 +179,36 @@ def evaluate(scope: str = "domestic") -> dict:
               f"{sig['ci_high']:+.4f}], pool better in {sig['season_wins']}/{sig['n_seasons']} league-seasons.", "",
               ("**Adopted**: live domestic model-only probabilities are pooled with the xG model." if adopted else
                "**Not adopted**: the pool does not clear the bar; Dixon-Coles alone stays.")]
-    if scope != "domestic":
+    if scope == "ucl":
         lines[0] = "# Expected-goals model test -- UEFA Champions League"
         lines[2] = ("Walk-forward on every 2022/23-2025/26 UCL league-phase match, ratings from UCL matches only (2021/22 "
                     "warm-up); same model, settings and untuned 50/50 pool with UCL's Dixon-Coles as the domestic test. "
                     "Bar: CI excludes zero AND the pool wins at least 3 of 4 seasons. Log loss, lower is better.")
         lines[-1] = ("**Adopted**: live UCL model-only probabilities are pooled with the xG model." if adopted else
                      "**Not adopted**: the pool does not clear the bar; UCL's Dixon-Coles alone stays.")
+    elif scope != "domestic":
+        from src.leagues import load_league_config
+        name = load_league_config(scope).display_name
+        lines[0] = f"# Expected-goals model test -- {name}"
+        lines[2] = (f"Walk-forward on every 2022/23-2025/26 {name} league-phase match, xG ratings from all three UEFA club "
+                    "competitions' matches strictly before each match date (2021/22 warm-up); untuned 50/50 pool with "
+                    f"{name}'s selected backtest model (shown in the 'Dixon-Coles' column below). Bar: CI excludes zero "
+                    "AND the pool wins at least 3 of 4 seasons. Log loss, lower is better.")
+        lines[4] = "| League | Matches | Selected model | xG model | 50/50 pool |"
+        lines[-1] = (f"**Adopted**: live {name} model-only probabilities are pooled with the xG model." if adopted else
+                     f"**Not adopted**: the pool does not clear the bar; {name}'s selected model alone stays.")
     (REPO_ROOT / "reports" / f"{prefix}xg_model_report.md").write_text("\n".join(lines) + "\n")
     return {"adopted": adopted, "sig": sig, "per_league": per_league, "n": len(detail)}
 
 
 def xg_adopted(scope: str = "domestic") -> bool:
-    path = OUT / ("xg_model_comparison.csv" if scope == "domestic" else "ucl_xg_model_comparison.csv")
+    path = OUT / ("xg_model_comparison.csv" if scope == "domestic" else f"{scope}_xg_model_comparison.csv")
     return path.exists() and bool(pd.read_csv(path).iloc[0]["adopted"])
 
 
 if __name__ == "__main__":
-    r = evaluate("ucl" if "--ucl" in sys.argv else "domestic")
+    scope = "ucl" if "--ucl" in sys.argv else (sys.argv[sys.argv.index("--league") + 1] if "--league" in sys.argv else "domestic")
+    r = evaluate(scope)
     print(r["per_league"].round(4).to_string())
     s = r["sig"]
     print(f"n={r['n']}  CI [{s['ci_low']:+.4f}, {s['ci_high']:+.4f}]  league-seasons won {s['season_wins']}/{s['n_seasons']}  adopted={r['adopted']}")

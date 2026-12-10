@@ -1,7 +1,8 @@
 """Backfill real historical pre-match odds from The Odds API's historical
 endpoint (paid plans only) for leagues whose market history was too thin
 to validate a model+market blend: the UEFA Champions League (54 matches,
-one ESPN season) and NCAA Football (22 games).
+one ESPN season), NCAA Football (22 games), and -- since 2026-12-10 --
+the Europa League and Conference League (54 / 36 ESPN matches).
 
 For every date with a real historical match, it takes ONE snapshot of
 the h2h market (region eu for UCL, us for NCAAF; 10 credits each) at
@@ -41,9 +42,11 @@ try:
 except ImportError:
     pass
 
-SNAPSHOT_HOUR_UTC = {"ucl": 12, "ncaaf": 14}
-REGION = {"ucl": "eu", "ncaaf": "us"}
-EVENT_DATE_TZ = {"ucl": "UTC", "ncaaf": "America/New_York"}  # how our history files date a match
+# UEL/UECL (added 2026-12-10): 12:00 UTC is before every UEFA club
+# kickoff (the earliest UECL slots are 13:30-14:30 UTC).
+SNAPSHOT_HOUR_UTC = {"ucl": 12, "uel": 12, "uecl": 12, "ncaaf": 14}
+REGION = {"ucl": "eu", "uel": "eu", "uecl": "eu", "ncaaf": "us"}
+EVENT_DATE_TZ = {"ucl": "UTC", "uel": "UTC", "uecl": "UTC", "ncaaf": "America/New_York"}  # how our history files date a match
 FUZZY_MIN_RATIO = 0.6
 CACHE_DIR = REPO_ROOT / "data" / "external" / "odds_api_historical"
 

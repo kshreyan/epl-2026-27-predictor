@@ -1,0 +1,68 @@
+{
+  "league": "uecl",
+  "generated_at": "2026-12-10T08:25:22+00:00",
+  "model_version": "0.1.0-phase1",
+  "season": "2026-27",
+  "record_count": 7,
+  "reliability_table": [],
+  "calibration_summary": null,
+  "ensemble_per_season_comparison": [],
+  "data": [
+    {
+      "model": "Elo + pooled Dixon-Coles, 50/50 pool",
+      "n_matches": 488,
+      "log_loss": 1.0132177153,
+      "brier_score": 0.6039968353,
+      "ranked_probability_score": 0.2140537977,
+      "selected": false
+    },
+    {
+      "model": "Elo-only, flat start",
+      "n_matches": 488,
+      "log_loss": 1.0207928624,
+      "brier_score": 0.6114117571,
+      "ranked_probability_score": 0.2190521235,
+      "selected": true
+    },
+    {
+      "model": "Elo-only, domestic-Elo-seeded",
+      "n_matches": 488,
+      "log_loss": 1.0213443272,
+      "brier_score": 0.6118445547,
+      "ranked_probability_score": 0.2192740094,
+      "selected": false
+    },
+    {
+      "model": "Elo-only, pooled UEFA history",
+      "n_matches": 488,
+      "log_loss": 1.0250943905,
+      "brier_score": 0.6146555452,
+      "ranked_probability_score": 0.2206753441,
+      "selected": false
+    },
+    {
+      "model": "Dixon-Coles, pooled UEFA history",
+      "n_matches": 488,
+      "log_loss": 1.0883422703,
+      "brier_score": 0.6362860248,
+      "ranked_probability_score": 0.2270111507,
+      "selected": false
+    },
+    {
+      "model": "Dixon-Coles (main model)",
+      "n_matches": 488,
+      "log_loss": 1.1297119963,
+      "brier_score": 0.6511696253,
+      "ranked_probability_score": 0.2338500671,
+      "selected": false
+    },
+    {
+      "model": "Simple Poisson baseline",
+      "n_matches": 488,
+      "log_loss": 1.3156875269,
+      "brier_score": 0.714225721,
+      "ranked_probability_score": 0.2555513574,
+      "selected": false
+    }
+  ]
+}

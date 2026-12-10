@@ -1,8 +1,9 @@
 """Predicts every real 2026-27 league-phase fixture for a UEFA club
-competition (UCL, UEL), parameterized by --league. UECL and Nations
-League were removed 2026-11-14 -- fixturedownload.com (the only real
-source for either) has no deeper real history for them, unlike
-UCL/UEL, which can be backtested on 7-9 real seasons.
+competition (UCL, UEL, UECL), parameterized by --league. UEL and UECL
+were re-added 2026-12-10 with deeper history (ESPN backfill) and the
+pooled-UEFA-history candidates (see backtest_continental_cup.py); when
+the "Elo + pooled Dixon-Coles, 50/50 pool" is selected, the moneyline is
+that pool and the scoreline markets come from the pooled Dixon-Coles.
 
 **Moneyline (home/draw/away) uses whichever model this competition's
 own real backtest (src/evaluation/backtest_continental_cup.py,
@@ -55,8 +56,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.evaluation.backtest import team_rolling_goal_avgs  # noqa: E402
 from src.evaluation.backtest_continental_cup import ELO_HOME_ADVANTAGE, ELO_K_FACTOR, HALF_LIFE_DAYS, L2_REG  # noqa: E402
-from src.features.build_market_features import remove_overround  # noqa: E402
-from src.leagues import league_path, load_league_config  # noqa: E402
+from src.evaluation.backtest_continental_cup import MODEL_NAMES, load_pooled_uefa_history  # noqa: E402
+from src.features.build_market_features import log_odds_average, remove_overround  # noqa: E402
+from src.models.dixon_coles_fast import fit_dixon_coles_model_fast  # noqa: E402
+from src.leagues import continental_cup_league_ids, league_path, load_league_config  # noqa: E402
 from src.models.baselines import elo_only_probabilities, simple_poisson_baseline  # noqa: E402
 from src.models.cross_competition_elo import cross_competition_seed_ratings, should_use_domestic_seed  # noqa: E402
 from src.models.elo_model import run_elo  # noqa: E402
@@ -138,7 +141,14 @@ def select_primary_model(league_id: str) -> str:
     path = REPO_ROOT / "data" / "outputs" / f"{league_id}_backtest_model_comparison.csv"
     if not path.exists():
         raise FileNotFoundError(f"{path} not found -- run backtest_continental_cup.py --league {league_id} first")
-    return pd.read_csv(path).iloc[0]["model"]
+    comparison = pd.read_csv(path)
+    # `selected` (added 2026-12-10): a rebuild-era candidate with the
+    # lowest log loss is only selected if it also clears a paired-bootstrap
+    # bar (see backtest_continental_cup.select_model). Files written
+    # before that column existed fall back to the lowest-log-loss row.
+    if "selected" in comparison.columns:
+        return comparison[comparison["selected"].astype(bool)].iloc[0]["model"]
+    return comparison.iloc[0]["model"]
 
 
 def should_apply_market_blend(league_id: str) -> bool:
@@ -200,7 +210,13 @@ def main(league_id: str) -> None:
     out_path = REPO_ROOT / "data" / "outputs" / league_path(league_id, "2026_27_match_predictions.csv")
 
     primary_model = select_primary_model(league_id)
-    use_dc = primary_model.startswith("Dixon-Coles")
+    # Pooled-UEFA-history variants (UEL/UECL only -- see
+    # backtest_continental_cup.py): fit on every UCL+UEL+UECL match,
+    # including each competition's 2026-27 results so far.
+    use_elo_dc_pool = primary_model == MODEL_NAMES["elodcpool"]
+    use_pooled_dc = primary_model == MODEL_NAMES["dcpooled"] or use_elo_dc_pool
+    use_pooled_elo = primary_model == MODEL_NAMES["elopooled"]
+    use_dc = primary_model.startswith("Dixon-Coles") or use_elo_dc_pool
     use_domestic_seed = should_use_domestic_seed(league_id)
     apply_market_blend = should_apply_market_blend(league_id)
     seed_note = (
@@ -211,9 +227,9 @@ def main(league_id: str) -> None:
         "variant does NOT beat it here, unlike some of the other UEFA club competitions this project covers."
     )
     moneyline_source_note = (
-        f"{'Dixon-Coles' if use_dc else 'Elo-only'}, real-backtested (best of up to 4 models tested on "
+        f"{primary_model}, real-backtested (selected among every candidate tested on "
         f"{cfg.display_name}'s real league-phase data -- see reports/{league_id}_model_selection_report.md)."
-        f"{'' if use_dc else seed_note}"
+        f"{'' if use_dc or use_pooled_elo else seed_note}"
         + (
             " Model+market blend applied where a real current market line exists -- this competition's own "
             "real backtest (backtest_continental_cup_market_blend.py) found that significant."
@@ -223,6 +239,9 @@ def main(league_id: str) -> None:
         )
     )
     derived_markets_source_note = (
+        "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own "
+        "backtest RPS is reported in the model selection report)."
+        if use_elo_dc_pool else
         f"Dixon-Coles's own real scoreline matrix (the same model used for the moneyline above)."
         if use_dc else
         "Simple-Poisson-derived scoreline (NOT independently backtested for BTTS/spread/totals specifically "
@@ -259,13 +278,18 @@ def main(league_id: str) -> None:
     # this is predicting real future matches, so every currently
     # available real result is fair game.
     seed_ratings = cross_competition_seed_ratings() if use_domestic_seed else None
-    elo_run = run_elo(historical, seed_ratings=seed_ratings, k_factor=ELO_K_FACTOR, home_advantage=ELO_HOME_ADVANTAGE)
+    pooled = load_pooled_uefa_history(include_current_season=True) if (use_pooled_dc or use_pooled_elo) else None
+    elo_input = pooled if use_pooled_elo else historical
+    elo_run = run_elo(elo_input, seed_ratings=seed_ratings, k_factor=ELO_K_FACTOR, home_advantage=ELO_HOME_ADVANTAGE)
     ratings = elo_run.final_ratings
 
     league_avg_goals = float(pd.concat([historical["home_goals"], historical["away_goals"]]).mean())
 
     dc_fit = None
-    if use_dc:
+    if use_pooled_dc:
+        teams_universe = sorted(set(pooled["home_team"]) | set(pooled["away_team"]) | set(fixtures["home_team"]) | set(fixtures["away_team"]))
+        dc_fit = fit_dixon_coles_model_fast(pooled, teams_universe, pd.Timestamp.now(), half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
+    elif use_dc:
         teams_universe = sorted(set(historical["home_team"]) | set(historical["away_team"]) | set(fixtures["home_team"]) | set(fixtures["away_team"]))
         dc_fit = fit_dixon_coles_model(historical, teams_universe, pd.Timestamp.now(), half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
 
@@ -306,6 +330,9 @@ def main(league_id: str) -> None:
             mu = float(np.exp(dc_fit.attack[ai] - dc_fit.defense[hi]))
             matrix = score_matrix(lam, mu, dc_fit.rho)
             home_win, draw, away_win = outcome_probabilities(matrix)
+            if use_elo_dc_pool:
+                home_win, draw, away_win = log_odds_average(
+                    [elo_only_probabilities(r_home, r_away, ELO_HOME_ADVANTAGE), (home_win, draw, away_win)])
         else:
             home_win, draw, away_win = elo_only_probabilities(r_home, r_away, ELO_HOME_ADVANTAGE)
             h_gf, h_ga = team_rolling_goal_avgs(historical, home)
@@ -393,7 +420,7 @@ def main(league_id: str) -> None:
     n_blended = sum(1 for r in rows if r["market_blend_applied"] in (True, "True"))
     log_experiment(
         meta, stage=f"predict_{league_id}_matches",
-        notes=f"{len(rows)} fixtures, moneyline={'dixon_coles' if use_dc else 'elo_only'}, "
+        notes=f"{len(rows)} fixtures, moneyline={primary_model}, "
               f"derived_markets={'dixon_coles' if use_dc else 'simple_poisson'}, market_blend_applied={n_blended}",
     )
 
@@ -401,6 +428,6 @@ def main(league_id: str) -> None:
 if __name__ == "__main__":
     import argparse
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)

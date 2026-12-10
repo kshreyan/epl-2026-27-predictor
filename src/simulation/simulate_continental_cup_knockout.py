@@ -50,7 +50,16 @@ directional guide, not a precise forecast -- re-run as the season
 progresses and these numbers will sharpen for real as more of the
 season's actual uncertainty resolves.
 
-Run: python -m src.simulation.simulate_continental_cup_knockout --league ucl
+Pooled-model variant (UEL/UECL, added 2026-12-10): when a competition's
+backtest SELECTED "Elo + pooled Dixon-Coles, 50/50 pool" (see
+backtest_continental_cup.py), each simulated match's result is drawn
+from that pool instead of Elo alone, and its scoreline from the pooled
+Dixon-Coles matrix conditioned on that result (instead of Simple
+Poisson) -- the same two models the live match predictions use. A
+neutral-venue final drops both models' home advantage. Every other
+competition keeps the Elo/Simple-Poisson draw described above, unchanged.
+
+Run: python -m src.simulation.simulate_continental_cup_knockout --league uel
 """
 from __future__ import annotations
 
@@ -63,12 +72,17 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.evaluation.backtest import team_rolling_goal_avgs  # noqa: E402
-from src.evaluation.backtest_continental_cup import ELO_HOME_ADVANTAGE, ELO_K_FACTOR  # noqa: E402
-from src.leagues import league_path, load_league_config  # noqa: E402
+from src.evaluation.backtest_continental_cup import (  # noqa: E402
+    ELO_HOME_ADVANTAGE, ELO_K_FACTOR, HALF_LIFE_DAYS, L2_REG, MODEL_NAMES, load_pooled_uefa_history,
+)
+from src.features.build_market_features import log_odds_average  # noqa: E402
+from src.models.dixon_coles_fast import fit_dixon_coles_model_fast  # noqa: E402
+from src.models.predict_continental_cup_matches import select_primary_model  # noqa: E402
+from src.leagues import continental_cup_league_ids, league_path, load_league_config  # noqa: E402
 from src.models.baselines import elo_only_probabilities, simple_poisson_baseline  # noqa: E402
 from src.models.cross_competition_elo import cross_competition_seed_ratings, should_use_domestic_seed  # noqa: E402
 from src.models.elo_model import run_elo  # noqa: E402
-from src.models.scoreline_models import score_matrix  # noqa: E402
+from src.models.scoreline_models import outcome_probabilities, score_matrix  # noqa: E402
 from src.utils.versioning import MODEL_VERSION, now_utc_iso  # noqa: E402
 
 N_TRIALS = 5000
@@ -84,14 +98,42 @@ def result_from_score(hg: int, ag: int) -> str:
     return "draw"
 
 
-def draw_match(rng: np.random.Generator, r_home: float, r_away: float, lam: float, mu: float) -> tuple[str, int, int]:
+class PooledModel:
+    """The selected "Elo + pooled Dixon-Coles, 50/50 pool" for one
+    competition: result probabilities and score matrix per pairing,
+    cached (the same pairing recurs across thousands of trials)."""
+
+    def __init__(self, dc_fit, ratings: dict[str, float]):
+        self.fit, self.ratings, self._cache = dc_fit, ratings, {}
+
+    def probs_and_matrix(self, home: str, away: str, neutral: bool = False):
+        key = (home, away, neutral)
+        if key not in self._cache:
+            f = self.fit
+            hi, ai = f.team_index[home], f.team_index[away]
+            ha = 0.0 if neutral else f.home_advantage
+            matrix = score_matrix(float(np.exp(ha + f.attack[hi] - f.defense[ai])),
+                                  float(np.exp(f.attack[ai] - f.defense[hi])), f.rho)
+            elo = elo_only_probabilities(self.ratings.get(home, 1500.0), self.ratings.get(away, 1500.0),
+                                         0.0 if neutral else ELO_HOME_ADVANTAGE)
+            probs = log_odds_average([elo, outcome_probabilities(matrix)])
+            self._cache[key] = (np.array(probs) / sum(probs), matrix)
+        return self._cache[key]
+
+
+def draw_match(rng: np.random.Generator, r_home: float, r_away: float, lam: float, mu: float,
+               pooled: tuple | None = None) -> tuple[str, int, int]:
     """Draws (result, home_goals, away_goals) for one match: result from
     Elo (validated), scoreline from Simple-Poisson conditioned on that
-    result (see module docstring)."""
-    home_win, draw, away_win = elo_only_probabilities(r_home, r_away, ELO_HOME_ADVANTAGE)
+    result (see module docstring). `pooled` = (probabilities, matrix)
+    from PooledModel replaces both when the pooled model is selected."""
+    if pooled is not None:
+        (home_win, draw, away_win), matrix = pooled
+    else:
+        home_win, draw, away_win = elo_only_probabilities(r_home, r_away, ELO_HOME_ADVANTAGE)
+        matrix = score_matrix(lam, mu, rho=0.0)
     result = rng.choice(["home_win", "draw", "away_win"], p=[home_win, draw, away_win])
 
-    matrix = score_matrix(lam, mu, rho=0.0)
     idx = np.indices(matrix.shape)
     if result == "home_win":
         mask = idx[0] > idx[1]
@@ -115,7 +157,8 @@ def draw_match(rng: np.random.Generator, r_home: float, r_away: float, lam: floa
 
 
 def simulate_two_legged_tie(rng: np.random.Generator, team_a: str, team_b: str,
-                             ratings: dict[str, float], lam_mu: dict[str, tuple[float, float]]) -> str:
+                             ratings: dict[str, float], lam_mu: dict[str, tuple[float, float]],
+                             model: PooledModel | None = None) -> str:
     """team_a hosts leg 1, team_b hosts leg 2 (real UEFA convention: the
     lower-ranked/unseeded side in these three competitions' knockout
     phase hosts the first leg). Returns the winner."""
@@ -123,8 +166,8 @@ def simulate_two_legged_tie(rng: np.random.Generator, team_a: str, team_b: str,
     lam_a, mu_a = lam_mu.get(team_a, (1.3, 1.1))
     lam_b, mu_b = lam_mu.get(team_b, (1.3, 1.1))
 
-    _, a_leg1_gf, a_leg1_ga = draw_match(rng, r_a, r_b, lam_a, mu_b)
-    _, b_leg2_gf, b_leg2_ga = draw_match(rng, r_b, r_a, lam_b, mu_a)
+    _, a_leg1_gf, a_leg1_ga = draw_match(rng, r_a, r_b, lam_a, mu_b, model.probs_and_matrix(team_a, team_b) if model else None)
+    _, b_leg2_gf, b_leg2_ga = draw_match(rng, r_b, r_a, lam_b, mu_a, model.probs_and_matrix(team_b, team_a) if model else None)
 
     agg_a = a_leg1_gf + b_leg2_ga
     agg_b = a_leg1_ga + b_leg2_gf
@@ -136,7 +179,8 @@ def simulate_two_legged_tie(rng: np.random.Generator, team_a: str, team_b: str,
 
 
 def draw_knockout_round(rng: np.random.Generator, seeded: list[str], unseeded: list[str],
-                         ratings: dict[str, float], lam_mu: dict[str, tuple[float, float]]) -> list[str]:
+                         ratings: dict[str, float], lam_mu: dict[str, tuple[float, float]],
+                         model: PooledModel | None = None) -> list[str]:
     """Real UEFA draw: each seeded team is paired with a uniformly-random
     unseeded team (no same-association protection in these three
     competitions as of 2025-26 -- confirmed directly), unseeded team
@@ -144,12 +188,13 @@ def draw_knockout_round(rng: np.random.Generator, seeded: list[str], unseeded: l
     shuffled_unseeded = rng.permutation(unseeded).tolist()
     winners = []
     for seed, opponent in zip(seeded, shuffled_unseeded):
-        winners.append(simulate_two_legged_tie(rng, opponent, seed, ratings, lam_mu))
+        winners.append(simulate_two_legged_tie(rng, opponent, seed, ratings, lam_mu, model))
     return winners
 
 
 def draw_open_round(rng: np.random.Generator, teams: list[str],
-                     ratings: dict[str, float], lam_mu: dict[str, tuple[float, float]]) -> list[str]:
+                     ratings: dict[str, float], lam_mu: dict[str, tuple[float, float]],
+                     model: PooledModel | None = None) -> list[str]:
     """Quarter-finals/semi-finals: fully open draw, no seeding, no
     same-association protection (confirmed directly). Pairing order
     (who hosts leg 1) is uniformly random -- real home-leg-order
@@ -159,7 +204,7 @@ def draw_open_round(rng: np.random.Generator, teams: list[str],
     winners = []
     for i in range(0, len(shuffled), 2):
         a, b = shuffled[i], shuffled[i + 1]
-        winners.append(simulate_two_legged_tie(rng, a, b, ratings, lam_mu))
+        winners.append(simulate_two_legged_tie(rng, a, b, ratings, lam_mu, model))
     return winners
 
 
@@ -230,7 +275,14 @@ def main(league_id: str) -> None:
         gf, ga = team_rolling_goal_avgs(historical, t)
         team_lam_mu[t] = simple_poisson_baseline(gf, ga, gf, ga, league_avg_goals)
 
-    print(f"{cfg.display_name}: {len(remaining_fixtures)} real remaining league-phase fixtures, {N_TRIALS} trials")
+    model = None
+    if select_primary_model(league_id) == MODEL_NAMES["elodcpool"]:
+        pooled_hist = load_pooled_uefa_history(include_current_season=True)
+        universe = sorted(set(pooled_hist["home_team"]) | set(pooled_hist["away_team"]) | set(teams))
+        model = PooledModel(fit_dixon_coles_model_fast(pooled_hist, universe, pd.Timestamp.now(),
+                                                       half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG), ratings)
+    print(f"{cfg.display_name}: {len(remaining_fixtures)} real remaining league-phase fixtures, {N_TRIALS} trials"
+          + (" (selected Elo + pooled Dixon-Coles model)" if model else ""))
 
     rng = np.random.default_rng(RNG_SEED)
     stage_order = ["eliminated_league_phase", "round_of_16", "quarter_final", "semi_final", "final", "winner"]
@@ -245,7 +297,7 @@ def main(league_id: str) -> None:
         for home, away in remaining_fixtures:
             r_home, r_away = ratings.get(home, 1500.0), ratings.get(away, 1500.0)
             lam, mu = team_lam_mu[home][0], team_lam_mu[away][1]
-            _, hg, ag = draw_match(rng, r_home, r_away, lam, mu)
+            _, hg, ag = draw_match(rng, r_home, r_away, lam, mu, model.probs_and_matrix(home, away) if model else None)
             gf[home] += hg; ga[home] += ag
             gf[away] += ag; ga[away] += hg
             if hg > ag:
@@ -270,21 +322,21 @@ def main(league_id: str) -> None:
         # Playoff round: ranks 9-16 seeded vs 17-24 unseeded (real UEFA
         # seeding rule, confirmed directly).
         seeded, unseeded = ranking[8:16], ranking[16:24]
-        playoff_winners = draw_knockout_round(rng, seeded, unseeded, ratings, team_lam_mu)
+        playoff_winners = draw_knockout_round(rng, seeded, unseeded, ratings, team_lam_mu, model)
 
         # Round of 16: top 8 seeded vs the 8 playoff winners unseeded.
         r16_field = top8 + playoff_winners
         for t in r16_field:
             reach_counts[t]["round_of_16"] += 1
-        r16_winners = draw_knockout_round(rng, top8, playoff_winners, ratings, team_lam_mu)
+        r16_winners = draw_knockout_round(rng, top8, playoff_winners, ratings, team_lam_mu, model)
 
         for t in r16_winners:
             reach_counts[t]["quarter_final"] += 1
-        qf_winners = draw_open_round(rng, r16_winners, ratings, team_lam_mu)
+        qf_winners = draw_open_round(rng, r16_winners, ratings, team_lam_mu, model)
 
         for t in qf_winners:
             reach_counts[t]["semi_final"] += 1
-        sf_winners = draw_open_round(rng, qf_winners, ratings, team_lam_mu)
+        sf_winners = draw_open_round(rng, qf_winners, ratings, team_lam_mu, model)
 
         for t in sf_winners:
             reach_counts[t]["final"] += 1
@@ -292,7 +344,10 @@ def main(league_id: str) -> None:
         # Final: single match, neutral venue -- no home advantage either side.
         lam_a, _ = team_lam_mu[finalist_a]
         _, mu_b = team_lam_mu[finalist_b]
-        home_win, draw_p, away_win = elo_only_probabilities(ratings.get(finalist_a, 1500.0), ratings.get(finalist_b, 1500.0), home_advantage=0.0)
+        if model is not None:
+            home_win, draw_p, away_win = model.probs_and_matrix(finalist_a, finalist_b, neutral=True)[0]
+        else:
+            home_win, draw_p, away_win = elo_only_probabilities(ratings.get(finalist_a, 1500.0), ratings.get(finalist_b, 1500.0), home_advantage=0.0)
         result = rng.choice(["home_win", "draw", "away_win"], p=[home_win, draw_p, away_win])
         if result == "draw":
             winner = finalist_a if rng.random() < 0.5 else finalist_b
@@ -329,6 +384,6 @@ def main(league_id: str) -> None:
 if __name__ == "__main__":
     import argparse
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)

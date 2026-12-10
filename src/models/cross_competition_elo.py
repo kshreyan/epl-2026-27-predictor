@@ -150,8 +150,8 @@ def should_use_domestic_seed(league_id: str) -> bool:
     comparison_path = REPO_ROOT / "data" / "outputs" / f"{league_id}_backtest_model_comparison.csv"
     if not comparison_path.exists():
         return False
-    comparison = pd.read_csv(comparison_path).sort_values("log_loss")
-    return bool(comparison.iloc[0]["model"] == "Elo-only, domestic-Elo-seeded")
+    from src.models.predict_continental_cup_matches import select_primary_model
+    return select_primary_model(league_id) == "Elo-only, domestic-Elo-seeded"
 
 
 def main() -> None:
@@ -161,7 +161,7 @@ def main() -> None:
     seeds = cross_competition_seed_ratings()
     print(f"Computed real domestic Elo for {len(seeds)} clubs across {len(DOMESTIC_LEAGUE_IDS)} leagues.\n")
 
-    for league_id in ["ucl"]:
+    for league_id in ["ucl", "uel", "uecl"]:
         fixtures_path = REPO_ROOT / "data" / "raw" / f"{league_id}_2026_27_fixtures.csv"
         if not fixtures_path.exists():
             continue

@@ -165,7 +165,7 @@ jobs:
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
         run: |
           failed=""
-          for league in epl la_liga serie_a bundesliga ligue_1 ucl; do
+          for league in epl la_liga serie_a bundesliga ligue_1 ucl uel uecl; do
             python -m src.data_collection.collect_pitchapi_xg --league "$league" || failed="$failed xg:$league"
           done
           if [ -n "$failed" ]; then
@@ -184,7 +184,7 @@ jobs:
         # at the end so a dead key can't go unnoticed again.
         run: |
           failed=""
-          for league in epl la_liga serie_a bundesliga ligue_1 ucl nfl nba ncaaf ncaab; do
+          for league in epl la_liga serie_a bundesliga ligue_1 ucl uel uecl nfl nba ncaaf ncaab; do
             python -m src.data_collection.collect_odds --league "$league" || failed="$failed odds:$league"
           done
           if [ -n "$failed" ]; then
@@ -217,17 +217,32 @@ jobs:
             python -m src.models.reblend_with_latest_odds --league "$league"
           done
 
-      # UCL (see predict_continental_cup_matches.py): no matchweek-lock/
-      # refit mechanism exists for it yet (unlike weekly_auto_update.py
-      # above) -- every run re-fetches whatever real league-phase results
-      # fixturedownload.com has and recomputes fresh. A genuine no-op on
-      # content on a day no real result changed. UEL removed 2026-11-26,
-      # UECL and Nations League 2026-11-14.
-      - name: Refresh UEFA Champions League predictions
+      # UEFA club competitions (see predict_continental_cup_matches.py):
+      # no matchweek-lock/refit mechanism exists for them (unlike
+      # weekly_auto_update.py above) -- every run re-fetches whatever real
+      # league-phase results fixturedownload.com (+ ESPN fallback) has and
+      # recomputes fresh; kicked-off matches stay frozen. A genuine no-op
+      # on content on a day no real result changed. UEL and UECL re-added
+      # 2026-12-10 (after removals on 2026-11-26 and 2026-11-14); they also
+      # get a daily knockout-bracket simulation. Isolated per competition
+      # like the fixture refreshes above.
+      - name: Refresh UEFA club competition predictions
         run: |
-          python -m src.data_collection.fetch_continental_cup_live_results --league ucl
-          python -m src.models.predict_continental_cup_matches --league ucl
-          python -m src.models.compute_margin_survival_continental --league ucl
+          failed=""
+          for league in ucl uel uecl; do
+            {
+              python -m src.data_collection.fetch_continental_cup_live_results --league "$league" &&
+              python -m src.models.predict_continental_cup_matches --league "$league" &&
+              python -m src.models.compute_margin_survival_continental --league "$league"
+            } || failed="$failed uefa:$league"
+          done
+          for league in uel uecl; do
+            python -m src.simulation.simulate_continental_cup_knockout --league "$league" || failed="$failed knockout:$league"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::UEFA refresh failed for:$failed -- keeping their previous outputs"
+            echo "REFRESH_FAILURES=${REFRESH_FAILURES:-}$failed" >> "$GITHUB_ENV"
+          fi
 
       # NFL/NBA/NCAA Football/NCAA Basketball (see
       # predict_team_sport_matches.py): same "no lock, just recompute
@@ -287,7 +302,7 @@ jobs:
         run: python -m src.dashboard.build_dashboard_json
 
       # +2 Margin Survival Engine (Phase 1, domestic leagues -- see
-      # compute_margin_survival.py's module docstring -- plus UCL,
+      # compute_margin_survival.py's module docstring -- plus UCL/UEL/UECL,
       # recomputed just above). Run daily like the odds refresh
       # above, not gated on a matchweek lock: this uses whatever
       # predictions are currently published, and its "recent real

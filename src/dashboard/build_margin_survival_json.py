@@ -46,7 +46,9 @@ TOP20_SIZE = 20
 # surface this reads from is NOT this league's primary/best-validated
 # model, just the weaker of two real models tested. engine_note below
 # is written per-league so this distinction is never glossed over.
-CONTINENTAL_CUP_MARGIN_SURVIVAL_LEAGUE_IDS = ["ucl"]
+# UEL/UECL (re-added 2026-12-10) read the pooled-UEFA-history
+# Dixon-Coles instead -- see compute_margin_survival_continental.py.
+CONTINENTAL_CUP_MARGIN_SURVIVAL_LEAGUE_IDS = ["ucl", "uel", "uecl"]
 
 # NFL/NBA/NCAA Football (see compute_margin_survival_team_sport.py's
 # module docstring): a sport-correct equivalent, not soccer's "+2
@@ -251,7 +253,17 @@ def build_league_margin_survival_json(league_id: str) -> pd.DataFrame:
     df["pick_moneyline"] = _flag_pick_moneyline(df, _real_current_standings(live_preds, league_id), live_preds)
 
     tally = df["verdict"].value_counts().to_dict()
-    if league_id in CONTINENTAL_CUP_MARGIN_SURVIVAL_LEAGUE_IDS:
+    if league_id in ("uel", "uecl"):
+        from src.models.predict_continental_cup_matches import select_primary_model
+        engine_note = (
+            "Every team in every match, every round: P_cover/P_push/P_fail read directly off a Dixon-Coles score "
+            "matrix fit on every UCL, UEL and UECL match (the pooled-UEFA-history fit, which beat this "
+            "competition's own-history Dixon-Coles in its backtest). This competition's moneyline uses "
+            f"\"{select_primary_model(league_id)}\" (see reports/{league_id}_model_selection_report.md). Treat "
+            "these verdicts with real caution. Each row's verdict (PICK +2 / LEAN +2 / PASS) gates on absolute "
+            "blowout risk first, then breaks ties with real market price where one currently exists."
+        )
+    elif league_id in CONTINENTAL_CUP_MARGIN_SURVIVAL_LEAGUE_IDS:
         engine_note = (
             "Every team in every match, every round: P_cover/P_push/P_fail read directly off this "
             "competition's own separately-fit Dixon-Coles score matrix -- NOT the same model as this "

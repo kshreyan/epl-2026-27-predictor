@@ -1,5 +1,11 @@
 """Collect match-level expected goals (xG) from PitchAPI (pitchapi.dev)
-for the five domestic leagues and the UEFA Champions League.
+for the five domestic leagues and the three UEFA club competitions.
+
+UEL/UECL (added 2026-12-10): their PitchAPI league ids were not known
+when they were re-added (the key lives only in GitHub Actions), so they
+are looked up by name in GET /v1/leagues at run time -- exactly one
+league must match, otherwise the run stops and prints the candidates
+rather than guessing.
 
 PitchAPI publishes shot-level xG (`expected_goals` per shot in
 GET /v1/matches/{id}/shots); a team's match xG is the sum over its shots.
@@ -47,6 +53,11 @@ PITCHAPI_LEAGUE_ID = {  # from GET /v1/leagues (names are not unique -- matched 
     "epl": "l_4WFCIZ", "la_liga": "l_0ErfuF", "serie_a": "l_0ALvwF",
     "bundesliga": "l_1Isor4", "ligue_1": "l_3FJFUl", "ucl": "l_0bfbkO",
 }
+# Exact league names accepted for the run-time lookup (lower-cased).
+PITCHAPI_LEAGUE_NAMES = {
+    "uel": {"uefa europa league", "europa league"},
+    "uecl": {"uefa conference league", "uefa europa conference league", "conference league", "europa conference league"},
+}
 SEASONS = ["2021/2022", "2022/2023", "2023/2024", "2024/2025", "2025/2026", "2026/2027"]  # Pro archive
 MIN_INTERVAL_S = 0.3  # per process; six leagues in parallel stay well under 1,200 requests/minute
 FUZZY_MIN_RATIO = 0.75
@@ -74,6 +85,21 @@ def _get(path: str, params: dict | None = None) -> dict:
         return resp.json()["data"]
     resp.raise_for_status()
     return {}
+
+
+def resolve_league_id(league_id: str) -> str:
+    if league_id in PITCHAPI_LEAGUE_ID:
+        return PITCHAPI_LEAGUE_ID[league_id]
+    data = _get("/leagues")
+    leagues = data.get("leagues", data) if isinstance(data, dict) else data
+    wanted = PITCHAPI_LEAGUE_NAMES[league_id]
+    hits = [lg for lg in leagues if str(lg.get("name", "")).strip().lower() in wanted]
+    if len(hits) != 1:
+        names = sorted({str(lg.get("name")) for lg in leagues if any(w in str(lg.get("name", "")).lower() for w in ("europa", "conference"))})
+        raise SystemExit(f"{league_id}: expected exactly one PitchAPI league named {sorted(wanted)}, found {len(hits)}. "
+                         f"Europa/Conference-like names on PitchAPI: {names}")
+    print(f"{league_id}: PitchAPI league '{hits[0].get('name')}' -> {hits[0]['id']}")
+    return hits[0]["id"]
 
 
 def canonical_team(name: str, league_id: str) -> str | None:
@@ -112,8 +138,9 @@ def main(league_id: str) -> None:
     existing = pd.read_csv(out_path) if out_path.exists() else pd.DataFrame(columns=COLUMNS)
     have = set(existing["pitch_match_id"])
     rows, unmapped = [], set()
+    pitch_league = resolve_league_id(league_id)
     for season in SEASONS:
-        listing = _get(f"/leagues/{PITCHAPI_LEAGUE_ID[league_id]}/matches", {"season": season, "status": "played"})
+        listing = _get(f"/leagues/{pitch_league}/matches", {"season": season, "status": "played"})
         for m in listing.get("matches", []):
             if m.get("status") != "finished" or m["id"] in have:
                 continue
@@ -139,5 +166,5 @@ def main(league_id: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--league", required=True, choices=sorted(PITCHAPI_LEAGUE_ID), dest="league_id")
+    parser.add_argument("--league", required=True, choices=sorted(PITCHAPI_LEAGUE_ID) + sorted(PITCHAPI_LEAGUE_NAMES), dest="league_id")
     main(parser.parse_args().league_id)

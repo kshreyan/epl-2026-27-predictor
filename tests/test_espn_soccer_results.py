@@ -54,7 +54,7 @@ def test_espn_outage_leaves_football_data_results(monkeypatch, capsys):
 
 def test_league_without_an_espn_feed_is_untouched():
     fd = pd.DataFrame(columns=flr.RESULTS_COLUMNS)
-    assert flr.add_espn_results(fd, _fixtures(), "uel") is fd
+    assert flr.add_espn_results(fd, _fixtures(), "nfl") is fd  # no ESPN soccer feed (uel has one since 2026-12-10)
 
 
 def test_fetch_maps_scoreboard_to_fixture_ids(monkeypatch):

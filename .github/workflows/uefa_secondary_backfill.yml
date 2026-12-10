@@ -1,0 +1,117 @@
+name: UEL/UECL one-time paid-data backfill
+
+# One-time backfill for the Europa League / Conference League rebuild
+# (2026-12-10). Both paid feeds' keys exist only as repo secrets, so this
+# runs here, not locally:
+# - PitchAPI shot-level xG for UEL and UECL (PitchAPI Pro, no credit cost);
+# - The Odds API historical pre-match h2h snapshots for every UEL match
+#   date since 2020-07 and every UECL match date since 2021-07 (10 credits
+#   per snapshot date, ~2,700 credits in all; the exact number is printed
+#   and checked against the remaining quota first).
+# Then re-runs every test that reads them (xG adoption, historical-odds
+# blend, cross-validated blend weight), re-predicts both competitions and
+# rebuilds their dashboard JSON, and commits the result to the branch it
+# ran on. Later daily runs only top up xG incrementally (weekly_update.yml);
+# the historical-odds CSVs are re-read, not re-fetched, by the weekly
+# model refresh.
+#
+# Triggered by a push whose commit message contains "[run-backfill]", or
+# by hand. Safe to re-run: xG is incremental and a re-run of the odds
+# backfill re-fetches only snapshot dates not cached in this run's
+# workspace (the cache is not committed), so a second full run would
+# spend the credits again -- the credit guard below still applies.
+on:
+  push:
+    branches: [add-uel-uecl]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-secondary-backfill
+  cancel-in-progress: false
+
+env:
+  CREDIT_RESERVE: "4000"
+
+jobs:
+  backfill:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-backfill]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect expected goals (PitchAPI)
+        env:
+          PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
+        run: |
+          for league in uel uecl; do
+            python -m src.data_collection.collect_pitchapi_xg --league "$league"
+          done
+
+      - name: Check Odds API credits against the backfill's cost
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          needed="$(python - <<'EOF'
+          import pandas as pd
+          n = 0
+          for league, since in (("uel", "2020-07-01"), ("uecl", "2021-07-01")):
+              h = pd.read_csv(f"data/raw/{league}_historical_matches.csv")
+              n += h.loc[h["date"] >= since, "date"].nunique()
+          print(n * 10)
+          EOF
+          )"
+          remaining="$(curl -s -o /dev/null -D - "https://api.the-odds-api.com/v4/sports?apiKey=${ODDS_API_KEY}" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-requests-remaining"{print $2}')"
+          echo "Backfill needs ${needed} credits; ${remaining:-unknown} remaining (reserve ${CREDIT_RESERVE})"
+          if [ -z "$remaining" ] || [ "$remaining" -lt $(( needed + CREDIT_RESERVE )) ]; then
+            echo "::error::Not enough Odds API credits for the backfill while keeping the reserve"; exit 1
+          fi
+
+      - name: Backfill historical pre-match odds (The Odds API)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python -m src.data_collection.collect_historical_odds_api --league uel --since 2020-07-01
+          python -m src.data_collection.collect_historical_odds_api --league uecl --since 2021-07-01
+
+      - name: Re-run the tests that read the new data
+        run: |
+          for league in uel uecl; do
+            python -m src.models.xg_model --league "$league"
+            python -m src.evaluation.backtest_historical_odds_blend --league "$league"
+          done
+          python -m src.models.blend_weight
+
+      - name: Re-predict and rebuild dashboard JSON
+        run: |
+          for league in uel uecl; do
+            python -m src.models.predict_continental_cup_matches --league "$league"
+            python -m src.models.compute_margin_survival_continental --league "$league"
+            python -m src.simulation.simulate_continental_cup_knockout --league "$league"
+            python -m src.dashboard.build_dashboard_json --league "$league"
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data reports
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "UEL/UECL paid-data backfill: xG, historical odds, re-run tests and predictions"
+            git push
+          fi

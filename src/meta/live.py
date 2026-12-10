@@ -19,7 +19,7 @@ import pandas as pd
 
 from src.meta import features as F
 from src.meta import history
-from src.meta.config import (DASHBOARD, LEAGUES, MIN_TEAM_GAMES, OUT, REGISTRY, RISK_LABELS, SOCCER_DOMESTIC,
+from src.meta.config import (CONTINENTAL, DASHBOARD, LEAGUES, MIN_TEAM_GAMES, OUT, REGISTRY, RISK_LABELS, SOCCER_DOMESTIC,
                              STATUS_FAIL, STATUS_INSUFFICIENT, STATUS_PASS, STATUS_REVIEW, STATUS_UNVALIDATED, US)
 from src.utils.versioning import now_utc_iso
 
@@ -223,7 +223,7 @@ def assess_league(league_id: str, now: pd.Timestamp | None = None) -> dict:
                 "original_pick": pick, "original_outcome": r["selected"],
                 "original_probabilities": {"home_win": r["p_home"], "draw": r["p_draw"], "away_win": r["p_away"]},
                 "base_win_probability": round(float(r["p_sel"]), 4),
-                "market_probability": round(float(r["p_sel"]), 4) if regime == "market" and league_id != "ucl" else None,
+                "market_probability": round(float(r["p_sel"]), 4) if regime == "market" and league_id not in CONTINENTAL else None,
                 "model_only_probability": None if np.isnan(r.get("m_home", np.nan)) else round(float(
                     {"home_win": r["m_home"], "draw": r["m_draw"], "away_win": r["m_away"]}[r["selected"]]), 4),
                 "meta_failure_probability": round(float(q[i]), 4), "meta_success_probability": round(float(1 - q[i]), 4),
