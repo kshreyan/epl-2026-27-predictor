@@ -5,7 +5,7 @@ import { useDashboardJson } from '../lib/useDashboardData'
 interface LeagueEntry { league_id: string; display_name: string; country: string; format: 'single_table' | 'swiss' | 'points' }
 interface LeaguesManifest { leagues: LeagueEntry[] }
 
-// "swiss" (UCL's 36-team partial-schedule league phase) and
+// "swiss" (the UEFA club competitions' 36-team partial-schedule league phase) and
 // "points" (NFL/NBA/NCAA Football, a real conference/division-
 // seeded sport) both have no goal-difference table/races -- see
 // LeagueConfig.format in src/leagues.py.

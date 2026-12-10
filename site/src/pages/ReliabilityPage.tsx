@@ -11,7 +11,7 @@ interface Performance { generated_at: string; note: string; leagues: Record<stri
 
 const LEAGUE_NAMES: Record<string, string> = {
   epl: 'Premier League', la_liga: 'La Liga', serie_a: 'Serie A', bundesliga: 'Bundesliga', ligue_1: 'Ligue 1',
-  ucl: 'Champions League', nfl: 'NFL', nba: 'NBA', ncaaf: 'NCAA Football', ncaab: 'NCAA Basketball',
+  ucl: 'Champions League', uel: 'Europa League', uecl: 'Conference League', nfl: 'NFL', nba: 'NBA', ncaaf: 'NCAA Football', ncaab: 'NCAA Basketball',
 }
 const REGIME_LABEL = { market: 'With a market price', model: 'Model only (no price yet)' }
 const sel = 'border border-[var(--color-border)] bg-[var(--color-panel)] px-2 py-1 text-[12px]'

@@ -39,7 +39,7 @@ function LeagueRoutes() {
   const { leagueId = 'epl' } = useParams<{ leagueId: string }>()
   const { data: manifest } = useDashboardJson<{ leagues: { league_id: string; format: string }[] }>('leagues.json')
   const format = manifest?.leagues.find((l) => l.league_id === leagueId)?.format
-  // "swiss" (UCL's 36-team partial-schedule league phase) and
+  // "swiss" (the UEFA club competitions' 36-team partial-schedule league phase) and
   // "points" (NFL/NBA/NCAA Football, a real conference/division-
   // seeded sport, not a goal-difference table) both have no
   // table/races tab to land on -- an unknown sub-path for either goes
@@ -62,7 +62,7 @@ function LeagueRoutes() {
             {/* Cross-league: the +2 board spans every covered competition,
                 not just the current leagueId. */}
             <Route path="plus2" element={<Plus2BoardPage />} />
-            {/* "swiss"-format leagues only (UCL) -- see
+            {/* "swiss"-format leagues only (UCL, UEL, UECL) -- see
                 simulate_continental_cup_knockout.py. */}
             <Route path="knockout" element={<KnockoutPage leagueId={leagueId} />} />
             {/* "points"-format leagues only (NFL/NBA/NCAA Football)

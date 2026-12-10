@@ -32,7 +32,8 @@ from src.utils.team_names import normalize_team_name  # noqa: E402
 from src.utils.versioning import now_utc_iso  # noqa: E402
 
 ESPN_SLUG = {"epl": "eng.1", "la_liga": "esp.1", "serie_a": "ita.1", "bundesliga": "ger.1", "ligue_1": "fra.1",
-             "ucl": "uefa.champions"}  # ucl added 2026-12-08 (results fallback for fixturedownload.com)
+             "ucl": "uefa.champions",  # ucl added 2026-12-08 (results fallback for fixturedownload.com)
+             "uel": "uefa.europa", "uecl": "uefa.europa.conf"}  # uel/uecl added 2026-12-10, same role
 SOURCE_NAME = "site.api.espn.com (soccer scoreboard)"
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
 FINAL_STATES = {"STATUS_FULL_TIME", "STATUS_FINAL"}

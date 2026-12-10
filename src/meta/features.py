@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 from src.meta import matchup
-from src.meta.config import SOCCER_DOMESTIC, US
+from src.meta.config import CONTINENTAL, SOCCER_DOMESTIC, US
 
 CONFIDENCE = ["p_sel", "p_gap", "entropy", "p_draw", "sel_home"]
 DISAGREEMENT = ["model_minus_published", "model_agrees"]
@@ -42,7 +42,7 @@ MOVEMENT_LEAGUES = set(SOCCER_DOMESTIC) | {"nba", "ncaab"}  # leagues with a rea
 def feature_families(league_id: str, regime: str) -> dict[str, list[str]]:
     conf = [c for c in CONFIDENCE if not (c == "p_draw" and league_id in US)]
     fams = {"confidence": conf}
-    if regime == "market" and league_id != "ucl":
+    if regime == "market" and league_id not in CONTINENTAL:
         fams["disagreement"] = DISAGREEMENT
     fams["context"] = CONTEXT_ALL + (CONTEXT_US if league_id in US else [])
     market_signals = []

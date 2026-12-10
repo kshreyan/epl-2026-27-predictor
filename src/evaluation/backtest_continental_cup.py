@@ -1,10 +1,21 @@
-"""Rolling-origin backtest for a UEFA club competition (UCL or UEL).
-UECL and Nations League were removed 2026-11-14 -- fixturedownload.com
-(the only real source for either) has nothing older than their 2024-25
-cycle, so neither could be deepened the way UCL/UEL were. UCL has real
-data back to 2017-18 (9 real cycles, mixing the old group-stage format
-with the current 36-team Swiss-model league phase); UEL back to
-2019-20 (7 real cycles). Round 1 of each season after the first can be
+"""Rolling-origin backtest for a UEFA club competition (UCL, UEL or
+UECL). UCL and UEL have real data back to 2017-18 (9 real cycles, mixing
+the old group-stage format with the current 36-team Swiss-model league
+phase; UEL's two oldest from ESPN); UECL back to its first season,
+2021-22 (5 cycles, the three oldest from ESPN -- see
+collect_continental_cup_historical.py).
+
+Pooled-UEFA-history candidates (UEL and UECL only, added 2026-12-10):
+the same club moves between the three competitions from season to
+season -- 26 of UECL's 36 2026-27 clubs have UEFA history, but only 18
+in UECL itself. "Dixon-Coles, pooled UEFA history" and "Elo-only,
+pooled UEFA history" fit on every UCL+UEL+UECL match strictly before
+each round (one shared team strength across competitions, one home
+advantage), and score the same league-phase matches as every other
+candidate. The pooled Dixon-Coles uses dixon_coles_fast.py (same model,
+exact gradient -- ~225 clubs is too many parameters for the finite-
+difference fitter). Scored as candidates like everything else here,
+never assumed better. UCL's own backtest is left exactly as it was. Round 1 of each season after the first can be
 fit on every real prior season's full real history (league phase +
 knockout).
 
@@ -48,10 +59,12 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.evaluation.backtest import brier_row, log_loss_row, rps, team_rolling_goal_avgs  # noqa: E402
-from src.leagues import league_path, load_league_config  # noqa: E402
+from src.leagues import continental_cup_league_ids, league_path, load_league_config  # noqa: E402
 from src.models.baselines import elo_only_probabilities, simple_poisson_baseline  # noqa: E402
 from src.models.cross_competition_elo import cross_competition_seed_ratings  # noqa: E402
+from src.models.dixon_coles_fast import fit_dixon_coles_model_fast  # noqa: E402
 from src.models.elo_model import run_elo  # noqa: E402
+from src.features.build_market_features import log_odds_average  # noqa: E402
 from src.models.scoreline_models import fit_dixon_coles_model, outcome_probabilities, score_matrix  # noqa: E402
 
 MODEL_CONFIG_PATH = REPO_ROOT / "config" / "model_config.yaml"
@@ -61,6 +74,67 @@ HALF_LIFE_DAYS = _MODEL_CFG["dixon_coles"]["time_decay_half_life_days"]
 L2_REG = _MODEL_CFG["dixon_coles"].get("l2_reg", 0.03)
 ELO_K_FACTOR = _MODEL_CFG["elo"]["k_factor"]
 ELO_HOME_ADVANTAGE = _MODEL_CFG["elo"]["home_advantage_elo_points"]
+
+UEFA_CLUB_COMPETITIONS = ("ucl", "uel", "uecl")
+POOLED_CANDIDATE_LEAGUES = ("uel", "uecl")
+MODEL_NAMES = {
+    "dc": "Dixon-Coles (main model)", "elo": "Elo-only, flat start",
+    "eloseeded": "Elo-only, domestic-Elo-seeded", "simplepoisson": "Simple Poisson baseline",
+    "dcpooled": "Dixon-Coles, pooled UEFA history", "elopooled": "Elo-only, pooled UEFA history",
+    "elodcpool": "Elo + pooled Dixon-Coles, 50/50 pool",
+}
+# The four candidates every UEFA competition has always had. A candidate
+# added by the 2026-12-10 rebuild (the pooled ones and the 50/50 pool)
+# is only SELECTED if it also clears this project's usual promotion bar
+# against the best of these four: paired-bootstrap 95% CI on the
+# log-loss gain excludes zero AND it wins a majority of seasons. Plain
+# lowest-log-loss would let a 0.0003 edge (UEL's pooled Elo vs flat
+# Elo) switch the live model on noise.
+ORIGINAL_CANDIDATES = ("dc", "elo", "eloseeded", "simplepoisson")
+COLUMN_PREFIX = {name: key for key, name in MODEL_NAMES.items()}
+
+
+def select_model(comparison: pd.DataFrame, match_results: pd.DataFrame) -> tuple[str, dict | None]:
+    """(selected model name, bootstrap result or None). `comparison` is
+    sorted ascending by log loss."""
+    from src.models.final_stacked_model import paired_bootstrap_significance
+    best_original = next(m for m in comparison["model"] if COLUMN_PREFIX[m] in ORIGINAL_CANDIDATES)
+    best = comparison.iloc[0]["model"]
+    if best == best_original:
+        return best, None
+    sig = paired_bootstrap_significance(
+        match_results[f"{COLUMN_PREFIX[best_original]}_log_loss"].to_numpy(),
+        match_results[f"{COLUMN_PREFIX[best]}_log_loss"].to_numpy(),
+        match_results["season"].to_numpy())
+    sig["challenger"], sig["incumbent"] = best, best_original
+    return (best if sig["ensemble_significant"] else best_original), sig
+POOLED_COLUMNS = ["season", "match_id", "date", "home_team", "away_team", "home_goals", "away_goals", "competition"]
+
+
+def load_pooled_uefa_history(include_current_season: bool = False) -> pd.DataFrame:
+    """Every real UCL+UEL+UECL match on disk, one frame, oldest first.
+    `include_current_season` adds each competition's real completed
+    2026-27 league-phase results (live predictions only -- the backtest
+    never needs them)."""
+    frames = []
+    for lid in UEFA_CLUB_COMPETITIONS:
+        path = REPO_ROOT / "data" / "raw" / league_path(lid, "historical_matches.csv")
+        if not path.exists():
+            continue
+        d = pd.read_csv(path, parse_dates=["date"])
+        d["competition"] = lid
+        frames.append(d[POOLED_COLUMNS])
+        if include_current_season:
+            fx_path = REPO_ROOT / "data" / "raw" / league_path(lid, "2026_27_fixtures.csv")
+            rr_path = REPO_ROOT / "data" / "raw" / league_path(lid, "2026_27_real_results.csv")
+            if fx_path.exists() and rr_path.exists():
+                fx = pd.read_csv(fx_path)[["match_id", "date", "home_team", "away_team"]]
+                rr = pd.read_csv(rr_path)[["match_id", "home_goals", "away_goals"]]
+                cur = fx.merge(rr, on="match_id")
+                cur["date"] = pd.to_datetime(cur["date"])
+                cur["season"], cur["competition"] = "2026-27", lid
+                frames.append(cur[POOLED_COLUMNS])
+    return pd.concat(frames, ignore_index=True).sort_values("date", kind="stable").reset_index(drop=True)
 
 
 def main(league_id: str) -> None:
@@ -102,6 +176,13 @@ def main(league_id: str) -> None:
     elo_seeded_run = run_elo(df, seed_ratings=domestic_seed, k_factor=ELO_K_FACTOR, home_advantage=ELO_HOME_ADVANTAGE)
     elo_seeded_pre = elo_seeded_run.history[["home_team", "away_team", "date", "home_elo_pre", "away_elo_pre"]]
 
+    use_pooled = league_id in POOLED_CANDIDATE_LEAGUES
+    if use_pooled:
+        pooled = load_pooled_uefa_history()
+        pooled_teams = sorted(set(pooled["home_team"]) | set(pooled["away_team"]))
+        elo_pooled_pre = run_elo(pooled, k_factor=ELO_K_FACTOR, home_advantage=ELO_HOME_ADVANTAGE).history[
+            ["home_team", "away_team", "date", "home_elo_pre", "away_elo_pre"]]
+
     league_phase = df[df["stage"] == "league_phase"].reset_index(drop=True)
     # (season, round_number) pairs in chronological order, league-phase only.
     round_keys = sorted(league_phase[["season", "round_number"]].drop_duplicates().itertuples(index=False, name=None))
@@ -116,6 +197,15 @@ def main(league_id: str) -> None:
 
         dc_fit = fit_dixon_coles_model(history_before, teams, as_of_date, half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
         league_avg_goals = float(pd.concat([history_before["home_goals"], history_before["away_goals"]]).mean())
+        if use_pooled:
+            # Cold start every round, never warm-started from the previous
+            # round's fit: the very first rounds have only a handful of
+            # pooled matches, rho runs to its -0.5 bound there, and tau's
+            # clip leaves no gradient to climb back out -- a warm start
+            # carried that degenerate fit through the whole backtest
+            # (caught 2026-12-10: rho pinned at -0.5 for all 1,128 UEL rows).
+            dcp_fit = fit_dixon_coles_model_fast(pooled[pooled["date"] < as_of_date], pooled_teams, as_of_date,
+                                                 half_life_days=HALF_LIFE_DAYS, l2_reg=L2_REG)
 
         for _, m in round_matches.iterrows():
             home, away = m["home_team"], m["away_team"]
@@ -145,6 +235,33 @@ def main(league_id: str) -> None:
             eloseeded_probs = {"home_win": eloseeded_h, "draw": eloseeded_d, "away_win": eloseeded_a}
             sp_probs = {"home_win": sp_h, "draw": sp_d, "away_win": sp_a}
 
+            pooled_cols = {}
+            if use_pooled:
+                hp, ap = dcp_fit.team_index[home], dcp_fit.team_index[away]
+                p_lam = float(np.exp(dcp_fit.home_advantage + dcp_fit.attack[hp] - dcp_fit.defense[ap]))
+                p_mu = float(np.exp(dcp_fit.attack[ap] - dcp_fit.defense[hp]))
+                dcp = dict(zip(["home_win", "draw", "away_win"], outcome_probabilities(score_matrix(p_lam, p_mu, dcp_fit.rho))))
+                ep_row = elo_pooled_pre[(elo_pooled_pre["home_team"] == home) & (elo_pooled_pre["away_team"] == away) & (elo_pooled_pre["date"] == m["date"])]
+                elop = dict(zip(["home_win", "draw", "away_win"], elo_only_probabilities(
+                    float(ep_row["home_elo_pre"].iloc[0]), float(ep_row["away_elo_pre"].iloc[0]), ELO_HOME_ADVANTAGE)))
+                for key, probs in (("dcpooled", dcp), ("elopooled", elop)):
+                    pooled_cols.update({
+                        f"{key}_home_win": probs["home_win"], f"{key}_draw": probs["draw"], f"{key}_away_win": probs["away_win"],
+                        f"{key}_log_loss": log_loss_row(probs, actual), f"{key}_brier": brier_row(probs, actual),
+                        f"{key}_rps": rps(probs, actual),
+                    })
+                pooled_cols.update({"dcpooled_lambda": p_lam, "dcpooled_mu": p_mu, "dcpooled_rho": dcp_fit.rho})
+                # Untuned 50/50 log-odds pool of flat-start Elo (this
+                # competition's own history) and the pooled Dixon-Coles --
+                # the same pooling rule the xG model and market blend use.
+                mix = dict(zip(["home_win", "draw", "away_win"], log_odds_average([
+                    (elo_h, elo_d, elo_a), (dcp["home_win"], dcp["draw"], dcp["away_win"])])))
+                pooled_cols.update({
+                    "elodcpool_home_win": mix["home_win"], "elodcpool_draw": mix["draw"], "elodcpool_away_win": mix["away_win"],
+                    "elodcpool_log_loss": log_loss_row(mix, actual), "elodcpool_brier": brier_row(mix, actual),
+                    "elodcpool_rps": rps(mix, actual),
+                })
+
             rows.append({
                 "season": season, "round_number": round_number, "date": m["date"].strftime("%Y-%m-%d"),
                 "home_team": home, "away_team": away,
@@ -160,6 +277,7 @@ def main(league_id: str) -> None:
                 "eloseeded_rps": rps(eloseeded_probs, actual),
                 "simplepoisson_log_loss": log_loss_row(sp_probs, actual), "simplepoisson_brier": brier_row(sp_probs, actual),
                 "simplepoisson_rps": rps(sp_probs, actual),
+                **pooled_cols,
             })
 
     match_results = pd.DataFrame(rows)
@@ -168,22 +286,29 @@ def main(league_id: str) -> None:
     print(f"Wrote {len(match_results)} real scored backtest matches to {out_match_results}")
 
     comparison_rows = []
-    for model in ["dc", "elo", "eloseeded", "simplepoisson"]:
+    for model in ["dc", "elo", "eloseeded", "simplepoisson"] + (["dcpooled", "elopooled", "elodcpool"] if use_pooled else []):
         comparison_rows.append({
-            "model": {
-                "dc": "Dixon-Coles (main model)", "elo": "Elo-only, flat start",
-                "eloseeded": "Elo-only, domestic-Elo-seeded", "simplepoisson": "Simple Poisson baseline",
-            }[model],
+            "model": MODEL_NAMES[model],
             "n_matches": len(match_results),
             "log_loss": match_results[f"{model}_log_loss"].mean(),
             "brier_score": match_results[f"{model}_brier"].mean(),
             "ranked_probability_score": match_results[f"{model}_rps"].mean(),
         })
-    comparison = pd.DataFrame(comparison_rows).sort_values("log_loss")
+    comparison = pd.DataFrame(comparison_rows).sort_values("log_loss").reset_index(drop=True)
+    selected_model, selection_test = select_model(comparison, match_results)
+    # `selected` is what predict_continental_cup_matches.select_primary_model
+    # and the market-blend backtests read. The primary_* columns are the
+    # selected model's own out-of-sample probabilities, for those
+    # downstream backtests.
+    comparison["selected"] = comparison["model"] == selected_model
     comparison.to_csv(out_model_comparison, index=False)
+    sel_prefix = COLUMN_PREFIX[selected_model]
+    for outcome in ("home_win", "draw", "away_win"):
+        match_results[f"primary_{outcome}"] = match_results[f"{sel_prefix}_{outcome}"]
+    match_results.to_csv(out_match_results, index=False)
     print(f"Wrote model comparison to {out_model_comparison}")
 
-    best = comparison.iloc[0]
+    best = comparison[comparison["selected"]].iloc[0]
     n_seeded = sum(1 for t in teams if t in domestic_seed)
     real_seasons = sorted(df["season"].unique())
     seasons_desc = (
@@ -210,17 +335,41 @@ def main(league_id: str) -> None:
         )
         f.write("## Model comparison (lower log loss / Brier / RPS is better)\n\n")
         f.write(comparison.to_markdown(index=False))
-        f.write(f"\n\n## Selected model\n\n**{best['model']}** has the lowest backtest log loss "
-                f"({best['log_loss']:.4f}) and is used as the primary model for 2026-27 league-phase "
-                f"predictions.\n\n")
+        if selection_test is None:
+            f.write(f"\n\n## Selected model\n\n**{best['model']}** has the lowest backtest log loss "
+                    f"({best['log_loss']:.4f}) and is used as the primary model for 2026-27 league-phase "
+                    f"predictions.\n\n")
+        else:
+            t = selection_test
+            verdict = ("clears the bar and is selected" if t["ensemble_significant"] else
+                       f"does NOT clear the bar, so **{t['incumbent']}** stays selected")
+            f.write(f"\n\n## Selected model\n\n**{best['model']}** is used as the primary model for 2026-27 "
+                    f"league-phase predictions (log loss {best['log_loss']:.4f}).\n\n"
+                    f"The lowest log loss belongs to **{t['challenger']}**, a candidate added in the 2026-12-10 "
+                    f"rebuild, so it had to beat the best original candidate (**{t['incumbent']}**) on a paired "
+                    f"bootstrap: gain {t['point_estimate']:+.4f}, 95% CI [{t['ci_low']:+.4f}, {t['ci_high']:+.4f}], "
+                    f"better in {t['season_wins']}/{t['n_seasons']} seasons -- it {verdict}. The 50/50 pool's "
+                    "weight is untuned (the same rule the xG model and market blend use), but the pool itself "
+                    "was added after the single-model results above had been seen -- which is why a rebuild-era "
+                    "candidate must clear the bootstrap bar rather than just post the lowest number.\n\n")
         f.write(
             "## Cross-competition Elo seed (src/models/cross_competition_elo.py)\n\n"
             f"{n_seeded} of this backtest's {len(teams)} real historical-window teams have a real domestic "
             f"Elo rating (EPL/La Liga/Serie A/Bundesliga/Ligue 1) to seed from; the rest start flat at 1500, "
             "same as before this existed. Scored as its own candidate (\"Elo-only, domestic-Elo-seeded\") "
             "above, not assumed better: the real backtest result is what decides whether this competition's "
-            f"predictions actually use it -- {'it won here' if best['model'] == 'Elo-only, domestic-Elo-seeded' else 'it did NOT win here, so predictions use the flat-start Elo instead'}.\n\n"
+            f"predictions actually use it -- {'it was selected here' if best['model'] == 'Elo-only, domestic-Elo-seeded' else 'it was NOT selected here, so no prediction uses the seed'}.\n\n"
         )
+        if use_pooled:
+            f.write(
+                "## Pooled UEFA history (src/evaluation/backtest_continental_cup.py)\n\n"
+                f"The two \"pooled UEFA history\" candidates fit on every UCL, UEL and UECL match before each round "
+                f"({len(pooled):,} matches, {len(pooled_teams)} clubs in all), so a club's results in the other two "
+                "competitions count toward its strength here. "
+                + ("The selected model uses the pooled fit." if "pooled" in best["model"] else
+                   "The selected model does not use the pooled fit, so live predictions use this competition's own history only.")
+                + "\n\n"
+            )
         f.write(
             "## Limitations\n\n"
             "- Sample size (see above) is far too small for isotonic calibration (this project's own "
@@ -243,6 +392,6 @@ def main(league_id: str) -> None:
 if __name__ == "__main__":
     import argparse
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)

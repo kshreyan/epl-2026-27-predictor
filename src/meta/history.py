@@ -38,7 +38,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from src.meta.config import REPO_ROOT, SOCCER_DOMESTIC, UCL_MARKET_WEIGHT
+from src.meta.config import CONTINENTAL, REPO_ROOT, SOCCER_DOMESTIC, UCL_MARKET_WEIGHT
 
 sys.path.insert(0, str(REPO_ROOT))
 OUTPUTS = REPO_ROOT / "data" / "outputs"
@@ -95,21 +95,31 @@ def football_data_odds(league_id: str, seasons: list[str]) -> pd.DataFrame:
 def soccer_market(league_id: str) -> pd.DataFrame:
     d = pd.read_csv(OUTPUTS / f"{league_id}_market_blend_backtest.csv", parse_dates=["date"]).dropna(
         subset=["market_home_win", "market_draw", "market_away_win"])
-    if league_id == "ucl":
-        from src.models.blend_weight import weighted_pool
+    if league_id in CONTINENTAL:
+        from src.models.blend_weight import load_market_weight, weighted_pool
+        # UCL: Dixon-Coles at its fixed 0.9 weight (unchanged). UEL/UECL:
+        # the selected model's primary_* columns at the league's own
+        # cross-validated weight -- what the live predictor publishes.
+        prefix, weight = ("dc", UCL_MARKET_WEIGHT) if league_id == "ucl" else ("primary", load_market_weight(league_id))
+        d = d.dropna(subset=[f"{prefix}_home_win"])
         mk = d[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
-        md = d[["dc_home_win", "dc_draw", "dc_away_win"]].to_numpy(float)
-        pub = weighted_pool(md, mk, UCL_MARKET_WEIGHT)
+        md = d[[f"{prefix}_home_win", f"{prefix}_draw", f"{prefix}_away_win"]].to_numpy(float)
+        pub = weighted_pool(md, mk, weight)
         # The live UCL model-only column is a dc+xG pool, the historical one
         # Dixon-Coles alone, so model-vs-market disagreement is not used.
         out = d[["season", "date", "home_team", "away_team", "actual_result"]].copy()
         out[["p_home", "p_draw", "p_away"]] = pub
-        o = pd.read_csv(RAW / "ucl_historical_odds_api.csv", parse_dates=["date"]).dropna(subset=["home_odds", "draw_odds", "away_odds"])
-        o = o.drop_duplicates(["date", "home_team", "away_team"]).rename(
-            columns={"home_odds": "odds_home", "draw_odds": "odds_draw", "away_odds": "odds_away"})
-        out = out.merge(o[["date", "home_team", "away_team", "odds_home", "odds_draw", "odds_away"]], on=["date", "home_team", "away_team"], how="left")
+        odds_path = RAW / f"{league_id}_historical_odds_api.csv"
+        if odds_path.exists():
+            o = pd.read_csv(odds_path, parse_dates=["date"]).dropna(subset=["home_odds", "draw_odds", "away_odds"])
+            o = o.drop_duplicates(["date", "home_team", "away_team"]).rename(
+                columns={"home_odds": "odds_home", "draw_odds": "odds_draw", "away_odds": "odds_away"})
+            out = out.merge(o[["date", "home_team", "away_team", "odds_home", "odds_draw", "odds_away"]], on=["date", "home_team", "away_team"], how="left")
+        else:
+            out[["odds_home", "odds_draw", "odds_away"]] = np.nan
         return _frame(out, league=league_id, regime="market", neutral=False,
-                      source="the-odds-api/espn pre-match + Dixon-Coles (0.9/0.1 pool)")
+                      source=f"the-odds-api/espn pre-match + {'Dixon-Coles' if prefix == 'dc' else 'selected model'} "
+                             f"({weight:.2f}/{1 - weight:.2f} pool)")
     fd = football_data_odds(league_id, sorted(d["season"].astype(str).unique()))
     out = d[["season", "date", "home_team", "away_team", "actual_result", "dc_home_win", "dc_draw", "dc_away_win"]].merge(
         fd, on=["date", "home_team", "away_team"], how="inner")
@@ -119,13 +129,22 @@ def soccer_market(league_id: str) -> pd.DataFrame:
 
 
 def soccer_model(league_id: str) -> pd.DataFrame:
-    """Walk-forward dc + xG pool, recomputed exactly as xg_model.backtest_league."""
+    """Walk-forward dc + xG pool, recomputed exactly as xg_model.backtest_league.
+    UEL/UECL: their selected model (primary_*), pooled with xG only if
+    their own xG test adopted it -- what the live predictor publishes."""
     from src.features.build_market_features import log_odds_average
     from src.leagues import league_path
-    from src.models.xg_model import TEST_FROM, load_xg, match_probabilities, team_ratings
-    xg = load_xg(league_id)
+    from src.models.xg_model import TEST_FROM, load_xg, match_probabilities, team_ratings, xg_adopted
     bt = pd.read_csv(OUTPUTS / league_path(league_id, "backtest_match_results.csv"), parse_dates=["date"])
     bt = bt[(bt["date"] >= TEST_FROM) & (bt["date"] < "2026-07-01")]
+    if league_id in ("uel", "uecl"):
+        if not xg_adopted(league_id):
+            out = bt[["season", "date", "home_team", "away_team", "actual_result"]].copy()
+            out[["p_home", "p_draw", "p_away"]] = bt[["primary_home_win", "primary_draw", "primary_away_win"]].to_numpy()
+            return _frame(out, league=league_id, regime="model", neutral=False,
+                          source="walk-forward selected model (xG not adopted; uncalibrated)")
+        bt = bt.assign(dc_home_win=bt["primary_home_win"], dc_draw=bt["primary_draw"], dc_away_win=bt["primary_away_win"])
+    xg = load_xg(league_id)
     rows = []
     for date, day in bt.groupby("date"):
         ratings = team_ratings(xg, date)
@@ -230,7 +249,7 @@ def us_market(league_id: str) -> pd.DataFrame:
 
 
 def build(league_id: str) -> pd.DataFrame:
-    if league_id in SOCCER_DOMESTIC or league_id == "ucl":
+    if league_id in SOCCER_DOMESTIC or league_id in CONTINENTAL:
         parts = [soccer_market(league_id), soccer_model(league_id)]
     else:
         parts = [us_market(league_id), us_model(league_id)]

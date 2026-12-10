@@ -48,7 +48,7 @@ DEFAULT_WEIGHT = 0.5
 MIN_MATCHES = 200  # below this a fitted weight is noise, not signal
 N_BOOTSTRAP = 10_000
 BOOTSTRAP_SEED = 20261201
-THREE_WAY_LEAGUES = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1", "ucl"]
+THREE_WAY_LEAGUES = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1", "ucl", "uel", "uecl"]
 TWO_WAY_LEAGUES = ["nfl", "nba", "ncaaf", "ncaab"]
 
 
@@ -97,8 +97,9 @@ def load_backtest(league_id: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarray,
         return None
     df = pd.read_csv(path)
     if league_id in THREE_WAY_LEAGUES:
-        df = df.dropna(subset=["market_home_win", "market_draw", "market_away_win", "dc_home_win"]).reset_index(drop=True)
-        prefix = "dc" if league_id != "ucl" else _ucl_model_prefix(df)
+        # UEL/UECL (added 2026-12-10): their selected model's primary_* columns.
+        prefix = "primary" if league_id in ("uel", "uecl") else ("dc" if league_id != "ucl" else _ucl_model_prefix(df))
+        df = df.dropna(subset=["market_home_win", "market_draw", "market_away_win", f"{prefix}_home_win"]).reset_index(drop=True)
         model = df[[f"{prefix}_home_win", f"{prefix}_draw", f"{prefix}_away_win"]].to_numpy(float)
         market = df[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
         y = df["actual_result"].map({"home_win": 0, "draw": 1, "away_win": 2}).to_numpy()

@@ -116,6 +116,14 @@ def single_table_league_ids() -> list[str]:
     return [lid for lid in all_league_ids() if _REGISTRY[lid].format == "single_table"]
 
 
+def continental_cup_league_ids() -> list[str]:
+    """Every UEFA club competition ("swiss" format: UCL, UEL, UECL) --
+    the leagues the predict_continental_cup_matches.py family of scripts
+    accepts for --league. Read from config/leagues.yaml, so a script's
+    argparse choices never drift from the registry."""
+    return [lid for lid in ("ucl", "uel", "uecl") if lid in _REGISTRY and _REGISTRY[lid].format == "swiss"]
+
+
 def league_path(league_id: str, suffix: str) -> str:
     """Filename fragment for a per-league dataset, e.g.
     league_path("la_liga", "2026_27_fixtures.csv") ->

@@ -10,7 +10,10 @@ DASHBOARD = REPO_ROOT / "data" / "outputs" / "dashboard"
 REGISTRY = REPO_ROOT / "model_registry" / "meta"
 
 SOCCER_DOMESTIC = ["epl", "la_liga", "serie_a", "bundesliga", "ligue_1"]
-SOCCER = SOCCER_DOMESTIC + ["ucl"]
+# UEFA club competitions. UEL/UECL added 2026-12-10; like UCL, their
+# market regime is a weighted market/model pool, not the bare market.
+CONTINENTAL = ["ucl", "uel", "uecl"]
+SOCCER = SOCCER_DOMESTIC + CONTINENTAL
 US = ["nfl", "nba", "ncaaf", "ncaab"]
 LEAGUES = SOCCER + US
 FAMILY = {**{lg: "soccer" for lg in SOCCER}, "nba": "basketball", "ncaab": "basketball",

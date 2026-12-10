@@ -178,14 +178,15 @@ jobs:
       # Cross-validated market weight per league (src/models/blend_weight.py)
       # from each league's per-game market backtest -- the NFL/NBA ones
       # were just re-run above; the college ones are re-run here.
-      # NCAAF and UCL use The Odds API's historical pre-match odds
+      # NCAAF and the three UEFA club competitions use The Odds API's
+      # historical pre-match odds (UEL/UECL since 2026-12-10)
       # (backtest_historical_odds_blend.py; raw snapshots cached, no
       # credits spent here) -- the ESPN college collector only has 22
       # NCAAF games, so it must not overwrite that league's files.
       - name: Re-fit market blend weights
         run: |
           python -m src.evaluation.backtest_college_market_blend --league ncaab
-          for league in ncaaf ucl; do
+          for league in ncaaf ucl uel uecl; do
             python -m src.evaluation.backtest_historical_odds_blend --league "$league"
           done
           python -m src.models.blend_weight

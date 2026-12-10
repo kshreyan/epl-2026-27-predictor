@@ -29,7 +29,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.leagues import league_path, load_league_config  # noqa: E402
+from src.leagues import continental_cup_league_ids, league_path, load_league_config  # noqa: E402
 from src.utils.team_names import normalize_team_name  # noqa: E402
 from src.utils.versioning import now_utc_iso  # noqa: E402
 
@@ -88,6 +88,6 @@ def with_espn_fallback(rows: list[dict], league_id: str) -> list[dict]:
 if __name__ == "__main__":
     import argparse
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)

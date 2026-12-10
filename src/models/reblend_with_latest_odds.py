@@ -67,7 +67,7 @@ def latest_market(league_id: str) -> tuple[dict[str, dict], bool]:
         }
         backtest = pd.read_csv(OUT / league_path(league_id, "backtest_match_results.csv"))
         return market, bool(evaluate_market_blend(results_df=backtest, league_id=league_id)["blend_significant"])
-    if league_id == "ucl":
+    if league_id in ("ucl", "uel", "uecl"):
         from src.features.build_market_features import remove_overround
         from src.models.predict_continental_cup_matches import load_market_odds, should_apply_market_blend
         raw = load_market_odds(odds_path)
@@ -183,7 +183,7 @@ def _append_ledger(league_id: str, changed: list[tuple[dict, dict]]) -> None:
                 "blended_draw_prob": r["draw_prob_market_integrated"] or None,
                 "blended_away_win_prob": r["away_win_prob_market_integrated"] or None,
             })
-    # UCL keeps no ledger (see predict_continental_cup_matches.py).
+    # The UEFA club competitions keep no ledger (see predict_continental_cup_matches.py).
 
 
 if __name__ == "__main__":

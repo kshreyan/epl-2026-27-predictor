@@ -52,6 +52,26 @@ from src.utils.versioning import log_experiment, make_run_metadata, now_utc_iso 
 PRIMARY_MODEL_COLUMNS = {
     "ucl": ("dc_home_win", "dc_draw", "dc_away_win"),
 }
+# UEL/UECL (re-added 2026-12-10): their backtest records its selected
+# model's probabilities as primary_* (see backtest_continental_cup.select_model).
+SELECTED_MODEL_COLUMNS = ("primary_home_win", "primary_draw", "primary_away_win")
+
+
+def model_columns(league_id: str, model_df: pd.DataFrame) -> tuple[str, str, str]:
+    if league_id in PRIMARY_MODEL_COLUMNS:
+        return PRIMARY_MODEL_COLUMNS[league_id]
+    if SELECTED_MODEL_COLUMNS[0] not in model_df.columns:
+        raise KeyError(f"{league_id} backtest has no primary_* columns -- re-run backtest_continental_cup.py --league {league_id}")
+    return SELECTED_MODEL_COLUMNS
+
+
+def model_label(league_id: str, home_col: str) -> str:
+    if home_col == "dc_home_win":
+        return "Dixon-Coles"
+    if home_col == "primary_home_win":
+        from src.models.predict_continental_cup_matches import select_primary_model
+        return select_primary_model(league_id)
+    return "Elo"
 
 
 def main(league_id: str) -> None:
@@ -86,7 +106,7 @@ def main(league_id: str) -> None:
     merged = merged[has_draw].copy()
     merged["draw_moneyline_close"] = merged["draw_moneyline_close"].astype(float)
 
-    home_col, draw_col, away_col = PRIMARY_MODEL_COLUMNS[league_id]
+    home_col, draw_col, away_col = model_columns(league_id, model_df)
     model_loss, blend_loss = [], []
     model_brier, blend_brier = [], []
     model_rps, blend_rps = [], []
@@ -124,7 +144,7 @@ def main(league_id: str) -> None:
     blend_significant = sig["ensemble_significant"]  # same ci-excludes-zero AND season-majority test, generic naming
 
     print(f"Real {league_id.upper()} model+market blend backtest on {len(merged)} real games "
-          f"(primary model: {'Dixon-Coles' if home_col == 'dc_home_win' else 'Elo'}):")
+          f"(primary model: {model_label(league_id, home_col)}):")
     print(f"  Model-only mean log loss: {model_loss_arr.mean():.5f}")
     print(f"  Blend mean log loss:      {blend_loss_arr.mean():.5f}")
     print(f"  Bootstrap 95% CI on the edge: [{sig['ci_low']:+.5f}, {sig['ci_high']:+.5f}] "
@@ -141,7 +161,8 @@ def main(league_id: str) -> None:
     }]).to_csv(out_comparison_path, index=False)
 
     with open(out_report_path, "w") as f:
-        f.write(f"# {league_id.upper()} Model+Market Blend Report\n\n")
+        from src.leagues import load_league_config
+        f.write(f"# {load_league_config(league_id).display_name} Model+Market Blend Report\n\n")
         f.write(
             f"**Genuinely thin -- read with real caution.** Only 2025-26 has a real collected ESPN "
             f"closing line for this competition (see collect_espn_continental_cup_odds.py), so this "
@@ -151,7 +172,7 @@ def main(league_id: str) -> None:
         )
         f.write("## Model comparison (lower log loss is better)\n\n")
         f.write(f"| model | n_matches | log_loss | brier | rps |\n|---|---:|---:|---:|---:|\n")
-        f.write(f"| Model-only ({'Dixon-Coles' if home_col == 'dc_home_win' else 'Elo'}) | {len(merged)} | "
+        f.write(f"| Model-only ({model_label(league_id, home_col)}) | {len(merged)} | "
                 f"{model_loss_arr.mean():.4f} | {np.mean(model_brier):.4f} | {np.mean(model_rps):.4f} |\n")
         f.write(f"| Model + market blend | {len(merged)} | {blend_loss_arr.mean():.4f} | "
                 f"{np.mean(blend_brier):.4f} | {np.mean(blend_rps):.4f} |\n\n")
@@ -174,7 +195,8 @@ def main(league_id: str) -> None:
 
 if __name__ == "__main__":
     import argparse
+    from src.leagues import continental_cup_league_ids
     _parser = argparse.ArgumentParser()
-    _parser.add_argument("--league", required=True, choices=["ucl"], dest="league_id")
+    _parser.add_argument("--league", required=True, choices=continental_cup_league_ids(), dest="league_id")
     _args = _parser.parse_args()
     main(league_id=_args.league_id)
