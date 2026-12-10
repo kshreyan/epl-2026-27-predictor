@@ -4,20 +4,29 @@
 
 ## Model comparison (lower log loss / Brier / RPS is better)
 
-| model                         |   n_matches |   log_loss |   brier_score |   ranked_probability_score |
-|:------------------------------|------------:|-----------:|--------------:|---------------------------:|
-| Dixon-Coles (main model)      |         944 |   0.957724 |      0.555766 |                   0.199647 |
-| Elo-only, domestic-Elo-seeded |         944 |   0.96006  |      0.567949 |                   0.206291 |
-| Elo-only, flat start          |         944 |   0.972436 |      0.577118 |                   0.210714 |
-| Simple Poisson baseline       |         944 |   1.03589  |      0.5889   |                   0.212887 |
+| model                                |   n_matches |   log_loss |   brier_score |   ranked_probability_score | selected   |
+|:-------------------------------------|------------:|-----------:|--------------:|---------------------------:|:-----------|
+| Elo + pooled Dixon-Coles, 50/50 pool |         944 |   0.901328 |      0.529004 |                   0.187861 | True       |
+| Dixon-Coles, pooled UEFA history     |         944 |   0.909997 |      0.531847 |                   0.188573 | False      |
+| Dixon-Coles (main model)             |         944 |   0.957724 |      0.555766 |                   0.199647 | False      |
+| Elo-only, domestic-Elo-seeded        |         944 |   0.960366 |      0.568179 |                   0.206402 | False      |
+| Elo-only, pooled UEFA history        |         944 |   0.964323 |      0.571139 |                   0.207675 | False      |
+| Elo-only, flat start                 |         944 |   0.972436 |      0.577118 |                   0.210714 | False      |
+| Simple Poisson baseline              |         944 |   1.03589  |      0.5889   |                   0.212887 | False      |
 
 ## Selected model
 
-**Dixon-Coles (main model)** has the lowest backtest log loss (0.9577) and is used as the primary model for 2026-27 league-phase predictions.
+**Elo + pooled Dixon-Coles, 50/50 pool** is used as the primary model for 2026-27 league-phase predictions (log loss 0.9013).
+
+The lowest log loss belongs to **Elo + pooled Dixon-Coles, 50/50 pool**, a candidate added in the 2026-12-10 rebuild, so it had to beat the best original candidate (**Dixon-Coles (main model)**) on a paired bootstrap: gain +0.0564, 95% CI [+0.0303, +0.0830], better in 9/9 seasons -- it clears the bar and is selected. The 50/50 pool's weight is untuned (the same rule the xG model and market blend use), but the pool itself was added after the single-model results above had been seen -- which is why a rebuild-era candidate must clear the bootstrap bar rather than just post the lowest number.
 
 ## Cross-competition Elo seed (src/models/cross_competition_elo.py)
 
-42 of this backtest's 92 real historical-window teams have a real domestic Elo rating (EPL/La Liga/Serie A/Bundesliga/Ligue 1) to seed from; the rest start flat at 1500, same as before this existed. Scored as its own candidate ("Elo-only, domestic-Elo-seeded") above, not assumed better: the real backtest result is what decides whether this competition's predictions actually use it -- it did NOT win here, so predictions use the flat-start Elo instead.
+42 of this backtest's 92 real historical-window teams have a real domestic Elo rating (EPL/La Liga/Serie A/Bundesliga/Ligue 1) to seed from; the rest start flat at 1500, same as before this existed. Scored as its own candidate ("Elo-only, domestic-Elo-seeded") above, not assumed better: the real backtest result is what decides whether this competition's predictions actually use it -- it was NOT selected here, so no prediction uses the seed.
+
+## Pooled UEFA history (src/evaluation/backtest_continental_cup.py)
+
+The two "pooled UEFA history" candidates fit on every UCL, UEL and UECL match before each round (3,587 matches, 224 clubs in all), so a club's results in the other two competitions count toward its strength here. The selected model uses the pooled fit.
 
 ## Limitations
 

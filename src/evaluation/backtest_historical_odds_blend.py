@@ -51,11 +51,11 @@ def run_continental(league_id: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarra
     """UCL: Dixon-Coles or Elo, whichever is selected (unchanged). UEL/UECL
     (added 2026-12-10): the selected model's primary_* columns."""
     from src.models.predict_continental_cup_matches import select_primary_model
-    if league_id == "ucl":
-        prefix = "dc" if select_primary_model("ucl").startswith("Dixon-Coles") else "elo"
-    else:
-        prefix = "primary"
     df = _merged(league_id).dropna(subset=["draw_odds"])
+    if "primary_home_win" in df.columns:  # every UEFA backtest since 2026-12-10
+        prefix = "primary"
+    else:
+        prefix = "dc" if select_primary_model(league_id).startswith("Dixon-Coles") else "elo"
     market = np.array([remove_overround((h, d, a)) for h, d, a in zip(df["home_odds"], df["draw_odds"], df["away_odds"])])
     df["market_home_win"], df["market_draw"], df["market_away_win"] = market[:, 0], market[:, 1], market[:, 2]
     model = df[[f"{prefix}_home_win", f"{prefix}_draw", f"{prefix}_away_win"]].to_numpy(float)

@@ -1,40 +1,68 @@
 {
   "league": "ucl",
-  "generated_at": "2026-12-10T07:13:14+00:00",
+  "generated_at": "2026-12-10T09:04:22+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
-  "record_count": 4,
+  "record_count": 7,
   "reliability_table": [],
   "calibration_summary": null,
   "ensemble_per_season_comparison": [],
   "data": [
     {
+      "model": "Elo + pooled Dixon-Coles, 50/50 pool",
+      "n_matches": 944,
+      "log_loss": 0.9013279098,
+      "brier_score": 0.5290040191,
+      "ranked_probability_score": 0.1878608189,
+      "selected": true
+    },
+    {
+      "model": "Dixon-Coles, pooled UEFA history",
+      "n_matches": 944,
+      "log_loss": 0.9099972925,
+      "brier_score": 0.5318466599,
+      "ranked_probability_score": 0.1885730628,
+      "selected": false
+    },
+    {
       "model": "Dixon-Coles (main model)",
       "n_matches": 944,
       "log_loss": 0.957724254,
       "brier_score": 0.5557655528,
-      "ranked_probability_score": 0.1996469321
+      "ranked_probability_score": 0.1996469321,
+      "selected": false
     },
     {
       "model": "Elo-only, domestic-Elo-seeded",
       "n_matches": 944,
-      "log_loss": 0.9600596175,
-      "brier_score": 0.567949488,
-      "ranked_probability_score": 0.2062905972
+      "log_loss": 0.9603663724,
+      "brier_score": 0.5681791331,
+      "ranked_probability_score": 0.2064023414,
+      "selected": false
+    },
+    {
+      "model": "Elo-only, pooled UEFA history",
+      "n_matches": 944,
+      "log_loss": 0.964323434,
+      "brier_score": 0.5711388411,
+      "ranked_probability_score": 0.2076747495,
+      "selected": false
     },
     {
       "model": "Elo-only, flat start",
       "n_matches": 944,
       "log_loss": 0.9724363121,
       "brier_score": 0.5771183442,
-      "ranked_probability_score": 0.2107138404
+      "ranked_probability_score": 0.2107138404,
+      "selected": false
     },
     {
       "model": "Simple Poisson baseline",
       "n_matches": 944,
       "log_loss": 1.0358926911,
       "brier_score": 0.5888997997,
-      "ranked_probability_score": 0.2128867935
+      "ranked_probability_score": 0.2128867935,
+      "selected": false
     }
   ]
 }

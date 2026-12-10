@@ -98,7 +98,12 @@ def load_backtest(league_id: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarray,
     df = pd.read_csv(path)
     if league_id in THREE_WAY_LEAGUES:
         # UEL/UECL (added 2026-12-10): their selected model's primary_* columns.
-        prefix = "primary" if league_id in ("uel", "uecl") else ("dc" if league_id != "ucl" else _ucl_model_prefix(df))
+        # UEFA competitions: their selected model's primary_* columns
+        # (UCL too since its pooled model was selected, 2026-12-10).
+        if league_id in ("ucl", "uel", "uecl") and "primary_home_win" in df.columns:
+            prefix = "primary"
+        else:
+            prefix = "dc" if league_id != "ucl" else _ucl_model_prefix(df)
         df = df.dropna(subset=["market_home_win", "market_draw", "market_away_win", f"{prefix}_home_win"]).reset_index(drop=True)
         model = df[[f"{prefix}_home_win", f"{prefix}_draw", f"{prefix}_away_win"]].to_numpy(float)
         market = df[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)

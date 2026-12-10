@@ -58,6 +58,8 @@ SELECTED_MODEL_COLUMNS = ("primary_home_win", "primary_draw", "primary_away_win"
 
 
 def model_columns(league_id: str, model_df: pd.DataFrame) -> tuple[str, str, str]:
+    if SELECTED_MODEL_COLUMNS[0] in model_df.columns:
+        return SELECTED_MODEL_COLUMNS
     if league_id in PRIMARY_MODEL_COLUMNS:
         return PRIMARY_MODEL_COLUMNS[league_id]
     if SELECTED_MODEL_COLUMNS[0] not in model_df.columns:
