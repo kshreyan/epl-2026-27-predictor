@@ -182,10 +182,13 @@ def evaluate(scope: str = "domestic") -> dict:
     if scope == "ucl":
         lines[0] = "# Expected-goals model test -- UEFA Champions League"
         lines[2] = ("Walk-forward on every 2022/23-2025/26 UCL league-phase match, ratings from UCL matches only (2021/22 "
-                    "warm-up); same model, settings and untuned 50/50 pool with UCL's Dixon-Coles as the domestic test. "
+                    "warm-up); same model, settings and untuned 50/50 pool with UCL's selected backtest model (shown in "
+                    "the 'Selected model' column; Dixon-Coles until 2026-12-10) as the domestic test. "
                     "Bar: CI excludes zero AND the pool wins at least 3 of 4 seasons. Log loss, lower is better.")
+        lines[4] = "| League | Matches | Selected model | xG model | 50/50 pool |"
+        lines[-3] = lines[-3].replace("All leagues: Dixon-Coles", "UCL: selected model")
         lines[-1] = ("**Adopted**: live UCL model-only probabilities are pooled with the xG model." if adopted else
-                     "**Not adopted**: the pool does not clear the bar; UCL's Dixon-Coles alone stays.")
+                     "**Not adopted**: the pool does not clear the bar; UCL's selected model alone stays.")
     elif scope != "domestic":
         from src.leagues import load_league_config
         name = load_league_config(scope).display_name

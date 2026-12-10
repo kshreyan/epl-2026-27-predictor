@@ -181,6 +181,14 @@ Re-added 2026-12-10 on the same pipeline as the Champions League
   |---|---|---|---|
   | UEL (1,128 league-phase matches) | Elo + pooled Dixon-Coles, 50/50 pool | 0.9870 | Elo, flat start: 1.0110 (CI on the gain [+0.007, +0.041], 7/9 seasons) |
   | UECL (488) | Elo, flat start | 1.0208 | (the pool's 1.0132 did not clear the bar: CI [-0.024, +0.037], 2/5 seasons) |
+  | UCL (944; tested afterwards with the same candidates and bar) | Elo + pooled Dixon-Coles, 50/50 pool | 0.9013 | Dixon-Coles: 0.9577 (CI on the gain [+0.030, +0.083], 9/9 seasons) |
+
+  For UCL the new base model made two downstream results change under the
+  same rules: its xG pool is no longer adopted (it now hurts: CI
+  [-0.031, -0.006], 0/4 seasons), and its market weight fell from 0.9 to
+  0.5 (a fitted weight no longer beats 50/50 significantly, one-sided
+  p=0.157). Its knockout simulation now uses the pooled model and runs
+  daily.
 
 - **Honest record for matches played while they were out.** Both were
   re-added mid-league-phase. `scripts/restore_continental_pre_kickoff_predictions.py`

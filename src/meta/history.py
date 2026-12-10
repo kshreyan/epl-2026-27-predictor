@@ -100,7 +100,12 @@ def soccer_market(league_id: str) -> pd.DataFrame:
         # UCL: Dixon-Coles at its fixed 0.9 weight (unchanged). UEL/UECL:
         # the selected model's primary_* columns at the league's own
         # cross-validated weight -- what the live predictor publishes.
-        prefix, weight = ("dc", UCL_MARKET_WEIGHT) if league_id == "ucl" else ("primary", load_market_weight(league_id))
+        # UCL switched to its selected model's primary_* columns and its
+        # cross-validated weight when its pooled model was selected (2026-12-10).
+        if "primary_home_win" in d.columns:
+            prefix, weight = "primary", load_market_weight(league_id)
+        else:
+            prefix, weight = "dc", UCL_MARKET_WEIGHT
         d = d.dropna(subset=[f"{prefix}_home_win"])
         mk = d[["market_home_win", "market_draw", "market_away_win"]].to_numpy(float)
         md = d[[f"{prefix}_home_win", f"{prefix}_draw", f"{prefix}_away_win"]].to_numpy(float)
@@ -137,7 +142,7 @@ def soccer_model(league_id: str) -> pd.DataFrame:
     from src.models.xg_model import TEST_FROM, load_xg, match_probabilities, team_ratings, xg_adopted
     bt = pd.read_csv(OUTPUTS / league_path(league_id, "backtest_match_results.csv"), parse_dates=["date"])
     bt = bt[(bt["date"] >= TEST_FROM) & (bt["date"] < "2026-07-01")]
-    if league_id in ("uel", "uecl"):
+    if league_id in ("ucl", "uel", "uecl") and "primary_home_win" in bt.columns:
         if not xg_adopted(league_id):
             out = bt[["season", "date", "home_team", "away_team", "actual_result"]].copy()
             out[["p_home", "p_draw", "p_away"]] = bt[["primary_home_win", "primary_draw", "primary_away_win"]].to_numpy()
