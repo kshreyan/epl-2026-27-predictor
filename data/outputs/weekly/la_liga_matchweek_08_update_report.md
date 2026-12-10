@@ -1,46 +1,46 @@
 # LA_LIGA Matchweek 8 Update Report
 
-Generated: 2026-11-09T06:08:30+00:00
+Generated: 2026-12-10T05:41:36+00:00
 
-Locked 9 real result(s). 271 fixtures remain to be predicted/simulated.
+Locked 10 real result(s). 228 fixtures remain to be predicted/simulated.
 
 ## Biggest title-probability movers
 
-| team                      |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
-|:--------------------------|---------------------------:|---------------------------:|--------------------------------:|
-| Atlético de Madrid        |                    0.00301 |                    0.01209 |                         0       |
-| Real Betis                |                    8e-05   |                    0.0804  |                        -0.00037 |
-| Elche CF                  |                    0       |                   -0.0072  |                         0.00081 |
-| Deportivo Alavés          |                    0       |                   -0.00646 |                         0.01072 |
-| R. Racing Club            |                    0       |                   -0.001   |                        -0.00497 |
-| RC Deportivo              |                    0       |                   -0.00157 |                         0.00596 |
-| Valencia CF               |                    0       |                   -0.00106 |                        -0.01212 |
-| Getafe CF                 |                    0       |                   -0.00172 |                         0.00594 |
-| CA Osasuna                |                    0       |                   -0.00282 |                         0.035   |
-| RCD Espanyol de Barcelona |                    0       |                   -0.00392 |                        -0.00583 |
+| team             |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
+|:-----------------|---------------------------:|---------------------------:|--------------------------------:|
+| FC Barcelona     |                    0.00015 |                    0       |                         0       |
+| Real Madrid      |                    4e-05   |                   -0.00025 |                         0       |
+| Sevilla FC       |                    0       |                   -0.0052  |                        -0.00019 |
+| Villarreal CF    |                    0       |                   -0.00918 |                         0       |
+| Celta Vigo       |                    0       |                   -0.00029 |                        -0.00249 |
+| CA Osasuna       |                    0       |                    0       |                        -0.0023  |
+| Athletic Club    |                    0       |                    0.06469 |                        -0.00446 |
+| Real Sociedad    |                    0       |                   -0.00129 |                        -0.0004  |
+| Deportivo Alavés |                    0       |                   -0.00181 |                        -0.00128 |
+| Rayo Vallecano   |                    0       |                   -0.00867 |                         0.04292 |
 
 ## Scoring
 
 Two tracks, never pooled: **preseason** is the frozen `preseason-2026-27-v2` tag's forecast (no dc_raw baseline available for it -- that field didn't exist yet when v2 was tagged); **operational** is the model's latest pre-kickoff prediction at any point in the season.
 
-This matchweek (9 scored match(es)):
+This matchweek (10 scored match(es)):
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |           9 |     0.7969 |  0.4508 | 0.1023 |
-| operational | dc_raw     |           9 |     0.9028 |  0.5237 | 0.1249 |
+| operational | production |          10 |     0.8233 |  0.4701 | 0.12   |
+| operational | dc_raw     |          10 |     0.9234 |  0.5389 | 0.1416 |
 | operational | market     |           5 |     0.6932 |  0.3848 | 0.0834 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
 
-Cumulative, all 55 real match(es) scored so far this season:
+Cumulative, all 98 real match(es) scored so far this season:
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |          55 |     0.8792 |  0.5114 | 0.1707 |
-| operational | dc_raw     |          55 |     0.8908 |  0.5237 | 0.1744 |
-| operational | market     |          27 |     0.893  |  0.5235 | 0.1726 |
+| operational | production |          98 |     0.9319 |  0.5466 | 0.189  |
+| operational | dc_raw     |          98 |     0.9408 |  0.555  | 0.1923 |
+| operational | market     |          53 |     0.9136 |  0.5379 | 0.1785 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
@@ -57,6 +57,7 @@ Matches where the actual outcome sat furthest into the model's predicted tail (l
 | Levante UD       | Sevilla FC                | draw            |                                    0.2925 |
 | Elche CF         | Celta Vigo                | draw            |                                    0.2985 |
 | Málaga CF        | RCD Espanyol de Barcelona | draw            |                                    0.335  |
+| Rayo Vallecano   | Athletic Club             | away_win        |                                    0.3462 |
 | Deportivo Alavés | Atlético de Madrid        | away_win        |                                    0.4958 |
 | Real Betis       | CA Osasuna                | home_win        |                                    0.5785 |
 | Real Sociedad    | RC Deportivo              | home_win        |                                    0.59   |
