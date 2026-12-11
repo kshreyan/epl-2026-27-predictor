@@ -1,6 +1,6 @@
 {
   "league": "la_liga",
-  "generated_at": "2026-12-10T07:13:13+00:00",
+  "generated_at": "2026-12-11T06:05:42+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
   "record_count": 73,
@@ -26,10 +26,10 @@
       "model_home_win_prob": 0.3923,
       "model_draw_prob": 0.2571,
       "model_away_win_prob": 0.3506,
-      "market_home_win_prob": 0.2424,
-      "market_draw_prob": 0.2695,
-      "market_away_win_prob": 0.488,
-      "max_class_disagreement": 0.1499
+      "market_home_win_prob": 0.2401,
+      "market_draw_prob": 0.2674,
+      "market_away_win_prob": 0.4925,
+      "max_class_disagreement": 0.1522
     },
     {
       "match_id": "LALIGA2627_MW17_168_RayoVallecano_M\u00e1lagaCF",
@@ -38,10 +38,10 @@
       "model_home_win_prob": 0.7279,
       "model_draw_prob": 0.1784,
       "model_away_win_prob": 0.0937,
-      "market_home_win_prob": 0.5834,
-      "market_draw_prob": 0.2332,
-      "market_away_win_prob": 0.1834,
-      "max_class_disagreement": 0.1445
+      "market_home_win_prob": 0.5831,
+      "market_draw_prob": 0.2336,
+      "market_away_win_prob": 0.1833,
+      "max_class_disagreement": 0.1448
     },
     {
       "match_id": "LALIGA2627_MW10_092_AthleticClub_GetafeCF",
@@ -68,6 +68,18 @@
       "max_class_disagreement": 0.1243
     },
     {
+      "match_id": "LALIGA2627_MW16_152_RealBetis_R.RacingClub",
+      "home_team": "Real Betis",
+      "away_team": "R. Racing Club",
+      "model_home_win_prob": 0.7989,
+      "model_draw_prob": 0.1159,
+      "model_away_win_prob": 0.0853,
+      "market_home_win_prob": 0.6778,
+      "market_draw_prob": 0.1741,
+      "market_away_win_prob": 0.1481,
+      "max_class_disagreement": 0.1211
+    },
+    {
       "match_id": "LALIGA2627_MW11_104_ElcheCF_ValenciaCF",
       "home_team": "Elche CF",
       "away_team": "Valencia CF",
@@ -90,18 +102,6 @@
       "market_draw_prob": 0.07,
       "market_away_win_prob": 0.0342,
       "max_class_disagreement": 0.1136
-    },
-    {
-      "match_id": "LALIGA2627_MW16_152_RealBetis_R.RacingClub",
-      "home_team": "Real Betis",
-      "away_team": "R. Racing Club",
-      "model_home_win_prob": 0.7989,
-      "model_draw_prob": 0.1159,
-      "model_away_win_prob": 0.0853,
-      "market_home_win_prob": 0.6869,
-      "market_draw_prob": 0.1707,
-      "market_away_win_prob": 0.1424,
-      "max_class_disagreement": 0.112
     },
     {
       "match_id": "LALIGA2627_MW06_057_LevanteUD_AthleticClub",
@@ -128,30 +128,6 @@
       "max_class_disagreement": 0.1054
     },
     {
-      "match_id": "LALIGA2627_MW17_169_SevillaFC_R.RacingClub",
-      "home_team": "Sevilla FC",
-      "away_team": "R. Racing Club",
-      "model_home_win_prob": 0.715,
-      "model_draw_prob": 0.1505,
-      "model_away_win_prob": 0.1345,
-      "market_home_win_prob": 0.6107,
-      "market_draw_prob": 0.2114,
-      "market_away_win_prob": 0.1779,
-      "max_class_disagreement": 0.1043
-    },
-    {
-      "match_id": "LALIGA2627_MW16_157_M\u00e1lagaCF_FCBarcelona",
-      "home_team": "M\u00e1laga CF",
-      "away_team": "FC Barcelona",
-      "model_home_win_prob": 0.0145,
-      "model_draw_prob": 0.0386,
-      "model_away_win_prob": 0.9469,
-      "market_home_win_prob": 0.0603,
-      "market_draw_prob": 0.0965,
-      "market_away_win_prob": 0.8433,
-      "max_class_disagreement": 0.1036
-    },
-    {
       "match_id": "LALIGA2627_MW09_081_RealBetis_FCBarcelona",
       "home_team": "Real Betis",
       "away_team": "FC Barcelona",
@@ -162,6 +138,30 @@
       "market_draw_prob": 0.1865,
       "market_away_win_prob": 0.6479,
       "max_class_disagreement": 0.1013
+    },
+    {
+      "match_id": "LALIGA2627_MW16_159_RealSociedad_GetafeCF",
+      "home_team": "Real Sociedad",
+      "away_team": "Getafe CF",
+      "model_home_win_prob": 0.5127,
+      "model_draw_prob": 0.2807,
+      "model_away_win_prob": 0.2067,
+      "market_home_win_prob": 0.6109,
+      "market_draw_prob": 0.226,
+      "market_away_win_prob": 0.1631,
+      "max_class_disagreement": 0.0982
+    },
+    {
+      "match_id": "LALIGA2627_MW17_169_SevillaFC_R.RacingClub",
+      "home_team": "Sevilla FC",
+      "away_team": "R. Racing Club",
+      "model_home_win_prob": 0.715,
+      "model_draw_prob": 0.1505,
+      "model_away_win_prob": 0.1345,
+      "market_home_win_prob": 0.619,
+      "market_draw_prob": 0.2077,
+      "market_away_win_prob": 0.1732,
+      "max_class_disagreement": 0.096
     },
     {
       "match_id": "LALIGA2627_MW07_068_SevillaFC_FCBarcelona",
@@ -176,18 +176,6 @@
       "max_class_disagreement": 0.0944
     },
     {
-      "match_id": "LALIGA2627_MW16_159_RealSociedad_GetafeCF",
-      "home_team": "Real Sociedad",
-      "away_team": "Getafe CF",
-      "model_home_win_prob": 0.5127,
-      "model_draw_prob": 0.2807,
-      "model_away_win_prob": 0.2067,
-      "market_home_win_prob": 0.6068,
-      "market_draw_prob": 0.2265,
-      "market_away_win_prob": 0.1668,
-      "max_class_disagreement": 0.0941
-    },
-    {
       "match_id": "LALIGA2627_MW13_129_RealMadrid_CeltaVigo",
       "home_team": "Real Madrid",
       "away_team": "Celta Vigo",
@@ -198,6 +186,18 @@
       "market_draw_prob": 0.1194,
       "market_away_win_prob": 0.0621,
       "max_class_disagreement": 0.0935
+    },
+    {
+      "match_id": "LALIGA2627_MW16_157_M\u00e1lagaCF_FCBarcelona",
+      "home_team": "M\u00e1laga CF",
+      "away_team": "FC Barcelona",
+      "model_home_win_prob": 0.0145,
+      "model_draw_prob": 0.0386,
+      "model_away_win_prob": 0.9469,
+      "market_home_win_prob": 0.0551,
+      "market_draw_prob": 0.0908,
+      "market_away_win_prob": 0.8541,
+      "max_class_disagreement": 0.0928
     },
     {
       "match_id": "LALIGA2627_MW08_075_LevanteUD_SevillaFC",
@@ -236,18 +236,6 @@
       "max_class_disagreement": 0.0778
     },
     {
-      "match_id": "LALIGA2627_MW17_167_CAOsasuna_VillarrealCF",
-      "home_team": "CA Osasuna",
-      "away_team": "Villarreal CF",
-      "model_home_win_prob": 0.2693,
-      "model_draw_prob": 0.2544,
-      "model_away_win_prob": 0.4762,
-      "market_home_win_prob": 0.3383,
-      "market_draw_prob": 0.263,
-      "market_away_win_prob": 0.3987,
-      "max_class_disagreement": 0.0775
-    },
-    {
       "match_id": "LALIGA2627_MW12_113_ElcheCF_RealBetis",
       "home_team": "Elche CF",
       "away_team": "Real Betis",
@@ -258,6 +246,18 @@
       "market_draw_prob": 0.2541,
       "market_away_win_prob": 0.4491,
       "max_class_disagreement": 0.0774
+    },
+    {
+      "match_id": "LALIGA2627_MW17_167_CAOsasuna_VillarrealCF",
+      "home_team": "CA Osasuna",
+      "away_team": "Villarreal CF",
+      "model_home_win_prob": 0.2693,
+      "model_draw_prob": 0.2544,
+      "model_away_win_prob": 0.4762,
+      "market_home_win_prob": 0.3384,
+      "market_draw_prob": 0.2625,
+      "market_away_win_prob": 0.3991,
+      "max_class_disagreement": 0.0771
     },
     {
       "match_id": "LALIGA2627_MW14_139_RealSociedad_SevillaFC",
@@ -398,10 +398,22 @@
       "model_home_win_prob": 0.6549,
       "model_draw_prob": 0.2093,
       "model_away_win_prob": 0.1358,
-      "market_home_win_prob": 0.717,
-      "market_draw_prob": 0.1774,
-      "market_away_win_prob": 0.1056,
-      "max_class_disagreement": 0.0621
+      "market_home_win_prob": 0.7186,
+      "market_draw_prob": 0.1767,
+      "market_away_win_prob": 0.1047,
+      "max_class_disagreement": 0.0637
+    },
+    {
+      "match_id": "LALIGA2627_MW16_158_RealMadrid_CAOsasuna",
+      "home_team": "Real Madrid",
+      "away_team": "CA Osasuna",
+      "model_home_win_prob": 0.7729,
+      "model_draw_prob": 0.1538,
+      "model_away_win_prob": 0.0734,
+      "market_home_win_prob": 0.8343,
+      "market_draw_prob": 0.1051,
+      "market_away_win_prob": 0.0607,
+      "max_class_disagreement": 0.0614
     },
     {
       "match_id": "LALIGA2627_MW07_070_VillarrealCF_LevanteUD",
@@ -434,22 +446,10 @@
       "model_home_win_prob": 0.4747,
       "model_draw_prob": 0.264,
       "model_away_win_prob": 0.2613,
-      "market_home_win_prob": 0.5329,
-      "market_draw_prob": 0.2548,
-      "market_away_win_prob": 0.2123,
-      "max_class_disagreement": 0.0582
-    },
-    {
-      "match_id": "LALIGA2627_MW16_158_RealMadrid_CAOsasuna",
-      "home_team": "Real Madrid",
-      "away_team": "CA Osasuna",
-      "model_home_win_prob": 0.7729,
-      "model_draw_prob": 0.1538,
-      "model_away_win_prob": 0.0734,
-      "market_home_win_prob": 0.8302,
-      "market_draw_prob": 0.1075,
-      "market_away_win_prob": 0.0624,
-      "max_class_disagreement": 0.0573
+      "market_home_win_prob": 0.5334,
+      "market_draw_prob": 0.255,
+      "market_away_win_prob": 0.2117,
+      "max_class_disagreement": 0.0587
     },
     {
       "match_id": "LALIGA2627_MW17_166_GetafeCF_LevanteUD",
@@ -458,10 +458,10 @@
       "model_home_win_prob": 0.3514,
       "model_draw_prob": 0.3238,
       "model_away_win_prob": 0.3247,
-      "market_home_win_prob": 0.4087,
+      "market_home_win_prob": 0.4089,
       "market_draw_prob": 0.2876,
-      "market_away_win_prob": 0.3037,
-      "max_class_disagreement": 0.0573
+      "market_away_win_prob": 0.3035,
+      "max_class_disagreement": 0.0575
     },
     {
       "match_id": "LALIGA2627_MW12_117_RealSociedad_RayoVallecano",
@@ -506,10 +506,10 @@
       "model_home_win_prob": 0.2519,
       "model_draw_prob": 0.2672,
       "model_away_win_prob": 0.4808,
-      "market_home_win_prob": 0.2894,
-      "market_draw_prob": 0.2782,
-      "market_away_win_prob": 0.4323,
-      "max_class_disagreement": 0.0485
+      "market_home_win_prob": 0.2876,
+      "market_draw_prob": 0.2772,
+      "market_away_win_prob": 0.4352,
+      "max_class_disagreement": 0.0456
     },
     {
       "match_id": "LALIGA2627_MW16_160_VillarrealCF_RayoVallecano",
@@ -518,10 +518,10 @@
       "model_home_win_prob": 0.6182,
       "model_draw_prob": 0.2206,
       "model_away_win_prob": 0.1612,
-      "market_home_win_prob": 0.576,
-      "market_draw_prob": 0.2254,
-      "market_away_win_prob": 0.1985,
-      "max_class_disagreement": 0.0422
+      "market_home_win_prob": 0.5751,
+      "market_draw_prob": 0.2273,
+      "market_away_win_prob": 0.1976,
+      "max_class_disagreement": 0.0431
     },
     {
       "match_id": "LALIGA2627_MW09_085_GetafeCF_RayoVallecano",
@@ -548,30 +548,6 @@
       "max_class_disagreement": 0.0408
     },
     {
-      "match_id": "LALIGA2627_MW17_165_FCBarcelona_RealSociedad",
-      "home_team": "FC Barcelona",
-      "away_team": "Real Sociedad",
-      "model_home_win_prob": 0.8689,
-      "model_draw_prob": 0.0826,
-      "model_away_win_prob": 0.0486,
-      "market_home_win_prob": 0.8297,
-      "market_draw_prob": 0.1026,
-      "market_away_win_prob": 0.0677,
-      "max_class_disagreement": 0.0392
-    },
-    {
-      "match_id": "LALIGA2627_MW17_163_CeltaVigo_Atl\u00e9ticodeMadrid",
-      "home_team": "Celta Vigo",
-      "away_team": "Atl\u00e9tico de Madrid",
-      "model_home_win_prob": 0.2747,
-      "model_draw_prob": 0.2641,
-      "model_away_win_prob": 0.4612,
-      "market_home_win_prob": 0.2358,
-      "market_draw_prob": 0.2705,
-      "market_away_win_prob": 0.4937,
-      "max_class_disagreement": 0.0389
-    },
-    {
       "match_id": "LALIGA2627_MW11_109_RayoVallecano_CeltaVigo",
       "home_team": "Rayo Vallecano",
       "away_team": "Celta Vigo",
@@ -582,6 +558,18 @@
       "market_draw_prob": 0.2865,
       "market_away_win_prob": 0.3087,
       "max_class_disagreement": 0.0387
+    },
+    {
+      "match_id": "LALIGA2627_MW17_163_CeltaVigo_Atl\u00e9ticodeMadrid",
+      "home_team": "Celta Vigo",
+      "away_team": "Atl\u00e9tico de Madrid",
+      "model_home_win_prob": 0.2747,
+      "model_draw_prob": 0.2641,
+      "model_away_win_prob": 0.4612,
+      "market_home_win_prob": 0.2363,
+      "market_draw_prob": 0.27,
+      "market_away_win_prob": 0.4937,
+      "max_class_disagreement": 0.0384
     },
     {
       "match_id": "LALIGA2627_MW13_125_LevanteUD_ElcheCF",
@@ -596,6 +584,18 @@
       "max_class_disagreement": 0.037
     },
     {
+      "match_id": "LALIGA2627_MW17_165_FCBarcelona_RealSociedad",
+      "home_team": "FC Barcelona",
+      "away_team": "Real Sociedad",
+      "model_home_win_prob": 0.8689,
+      "model_draw_prob": 0.0826,
+      "model_away_win_prob": 0.0486,
+      "market_home_win_prob": 0.832,
+      "market_draw_prob": 0.1017,
+      "market_away_win_prob": 0.0663,
+      "max_class_disagreement": 0.0369
+    },
+    {
       "match_id": "LALIGA2627_MW06_053_RealBetis_GetafeCF",
       "home_team": "Real Betis",
       "away_team": "Getafe CF",
@@ -608,18 +608,6 @@
       "max_class_disagreement": 0.0358
     },
     {
-      "match_id": "LALIGA2627_MW16_156_LevanteUD_DeportivoAlav\u00e9s",
-      "home_team": "Levante UD",
-      "away_team": "Deportivo Alav\u00e9s",
-      "model_home_win_prob": 0.3885,
-      "model_draw_prob": 0.2683,
-      "model_away_win_prob": 0.3432,
-      "market_home_win_prob": 0.3547,
-      "market_draw_prob": 0.282,
-      "market_away_win_prob": 0.3632,
-      "max_class_disagreement": 0.0338
-    },
-    {
       "match_id": "LALIGA2627_MW13_123_FCBarcelona_VillarrealCF",
       "home_team": "FC Barcelona",
       "away_team": "Villarreal CF",
@@ -629,18 +617,6 @@
       "market_home_win_prob": 0.7915,
       "market_draw_prob": 0.1261,
       "market_away_win_prob": 0.0824,
-      "max_class_disagreement": 0.033
-    },
-    {
-      "match_id": "LALIGA2627_MW17_162_AthleticClub_RealBetis",
-      "home_team": "Athletic Club",
-      "away_team": "Real Betis",
-      "model_home_win_prob": 0.4252,
-      "model_draw_prob": 0.2609,
-      "model_away_win_prob": 0.3139,
-      "market_home_win_prob": 0.4582,
-      "market_draw_prob": 0.2608,
-      "market_away_win_prob": 0.281,
       "max_class_disagreement": 0.033
     },
     {
@@ -666,6 +642,18 @@
       "market_draw_prob": 0.2337,
       "market_away_win_prob": 0.2156,
       "max_class_disagreement": 0.0324
+    },
+    {
+      "match_id": "LALIGA2627_MW16_156_LevanteUD_DeportivoAlav\u00e9s",
+      "home_team": "Levante UD",
+      "away_team": "Deportivo Alav\u00e9s",
+      "model_home_win_prob": 0.3885,
+      "model_draw_prob": 0.2683,
+      "model_away_win_prob": 0.3432,
+      "market_home_win_prob": 0.3567,
+      "market_draw_prob": 0.2822,
+      "market_away_win_prob": 0.3611,
+      "max_class_disagreement": 0.0318
     },
     {
       "match_id": "LALIGA2627_MW15_145_GetafeCF_ValenciaCF",
@@ -728,16 +716,28 @@
       "max_class_disagreement": 0.0255
     },
     {
+      "match_id": "LALIGA2627_MW17_162_AthleticClub_RealBetis",
+      "home_team": "Athletic Club",
+      "away_team": "Real Betis",
+      "model_home_win_prob": 0.4252,
+      "model_draw_prob": 0.2609,
+      "model_away_win_prob": 0.3139,
+      "market_home_win_prob": 0.444,
+      "market_draw_prob": 0.266,
+      "market_away_win_prob": 0.29,
+      "max_class_disagreement": 0.0239
+    },
+    {
       "match_id": "LALIGA2627_MW17_170_ValenciaCF_RCDEspanyoldeBarcelona",
       "home_team": "Valencia CF",
       "away_team": "RCD Espanyol de Barcelona",
       "model_home_win_prob": 0.4116,
       "model_draw_prob": 0.3075,
       "model_away_win_prob": 0.2809,
-      "market_home_win_prob": 0.4321,
-      "market_draw_prob": 0.2856,
-      "market_away_win_prob": 0.2823,
-      "max_class_disagreement": 0.0219
+      "market_home_win_prob": 0.4319,
+      "market_draw_prob": 0.2852,
+      "market_away_win_prob": 0.2829,
+      "max_class_disagreement": 0.0223
     },
     {
       "match_id": "LALIGA2627_MW15_143_Atl\u00e9ticodeMadrid_RealBetis",
@@ -794,10 +794,10 @@
       "model_home_win_prob": 0.103,
       "model_draw_prob": 0.1797,
       "model_away_win_prob": 0.7172,
-      "market_home_win_prob": 0.1202,
-      "market_draw_prob": 0.1674,
-      "market_away_win_prob": 0.7124,
-      "max_class_disagreement": 0.0172
+      "market_home_win_prob": 0.1149,
+      "market_draw_prob": 0.1627,
+      "market_away_win_prob": 0.7224,
+      "max_class_disagreement": 0.017
     },
     {
       "match_id": "LALIGA2627_MW07_067_CAOsasuna_RayoVallecano",
@@ -818,10 +818,10 @@
       "model_home_win_prob": 0.3711,
       "model_draw_prob": 0.3077,
       "model_away_win_prob": 0.3213,
-      "market_home_win_prob": 0.368,
-      "market_draw_prob": 0.2974,
-      "market_away_win_prob": 0.3345,
-      "max_class_disagreement": 0.0132
+      "market_home_win_prob": 0.3677,
+      "market_draw_prob": 0.2969,
+      "market_away_win_prob": 0.3354,
+      "max_class_disagreement": 0.0141
     },
     {
       "match_id": "LALIGA2627_MW14_132_CeltaVigo_VillarrealCF",
