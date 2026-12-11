@@ -1,6 +1,6 @@
 {
  "league": "bundesliga",
- "generated_at": "2026-12-11T08:50:02+00:00",
+ "generated_at": "2026-12-11T16:48:56+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -40,233 +40,23 @@
    "original_pick": "Hamburger SV",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4201,
-    "draw": 0.27040000000000003,
-    "away_win": 0.3095
+    "home_win": 0.425,
+    "draw": 0.26752675267526754,
+    "away_win": 0.3074
    },
-   "base_win_probability": 0.4201,
-   "market_probability": 0.4201,
+   "base_win_probability": 0.425,
+   "market_probability": 0.425,
    "model_only_probability": 0.6216,
-   "meta_failure_probability": 0.5821,
-   "meta_success_probability": 0.4179,
-   "probability_adjustment": -0.0022,
-   "uncertainty_low": 0.3951,
-   "uncertainty_high": 0.4314,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.237,
-   "expected_value_at_average_price": -0.065,
-   "line_movement": -0.002,
-   "historical_comparable_accuracy": 0.44266666666666665,
-   "historical_comparable_n": 375,
-   "risk_factors_increasing": [
-    "published probability 42% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
-  },
-  {
-   "match_id": "BUNDESLIGA2627_MW13_109_SCPaderborn07_SVElversberg",
-   "kickoff_utc": "2026-12-12T14:30:00+00:00",
-   "league": "bundesliga",
-   "home_team": "SC Paderborn 07",
-   "away_team": "SV Elversberg",
-   "regime": "market",
-   "original_pick": "SC Paderborn 07",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.4132,
-    "draw": 0.2519,
-    "away_win": 0.3349
-   },
-   "base_win_probability": 0.4132,
-   "market_probability": 0.4132,
-   "model_only_probability": 0.5431,
-   "meta_failure_probability": 0.5891,
-   "meta_success_probability": 0.4109,
-   "probability_adjustment": -0.0023,
-   "uncertainty_low": 0.3866,
-   "uncertainty_high": 0.4241,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.273,
-   "expected_value_at_average_price": -0.0659,
-   "line_movement": -0.0189,
-   "historical_comparable_accuracy": 0.44266666666666665,
-   "historical_comparable_n": 375,
-   "risk_factors_increasing": [
-    "published probability 41% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
-  },
-  {
-   "match_id": "BUNDESLIGA2627_MW13_111_1.FCK\u00f6ln_RBLeipzig",
-   "kickoff_utc": "2026-12-12T14:30:00+00:00",
-   "league": "bundesliga",
-   "home_team": "1. FC K\u00f6ln",
-   "away_team": "RB Leipzig",
-   "regime": "market",
-   "original_pick": "RB Leipzig",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.2654,
-    "draw": 0.2304,
-    "away_win": 0.5042
-   },
-   "base_win_probability": 0.5042,
-   "market_probability": 0.5042,
-   "model_only_probability": 0.4983,
-   "meta_failure_probability": 0.4965,
-   "meta_success_probability": 0.5035,
-   "probability_adjustment": -0.0007,
-   "uncertainty_low": 0.4878,
-   "uncertainty_high": 0.5185,
-   "risk_level": "Moderate Risk",
-   "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.861,
-   "expected_value_at_average_price": -0.0631,
-   "line_movement": 0.0,
-   "historical_comparable_accuracy": 0.46923076923076923,
-   "historical_comparable_n": 390,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 50% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
-  },
-  {
-   "match_id": "BUNDESLIGA2627_MW13_116_VfBStuttgart_1.FCUnionBerlin",
-   "kickoff_utc": "2026-12-12T14:30:00+00:00",
-   "league": "bundesliga",
-   "home_team": "VfB Stuttgart",
-   "away_team": "1. FC Union Berlin",
-   "regime": "market",
-   "original_pick": "VfB Stuttgart",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.6816,
-    "draw": 0.1779,
-    "away_win": 0.1405
-   },
-   "base_win_probability": 0.6816,
-   "market_probability": 0.6816,
-   "model_only_probability": 0.7025,
-   "meta_failure_probability": 0.316,
-   "meta_success_probability": 0.684,
-   "probability_adjustment": 0.0024,
-   "uncertainty_low": 0.6637,
-   "uncertainty_high": 0.7104,
-   "risk_level": "Very Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.375,
-   "expected_value_at_average_price": -0.0593,
-   "line_movement": -0.0272,
-   "historical_comparable_accuracy": 0.7507163323782235,
-   "historical_comparable_n": 349,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 68% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
-  },
-  {
-   "match_id": "BUNDESLIGA2627_MW13_117_BorussiaDortmund_FCAugsburg",
-   "kickoff_utc": "2026-12-12T14:30:00+00:00",
-   "league": "bundesliga",
-   "home_team": "Borussia Dortmund",
-   "away_team": "FC Augsburg",
-   "regime": "market",
-   "original_pick": "Borussia Dortmund",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.6161,
-    "draw": 0.2003,
-    "away_win": 0.1836
-   },
-   "base_win_probability": 0.6161,
-   "market_probability": 0.6161,
-   "model_only_probability": 0.6736,
-   "meta_failure_probability": 0.3826,
-   "meta_success_probability": 0.6174,
-   "probability_adjustment": 0.0013,
-   "uncertainty_low": 0.5997,
-   "uncertainty_high": 0.6393,
-   "risk_level": "Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.524,
-   "expected_value_at_average_price": -0.0589,
-   "line_movement": -0.0443,
-   "historical_comparable_accuracy": 0.6289473684210527,
-   "historical_comparable_n": 380,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 62% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
-  },
-  {
-   "match_id": "BUNDESLIGA2627_MW13_113_BorussiaM\u00f6nchengladbach_EintrachtFrankfurt",
-   "kickoff_utc": "2026-12-12T17:30:00+00:00",
-   "league": "bundesliga",
-   "home_team": "Borussia M\u00f6nchengladbach",
-   "away_team": "Eintracht Frankfurt",
-   "regime": "market",
-   "original_pick": "Eintracht Frankfurt",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.3314,
-    "draw": 0.2426,
-    "away_win": 0.426
-   },
-   "base_win_probability": 0.426,
-   "market_probability": 0.426,
-   "model_only_probability": 0.3859,
-   "meta_failure_probability": 0.5761,
-   "meta_success_probability": 0.4239,
+   "meta_failure_probability": 0.577,
+   "meta_success_probability": 0.423,
    "probability_adjustment": -0.0021,
-   "uncertainty_low": 0.4023,
-   "uncertainty_high": 0.4377,
+   "uncertainty_low": 0.4012,
+   "uncertainty_high": 0.4367,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.199,
-   "expected_value_at_average_price": -0.0676,
-   "line_movement": 0.024,
+   "average_price": 2.213,
+   "expected_value_at_average_price": -0.0641,
+   "line_movement": 0.0029,
    "historical_comparable_accuracy": 0.44266666666666665,
    "historical_comparable_n": 375,
    "risk_factors_increasing": [
@@ -280,7 +70,217 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
+  },
+  {
+   "match_id": "BUNDESLIGA2627_MW13_109_SCPaderborn07_SVElversberg",
+   "kickoff_utc": "2026-12-12T14:30:00+00:00",
+   "league": "bundesliga",
+   "home_team": "SC Paderborn 07",
+   "away_team": "SV Elversberg",
+   "regime": "market",
+   "original_pick": "SC Paderborn 07",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.415,
+    "draw": 0.2506,
+    "away_win": 0.3344
+   },
+   "base_win_probability": 0.415,
+   "market_probability": 0.415,
+   "model_only_probability": 0.5431,
+   "meta_failure_probability": 0.5873,
+   "meta_success_probability": 0.4127,
+   "probability_adjustment": -0.0023,
+   "uncertainty_low": 0.3888,
+   "uncertainty_high": 0.426,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 2.263,
+   "expected_value_at_average_price": -0.066,
+   "line_movement": -0.0171,
+   "historical_comparable_accuracy": 0.44266666666666665,
+   "historical_comparable_n": 375,
+   "risk_factors_increasing": [
+    "published probability 42% for the pick (the only input of the deployed platt policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "7dda1a6c2c52",
+   "last_updated": "2026-12-11T16:46:55+00:00"
+  },
+  {
+   "match_id": "BUNDESLIGA2627_MW13_111_1.FCK\u00f6ln_RBLeipzig",
+   "kickoff_utc": "2026-12-12T14:30:00+00:00",
+   "league": "bundesliga",
+   "home_team": "1. FC K\u00f6ln",
+   "away_team": "RB Leipzig",
+   "regime": "market",
+   "original_pick": "RB Leipzig",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.259,
+    "draw": 0.2297,
+    "away_win": 0.5113
+   },
+   "base_win_probability": 0.5113,
+   "market_probability": 0.5113,
+   "model_only_probability": 0.4983,
+   "meta_failure_probability": 0.4892,
+   "meta_success_probability": 0.5108,
+   "probability_adjustment": -0.0005,
+   "uncertainty_low": 0.4951,
+   "uncertainty_high": 0.5263,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "average_price": 1.836,
+   "expected_value_at_average_price": -0.0621,
+   "line_movement": 0.0071,
+   "historical_comparable_accuracy": 0.46923076923076923,
+   "historical_comparable_n": 390,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 51% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "7dda1a6c2c52",
+   "last_updated": "2026-12-11T16:46:55+00:00"
+  },
+  {
+   "match_id": "BUNDESLIGA2627_MW13_116_VfBStuttgart_1.FCUnionBerlin",
+   "kickoff_utc": "2026-12-12T14:30:00+00:00",
+   "league": "bundesliga",
+   "home_team": "VfB Stuttgart",
+   "away_team": "1. FC Union Berlin",
+   "regime": "market",
+   "original_pick": "VfB Stuttgart",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6788,
+    "draw": 0.178,
+    "away_win": 0.1432
+   },
+   "base_win_probability": 0.6788,
+   "market_probability": 0.6788,
+   "model_only_probability": 0.7025,
+   "meta_failure_probability": 0.3189,
+   "meta_success_probability": 0.6811,
+   "probability_adjustment": 0.0023,
+   "uncertainty_low": 0.661,
+   "uncertainty_high": 0.7073,
+   "risk_level": "Very Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": 1.382,
+   "expected_value_at_average_price": -0.0588,
+   "line_movement": -0.03,
+   "historical_comparable_accuracy": 0.7507163323782235,
+   "historical_comparable_n": 349,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 68% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "7dda1a6c2c52",
+   "last_updated": "2026-12-11T16:46:55+00:00"
+  },
+  {
+   "match_id": "BUNDESLIGA2627_MW13_117_BorussiaDortmund_FCAugsburg",
+   "kickoff_utc": "2026-12-12T14:30:00+00:00",
+   "league": "bundesliga",
+   "home_team": "Borussia Dortmund",
+   "away_team": "FC Augsburg",
+   "regime": "market",
+   "original_pick": "Borussia Dortmund",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.6166,
+    "draw": 0.1994,
+    "away_win": 0.184
+   },
+   "base_win_probability": 0.6166,
+   "market_probability": 0.6166,
+   "model_only_probability": 0.6736,
+   "meta_failure_probability": 0.3821,
+   "meta_success_probability": 0.6179,
+   "probability_adjustment": 0.0013,
+   "uncertainty_low": 0.6002,
+   "uncertainty_high": 0.6399,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": 1.523,
+   "expected_value_at_average_price": -0.0586,
+   "line_movement": -0.0438,
+   "historical_comparable_accuracy": 0.6289473684210527,
+   "historical_comparable_n": 380,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 62% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "7dda1a6c2c52",
+   "last_updated": "2026-12-11T16:46:55+00:00"
+  },
+  {
+   "match_id": "BUNDESLIGA2627_MW13_113_BorussiaM\u00f6nchengladbach_EintrachtFrankfurt",
+   "kickoff_utc": "2026-12-12T17:30:00+00:00",
+   "league": "bundesliga",
+   "home_team": "Borussia M\u00f6nchengladbach",
+   "away_team": "Eintracht Frankfurt",
+   "regime": "market",
+   "original_pick": "Eintracht Frankfurt",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.3245,
+    "draw": 0.2435,
+    "away_win": 0.432
+   },
+   "base_win_probability": 0.432,
+   "market_probability": 0.432,
+   "model_only_probability": 0.3859,
+   "meta_failure_probability": 0.57,
+   "meta_success_probability": 0.43,
+   "probability_adjustment": -0.002,
+   "uncertainty_low": 0.4097,
+   "uncertainty_high": 0.4439,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 2.171,
+   "expected_value_at_average_price": -0.0663,
+   "line_movement": 0.03,
+   "historical_comparable_accuracy": 0.44266666666666665,
+   "historical_comparable_n": 375,
+   "risk_factors_increasing": [
+    "published probability 43% for the pick (the only input of the deployed platt policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "7dda1a6c2c52",
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW13_114_1.FSVMainz05_Sport-ClubFreiburg",
@@ -292,23 +292,23 @@
    "original_pick": "1. FSV Mainz 05",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.3982,
-    "draw": 0.2651,
-    "away_win": 0.3367
+    "home_win": 0.3964,
+    "draw": 0.266,
+    "away_win": 0.3376
    },
-   "base_win_probability": 0.3982,
-   "market_probability": 0.3982,
+   "base_win_probability": 0.3964,
+   "market_probability": 0.3964,
    "model_only_probability": 0.4211,
-   "meta_failure_probability": 0.6043,
-   "meta_success_probability": 0.3957,
-   "probability_adjustment": -0.0025,
-   "uncertainty_low": 0.3687,
-   "uncertainty_high": 0.4082,
+   "meta_failure_probability": 0.6062,
+   "meta_success_probability": 0.3938,
+   "probability_adjustment": -0.0026,
+   "uncertainty_low": 0.3666,
+   "uncertainty_high": 0.4062,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.352,
-   "expected_value_at_average_price": -0.0694,
-   "line_movement": 0.0187,
+   "average_price": 2.366,
+   "expected_value_at_average_price": -0.0682,
+   "line_movement": 0.0169,
    "historical_comparable_accuracy": 0.44266666666666665,
    "historical_comparable_n": 375,
    "risk_factors_increasing": [
@@ -322,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW13_115_TSGHoffenheim_FCBayernM\u00fcnchen",
@@ -334,28 +334,28 @@
    "original_pick": "FC Bayern M\u00fcnchen",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2237,
-    "draw": 0.2073,
-    "away_win": 0.569
+    "home_win": 0.2544,
+    "draw": 0.2222,
+    "away_win": 0.5234
    },
-   "base_win_probability": 0.569,
-   "market_probability": 0.569,
+   "base_win_probability": 0.5234,
+   "market_probability": 0.5234,
    "model_only_probability": 0.7084,
-   "meta_failure_probability": 0.4305,
-   "meta_success_probability": 0.5695,
-   "probability_adjustment": 0.0005,
-   "uncertainty_low": 0.5551,
-   "uncertainty_high": 0.5879,
+   "meta_failure_probability": 0.4769,
+   "meta_success_probability": 0.5231,
+   "probability_adjustment": -0.0003,
+   "uncertainty_low": 0.5077,
+   "uncertainty_high": 0.5396,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.649,
-   "expected_value_at_average_price": -0.0611,
-   "line_movement": -0.0723,
+   "average_price": 1.792,
+   "expected_value_at_average_price": -0.0627,
+   "line_movement": -0.1179,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 57% for the pick (the only input of the deployed platt policy)"
+    "published probability 52% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -364,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW13_110_SVWerderBremen_Bayer04Leverkusen",
@@ -377,27 +377,27 @@
    "original_outcome": "away_win",
    "original_probabilities": {
     "home_win": 0.2579,
-    "draw": 0.2265,
-    "away_win": 0.5156
+    "draw": 0.2283,
+    "away_win": 0.5138
    },
-   "base_win_probability": 0.5156,
-   "market_probability": 0.5156,
+   "base_win_probability": 0.5138,
+   "market_probability": 0.5138,
    "model_only_probability": 0.4846,
-   "meta_failure_probability": 0.4849,
-   "meta_success_probability": 0.5151,
+   "meta_failure_probability": 0.4867,
+   "meta_success_probability": 0.5133,
    "probability_adjustment": -0.0005,
-   "uncertainty_low": 0.4996,
-   "uncertainty_high": 0.531,
+   "uncertainty_low": 0.4977,
+   "uncertainty_high": 0.5291,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.82,
-   "expected_value_at_average_price": -0.0623,
-   "line_movement": 0.0391,
+   "average_price": 1.827,
+   "expected_value_at_average_price": -0.0624,
+   "line_movement": 0.0373,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 52% for the pick (the only input of the deployed platt policy)"
+    "published probability 51% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -406,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_126_FCBayernM\u00fcnchen_SVWerderBremen",
@@ -418,28 +418,28 @@
    "original_pick": "FC Bayern M\u00fcnchen",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7625,
-    "draw": 0.13330000000000003,
-    "away_win": 0.1042
+    "home_win": 0.7291,
+    "draw": 0.1503,
+    "away_win": 0.1206
    },
-   "base_win_probability": 0.7625,
-   "market_probability": 0.7625,
+   "base_win_probability": 0.7291,
+   "market_probability": 0.7291,
    "model_only_probability": 0.8496,
-   "meta_failure_probability": 0.2342,
-   "meta_success_probability": 0.7658,
-   "probability_adjustment": 0.0033,
-   "uncertainty_low": 0.7422,
-   "uncertainty_high": 0.7982,
+   "meta_failure_probability": 0.2679,
+   "meta_success_probability": 0.7321,
+   "probability_adjustment": 0.003,
+   "uncertainty_low": 0.7096,
+   "uncertainty_high": 0.7625,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.22,
-   "expected_value_at_average_price": -0.0661,
-   "line_movement": -0.0237,
+   "average_price": 1.273,
+   "expected_value_at_average_price": -0.0683,
+   "line_movement": -0.0571,
    "historical_comparable_accuracy": 0.7507163323782235,
    "historical_comparable_n": 349,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 76% for the pick (the only input of the deployed platt policy)"
+    "published probability 73% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -448,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_118_SVElversberg_HamburgerSV",
@@ -460,23 +460,23 @@
    "original_pick": "SV Elversberg",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4706,
-    "draw": 0.2527,
-    "away_win": 0.2767
+    "home_win": 0.471,
+    "draw": 0.25207479252074794,
+    "away_win": 0.277
    },
-   "base_win_probability": 0.4706,
-   "market_probability": 0.4706,
+   "base_win_probability": 0.471,
+   "market_probability": 0.471,
    "model_only_probability": 0.506,
-   "meta_failure_probability": 0.5307,
-   "meta_success_probability": 0.4693,
+   "meta_failure_probability": 0.5303,
+   "meta_success_probability": 0.4697,
    "probability_adjustment": -0.0013,
-   "uncertainty_low": 0.4496,
-   "uncertainty_high": 0.4812,
+   "uncertainty_low": 0.45,
+   "uncertainty_high": 0.4816,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.97,
-   "expected_value_at_average_price": -0.0753,
-   "line_movement": 0.0234,
+   "average_price": 1.972,
+   "expected_value_at_average_price": -0.0739,
+   "line_movement": 0.0238,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [
@@ -490,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_121_1.FSVMainz05_1.FCK\u00f6ln",
@@ -502,23 +502,23 @@
    "original_pick": "1. FSV Mainz 05",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5313,
-    "draw": 0.2358,
-    "away_win": 0.2329
+    "home_win": 0.5314,
+    "draw": 0.2365,
+    "away_win": 0.2321
    },
-   "base_win_probability": 0.5313,
-   "market_probability": 0.5313,
+   "base_win_probability": 0.5314,
+   "market_probability": 0.5314,
    "model_only_probability": 0.5247,
-   "meta_failure_probability": 0.4689,
-   "meta_success_probability": 0.5311,
+   "meta_failure_probability": 0.4688,
+   "meta_success_probability": 0.5312,
    "probability_adjustment": -0.0002,
-   "uncertainty_low": 0.5159,
-   "uncertainty_high": 0.5483,
+   "uncertainty_low": 0.516,
+   "uncertainty_high": 0.5484,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.743,
-   "expected_value_at_average_price": -0.0743,
-   "line_movement": -0.0187,
+   "average_price": 1.746,
+   "expected_value_at_average_price": -0.0726,
+   "line_movement": -0.0186,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
@@ -532,7 +532,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_122_FCAugsburg_SCPaderborn07",
@@ -544,23 +544,23 @@
    "original_pick": "FC Augsburg",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5287,
-    "draw": 0.22620000000000004,
-    "away_win": 0.2451
+    "home_win": 0.5282,
+    "draw": 0.2266,
+    "away_win": 0.2452
    },
-   "base_win_probability": 0.5287,
-   "market_probability": 0.5287,
+   "base_win_probability": 0.5282,
+   "market_probability": 0.5282,
    "model_only_probability": 0.4815,
-   "meta_failure_probability": 0.4715,
-   "meta_success_probability": 0.5285,
+   "meta_failure_probability": 0.472,
+   "meta_success_probability": 0.528,
    "probability_adjustment": -0.0002,
-   "uncertainty_low": 0.5132,
-   "uncertainty_high": 0.5455,
+   "uncertainty_low": 0.5127,
+   "uncertainty_high": 0.5449,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.751,
-   "expected_value_at_average_price": -0.0745,
-   "line_movement": 0.0073,
+   "average_price": 1.756,
+   "expected_value_at_average_price": -0.073,
+   "line_movement": 0.0068,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
@@ -574,7 +574,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_124_Bayer04Leverkusen_EintrachtFrankfurt",
@@ -586,23 +586,23 @@
    "original_pick": "Bayer 04 Leverkusen",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6289,
-    "draw": 0.1883,
-    "away_win": 0.1828
+    "home_win": 0.6291,
+    "draw": 0.1882,
+    "away_win": 0.1827
    },
-   "base_win_probability": 0.6289,
-   "market_probability": 0.6289,
+   "base_win_probability": 0.6291,
+   "market_probability": 0.6291,
    "model_only_probability": 0.6566,
-   "meta_failure_probability": 0.3696,
-   "meta_success_probability": 0.6304,
-   "probability_adjustment": 0.0015,
-   "uncertainty_low": 0.6119,
-   "uncertainty_high": 0.6528,
+   "meta_failure_probability": 0.3693,
+   "meta_success_probability": 0.6307,
+   "probability_adjustment": 0.0016,
+   "uncertainty_low": 0.6121,
+   "uncertainty_high": 0.653,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.472,
-   "expected_value_at_average_price": -0.0717,
-   "line_movement": -0.0014,
+   "average_price": 1.476,
+   "expected_value_at_average_price": -0.0691,
+   "line_movement": -0.0012,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
@@ -616,7 +616,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_125_RBLeipzig_BorussiaDortmund",
@@ -628,27 +628,27 @@
    "original_pick": "RB Leipzig",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4248,
-    "draw": 0.24127587241275872,
-    "away_win": 0.334
+    "home_win": 0.4288,
+    "draw": 0.24017598240175983,
+    "away_win": 0.3311
    },
-   "base_win_probability": 0.4248,
-   "market_probability": 0.4248,
+   "base_win_probability": 0.4288,
+   "market_probability": 0.4288,
    "model_only_probability": 0.3878,
-   "meta_failure_probability": 0.5773,
-   "meta_success_probability": 0.4227,
-   "probability_adjustment": -0.0021,
-   "uncertainty_low": 0.4008,
-   "uncertainty_high": 0.4364,
+   "meta_failure_probability": 0.5733,
+   "meta_success_probability": 0.4267,
+   "probability_adjustment": -0.002,
+   "uncertainty_low": 0.4057,
+   "uncertainty_high": 0.4406,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.177,
-   "expected_value_at_average_price": -0.0796,
-   "line_movement": -0.0007,
+   "average_price": 2.16,
+   "expected_value_at_average_price": -0.078,
+   "line_movement": 0.0033,
    "historical_comparable_accuracy": 0.44266666666666665,
    "historical_comparable_n": 375,
    "risk_factors_increasing": [
-    "published probability 42% for the pick (the only input of the deployed platt policy)"
+    "published probability 43% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -658,7 +658,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_123_Sport-ClubFreiburg_VfBStuttgart",
@@ -670,23 +670,23 @@
    "original_pick": "Sport-Club Freiburg",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4495,
-    "draw": 0.2477,
-    "away_win": 0.3028
+    "home_win": 0.4493,
+    "draw": 0.2476,
+    "away_win": 0.3031
    },
-   "base_win_probability": 0.4495,
-   "market_probability": 0.4495,
+   "base_win_probability": 0.4493,
+   "market_probability": 0.4493,
    "model_only_probability": 0.4281,
-   "meta_failure_probability": 0.5522,
-   "meta_success_probability": 0.4478,
+   "meta_failure_probability": 0.5524,
+   "meta_success_probability": 0.4476,
    "probability_adjustment": -0.0017,
-   "uncertainty_low": 0.4281,
-   "uncertainty_high": 0.4605,
+   "uncertainty_low": 0.4279,
+   "uncertainty_high": 0.4603,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 2.063,
-   "expected_value_at_average_price": -0.0762,
-   "line_movement": -0.001,
+   "average_price": 2.067,
+   "expected_value_at_average_price": -0.0748,
+   "line_movement": -0.0012,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [
@@ -700,7 +700,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_120_1.FCUnionBerlin_TSGHoffenheim",
@@ -712,27 +712,27 @@
    "original_pick": "TSG Hoffenheim",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2708,
-    "draw": 0.2326,
-    "away_win": 0.4966
+    "home_win": 0.2723,
+    "draw": 0.23307669233076692,
+    "away_win": 0.4947
    },
-   "base_win_probability": 0.4966,
-   "market_probability": 0.4966,
+   "base_win_probability": 0.4947,
+   "market_probability": 0.4947,
    "model_only_probability": 0.4202,
-   "meta_failure_probability": 0.5042,
-   "meta_success_probability": 0.4958,
-   "probability_adjustment": -0.0008,
-   "uncertainty_low": 0.4789,
-   "uncertainty_high": 0.51,
+   "meta_failure_probability": 0.5062,
+   "meta_success_probability": 0.4938,
+   "probability_adjustment": -0.0009,
+   "uncertainty_low": 0.4766,
+   "uncertainty_high": 0.5079,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.869,
-   "expected_value_at_average_price": -0.0731,
-   "line_movement": -0.0005,
+   "average_price": 1.879,
+   "expected_value_at_average_price": -0.0722,
+   "line_movement": -0.0024,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [
-    "published probability 50% for the pick (the only input of the deployed platt policy)"
+    "published probability 49% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -742,7 +742,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_119_FCSchalke04_BorussiaM\u00f6nchengladbach",
@@ -754,27 +754,27 @@
    "original_pick": "FC Schalke 04",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4163,
-    "draw": 0.2562,
-    "away_win": 0.3275
+    "home_win": 0.4134,
+    "draw": 0.2564,
+    "away_win": 0.3302
    },
-   "base_win_probability": 0.4163,
-   "market_probability": 0.4163,
+   "base_win_probability": 0.4134,
+   "market_probability": 0.4134,
    "model_only_probability": 0.1818,
-   "meta_failure_probability": 0.5859,
-   "meta_success_probability": 0.4141,
-   "probability_adjustment": -0.0022,
-   "uncertainty_low": 0.3904,
-   "uncertainty_high": 0.4274,
+   "meta_failure_probability": 0.5889,
+   "meta_success_probability": 0.4111,
+   "probability_adjustment": -0.0023,
+   "uncertainty_low": 0.3869,
+   "uncertainty_high": 0.4243,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.233,
-   "expected_value_at_average_price": -0.0753,
-   "line_movement": 0.0059,
+   "average_price": 2.25,
+   "expected_value_at_average_price": -0.0751,
+   "line_movement": 0.003,
    "historical_comparable_accuracy": 0.44266666666666665,
    "historical_comparable_n": 375,
    "risk_factors_increasing": [
-    "published probability 42% for the pick (the only input of the deployed platt policy)"
+    "published probability 41% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -784,7 +784,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "7dda1a6c2c52",
-   "last_updated": "2026-12-11T08:43:47+00:00"
+   "last_updated": "2026-12-11T16:46:55+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW15_135_BorussiaDortmund_1.FSVMainz05",
@@ -823,7 +823,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -866,7 +866,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -909,7 +909,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -952,7 +952,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -995,7 +995,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1038,7 +1038,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1081,7 +1081,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1124,7 +1124,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1167,7 +1167,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1210,7 +1210,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1253,7 +1253,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1296,7 +1296,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1339,7 +1339,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1382,7 +1382,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1425,7 +1425,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1468,7 +1468,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1511,7 +1511,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1554,7 +1554,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1597,7 +1597,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1640,7 +1640,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1683,7 +1683,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1726,7 +1726,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1769,7 +1769,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1812,7 +1812,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1855,7 +1855,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1898,7 +1898,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1941,7 +1941,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -1984,7 +1984,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2027,7 +2027,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2070,7 +2070,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2113,7 +2113,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2156,7 +2156,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2199,7 +2199,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2242,7 +2242,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2285,7 +2285,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2328,7 +2328,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2371,7 +2371,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2414,7 +2414,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2457,7 +2457,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2500,7 +2500,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2543,7 +2543,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2586,7 +2586,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2629,7 +2629,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2672,7 +2672,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2715,7 +2715,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2758,7 +2758,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2801,7 +2801,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2844,7 +2844,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2887,7 +2887,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2930,7 +2930,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -2973,7 +2973,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3016,7 +3016,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3059,7 +3059,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3102,7 +3102,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3145,7 +3145,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3188,7 +3188,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3231,7 +3231,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3274,7 +3274,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3317,7 +3317,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3360,7 +3360,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3403,7 +3403,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3446,7 +3446,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3489,7 +3489,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3532,7 +3532,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3575,7 +3575,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3618,7 +3618,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3661,7 +3661,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3704,7 +3704,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3747,7 +3747,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3790,7 +3790,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3833,7 +3833,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3876,7 +3876,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3919,7 +3919,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -3962,7 +3962,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4005,7 +4005,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4048,7 +4048,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4091,7 +4091,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4134,7 +4134,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4177,7 +4177,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4220,7 +4220,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4263,7 +4263,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4306,7 +4306,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4349,7 +4349,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4392,7 +4392,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4435,7 +4435,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4478,7 +4478,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4521,7 +4521,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4564,7 +4564,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4607,7 +4607,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4650,7 +4650,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4693,7 +4693,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4736,7 +4736,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4779,7 +4779,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4822,7 +4822,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4865,7 +4865,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4908,7 +4908,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4951,7 +4951,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -4994,7 +4994,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5037,7 +5037,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5080,7 +5080,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5123,7 +5123,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5166,7 +5166,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5209,7 +5209,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5252,7 +5252,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5295,7 +5295,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5338,7 +5338,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5381,7 +5381,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5424,7 +5424,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5467,7 +5467,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5510,7 +5510,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5553,7 +5553,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5596,7 +5596,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5639,7 +5639,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5682,7 +5682,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5725,7 +5725,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5768,7 +5768,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5811,7 +5811,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5854,7 +5854,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5897,7 +5897,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5940,7 +5940,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -5983,7 +5983,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6026,7 +6026,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6069,7 +6069,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6112,7 +6112,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6155,7 +6155,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6198,7 +6198,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6241,7 +6241,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6284,7 +6284,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6327,7 +6327,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6370,7 +6370,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6413,7 +6413,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6456,7 +6456,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6499,7 +6499,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6542,7 +6542,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6585,7 +6585,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6628,7 +6628,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6671,7 +6671,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6714,7 +6714,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6757,7 +6757,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6800,7 +6800,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6843,7 +6843,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6886,7 +6886,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6929,7 +6929,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -6972,7 +6972,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7015,7 +7015,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7058,7 +7058,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7101,7 +7101,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7144,7 +7144,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7187,7 +7187,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7230,7 +7230,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7273,7 +7273,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7316,7 +7316,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7359,7 +7359,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7402,7 +7402,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7445,7 +7445,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7488,7 +7488,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7531,7 +7531,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7574,7 +7574,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7617,7 +7617,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7660,7 +7660,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7703,7 +7703,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7746,7 +7746,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7789,7 +7789,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7832,7 +7832,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7875,7 +7875,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7918,7 +7918,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -7961,7 +7961,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8004,7 +8004,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8047,7 +8047,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8090,7 +8090,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8133,7 +8133,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8176,7 +8176,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8219,7 +8219,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8262,7 +8262,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8305,7 +8305,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8348,7 +8348,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8391,7 +8391,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8434,7 +8434,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8477,7 +8477,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
@@ -8520,7 +8520,7 @@
     "injuries / lineups (not available to the model)",
     "no bookmaker price yet -- rating model only"
    ],
-   "data_quality": "model only (no market price); prediction 107h old",
+   "data_quality": "model only (no market price); prediction 115h old",
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ed6f49fe3e1b",
