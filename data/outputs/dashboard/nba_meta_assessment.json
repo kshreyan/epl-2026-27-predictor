@@ -1,6 +1,6 @@
 {
  "league": "nba",
- "generated_at": "2026-12-11T08:50:03+00:00",
+ "generated_at": "2026-12-11T22:08:15+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -40,28 +40,28 @@
    "original_pick": "San Antonio Spurs",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4456,
-    "draw": 0.0,
-    "away_win": 0.5544
+    "home_win": 0.4512,
+    "draw": 0.005,
+    "away_win": 0.5438
    },
-   "base_win_probability": 0.5544,
-   "market_probability": 0.5544,
-   "model_only_probability": 0.5637,
-   "meta_failure_probability": 0.4657,
-   "meta_success_probability": 0.5343,
-   "probability_adjustment": -0.0201,
-   "uncertainty_low": 0.5064,
-   "uncertainty_high": 0.5501,
+   "base_win_probability": 0.5438,
+   "market_probability": 0.5438,
+   "model_only_probability": 0.5609,
+   "meta_failure_probability": 0.4767,
+   "meta_success_probability": 0.5233,
+   "probability_adjustment": -0.0205,
+   "uncertainty_low": 0.4947,
+   "uncertainty_high": 0.5413,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.735,
-   "expected_value_at_average_price": -0.073,
-   "line_movement": -0.014,
+   "average_price": 1.759,
+   "expected_value_at_average_price": -0.0793,
+   "line_movement": -0.0246,
    "historical_comparable_accuracy": 0.4495412844036697,
    "historical_comparable_n": 109,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 55% for the pick (the only input of the deployed platt policy)"
+    "published probability 54% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -70,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "ca21f808926b",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910090_MemphisGrizzlies_MilwaukeeBucks",
@@ -78,42 +78,41 @@
    "league": "nba",
    "home_team": "Memphis Grizzlies",
    "away_team": "Milwaukee Bucks",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Memphis Grizzlies",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7996,
-    "draw": 0.0,
-    "away_win": 0.2004
+    "home_win": 0.7741,
+    "draw": 0.005,
+    "away_win": 0.2209
    },
-   "base_win_probability": 0.7996,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.184,
-   "meta_success_probability": 0.816,
-   "probability_adjustment": 0.0164,
-   "uncertainty_low": 0.8075,
-   "uncertainty_high": 0.8284,
+   "base_win_probability": 0.7741,
+   "market_probability": 0.7741,
+   "model_only_probability": 0.7956,
+   "meta_failure_probability": 0.2332,
+   "meta_success_probability": 0.7668,
+   "probability_adjustment": -0.0073,
+   "uncertainty_low": 0.7466,
+   "uncertainty_high": 0.7812,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.816289592760181,
-   "historical_comparable_n": 1105,
+   "average_price": 1.25,
+   "expected_value_at_average_price": -0.0413,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.8848167539267016,
+   "historical_comparable_n": 191,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 80% for the pick (the only input of the deployed platt policy)"
+    "published probability 77% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910091_WashingtonWizards_CharlotteHornets",
@@ -121,42 +120,41 @@
    "league": "nba",
    "home_team": "Washington Wizards",
    "away_team": "Charlotte Hornets",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Washington Wizards",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5082,
-    "draw": 0.0,
-    "away_win": 0.4918
+    "home_win": 0.5054,
+    "draw": 0.005,
+    "away_win": 0.4896
    },
-   "base_win_probability": 0.5082,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.4912,
-   "meta_success_probability": 0.5088,
-   "probability_adjustment": 0.0006,
-   "uncertainty_low": 0.4939,
-   "uncertainty_high": 0.5178,
+   "base_win_probability": 0.5054,
+   "market_probability": 0.5054,
+   "model_only_probability": 0.5057,
+   "meta_failure_probability": 0.5167,
+   "meta_success_probability": 0.4833,
+   "probability_adjustment": -0.0221,
+   "uncertainty_low": 0.4472,
+   "uncertainty_high": 0.5091,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5342995169082125,
-   "historical_comparable_n": 1035,
+   "average_price": 1.856,
+   "expected_value_at_average_price": -0.1031,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4495412844036697,
+   "historical_comparable_n": 109,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 51% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910092_Philadelphia76ers_OrlandoMagic",
@@ -164,42 +162,41 @@
    "league": "nba",
    "home_team": "Philadelphia 76ers",
    "away_team": "Orlando Magic",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Philadelphia 76ers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5769,
-    "draw": 0.0,
-    "away_win": 0.4231
+    "home_win": 0.5922,
+    "draw": 0.005,
+    "away_win": 0.4028
    },
-   "base_win_probability": 0.5769,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.4173,
-   "meta_success_probability": 0.5827,
-   "probability_adjustment": 0.0058,
-   "uncertainty_low": 0.5738,
-   "uncertainty_high": 0.5902,
+   "base_win_probability": 0.5922,
+   "market_probability": 0.5922,
+   "model_only_probability": 0.574,
+   "meta_failure_probability": 0.426,
+   "meta_success_probability": 0.574,
+   "probability_adjustment": -0.0182,
+   "uncertainty_low": 0.5486,
+   "uncertainty_high": 0.5886,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5772626931567328,
-   "historical_comparable_n": 906,
+   "average_price": 1.602,
+   "expected_value_at_average_price": -0.0802,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6296296296296297,
+   "historical_comparable_n": 108,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 58% for the pick (the only input of the deployed platt policy)"
+    "published probability 59% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910093_ClevelandCavaliers_GoldenStateWarriors",
@@ -250,42 +247,41 @@
    "league": "nba",
    "home_team": "Miami Heat",
    "away_team": "New York Knicks",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Miami Heat",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5286,
-    "draw": 0.0,
-    "away_win": 0.4714
+    "home_win": 0.5588,
+    "draw": 0.005,
+    "away_win": 0.4362
    },
-   "base_win_probability": 0.5286,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.4692,
-   "meta_success_probability": 0.5308,
-   "probability_adjustment": 0.0022,
-   "uncertainty_low": 0.5178,
-   "uncertainty_high": 0.5403,
+   "base_win_probability": 0.5588,
+   "market_probability": 0.5588,
+   "model_only_probability": 0.526,
+   "meta_failure_probability": 0.461,
+   "meta_success_probability": 0.539,
+   "probability_adjustment": -0.0198,
+   "uncertainty_low": 0.5113,
+   "uncertainty_high": 0.5537,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5342995169082125,
-   "historical_comparable_n": 1035,
+   "average_price": 1.692,
+   "expected_value_at_average_price": -0.0879,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4495412844036697,
+   "historical_comparable_n": 109,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 53% for the pick (the only input of the deployed platt policy)"
+    "published probability 56% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910095_PhoenixSuns_MinnesotaTimberwolves",
@@ -293,42 +289,41 @@
    "league": "nba",
    "home_team": "Phoenix Suns",
    "away_team": "Minnesota Timberwolves",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Minnesota Timberwolves",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3306,
-    "draw": 0.0,
-    "away_win": 0.6694
+    "home_win": 0.4204,
+    "draw": 0.005,
+    "away_win": 0.5746
    },
-   "base_win_probability": 0.6694,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.3188,
-   "meta_success_probability": 0.6812,
-   "probability_adjustment": 0.0118,
-   "uncertainty_low": 0.6761,
-   "uncertainty_high": 0.6843,
-   "risk_level": "Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.7135250266240681,
-   "historical_comparable_n": 939,
+   "base_win_probability": 0.5746,
+   "market_probability": 0.5746,
+   "model_only_probability": 0.6661,
+   "meta_failure_probability": 0.4445,
+   "meta_success_probability": 0.5555,
+   "probability_adjustment": -0.0191,
+   "uncertainty_low": 0.5288,
+   "uncertainty_high": 0.5697,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 1.65,
+   "expected_value_at_average_price": -0.0836,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6296296296296297,
+   "historical_comparable_n": 108,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 67% for the pick (the only input of the deployed platt policy)"
+    "published probability 57% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910096_UtahJazz_DenverNuggets",
@@ -336,42 +331,41 @@
    "league": "nba",
    "home_team": "Utah Jazz",
    "away_team": "Denver Nuggets",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Denver Nuggets",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4774,
-    "draw": 0.0,
-    "away_win": 0.5226
+    "home_win": 0.3245,
+    "draw": 0.005,
+    "away_win": 0.6705
    },
-   "base_win_probability": 0.5226,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.4757,
-   "meta_success_probability": 0.5243,
-   "probability_adjustment": 0.0017,
-   "uncertainty_low": 0.5108,
-   "uncertainty_high": 0.5337,
-   "risk_level": "Very High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5342995169082125,
-   "historical_comparable_n": 1035,
+   "base_win_probability": 0.6705,
+   "market_probability": 0.6705,
+   "model_only_probability": 0.52,
+   "meta_failure_probability": 0.3433,
+   "meta_success_probability": 0.6567,
+   "probability_adjustment": -0.0138,
+   "uncertainty_low": 0.6374,
+   "uncertainty_high": 0.664,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": 1.428,
+   "expected_value_at_average_price": -0.0625,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.8252427184466019,
+   "historical_comparable_n": 103,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 52% for the pick (the only input of the deployed platt policy)"
+    "published probability 67% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910097_PortlandTrailBlazers_AtlantaHawks",
@@ -379,42 +373,41 @@
    "league": "nba",
    "home_team": "Portland Trail Blazers",
    "away_team": "Atlanta Hawks",
-   "regime": "model",
+   "regime": "market",
    "original_pick": "Portland Trail Blazers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5681,
-    "draw": 0.0,
-    "away_win": 0.4319
+    "home_win": 0.5472,
+    "draw": 0.005,
+    "away_win": 0.4478
    },
-   "base_win_probability": 0.5681,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.4268,
-   "meta_success_probability": 0.5732,
-   "probability_adjustment": 0.0051,
-   "uncertainty_low": 0.564,
-   "uncertainty_high": 0.5813,
-   "risk_level": "High Risk",
+   "base_win_probability": 0.5472,
+   "market_probability": 0.5472,
+   "model_only_probability": 0.5653,
+   "meta_failure_probability": 0.4732,
+   "meta_success_probability": 0.5268,
+   "probability_adjustment": -0.0204,
+   "uncertainty_low": 0.4984,
+   "uncertainty_high": 0.5441,
+   "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5772626931567328,
-   "historical_comparable_n": 906,
+   "average_price": 1.725,
+   "expected_value_at_average_price": -0.0915,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4495412844036697,
+   "historical_comparable_n": 109,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 57% for the pick (the only input of the deployed platt policy)"
+    "published probability 55% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
+    "injuries / lineups (not available to the model)"
    ],
-   "data_quality": "model only (no market price)",
+   "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "16a77cfba56e",
-   "last_updated": "2026-12-11T08:46:30+00:00"
+   "artifact_version": "ca21f808926b",
+   "last_updated": "2026-12-11T22:07:56+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910098_BrooklynNets_BostonCeltics",
