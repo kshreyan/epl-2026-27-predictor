@@ -1,6 +1,6 @@
 {
   "league": "uel",
-  "generated_at": "2026-12-11T08:48:00+00:00",
+  "generated_at": "2026-12-12T05:58:03+00:00",
   "model_version": "0.1.0-phase1",
   "season": "2026-27",
   "record_count": 144,
@@ -11694,9 +11694,9 @@
       "home_win_prob_model_only": 0.3954,
       "draw_prob_model_only": 0.2394,
       "away_win_prob_model_only": 0.3652,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.3897,
+      "draw_prob_market_integrated": 0.2878,
+      "away_win_prob_market_integrated": 0.3225,
       "moneyline_pick": "Olympiacos",
       "btts_pick": "Yes",
       "totals_pick": "Under 2.5",
@@ -11704,54 +11704,54 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-1",
-          "probability": 0.117427
+          "probability": 0.117436
         },
         {
           "score": "0-1",
-          "probability": 0.108797
+          "probability": 0.108784
         },
         {
           "score": "1-0",
-          "probability": 0.10425
+          "probability": 0.104227
         },
         {
           "score": "1-2",
-          "probability": 0.083151
+          "probability": 0.083157
         },
         {
           "score": "2-1",
-          "probability": 0.079375
+          "probability": 0.079373
         },
         {
           "score": "0-0",
-          "probability": 0.067265
+          "probability": 0.067269
         },
         {
           "score": "0-2",
-          "probability": 0.066041
+          "probability": 0.066046
         },
         {
           "score": "2-0",
-          "probability": 0.06018
+          "probability": 0.060172
         },
         {
           "score": "2-2",
-          "probability": 0.052347
+          "probability": 0.05235
         },
         {
           "score": "1-3",
-          "probability": 0.036558
+          "probability": 0.036564
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.5159,
-      "btts_no_prob_model_only": 0.4841,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.516,
+      "btts_no_prob_model_only": 0.484,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.476,
-      "under_prob_model_only": 0.524,
+      "over_prob_model_only": 0.4761,
+      "under_prob_model_only": 0.5239,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.0,
       "home_cover_prob_model_only": 0.4859,
@@ -11764,17 +11764,17 @@
       "congestion_diff": null,
       "home_elo": 1514.1,
       "away_elo": 1536.9,
-      "confidence": 0.3954,
-      "upset_risk": 0.6046,
+      "confidence": 0.3897,
+      "upset_risk": 0.6103,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 2.4,
+      "market_draw_odds": 3.25,
+      "market_away_odds": 2.9,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -11802,9 +11802,9 @@
       "home_win_prob_model_only": 0.473,
       "draw_prob_model_only": 0.2343,
       "away_win_prob_model_only": 0.2927,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.6464,
+      "draw_prob_market_integrated": 0.2037,
+      "away_win_prob_market_integrated": 0.1499,
       "moneyline_pick": "Real Sociedad",
       "btts_pick": "No",
       "totals_pick": "Under 2.5",
@@ -11812,49 +11812,49 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.127637
+          "probability": 0.127623
         },
         {
           "score": "1-1",
-          "probability": 0.116818
+          "probability": 0.116821
         },
         {
           "score": "0-1",
-          "probability": 0.09586
+          "probability": 0.095828
         },
         {
           "score": "2-1",
-          "probability": 0.090161
+          "probability": 0.090169
         },
         {
           "score": "2-0",
-          "probability": 0.085556
+          "probability": 0.085569
         },
         {
           "score": "0-0",
-          "probability": 0.07418
+          "probability": 0.074177
         },
         {
           "score": "1-2",
-          "probability": 0.06609
+          "probability": 0.066082
         },
         {
           "score": "2-2",
-          "probability": 0.047506
+          "probability": 0.047508
         },
         {
           "score": "0-2",
-          "probability": 0.045972
+          "probability": 0.045959
         },
         {
           "score": "3-1",
-          "probability": 0.043206
+          "probability": 0.043217
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.4881,
       "btts_no_prob_model_only": 0.5119,
       "total_goals_line_model_only": 2.5,
@@ -11872,17 +11872,17 @@
       "congestion_diff": null,
       "home_elo": 1547.4,
       "away_elo": 1529.3,
-      "confidence": 0.473,
-      "upset_risk": 0.527,
+      "confidence": 0.6464,
+      "upset_risk": 0.3536,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.45,
+      "market_draw_odds": 4.6,
+      "market_away_odds": 6.25,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -11910,9 +11910,9 @@
       "home_win_prob_model_only": 0.3263,
       "draw_prob_model_only": 0.2281,
       "away_win_prob_model_only": 0.4456,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.2279,
+      "draw_prob_market_integrated": 0.267,
+      "away_win_prob_market_integrated": 0.5051,
       "moneyline_pick": "Juventus",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -11920,58 +11920,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-1",
-          "probability": 0.098649
+          "probability": 0.098655
         },
         {
           "score": "1-2",
-          "probability": 0.096046
+          "probability": 0.096045
         },
         {
           "score": "0-1",
-          "probability": 0.091987
+          "probability": 0.091969
         },
         {
           "score": "0-2",
-          "probability": 0.076815
+          "probability": 0.07681
         },
         {
           "score": "2-1",
-          "probability": 0.06622
+          "probability": 0.066221
         },
         {
           "score": "1-0",
-          "probability": 0.06568
+          "probability": 0.065666
         },
         {
           "score": "2-2",
-          "probability": 0.060045
+          "probability": 0.060048
         },
         {
           "score": "1-3",
-          "probability": 0.05806
+          "probability": 0.058061
         },
         {
           "score": "0-3",
-          "probability": 0.046435
+          "probability": 0.046433
         },
         {
           "score": "0-0",
-          "probability": 0.03944
+          "probability": 0.039444
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.5899,
-      "btts_no_prob_model_only": 0.4101,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.59,
+      "btts_no_prob_model_only": 0.41,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.5909,
       "under_prob_model_only": 0.4091,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.5,
-      "home_cover_prob_model_only": 0.4866,
-      "away_cover_prob_model_only": 0.5134,
+      "home_cover_prob_model_only": 0.4867,
+      "away_cover_prob_model_only": 0.5133,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -11980,17 +11980,17 @@
       "congestion_diff": null,
       "home_elo": 1537.4,
       "away_elo": 1597.0,
-      "confidence": 0.4456,
-      "upset_risk": 0.5544,
+      "confidence": 0.5051,
+      "upset_risk": 0.4949,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 4.1,
+      "market_draw_odds": 3.5,
+      "market_away_odds": 1.85,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12015,12 +12015,12 @@
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "home_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.3918,
+      "home_win_prob_model_only": 0.3919,
       "draw_prob_model_only": 0.2497,
-      "away_win_prob_model_only": 0.3585,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "away_win_prob_model_only": 0.3584,
+      "home_win_prob_market_integrated": 0.5592,
+      "draw_prob_market_integrated": 0.2409,
+      "away_win_prob_market_integrated": 0.1999,
       "moneyline_pick": "Sturm Graz",
       "btts_pick": "No",
       "totals_pick": "Under 2.5",
@@ -12028,49 +12028,49 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.125711
+          "probability": 0.125695
         },
         {
           "score": "1-1",
-          "probability": 0.122484
+          "probability": 0.122492
         },
         {
           "score": "0-1",
-          "probability": 0.116808
+          "probability": 0.116778
         },
         {
           "score": "0-0",
-          "probability": 0.086592
+          "probability": 0.086587
         },
         {
           "score": "2-1",
-          "probability": 0.080239
+          "probability": 0.080248
         },
         {
           "score": "1-2",
-          "probability": 0.074117
+          "probability": 0.074115
         },
         {
           "score": "2-0",
-          "probability": 0.071189
+          "probability": 0.071196
         },
         {
           "score": "0-2",
-          "probability": 0.06074
+          "probability": 0.06073
         },
         {
           "score": "2-2",
-          "probability": 0.04522
+          "probability": 0.045225
         },
         {
           "score": "3-1",
-          "probability": 0.032637
+          "probability": 0.032645
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.4675,
       "btts_no_prob_model_only": 0.5325,
       "total_goals_line_model_only": 2.5,
@@ -12088,17 +12088,17 @@
       "congestion_diff": null,
       "home_elo": 1419.2,
       "away_elo": 1472.6,
-      "confidence": 0.3918,
-      "upset_risk": 0.6082,
+      "confidence": 0.5592,
+      "upset_risk": 0.4408,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.68,
+      "market_draw_odds": 3.9,
+      "market_away_odds": 4.7,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12116,7 +12116,7 @@
       "actual_away_goals": null,
       "actual_result": null,
       "home_expected_goals_model_only": 1.029,
-      "away_expected_goals_model_only": 1.6,
+      "away_expected_goals_model_only": 1.599,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "0-1",
@@ -12126,9 +12126,9 @@
       "home_win_prob_model_only": 0.3071,
       "draw_prob_model_only": 0.2359,
       "away_win_prob_model_only": 0.457,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.2426,
+      "draw_prob_market_integrated": 0.2525,
+      "away_win_prob_market_integrated": 0.5049,
       "moneyline_pick": "Olympique Lyonnais",
       "btts_pick": "Yes",
       "totals_pick": "Under 2.5",
@@ -12136,49 +12136,49 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-1",
-          "probability": 0.123646
+          "probability": 0.12364
         },
         {
           "score": "1-1",
-          "probability": 0.110656
+          "probability": 0.110671
         },
         {
           "score": "1-2",
-          "probability": 0.095026
+          "probability": 0.095023
         },
         {
           "score": "0-2",
-          "probability": 0.092365
+          "probability": 0.092363
         },
         {
           "score": "1-0",
-          "probability": 0.082437
+          "probability": 0.082433
         },
         {
           "score": "0-0",
-          "probability": 0.064042
+          "probability": 0.064059
         },
         {
           "score": "2-1",
-          "probability": 0.061118
+          "probability": 0.06112
         },
         {
           "score": "1-3",
-          "probability": 0.050667
+          "probability": 0.050663
         },
         {
           "score": "0-3",
-          "probability": 0.049248
+          "probability": 0.049244
         },
         {
           "score": "2-2",
-          "probability": 0.048881
+          "probability": 0.04888
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.5046,
       "btts_no_prob_model_only": 0.4954,
       "total_goals_line_model_only": 2.5,
@@ -12196,17 +12196,17 @@
       "congestion_diff": null,
       "home_elo": 1473.5,
       "away_elo": 1550.9,
-      "confidence": 0.457,
-      "upset_risk": 0.543,
+      "confidence": 0.5049,
+      "upset_risk": 0.4951,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 3.85,
+      "market_draw_odds": 3.7,
+      "market_away_odds": 1.85,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12233,60 +12233,60 @@
       "predicted_result_market_integrated": null,
       "home_win_prob_model_only": 0.3498,
       "draw_prob_model_only": 0.2164,
-      "away_win_prob_model_only": 0.4338,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Union Saint-Gilloise",
+      "away_win_prob_model_only": 0.4339,
+      "home_win_prob_market_integrated": 0.4808,
+      "draw_prob_market_integrated": 0.2614,
+      "away_win_prob_market_integrated": 0.2578,
+      "moneyline_pick": "Besiktas",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
       "spread_pick": "Besiktas +0.5",
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-2",
-          "probability": 0.08106
+          "probability": 0.081066
         },
         {
           "score": "2-2",
-          "probability": 0.071648
+          "probability": 0.071644
         },
         {
           "score": "1-1",
-          "probability": 0.069049
+          "probability": 0.06905
         },
         {
           "score": "2-1",
-          "probability": 0.065531
+          "probability": 0.065517
         },
         {
           "score": "1-3",
-          "probability": 0.059084
+          "probability": 0.059097
         },
         {
           "score": "2-3",
-          "probability": 0.052224
+          "probability": 0.052229
         },
         {
           "score": "0-1",
-          "probability": 0.04703
+          "probability": 0.047025
         },
         {
           "score": "0-2",
-          "probability": 0.045854
+          "probability": 0.045863
         },
         {
           "score": "3-2",
-          "probability": 0.042219
+          "probability": 0.042211
         },
         {
           "score": "1-0",
-          "probability": 0.038995
+          "probability": 0.03898
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.731,
       "btts_no_prob_model_only": 0.269,
       "total_goals_line_model_only": 2.5,
@@ -12294,8 +12294,8 @@
       "under_prob_model_only": 0.245,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.5,
-      "home_cover_prob_model_only": 0.5165,
-      "away_cover_prob_model_only": 0.4835,
+      "home_cover_prob_model_only": 0.5164,
+      "away_cover_prob_model_only": 0.4836,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -12304,17 +12304,17 @@
       "congestion_diff": null,
       "home_elo": 1475.1,
       "away_elo": 1541.1,
-      "confidence": 0.4338,
-      "upset_risk": 0.5662,
+      "confidence": 0.4808,
+      "upset_risk": 0.5192,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.93,
+      "market_draw_odds": 3.55,
+      "market_away_odds": 3.6,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12332,19 +12332,19 @@
       "actual_away_goals": null,
       "actual_result": null,
       "home_expected_goals_model_only": 1.532,
-      "away_expected_goals_model_only": 2.843,
+      "away_expected_goals_model_only": 2.842,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "1-2",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "away_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.2896,
-      "draw_prob_model_only": 0.1968,
-      "away_win_prob_model_only": 0.5136,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_model_only": 0.2897,
+      "draw_prob_model_only": 0.1969,
+      "away_win_prob_model_only": 0.5134,
+      "home_win_prob_market_integrated": 0.2232,
+      "draw_prob_market_integrated": 0.25,
+      "away_win_prob_market_integrated": 0.5268,
       "moneyline_pick": "Benfica",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -12352,58 +12352,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-2",
-          "probability": 0.078148
+          "probability": 0.078164
         },
         {
           "score": "1-3",
-          "probability": 0.074054
+          "probability": 0.07405
         },
         {
           "score": "2-2",
-          "probability": 0.059869
+          "probability": 0.059882
         },
         {
           "score": "2-3",
-          "probability": 0.056733
+          "probability": 0.056731
         },
         {
           "score": "1-4",
-          "probability": 0.052631
+          "probability": 0.052615
         },
         {
           "score": "1-1",
-          "probability": 0.051204
+          "probability": 0.051232
         },
         {
           "score": "0-2",
-          "probability": 0.051004
+          "probability": 0.051013
         },
         {
           "score": "0-3",
-          "probability": 0.048332
+          "probability": 0.048329
         },
         {
           "score": "2-1",
-          "probability": 0.042119
+          "probability": 0.042139
         },
         {
           "score": "2-4",
-          "probability": 0.04032
+          "probability": 0.040309
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.7344,
-      "btts_no_prob_model_only": 0.2656,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.7343,
+      "btts_no_prob_model_only": 0.2657,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.8114,
-      "under_prob_model_only": 0.1886,
+      "over_prob_model_only": 0.8113,
+      "under_prob_model_only": 0.1887,
       "totals_blend_applied": false,
       "handicap_line_model_only": 1.25,
-      "home_cover_prob_model_only": 0.4997,
-      "away_cover_prob_model_only": 0.5003,
+      "home_cover_prob_model_only": 0.4998,
+      "away_cover_prob_model_only": 0.5002,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -12412,17 +12412,17 @@
       "congestion_diff": null,
       "home_elo": 1533.3,
       "away_elo": 1577.1,
-      "confidence": 0.5136,
-      "upset_risk": 0.4864,
+      "confidence": 0.5268,
+      "upset_risk": 0.4732,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 4.2,
+      "market_draw_odds": 3.75,
+      "market_away_odds": 1.78,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12440,19 +12440,19 @@
       "actual_away_goals": null,
       "actual_result": null,
       "home_expected_goals_model_only": 0.681,
-      "away_expected_goals_model_only": 3.548,
+      "away_expected_goals_model_only": 3.547,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "0-3",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "away_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.1321,
-      "draw_prob_model_only": 0.1385,
-      "away_win_prob_model_only": 0.7294,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_model_only": 0.1322,
+      "draw_prob_model_only": 0.1386,
+      "away_win_prob_model_only": 0.7292,
+      "home_win_prob_market_integrated": 0.0783,
+      "draw_prob_market_integrated": 0.1635,
+      "away_win_prob_market_integrated": 0.7582,
       "moneyline_pick": "Bournemouth",
       "btts_pick": "No",
       "totals_pick": "Over 2.5",
@@ -12460,58 +12460,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-3",
-          "probability": 0.109626
+          "probability": 0.10964
         },
         {
           "score": "0-4",
-          "probability": 0.097235
+          "probability": 0.09721
         },
         {
           "score": "0-2",
-          "probability": 0.092697
+          "probability": 0.092744
         },
         {
           "score": "1-3",
-          "probability": 0.07464
+          "probability": 0.074655
         },
         {
           "score": "0-5",
-          "probability": 0.068995
+          "probability": 0.068952
         },
         {
           "score": "1-4",
-          "probability": 0.066203
+          "probability": 0.066192
         },
         {
           "score": "1-2",
-          "probability": 0.063114
+          "probability": 0.063151
         },
         {
           "score": "0-1",
-          "probability": 0.054698
+          "probability": 0.054743
         },
         {
           "score": "1-5",
-          "probability": 0.046976
+          "probability": 0.04695
         },
         {
           "score": "0-6",
-          "probability": 0.040798
+          "probability": 0.040757
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.477,
       "btts_no_prob_model_only": 0.523,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.7913,
-      "under_prob_model_only": 0.2087,
+      "over_prob_model_only": 0.7911,
+      "under_prob_model_only": 0.2089,
       "totals_blend_applied": false,
       "handicap_line_model_only": 2.75,
-      "home_cover_prob_model_only": 0.5044,
-      "away_cover_prob_model_only": 0.4956,
+      "home_cover_prob_model_only": 0.5047,
+      "away_cover_prob_model_only": 0.4953,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -12520,17 +12520,17 @@
       "congestion_diff": null,
       "home_elo": 1459.4,
       "away_elo": 1558.4,
-      "confidence": 0.7294,
-      "upset_risk": 0.2706,
+      "confidence": 0.7582,
+      "upset_risk": 0.2418,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 12.0,
+      "market_draw_odds": 5.75,
+      "market_away_odds": 1.24,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12548,19 +12548,19 @@
       "actual_away_goals": null,
       "actual_result": null,
       "home_expected_goals_model_only": 1.179,
-      "away_expected_goals_model_only": 2.73,
+      "away_expected_goals_model_only": 2.729,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "1-2",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "away_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.2454,
+      "home_win_prob_model_only": 0.2455,
       "draw_prob_model_only": 0.1941,
-      "away_win_prob_model_only": 0.5605,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "away_win_prob_model_only": 0.5604,
+      "home_win_prob_market_integrated": 0.281,
+      "draw_prob_market_integrated": 0.2688,
+      "away_win_prob_market_integrated": 0.4502,
       "moneyline_pick": "Celje",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -12568,58 +12568,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-2",
-          "probability": 0.088335
+          "probability": 0.088336
         },
         {
           "score": "1-3",
-          "probability": 0.080371
+          "probability": 0.080364
         },
         {
           "score": "0-2",
-          "probability": 0.074952
+          "probability": 0.074928
         },
         {
           "score": "0-3",
-          "probability": 0.068194
+          "probability": 0.068166
         },
         {
           "score": "1-1",
-          "probability": 0.060282
+          "probability": 0.060294
         },
         {
           "score": "0-1",
-          "probability": 0.059364
+          "probability": 0.059346
         },
         {
           "score": "1-4",
-          "probability": 0.054843
+          "probability": 0.054833
         },
         {
           "score": "2-2",
-          "probability": 0.052054
+          "probability": 0.052072
         },
         {
           "score": "2-3",
-          "probability": 0.047361
+          "probability": 0.047372
         },
         {
           "score": "0-4",
-          "probability": 0.046534
+          "probability": 0.04651
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.6426,
-      "btts_no_prob_model_only": 0.3574,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.6427,
+      "btts_no_prob_model_only": 0.3573,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.7476,
       "under_prob_model_only": 0.2524,
       "totals_blend_applied": false,
       "handicap_line_model_only": 1.5,
-      "home_cover_prob_model_only": 0.506,
-      "away_cover_prob_model_only": 0.494,
+      "home_cover_prob_model_only": 0.5061,
+      "away_cover_prob_model_only": 0.4939,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -12628,17 +12628,17 @@
       "congestion_diff": null,
       "home_elo": 1408.7,
       "away_elo": 1478.2,
-      "confidence": 0.5605,
-      "upset_risk": 0.4395,
+      "confidence": 0.4502,
+      "upset_risk": 0.5498,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 3.3,
+      "market_draw_odds": 3.45,
+      "market_away_odds": 2.06,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12666,9 +12666,9 @@
       "home_win_prob_model_only": 0.7364,
       "draw_prob_model_only": 0.1646,
       "away_win_prob_model_only": 0.099,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.7478,
+      "draw_prob_market_integrated": 0.1625,
+      "away_win_prob_market_integrated": 0.0897,
       "moneyline_pick": "Bayer Leverkusen",
       "btts_pick": "No",
       "totals_pick": "Over 2.5",
@@ -12676,51 +12676,51 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-0",
-          "probability": 0.178023
+          "probability": 0.178013
         },
         {
           "score": "1-0",
-          "probability": 0.158976
+          "probability": 0.158965
         },
         {
           "score": "3-0",
-          "probability": 0.136543
+          "probability": 0.136533
         },
         {
           "score": "4-0",
-          "probability": 0.078546
+          "probability": 0.078539
         },
         {
           "score": "2-1",
-          "probability": 0.071036
+          "probability": 0.071043
         },
         {
           "score": "0-0",
-          "probability": 0.063008
+          "probability": 0.063012
         },
         {
           "score": "1-1",
-          "probability": 0.057504
+          "probability": 0.057517
         },
         {
           "score": "3-1",
-          "probability": 0.054484
+          "probability": 0.054489
         },
         {
           "score": "5-0",
-          "probability": 0.036147
+          "probability": 0.036143
         },
         {
           "score": "4-1",
-          "probability": 0.031342
+          "probability": 0.031344
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.2918,
-      "btts_no_prob_model_only": 0.7082,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.2919,
+      "btts_no_prob_model_only": 0.7081,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.5061,
       "under_prob_model_only": 0.4939,
@@ -12736,17 +12736,17 @@
       "congestion_diff": null,
       "home_elo": 1637.9,
       "away_elo": 1476.0,
-      "confidence": 0.7364,
-      "upset_risk": 0.2636,
+      "confidence": 0.7478,
+      "upset_risk": 0.2522,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.26,
+      "market_draw_odds": 5.8,
+      "market_away_odds": 10.5,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12763,8 +12763,8 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 2.297,
-      "away_expected_goals_model_only": 1.09,
+      "home_expected_goals_model_only": 2.296,
+      "away_expected_goals_model_only": 1.089,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "2-1",
@@ -12774,9 +12774,9 @@
       "home_win_prob_model_only": 0.5975,
       "draw_prob_model_only": 0.1937,
       "away_win_prob_model_only": 0.2088,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.5678,
+      "draw_prob_market_integrated": 0.2371,
+      "away_win_prob_market_integrated": 0.1951,
       "moneyline_pick": "AZ Alkmaar",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -12784,31 +12784,31 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-1",
-          "probability": 0.097293
+          "probability": 0.097296
         },
         {
           "score": "2-0",
-          "probability": 0.0893
+          "probability": 0.08931
         },
         {
           "score": "1-0",
-          "probability": 0.083587
+          "probability": 0.083593
         },
         {
           "score": "1-1",
-          "probability": 0.078912
+          "probability": 0.078926
         },
         {
           "score": "3-1",
-          "probability": 0.07448
+          "probability": 0.074477
         },
         {
           "score": "3-0",
-          "probability": 0.068361
+          "probability": 0.068365
         },
         {
           "score": "2-2",
-          "probability": 0.053001
+          "probability": 0.052998
         },
         {
           "score": "1-2",
@@ -12816,17 +12816,17 @@
         },
         {
           "score": "4-1",
-          "probability": 0.042762
+          "probability": 0.042758
         },
         {
           "score": "0-1",
-          "probability": 0.042712
+          "probability": 0.04271
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.591,
       "btts_no_prob_model_only": 0.409,
       "total_goals_line_model_only": 2.5,
@@ -12844,17 +12844,17 @@
       "congestion_diff": null,
       "home_elo": 1548.9,
       "away_elo": 1477.1,
-      "confidence": 0.5975,
-      "upset_risk": 0.4025,
+      "confidence": 0.5678,
+      "upset_risk": 0.4322,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.65,
+      "market_draw_odds": 3.95,
+      "market_away_odds": 4.8,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12882,9 +12882,9 @@
       "home_win_prob_model_only": 0.4188,
       "draw_prob_model_only": 0.2332,
       "away_win_prob_model_only": 0.348,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.3677,
+      "draw_prob_market_integrated": 0.2758,
+      "away_win_prob_market_integrated": 0.3565,
       "moneyline_pick": "Celtic",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -12892,35 +12892,35 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-1",
-          "probability": 0.110671
+          "probability": 0.110676
         },
         {
           "score": "1-0",
-          "probability": 0.096469
+          "probability": 0.096444
         },
         {
           "score": "0-1",
-          "probability": 0.089589
+          "probability": 0.089571
         },
         {
           "score": "2-1",
-          "probability": 0.086703
+          "probability": 0.086701
         },
         {
           "score": "1-2",
-          "probability": 0.079948
+          "probability": 0.079953
         },
         {
           "score": "2-0",
-          "probability": 0.064435
+          "probability": 0.064426
         },
         {
           "score": "2-2",
-          "probability": 0.058334
+          "probability": 0.058339
         },
         {
           "score": "0-2",
-          "probability": 0.054786
+          "probability": 0.054788
         },
         {
           "score": "0-0",
@@ -12932,9 +12932,9 @@
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.5596,
       "btts_no_prob_model_only": 0.4404,
       "total_goals_line_model_only": 2.5,
@@ -12952,17 +12952,17 @@
       "congestion_diff": null,
       "home_elo": 1471.2,
       "away_elo": 1493.3,
-      "confidence": 0.4188,
-      "upset_risk": 0.5812,
+      "confidence": 0.3677,
+      "upset_risk": 0.6323,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 2.55,
+      "market_draw_odds": 3.4,
+      "market_away_odds": 2.63,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -12990,9 +12990,9 @@
       "home_win_prob_model_only": 0.5695,
       "draw_prob_model_only": 0.2196,
       "away_win_prob_model_only": 0.2109,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.6316,
+      "draw_prob_market_integrated": 0.2214,
+      "away_win_prob_market_integrated": 0.147,
       "moneyline_pick": "Stade Rennais FC",
       "btts_pick": "No",
       "totals_pick": "Under 2.5",
@@ -13000,49 +13000,49 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.150599
+          "probability": 0.150568
         },
         {
           "score": "2-0",
-          "probability": 0.112819
+          "probability": 0.112815
         },
         {
           "score": "1-1",
-          "probability": 0.109451
+          "probability": 0.109457
         },
         {
           "score": "2-1",
-          "probability": 0.093023
+          "probability": 0.093029
         },
         {
           "score": "0-1",
-          "probability": 0.082304
+          "probability": 0.082282
         },
         {
           "score": "0-0",
-          "probability": 0.081963
+          "probability": 0.081952
         },
         {
           "score": "3-0",
-          "probability": 0.059535
+          "probability": 0.059538
         },
         {
           "score": "3-1",
-          "probability": 0.049088
+          "probability": 0.049096
         },
         {
           "score": "1-2",
-          "probability": 0.04845
+          "probability": 0.048453
         },
         {
           "score": "2-2",
-          "probability": 0.03835
+          "probability": 0.038356
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.4382,
       "btts_no_prob_model_only": 0.5618,
       "total_goals_line_model_only": 2.5,
@@ -13050,8 +13050,8 @@
       "under_prob_model_only": 0.5677,
       "totals_blend_applied": false,
       "handicap_line_model_only": -0.75,
-      "home_cover_prob_model_only": 0.4946,
-      "away_cover_prob_model_only": 0.5054,
+      "home_cover_prob_model_only": 0.4947,
+      "away_cover_prob_model_only": 0.5053,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -13060,17 +13060,17 @@
       "congestion_diff": null,
       "home_elo": 1527.1,
       "away_elo": 1421.6,
-      "confidence": 0.5695,
-      "upset_risk": 0.4305,
+      "confidence": 0.6316,
+      "upset_risk": 0.3684,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.49,
+      "market_draw_odds": 4.25,
+      "market_away_odds": 6.4,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13098,68 +13098,68 @@
       "home_win_prob_model_only": 0.5588,
       "draw_prob_model_only": 0.2266,
       "away_win_prob_model_only": 0.2146,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
-      "moneyline_pick": "Anderlecht",
+      "home_win_prob_market_integrated": 0.3576,
+      "draw_prob_market_integrated": 0.2807,
+      "away_win_prob_market_integrated": 0.3617,
+      "moneyline_pick": "Sunderland",
       "btts_pick": "No",
       "totals_pick": "Under 2.5",
       "spread_pick": "Sunderland +1",
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.179692
+          "probability": 0.179645
         },
         {
           "score": "2-0",
-          "probability": 0.140662
+          "probability": 0.140641
         },
         {
           "score": "1-1",
-          "probability": 0.098886
+          "probability": 0.098902
         },
         {
           "score": "0-0",
-          "probability": 0.098361
+          "probability": 0.09834
         },
         {
           "score": "2-1",
-          "probability": 0.086629
+          "probability": 0.086641
         },
         {
           "score": "3-0",
-          "probability": 0.076511
+          "probability": 0.076504
         },
         {
           "score": "0-1",
-          "probability": 0.072357
+          "probability": 0.072348
         },
         {
           "score": "3-1",
-          "probability": 0.04712
+          "probability": 0.04713
         },
         {
           "score": "1-2",
-          "probability": 0.032695
+          "probability": 0.032707
         },
         {
           "score": "4-0",
-          "probability": 0.031213
+          "probability": 0.031212
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.3626,
-      "btts_no_prob_model_only": 0.6374,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.3627,
+      "btts_no_prob_model_only": 0.6373,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.39,
-      "under_prob_model_only": 0.61,
+      "over_prob_model_only": 0.3901,
+      "under_prob_model_only": 0.6099,
       "totals_blend_applied": false,
       "handicap_line_model_only": -1.0,
-      "home_cover_prob_model_only": 0.4871,
-      "away_cover_prob_model_only": 0.5129,
+      "home_cover_prob_model_only": 0.487,
+      "away_cover_prob_model_only": 0.513,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -13168,17 +13168,17 @@
       "congestion_diff": null,
       "home_elo": 1497.0,
       "away_elo": 1480.1,
-      "confidence": 0.5588,
-      "upset_risk": 0.4412,
+      "confidence": 0.3617,
+      "upset_risk": 0.6383,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 2.63,
+      "market_draw_odds": 3.35,
+      "market_away_odds": 2.6,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13195,7 +13195,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 3.111,
+      "home_expected_goals_model_only": 3.11,
       "away_expected_goals_model_only": 1.5,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -13203,12 +13203,12 @@
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "home_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5704,
-      "draw_prob_model_only": 0.1855,
+      "home_win_prob_model_only": 0.5703,
+      "draw_prob_model_only": 0.1856,
       "away_win_prob_model_only": 0.2441,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.5866,
+      "draw_prob_market_integrated": 0.2346,
+      "away_win_prob_market_integrated": 0.1788,
       "moneyline_pick": "Lech Poznan",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -13216,58 +13216,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "3-1",
-          "probability": 0.075207
+          "probability": 0.075204
         },
         {
           "score": "2-1",
-          "probability": 0.072517
+          "probability": 0.072539
         },
         {
           "score": "4-1",
-          "probability": 0.058498
+          "probability": 0.058475
         },
         {
           "score": "3-2",
-          "probability": 0.05639
+          "probability": 0.056396
         },
         {
           "score": "2-2",
-          "probability": 0.054374
+          "probability": 0.054398
         },
         {
           "score": "3-0",
-          "probability": 0.050151
+          "probability": 0.050142
         },
         {
           "score": "2-0",
-          "probability": 0.048358
+          "probability": 0.048366
         },
         {
           "score": "4-2",
-          "probability": 0.043862
+          "probability": 0.043851
         },
         {
           "score": "1-1",
-          "probability": 0.043415
+          "probability": 0.043447
         },
         {
           "score": "4-0",
-          "probability": 0.039009
+          "probability": 0.038988
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.7388,
       "btts_no_prob_model_only": 0.2612,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.8377,
-      "under_prob_model_only": 0.1623,
+      "over_prob_model_only": 0.8376,
+      "under_prob_model_only": 0.1624,
       "totals_blend_applied": false,
       "handicap_line_model_only": -1.5,
-      "home_cover_prob_model_only": 0.5067,
-      "away_cover_prob_model_only": 0.4933,
+      "home_cover_prob_model_only": 0.5065,
+      "away_cover_prob_model_only": 0.4935,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -13276,17 +13276,17 @@
       "congestion_diff": null,
       "home_elo": 1441.4,
       "away_elo": 1471.6,
-      "confidence": 0.5704,
-      "upset_risk": 0.4296,
+      "confidence": 0.5866,
+      "upset_risk": 0.4134,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.6,
+      "market_draw_odds": 4.0,
+      "market_away_odds": 5.25,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13314,9 +13314,9 @@
       "home_win_prob_model_only": 0.6917,
       "draw_prob_model_only": 0.1608,
       "away_win_prob_model_only": 0.1475,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.7165,
+      "draw_prob_market_integrated": 0.1784,
+      "away_win_prob_market_integrated": 0.1051,
       "moneyline_pick": "Crystal Palace",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -13324,49 +13324,49 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-0",
-          "probability": 0.102634
+          "probability": 0.102629
         },
         {
           "score": "3-0",
-          "probability": 0.099656
+          "probability": 0.099655
         },
         {
           "score": "2-1",
-          "probability": 0.083335
+          "probability": 0.083333
         },
         {
           "score": "3-1",
-          "probability": 0.080918
+          "probability": 0.080919
         },
         {
           "score": "1-0",
-          "probability": 0.074395
+          "probability": 0.074384
         },
         {
           "score": "4-0",
-          "probability": 0.072574
+          "probability": 0.072576
         },
         {
           "score": "4-1",
-          "probability": 0.058928
+          "probability": 0.05893
         },
         {
           "score": "1-1",
-          "probability": 0.053288
+          "probability": 0.05329
         },
         {
           "score": "5-0",
-          "probability": 0.042281
+          "probability": 0.042284
         },
         {
           "score": "5-1",
-          "probability": 0.034331
+          "probability": 0.034334
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
+      "market_blend_applied": true,
       "btts_yes_prob_model_only": 0.5218,
       "btts_no_prob_model_only": 0.4782,
       "total_goals_line_model_only": 2.5,
@@ -13374,8 +13374,8 @@
       "under_prob_model_only": 0.2821,
       "totals_blend_applied": false,
       "handicap_line_model_only": -2.0,
-      "home_cover_prob_model_only": 0.4995,
-      "away_cover_prob_model_only": 0.5005,
+      "home_cover_prob_model_only": 0.4996,
+      "away_cover_prob_model_only": 0.5004,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -13384,17 +13384,17 @@
       "congestion_diff": null,
       "home_elo": 1519.5,
       "away_elo": 1453.1,
-      "confidence": 0.6917,
-      "upset_risk": 0.3083,
+      "confidence": 0.7165,
+      "upset_risk": 0.2835,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 1.32,
+      "market_draw_odds": 5.3,
+      "market_away_odds": 9.0,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13422,9 +13422,9 @@
       "home_win_prob_model_only": 0.2111,
       "draw_prob_model_only": 0.2284,
       "away_win_prob_model_only": 0.5605,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "home_win_prob_market_integrated": 0.1875,
+      "draw_prob_market_integrated": 0.2373,
+      "away_win_prob_market_integrated": 0.5752,
       "moneyline_pick": "Celta Vigo",
       "btts_pick": "No",
       "totals_pick": "Under 2.5",
@@ -13432,51 +13432,51 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-1",
-          "probability": 0.194179
+          "probability": 0.194151
         },
         {
           "score": "0-2",
-          "probability": 0.160501
+          "probability": 0.160487
         },
         {
           "score": "0-0",
-          "probability": 0.103367
+          "probability": 0.103361
         },
         {
           "score": "0-3",
-          "probability": 0.091475
+          "probability": 0.091469
         },
         {
           "score": "1-1",
-          "probability": 0.08731
+          "probability": 0.087325
         },
         {
           "score": "1-2",
-          "probability": 0.080144
+          "probability": 0.080152
         },
         {
           "score": "1-0",
-          "probability": 0.061266
+          "probability": 0.061261
         },
         {
           "score": "1-3",
-          "probability": 0.045677
+          "probability": 0.045682
         },
         {
           "score": "0-4",
-          "probability": 0.039101
+          "probability": 0.039099
         },
         {
           "score": "2-1",
-          "probability": 0.023406
+          "probability": 0.023412
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.3155,
-      "btts_no_prob_model_only": 0.6845,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.3156,
+      "btts_no_prob_model_only": 0.6844,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.3797,
       "under_prob_model_only": 0.6203,
@@ -13492,17 +13492,17 @@
       "congestion_diff": null,
       "home_elo": 1400.1,
       "away_elo": 1488.6,
-      "confidence": 0.5605,
-      "upset_risk": 0.4395,
+      "confidence": 0.5752,
+      "upset_risk": 0.4248,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 5.0,
+      "market_draw_odds": 3.95,
+      "market_away_odds": 1.63,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13529,10 +13529,10 @@
       "predicted_result_market_integrated": null,
       "home_win_prob_model_only": 0.3223,
       "draw_prob_model_only": 0.2334,
-      "away_win_prob_model_only": 0.4444,
-      "home_win_prob_market_integrated": null,
-      "draw_prob_market_integrated": null,
-      "away_win_prob_market_integrated": null,
+      "away_win_prob_model_only": 0.4443,
+      "home_win_prob_market_integrated": 0.1628,
+      "draw_prob_market_integrated": 0.237,
+      "away_win_prob_market_integrated": 0.6002,
       "moneyline_pick": "AC Milan",
       "btts_pick": "Yes",
       "totals_pick": "Over 2.5",
@@ -13540,58 +13540,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-1",
-          "probability": 0.118565
+          "probability": 0.118532
         },
         {
           "score": "1-1",
-          "probability": 0.108008
+          "probability": 0.108024
         },
         {
           "score": "1-2",
-          "probability": 0.096278
+          "probability": 0.096274
         },
         {
           "score": "0-2",
-          "probability": 0.091822
+          "probability": 0.091793
         },
         {
           "score": "1-0",
-          "probability": 0.077808
+          "probability": 0.077809
         },
         {
           "score": "2-1",
-          "probability": 0.060799
+          "probability": 0.060819
         },
         {
           "score": "0-0",
-          "probability": 0.058649
+          "probability": 0.058653
         },
         {
           "score": "1-3",
-          "probability": 0.053287
+          "probability": 0.053279
         },
         {
           "score": "0-3",
-          "probability": 0.05082
+          "probability": 0.050799
         },
         {
           "score": "2-2",
-          "probability": 0.050476
+          "probability": 0.050486
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
-      "market_available": false,
+      "market_available": true,
       "closing_market_available": false,
-      "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.5181,
-      "btts_no_prob_model_only": 0.4819,
+      "market_blend_applied": true,
+      "btts_yes_prob_model_only": 0.5182,
+      "btts_no_prob_model_only": 0.4818,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.5085,
-      "under_prob_model_only": 0.4915,
+      "over_prob_model_only": 0.5086,
+      "under_prob_model_only": 0.4914,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.5,
-      "home_cover_prob_model_only": 0.4754,
-      "away_cover_prob_model_only": 0.5246,
+      "home_cover_prob_model_only": 0.4755,
+      "away_cover_prob_model_only": 0.5245,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -13600,17 +13600,17 @@
       "congestion_diff": null,
       "home_elo": 1495.9,
       "away_elo": 1540.0,
-      "confidence": 0.4444,
-      "upset_risk": 0.5556,
+      "confidence": 0.6002,
+      "upset_risk": 0.3998,
       "data_quality_score": 0.2,
-      "market_home_odds": null,
-      "market_draw_odds": null,
-      "market_away_odds": null,
+      "market_home_odds": 5.75,
+      "market_draw_odds": 3.95,
+      "market_away_odds": 1.56,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13627,7 +13627,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 2.418,
+      "home_expected_goals_model_only": 2.417,
       "away_expected_goals_model_only": 0.985,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -13648,15 +13648,15 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-0",
-          "probability": 0.097404
+          "probability": 0.097407
         },
         {
           "score": "2-1",
-          "probability": 0.095905
+          "probability": 0.095906
         },
         {
           "score": "1-0",
-          "probability": 0.086029
+          "probability": 0.086026
         },
         {
           "score": "3-0",
@@ -13664,15 +13664,15 @@
         },
         {
           "score": "3-1",
-          "probability": 0.077285
+          "probability": 0.077284
         },
         {
           "score": "1-1",
-          "probability": 0.073893
+          "probability": 0.073903
         },
         {
           "score": "4-0",
-          "probability": 0.04744
+          "probability": 0.047439
         },
         {
           "score": "2-2",
@@ -13680,7 +13680,7 @@
         },
         {
           "score": "4-1",
-          "probability": 0.04671
+          "probability": 0.046708
         },
         {
           "score": "1-2",
@@ -13716,9 +13716,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13735,7 +13735,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 2.194,
+      "home_expected_goals_model_only": 2.195,
       "away_expected_goals_model_only": 1.239,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -13743,9 +13743,9 @@
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "home_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.5571,
-      "draw_prob_model_only": 0.2019,
-      "away_win_prob_model_only": 0.241,
+      "home_win_prob_model_only": 0.5569,
+      "draw_prob_model_only": 0.202,
+      "away_win_prob_model_only": 0.2411,
       "home_win_prob_market_integrated": null,
       "draw_prob_market_integrated": null,
       "away_win_prob_market_integrated": null,
@@ -13756,19 +13756,19 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-1",
-          "probability": 0.096328
+          "probability": 0.096321
         },
         {
           "score": "1-1",
-          "probability": 0.081764
+          "probability": 0.08176
         },
         {
           "score": "2-0",
-          "probability": 0.077735
+          "probability": 0.077711
         },
         {
           "score": "1-0",
-          "probability": 0.076874
+          "probability": 0.076839
         },
         {
           "score": "3-1",
@@ -13776,34 +13776,34 @@
         },
         {
           "score": "2-2",
-          "probability": 0.059684
+          "probability": 0.059694
         },
         {
           "score": "3-0",
-          "probability": 0.056862
+          "probability": 0.056848
         },
         {
           "score": "1-2",
-          "probability": 0.054395
+          "probability": 0.054401
         },
         {
           "score": "0-1",
-          "probability": 0.046034
+          "probability": 0.046017
         },
         {
           "score": "3-2",
-          "probability": 0.043658
+          "probability": 0.043668
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.6252,
-      "btts_no_prob_model_only": 0.3748,
+      "btts_yes_prob_model_only": 0.6253,
+      "btts_no_prob_model_only": 0.3747,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.6665,
-      "under_prob_model_only": 0.3335,
+      "over_prob_model_only": 0.6666,
+      "under_prob_model_only": 0.3334,
       "totals_blend_applied": false,
       "handicap_line_model_only": -1.0,
       "home_cover_prob_model_only": 0.4825,
@@ -13816,17 +13816,17 @@
       "congestion_diff": null,
       "home_elo": 1597.0,
       "away_elo": 1547.4,
-      "confidence": 0.5571,
-      "upset_risk": 0.4429,
+      "confidence": 0.5569,
+      "upset_risk": 0.4431,
       "data_quality_score": 0.2,
       "market_home_odds": null,
       "market_draw_odds": null,
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13843,17 +13843,17 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 5.263,
-      "away_expected_goals_model_only": 0.6,
+      "home_expected_goals_model_only": 5.262,
+      "away_expected_goals_model_only": 0.601,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "5-0",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "home_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.8823,
-      "draw_prob_model_only": 0.0715,
-      "away_win_prob_model_only": 0.0462,
+      "home_win_prob_model_only": 0.8821,
+      "draw_prob_model_only": 0.0716,
+      "away_win_prob_model_only": 0.0463,
       "home_win_prob_market_integrated": null,
       "draw_prob_market_integrated": null,
       "away_win_prob_market_integrated": null,
@@ -13864,58 +13864,58 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "5-0",
-          "probability": 0.104692
+          "probability": 0.104669
         },
         {
           "score": "4-0",
-          "probability": 0.099461
+          "probability": 0.099457
         },
         {
           "score": "6-0",
-          "probability": 0.091832
+          "probability": 0.091796
         },
         {
           "score": "3-0",
-          "probability": 0.075593
+          "probability": 0.075603
         },
         {
           "score": "7-0",
-          "probability": 0.069044
+          "probability": 0.069005
         },
         {
           "score": "5-1",
-          "probability": 0.062852
+          "probability": 0.062858
         },
         {
           "score": "4-1",
-          "probability": 0.059711
+          "probability": 0.059728
         },
         {
           "score": "6-1",
-          "probability": 0.055131
-        },
-        {
-          "score": "8-0",
-          "probability": 0.045422
+          "probability": 0.055127
         },
         {
           "score": "3-1",
-          "probability": 0.045382
+          "probability": 0.045403
+        },
+        {
+          "score": "8-0",
+          "probability": 0.045388
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.4481,
-      "btts_no_prob_model_only": 0.5519,
+      "btts_yes_prob_model_only": 0.4482,
+      "btts_no_prob_model_only": 0.5518,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.9252,
-      "under_prob_model_only": 0.0748,
+      "over_prob_model_only": 0.9251,
+      "under_prob_model_only": 0.0749,
       "totals_blend_applied": false,
       "handicap_line_model_only": -4.0,
-      "home_cover_prob_model_only": 0.5479,
-      "away_cover_prob_model_only": 0.4521,
+      "home_cover_prob_model_only": 0.5477,
+      "away_cover_prob_model_only": 0.4523,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -13924,17 +13924,17 @@
       "congestion_diff": null,
       "home_elo": 1540.0,
       "away_elo": 1408.7,
-      "confidence": 0.8823,
-      "upset_risk": 0.1177,
+      "confidence": 0.8821,
+      "upset_risk": 0.1179,
       "data_quality_score": 0.2,
       "market_home_odds": null,
       "market_draw_odds": null,
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -13972,23 +13972,23 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-1",
-          "probability": 0.156262
+          "probability": 0.156243
         },
         {
           "score": "1-1",
-          "probability": 0.11885
+          "probability": 0.118863
         },
         {
           "score": "1-0",
-          "probability": 0.103595
+          "probability": 0.103585
         },
         {
           "score": "0-0",
-          "probability": 0.10085
+          "probability": 0.100857
         },
         {
           "score": "0-2",
-          "probability": 0.099241
+          "probability": 0.099236
         },
         {
           "score": "1-2",
@@ -13996,15 +13996,15 @@
         },
         {
           "score": "2-1",
-          "probability": 0.055203
+          "probability": 0.055207
         },
         {
           "score": "0-3",
-          "probability": 0.044515
+          "probability": 0.044512
         },
         {
           "score": "2-0",
-          "probability": 0.041023
+          "probability": 0.041026
         },
         {
           "score": "1-3",
@@ -14040,9 +14040,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14069,7 +14069,7 @@
       "predicted_result_market_integrated": null,
       "home_win_prob_model_only": 0.4452,
       "draw_prob_model_only": 0.2394,
-      "away_win_prob_model_only": 0.3153,
+      "away_win_prob_model_only": 0.3154,
       "home_win_prob_market_integrated": null,
       "draw_prob_market_integrated": null,
       "away_win_prob_market_integrated": null,
@@ -14080,51 +14080,51 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.126145
+          "probability": 0.126126
         },
         {
           "score": "1-1",
-          "probability": 0.119167
+          "probability": 0.119179
         },
         {
           "score": "0-1",
-          "probability": 0.102931
+          "probability": 0.102924
         },
         {
           "score": "2-1",
-          "probability": 0.086949
+          "probability": 0.086946
         },
         {
           "score": "2-0",
-          "probability": 0.079751
+          "probability": 0.079742
         },
         {
           "score": "0-0",
-          "probability": 0.077567
+          "probability": 0.077576
         },
         {
           "score": "1-2",
-          "probability": 0.06975
+          "probability": 0.069756
         },
         {
           "score": "0-2",
-          "probability": 0.051322
+          "probability": 0.051328
         },
         {
           "score": "2-2",
-          "probability": 0.047398
+          "probability": 0.0474
         },
         {
           "score": "3-1",
-          "probability": 0.03939
+          "probability": 0.039387
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.4845,
-      "btts_no_prob_model_only": 0.5155,
+      "btts_yes_prob_model_only": 0.4846,
+      "btts_no_prob_model_only": 0.5154,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.4431,
       "under_prob_model_only": 0.5569,
@@ -14148,9 +14148,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14188,7 +14188,7 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.151592
+          "probability": 0.15158
         },
         {
           "score": "2-0",
@@ -14200,31 +14200,31 @@
         },
         {
           "score": "3-0",
-          "probability": 0.090196
+          "probability": 0.090198
         },
         {
           "score": "1-1",
-          "probability": 0.088838
+          "probability": 0.088845
         },
         {
           "score": "0-0",
-          "probability": 0.068539
+          "probability": 0.068544
         },
         {
           "score": "3-1",
-          "probability": 0.059318
+          "probability": 0.059319
         },
         {
           "score": "0-1",
-          "probability": 0.055932
+          "probability": 0.055921
         },
         {
           "score": "4-0",
-          "probability": 0.043556
+          "probability": 0.043558
         },
         {
           "score": "1-2",
-          "probability": 0.031366
+          "probability": 0.031365
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -14256,9 +14256,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14275,7 +14275,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 2.607,
+      "home_expected_goals_model_only": 2.608,
       "away_expected_goals_model_only": 1.155,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -14283,9 +14283,9 @@
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "home_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.6188,
-      "draw_prob_model_only": 0.1835,
-      "away_win_prob_model_only": 0.1977,
+      "home_win_prob_model_only": 0.619,
+      "draw_prob_model_only": 0.1834,
+      "away_win_prob_model_only": 0.1976,
       "home_win_prob_market_integrated": null,
       "draw_prob_market_integrated": null,
       "away_win_prob_market_integrated": null,
@@ -14296,43 +14296,43 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-1",
-          "probability": 0.09135
+          "probability": 0.091333
         },
         {
           "score": "3-1",
-          "probability": 0.079378
+          "probability": 0.07939
         },
         {
           "score": "2-0",
-          "probability": 0.079107
+          "probability": 0.079099
         },
         {
           "score": "3-0",
-          "probability": 0.06874
+          "probability": 0.068756
         },
         {
           "score": "1-0",
-          "probability": 0.065504
+          "probability": 0.06547
         },
         {
           "score": "1-1",
-          "probability": 0.065273
+          "probability": 0.065245
         },
         {
           "score": "2-2",
-          "probability": 0.052744
+          "probability": 0.052729
         },
         {
           "score": "4-1",
-          "probability": 0.051731
+          "probability": 0.051756
         },
         {
           "score": "3-2",
-          "probability": 0.045831
+          "probability": 0.045834
         },
         {
           "score": "4-0",
-          "probability": 0.044799
+          "probability": 0.044824
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -14342,12 +14342,12 @@
       "btts_yes_prob_model_only": 0.6295,
       "btts_no_prob_model_only": 0.3705,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.7244,
-      "under_prob_model_only": 0.2756,
+      "over_prob_model_only": 0.7246,
+      "under_prob_model_only": 0.2754,
       "totals_blend_applied": false,
       "handicap_line_model_only": -1.5,
-      "home_cover_prob_model_only": 0.4734,
-      "away_cover_prob_model_only": 0.5266,
+      "home_cover_prob_model_only": 0.4736,
+      "away_cover_prob_model_only": 0.5264,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -14356,17 +14356,17 @@
       "congestion_diff": null,
       "home_elo": 1541.1,
       "away_elo": 1471.2,
-      "confidence": 0.6188,
-      "upset_risk": 0.3812,
+      "confidence": 0.619,
+      "upset_risk": 0.381,
       "data_quality_score": 0.2,
       "market_home_odds": null,
       "market_draw_odds": null,
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14404,35 +14404,35 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-0",
-          "probability": 0.160061
+          "probability": 0.160045
         },
         {
           "score": "1-1",
-          "probability": 0.116263
+          "probability": 0.116274
         },
         {
           "score": "2-0",
-          "probability": 0.105959
+          "probability": 0.105957
         },
         {
           "score": "0-0",
-          "probability": 0.099721
+          "probability": 0.099728
         },
         {
           "score": "0-1",
-          "probability": 0.097809
+          "probability": 0.097797
         },
         {
           "score": "2-1",
-          "probability": 0.087315
+          "probability": 0.087316
         },
         {
           "score": "1-2",
-          "probability": 0.051434
+          "probability": 0.051436
         },
         {
           "score": "3-0",
-          "probability": 0.049409
+          "probability": 0.049408
         },
         {
           "score": "3-1",
@@ -14440,7 +14440,7 @@
         },
         {
           "score": "0-2",
-          "probability": 0.036768
+          "probability": 0.036769
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -14472,9 +14472,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14512,11 +14512,11 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-1",
-          "probability": 0.123257
+          "probability": 0.123262
         },
         {
           "score": "0-2",
-          "probability": 0.115023
+          "probability": 0.115018
         },
         {
           "score": "1-2",
@@ -14524,31 +14524,31 @@
         },
         {
           "score": "1-1",
-          "probability": 0.092793
+          "probability": 0.092816
         },
         {
           "score": "0-3",
-          "probability": 0.075765
+          "probability": 0.075749
         },
         {
           "score": "1-3",
-          "probability": 0.064843
+          "probability": 0.064833
         },
         {
           "score": "1-0",
-          "probability": 0.057261
+          "probability": 0.057269
         },
         {
           "score": "0-0",
-          "probability": 0.052072
+          "probability": 0.052095
         },
         {
           "score": "2-1",
-          "probability": 0.042636
+          "probability": 0.042644
         },
         {
           "score": "2-2",
-          "probability": 0.042125
+          "probability": 0.042128
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -14580,9 +14580,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14620,23 +14620,23 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-1",
-          "probability": 0.135797
+          "probability": 0.135754
         },
         {
           "score": "1-1",
-          "probability": 0.121642
+          "probability": 0.121645
         },
         {
           "score": "1-0",
-          "probability": 0.110303
+          "probability": 0.110259
         },
         {
           "score": "0-0",
-          "probability": 0.089433
+          "probability": 0.089398
         },
         {
           "score": "1-2",
-          "probability": 0.084172
+          "probability": 0.084186
         },
         {
           "score": "0-2",
@@ -14644,34 +14644,34 @@
         },
         {
           "score": "2-1",
-          "probability": 0.067252
+          "probability": 0.067259
         },
         {
           "score": "2-0",
-          "probability": 0.052178
+          "probability": 0.05217
         },
         {
           "score": "2-2",
-          "probability": 0.043341
+          "probability": 0.043355
         },
         {
           "score": "1-3",
-          "probability": 0.036163
+          "probability": 0.036178
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.4568,
-      "btts_no_prob_model_only": 0.5432,
+      "btts_yes_prob_model_only": 0.4569,
+      "btts_no_prob_model_only": 0.5431,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.4089,
-      "under_prob_model_only": 0.5911,
+      "over_prob_model_only": 0.409,
+      "under_prob_model_only": 0.591,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.25,
-      "home_cover_prob_model_only": 0.5018,
-      "away_cover_prob_model_only": 0.4982,
+      "home_cover_prob_model_only": 0.5017,
+      "away_cover_prob_model_only": 0.4983,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -14688,9 +14688,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14707,7 +14707,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 4.353,
+      "home_expected_goals_model_only": 4.352,
       "away_expected_goals_model_only": 0.327,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -14728,51 +14728,51 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "4-0",
-          "probability": 0.143665
+          "probability": 0.143659
         },
         {
           "score": "3-0",
-          "probability": 0.132028
+          "probability": 0.132027
         },
         {
           "score": "5-0",
-          "probability": 0.125063
+          "probability": 0.125052
         },
         {
           "score": "2-0",
-          "probability": 0.091
+          "probability": 0.091003
         },
         {
           "score": "6-0",
-          "probability": 0.090724
+          "probability": 0.090713
         },
         {
           "score": "7-0",
-          "probability": 0.056412
+          "probability": 0.056403
         },
         {
           "score": "4-1",
-          "probability": 0.046994
+          "probability": 0.047
         },
         {
           "score": "3-1",
-          "probability": 0.043188
+          "probability": 0.043194
         },
         {
           "score": "1-0",
-          "probability": 0.042753
+          "probability": 0.042755
         },
         {
           "score": "5-1",
-          "probability": 0.040909
+          "probability": 0.040912
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.2743,
-      "btts_no_prob_model_only": 0.7257,
+      "btts_yes_prob_model_only": 0.2744,
+      "btts_no_prob_model_only": 0.7256,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.8402,
       "under_prob_model_only": 0.1598,
@@ -14796,9 +14796,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14815,7 +14815,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 0.723,
+      "home_expected_goals_model_only": 0.724,
       "away_expected_goals_model_only": 0.903,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -14836,54 +14836,54 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "0-0",
-          "probability": 0.187859
+          "probability": 0.187791
         },
         {
           "score": "0-1",
-          "probability": 0.186372
+          "probability": 0.186319
         },
         {
           "score": "1-0",
-          "probability": 0.151103
+          "probability": 0.151086
         },
         {
           "score": "1-1",
-          "probability": 0.119627
+          "probability": 0.119653
         },
         {
           "score": "0-2",
-          "probability": 0.080143
+          "probability": 0.080137
         },
         {
           "score": "1-2",
-          "probability": 0.057978
+          "probability": 0.057994
         },
         {
           "score": "2-0",
-          "probability": 0.051466
+          "probability": 0.051482
         },
         {
           "score": "2-1",
-          "probability": 0.046461
+          "probability": 0.046483
         },
         {
           "score": "0-3",
-          "probability": 0.024117
+          "probability": 0.024118
         },
         {
           "score": "2-2",
-          "probability": 0.020971
+          "probability": 0.020985
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.2973,
-      "btts_no_prob_model_only": 0.7027,
+      "btts_yes_prob_model_only": 0.2974,
+      "btts_no_prob_model_only": 0.7026,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.2234,
-      "under_prob_model_only": 0.7766,
+      "over_prob_model_only": 0.2235,
+      "under_prob_model_only": 0.7765,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.25,
       "home_cover_prob_model_only": 0.5316,
@@ -14904,9 +14904,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -14944,19 +14944,19 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-2",
-          "probability": 0.071707
+          "probability": 0.071709
         },
         {
           "score": "1-2",
-          "probability": 0.066187
+          "probability": 0.066196
         },
         {
           "score": "2-1",
-          "probability": 0.063385
+          "probability": 0.063389
         },
         {
           "score": "1-1",
-          "probability": 0.054489
+          "probability": 0.054503
         },
         {
           "score": "2-3",
@@ -14964,23 +14964,23 @@
         },
         {
           "score": "3-2",
-          "probability": 0.051791
+          "probability": 0.051787
         },
         {
           "score": "1-3",
-          "probability": 0.049919
+          "probability": 0.049923
         },
         {
           "score": "3-1",
-          "probability": 0.04578
+          "probability": 0.045779
         },
         {
           "score": "3-3",
-          "probability": 0.039061
+          "probability": 0.039056
         },
         {
           "score": "0-1",
-          "probability": 0.031018
+          "probability": 0.031021
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -15012,9 +15012,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -15032,16 +15032,16 @@
       "actual_away_goals": null,
       "actual_result": null,
       "home_expected_goals_model_only": 1.837,
-      "away_expected_goals_model_only": 2.129,
+      "away_expected_goals_model_only": 2.128,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "1-2",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "away_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.369,
+      "home_win_prob_model_only": 0.3691,
       "draw_prob_model_only": 0.2165,
-      "away_win_prob_model_only": 0.4145,
+      "away_win_prob_model_only": 0.4144,
       "home_win_prob_market_integrated": null,
       "draw_prob_market_integrated": null,
       "away_win_prob_market_integrated": null,
@@ -15052,43 +15052,43 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-2",
-          "probability": 0.07893
+          "probability": 0.078925
         },
         {
           "score": "2-2",
-          "probability": 0.072496
+          "probability": 0.0725
         },
         {
           "score": "1-1",
-          "probability": 0.06906
+          "probability": 0.069077
         },
         {
           "score": "2-1",
-          "probability": 0.068107
+          "probability": 0.068125
         },
         {
           "score": "1-3",
-          "probability": 0.056011
+          "probability": 0.055996
         },
         {
           "score": "2-3",
-          "probability": 0.051446
+          "probability": 0.051437
         },
         {
           "score": "0-1",
-          "probability": 0.045457
+          "probability": 0.045453
         },
         {
           "score": "3-2",
-          "probability": 0.044391
+          "probability": 0.044398
         },
         {
           "score": "0-2",
-          "probability": 0.042967
+          "probability": 0.04296
         },
         {
           "score": "3-1",
-          "probability": 0.041704
+          "probability": 0.041719
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -15102,8 +15102,8 @@
       "under_prob_model_only": 0.2433,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.25,
-      "home_cover_prob_model_only": 0.4927,
-      "away_cover_prob_model_only": 0.5073,
+      "home_cover_prob_model_only": 0.4928,
+      "away_cover_prob_model_only": 0.5072,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -15112,17 +15112,17 @@
       "congestion_diff": null,
       "home_elo": 1421.6,
       "away_elo": 1475.1,
-      "confidence": 0.4145,
-      "upset_risk": 0.5855,
+      "confidence": 0.4144,
+      "upset_risk": 0.5856,
       "data_quality_score": 0.2,
       "market_home_odds": null,
       "market_draw_odds": null,
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -15139,7 +15139,7 @@
       "actual_home_goals": null,
       "actual_away_goals": null,
       "actual_result": null,
-      "home_expected_goals_model_only": 2.269,
+      "home_expected_goals_model_only": 2.268,
       "away_expected_goals_model_only": 0.639,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
@@ -15160,43 +15160,43 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-0",
-          "probability": 0.140668
+          "probability": 0.140675
         },
         {
           "score": "1-0",
-          "probability": 0.129453
+          "probability": 0.129481
         },
         {
           "score": "3-0",
-          "probability": 0.106371
+          "probability": 0.106352
         },
         {
           "score": "2-1",
-          "probability": 0.089819
+          "probability": 0.089825
         },
         {
           "score": "1-1",
-          "probability": 0.073749
+          "probability": 0.073778
         },
         {
           "score": "3-1",
-          "probability": 0.06792
+          "probability": 0.067909
         },
         {
           "score": "4-0",
-          "probability": 0.060327
+          "probability": 0.060303
         },
         {
           "score": "0-0",
-          "probability": 0.04923
+          "probability": 0.049263
         },
         {
           "score": "0-1",
-          "probability": 0.040343
+          "probability": 0.040356
         },
         {
           "score": "4-1",
-          "probability": 0.03852
+          "probability": 0.038505
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -15206,12 +15206,12 @@
       "btts_yes_prob_model_only": 0.4176,
       "btts_no_prob_model_only": 0.5824,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.5554,
-      "under_prob_model_only": 0.4446,
+      "over_prob_model_only": 0.5553,
+      "under_prob_model_only": 0.4447,
       "totals_blend_applied": false,
       "handicap_line_model_only": -1.5,
-      "home_cover_prob_model_only": 0.5055,
-      "away_cover_prob_model_only": 0.4945,
+      "home_cover_prob_model_only": 0.5053,
+      "away_cover_prob_model_only": 0.4947,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -15228,9 +15228,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -15255,7 +15255,7 @@
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "draw",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.4954,
+      "home_win_prob_model_only": 0.4955,
       "draw_prob_model_only": 0.2204,
       "away_win_prob_model_only": 0.2842,
       "home_win_prob_market_integrated": null,
@@ -15268,7 +15268,7 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-1",
-          "probability": 0.099243
+          "probability": 0.099245
         },
         {
           "score": "1-0",
@@ -15276,35 +15276,35 @@
         },
         {
           "score": "2-1",
-          "probability": 0.097443
+          "probability": 0.097448
         },
         {
           "score": "2-0",
-          "probability": 0.082804
+          "probability": 0.082824
         },
         {
           "score": "0-1",
-          "probability": 0.065581
+          "probability": 0.065559
         },
         {
           "score": "1-2",
-          "probability": 0.062699
+          "probability": 0.062683
         },
         {
           "score": "3-1",
-          "probability": 0.059404
+          "probability": 0.059415
         },
         {
           "score": "2-2",
-          "probability": 0.057335
+          "probability": 0.057327
         },
         {
           "score": "3-0",
-          "probability": 0.05048
+          "probability": 0.050499
         },
         {
           "score": "0-0",
-          "probability": 0.042195
+          "probability": 0.042204
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -15318,8 +15318,8 @@
       "under_prob_model_only": 0.422,
       "totals_blend_applied": false,
       "handicap_line_model_only": -0.75,
-      "home_cover_prob_model_only": 0.4743,
-      "away_cover_prob_model_only": 0.5257,
+      "home_cover_prob_model_only": 0.4744,
+      "away_cover_prob_model_only": 0.5256,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -15328,17 +15328,17 @@
       "congestion_diff": null,
       "home_elo": 1536.9,
       "away_elo": 1537.4,
-      "confidence": 0.4954,
-      "upset_risk": 0.5046,
+      "confidence": 0.4955,
+      "upset_risk": 0.5045,
       "data_quality_score": 0.2,
       "market_home_odds": null,
       "market_draw_odds": null,
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -15356,16 +15356,16 @@
       "actual_away_goals": null,
       "actual_result": null,
       "home_expected_goals_model_only": 1.081,
-      "away_expected_goals_model_only": 2.022,
+      "away_expected_goals_model_only": 2.021,
       "home_expected_goals_market_integrated": null,
       "away_expected_goals_market_integrated": null,
       "predicted_score_model_only": "1-2",
       "predicted_score_market_integrated": null,
       "predicted_result_model_only": "away_win",
       "predicted_result_market_integrated": null,
-      "home_win_prob_model_only": 0.298,
+      "home_win_prob_model_only": 0.2981,
       "draw_prob_model_only": 0.2188,
-      "away_win_prob_model_only": 0.4832,
+      "away_win_prob_model_only": 0.4831,
       "home_win_prob_market_integrated": null,
       "draw_prob_market_integrated": null,
       "away_win_prob_market_integrated": null,
@@ -15376,43 +15376,43 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "1-2",
-          "probability": 0.099279
+          "probability": 0.099278
         },
         {
           "score": "0-1",
-          "probability": 0.0976
+          "probability": 0.097598
         },
         {
           "score": "0-2",
-          "probability": 0.091837
+          "probability": 0.091821
         },
         {
           "score": "1-1",
-          "probability": 0.091475
+          "probability": 0.091504
         },
         {
           "score": "1-3",
-          "probability": 0.0669
+          "probability": 0.066884
         },
         {
           "score": "0-3",
-          "probability": 0.061885
+          "probability": 0.06186
         },
         {
           "score": "1-0",
-          "probability": 0.055329
+          "probability": 0.055344
         },
         {
           "score": "2-2",
-          "probability": 0.053662
+          "probability": 0.05367
         },
         {
           "score": "2-1",
-          "probability": 0.053089
+          "probability": 0.05311
         },
         {
           "score": "0-0",
-          "probability": 0.0382
+          "probability": 0.03822
         }
       ],
       "top_10_scorelines_market_integrated_json": null,
@@ -15422,12 +15422,12 @@
       "btts_yes_prob_model_only": 0.5665,
       "btts_no_prob_model_only": 0.4335,
       "total_goals_line_model_only": 2.5,
-      "over_prob_model_only": 0.5993,
-      "under_prob_model_only": 0.4007,
+      "over_prob_model_only": 0.5992,
+      "under_prob_model_only": 0.4008,
       "totals_blend_applied": false,
       "handicap_line_model_only": 1.0,
-      "home_cover_prob_model_only": 0.5224,
-      "away_cover_prob_model_only": 0.4776,
+      "home_cover_prob_model_only": 0.5226,
+      "away_cover_prob_model_only": 0.4774,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -15436,17 +15436,17 @@
       "congestion_diff": null,
       "home_elo": 1471.6,
       "away_elo": 1514.1,
-      "confidence": 0.4832,
-      "upset_risk": 0.5168,
+      "confidence": 0.4831,
+      "upset_risk": 0.5169,
       "data_quality_score": 0.2,
       "market_home_odds": null,
       "market_draw_odds": null,
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     },
     {
@@ -15484,27 +15484,27 @@
       "top_10_scorelines_model_only_json": [
         {
           "score": "2-1",
-          "probability": 0.074505
+          "probability": 0.074519
         },
         {
           "score": "1-2",
-          "probability": 0.07449
+          "probability": 0.074488
         },
         {
           "score": "2-2",
-          "probability": 0.073252
+          "probability": 0.073251
         },
         {
           "score": "1-1",
-          "probability": 0.070563
+          "probability": 0.070581
         },
         {
           "score": "3-1",
-          "probability": 0.048844
+          "probability": 0.048854
         },
         {
           "score": "1-3",
-          "probability": 0.048825
+          "probability": 0.048814
         },
         {
           "score": "3-2",
@@ -15512,11 +15512,11 @@
         },
         {
           "score": "2-3",
-          "probability": 0.048013
+          "probability": 0.048004
         },
         {
           "score": "1-0",
-          "probability": 0.043733
+          "probability": 0.04374
         },
         {
           "score": "0-1",
@@ -15527,15 +15527,15 @@
       "market_available": false,
       "closing_market_available": false,
       "market_blend_applied": false,
-      "btts_yes_prob_model_only": 0.7345,
-      "btts_no_prob_model_only": 0.2655,
+      "btts_yes_prob_model_only": 0.7344,
+      "btts_no_prob_model_only": 0.2656,
       "total_goals_line_model_only": 2.5,
       "over_prob_model_only": 0.7518,
       "under_prob_model_only": 0.2482,
       "totals_blend_applied": false,
       "handicap_line_model_only": 0.0,
-      "home_cover_prob_model_only": 0.5001,
-      "away_cover_prob_model_only": 0.4999,
+      "home_cover_prob_model_only": 0.5002,
+      "away_cover_prob_model_only": 0.4998,
       "handicap_blend_applied": false,
       "squad_data_available": false,
       "injury_data_available": false,
@@ -15552,9 +15552,9 @@
       "market_away_odds": null,
       "moneyline_model_source": "Elo + pooled Dixon-Coles, 50/50 pool, real-backtested (selected among every candidate tested on UEFA Europa League's real league-phase data -- see reports/uel_model_selection_report.md). Model+market blend applied where a real current market line exists -- this competition's own real backtest (backtest_continental_cup_market_blend.py) found that significant.",
       "derived_markets_model_source": "Pooled-UEFA-history Dixon-Coles scoreline matrix (one half of the moneyline pool above; its own backtest RPS is reported in the model selection report).",
-      "run_id": "predict_uel_20261211T084421Z_ae091fcd",
+      "run_id": "predict_uel_20261212T055408Z_b0cff8ca",
       "model_version": "0.1.0-phase1",
-      "generated_at": "2026-12-11T08:44:21+00:00",
+      "generated_at": "2026-12-12T05:54:08+00:00",
       "prediction_source": "pre_kickoff"
     }
   ]
