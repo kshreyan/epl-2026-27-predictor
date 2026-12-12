@@ -1,6 +1,6 @@
 {
  "league": "ncaab",
- "generated_at": "2026-12-12T18:18:30+00:00",
+ "generated_at": "2026-12-12T18:47:49+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "NCAAB2627_W06_401916309_SMUMustangs_MinnesotaGoldenGophers",
-   "kickoff_utc": "2026-12-12T18:30:00+00:00",
-   "league": "ncaab",
-   "home_team": "SMU Mustangs",
-   "away_team": "Minnesota Golden Gophers",
-   "regime": "market",
-   "original_pick": "Minnesota Golden Gophers",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.4625,
-    "draw": 0.005,
-    "away_win": 0.5325
-   },
-   "base_win_probability": 0.5325,
-   "market_probability": 0.5325,
-   "model_only_probability": 0.5346,
-   "meta_failure_probability": 0.4855,
-   "meta_success_probability": 0.5145,
-   "probability_adjustment": -0.018,
-   "uncertainty_low": 0.5015,
-   "uncertainty_high": 0.5351,
-   "risk_level": "Very High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.771,
-   "expected_value_at_average_price": -0.0888,
-   "line_movement": -0.0293,
-   "historical_comparable_accuracy": 0.5212121212121212,
-   "historical_comparable_n": 825,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 53% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
-  },
-  {
    "match_id": "NCAAB2627_W06_401919853_UMassLowellRiverHawks_StonehillSkyhawks",
    "kickoff_utc": "2026-12-12T19:00:00+00:00",
    "league": "ncaab",
@@ -82,23 +40,23 @@
    "original_pick": "UMass Lowell River Hawks",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7943,
+    "home_win": 0.7945,
     "draw": 0.005,
-    "away_win": 0.2007
+    "away_win": 0.2005
    },
-   "base_win_probability": 0.7943,
-   "market_probability": 0.7943,
+   "base_win_probability": 0.7945,
+   "market_probability": 0.7945,
    "model_only_probability": 0.8426,
-   "meta_failure_probability": 0.1881,
-   "meta_success_probability": 0.8119,
+   "meta_failure_probability": 0.1879,
+   "meta_success_probability": 0.8121,
    "probability_adjustment": 0.0176,
-   "uncertainty_low": 0.8086,
-   "uncertainty_high": 0.8209,
+   "uncertainty_low": 0.8088,
+   "uncertainty_high": 0.8211,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.189,
-   "expected_value_at_average_price": -0.0348,
-   "line_movement": -0.0058,
+   "average_price": 1.187,
+   "expected_value_at_average_price": -0.0358,
+   "line_movement": -0.0056,
    "historical_comparable_accuracy": 0.782608695652174,
    "historical_comparable_n": 736,
    "risk_factors_increasing": [],
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401919011_TulaneGreenWave_RhodeIslandRams",
@@ -124,28 +82,28 @@
    "original_pick": "Rhode Island Rams",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3921,
+    "home_win": 0.3895,
     "draw": 0.005,
-    "away_win": 0.6029
+    "away_win": 0.6055
    },
-   "base_win_probability": 0.6029,
-   "market_probability": 0.6029,
+   "base_win_probability": 0.6055,
+   "market_probability": 0.6055,
    "model_only_probability": 0.5852,
-   "meta_failure_probability": 0.404,
-   "meta_success_probability": 0.596,
-   "probability_adjustment": -0.0069,
-   "uncertainty_low": 0.5871,
-   "uncertainty_high": 0.6142,
+   "meta_failure_probability": 0.401,
+   "meta_success_probability": 0.599,
+   "probability_adjustment": -0.0065,
+   "uncertainty_low": 0.5902,
+   "uncertainty_high": 0.6171,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.565,
-   "expected_value_at_average_price": -0.0671,
-   "line_movement": -0.0382,
+   "average_price": 1.558,
+   "expected_value_at_average_price": -0.0666,
+   "line_movement": -0.0356,
    "historical_comparable_accuracy": 0.5982694684796044,
    "historical_comparable_n": 809,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 60% for the pick (the only input of the deployed platt policy)"
+    "published probability 61% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -154,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401925860_TempleOwls_St.BonaventureBonnies",
@@ -166,23 +124,23 @@
    "original_pick": "St. Bonaventure Bonnies",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4397,
+    "home_win": 0.4378,
     "draw": 0.005,
-    "away_win": 0.5553
+    "away_win": 0.5572
    },
-   "base_win_probability": 0.5553,
-   "market_probability": 0.5553,
+   "base_win_probability": 0.5572,
+   "market_probability": 0.5572,
    "model_only_probability": 0.7317,
-   "meta_failure_probability": 0.4591,
-   "meta_success_probability": 0.5409,
-   "probability_adjustment": -0.0144,
-   "uncertainty_low": 0.5291,
-   "uncertainty_high": 0.5608,
+   "meta_failure_probability": 0.4569,
+   "meta_success_probability": 0.5431,
+   "probability_adjustment": -0.0141,
+   "uncertainty_low": 0.5314,
+   "uncertainty_high": 0.563,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.699,
-   "expected_value_at_average_price": -0.0811,
-   "line_movement": -0.0168,
+   "average_price": 1.693,
+   "expected_value_at_average_price": -0.0805,
+   "line_movement": -0.0149,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -196,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401925816_StonyBrookSeawolves_LaSalleExplorers",
@@ -208,23 +166,23 @@
    "original_pick": "Stony Brook Seawolves",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5783,
+    "home_win": 0.58,
     "draw": 0.005,
-    "away_win": 0.4167
+    "away_win": 0.415
    },
-   "base_win_probability": 0.5783,
-   "market_probability": 0.5783,
+   "base_win_probability": 0.58,
+   "market_probability": 0.58,
    "model_only_probability": 0.6141,
-   "meta_failure_probability": 0.4325,
-   "meta_success_probability": 0.5675,
-   "probability_adjustment": -0.0108,
-   "uncertainty_low": 0.5571,
-   "uncertainty_high": 0.5867,
+   "meta_failure_probability": 0.4305,
+   "meta_success_probability": 0.5695,
+   "probability_adjustment": -0.0105,
+   "uncertainty_low": 0.5592,
+   "uncertainty_high": 0.5887,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.633,
-   "expected_value_at_average_price": -0.0732,
-   "line_movement": -0.0172,
+   "average_price": 1.628,
+   "expected_value_at_average_price": -0.0731,
+   "line_movement": -0.0155,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -238,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:20:08+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401922227_SouthDakotaCoyotes_NorthFloridaOspreys",
@@ -292,23 +250,23 @@
    "original_pick": "Providence Friars",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7575,
+    "home_win": 0.7588,
     "draw": 0.005,
-    "away_win": 0.2375
+    "away_win": 0.2362
    },
-   "base_win_probability": 0.7575,
-   "market_probability": 0.7575,
+   "base_win_probability": 0.7588,
+   "market_probability": 0.7588,
    "model_only_probability": 0.6643,
-   "meta_failure_probability": 0.2282,
-   "meta_success_probability": 0.7718,
-   "probability_adjustment": 0.0143,
-   "uncertainty_low": 0.7682,
-   "uncertainty_high": 0.782,
+   "meta_failure_probability": 0.2267,
+   "meta_success_probability": 0.7733,
+   "probability_adjustment": 0.0145,
+   "uncertainty_low": 0.7695,
+   "uncertainty_high": 0.7833,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.247,
-   "expected_value_at_average_price": -0.0376,
-   "line_movement": 0.0428,
+   "average_price": 1.245,
+   "expected_value_at_average_price": -0.037,
+   "line_movement": 0.0441,
    "historical_comparable_accuracy": 0.782608695652174,
    "historical_comparable_n": 736,
    "risk_factors_increasing": [],
@@ -322,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401922051_DelawareStateHornets_LongwoodLancers",
@@ -334,23 +292,23 @@
    "original_pick": "Longwood Lancers",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3161,
+    "home_win": 0.3153,
     "draw": 0.005,
-    "away_win": 0.6789
+    "away_win": 0.6797
    },
-   "base_win_probability": 0.6789,
-   "market_probability": 0.6789,
+   "base_win_probability": 0.6797,
+   "market_probability": 0.6797,
    "model_only_probability": 0.5242,
-   "meta_failure_probability": 0.3166,
-   "meta_success_probability": 0.6834,
-   "probability_adjustment": 0.0045,
-   "uncertainty_low": 0.6782,
-   "uncertainty_high": 0.6935,
+   "meta_failure_probability": 0.3156,
+   "meta_success_probability": 0.6844,
+   "probability_adjustment": 0.0047,
+   "uncertainty_low": 0.6791,
+   "uncertainty_high": 0.6943,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.386,
-   "expected_value_at_average_price": -0.0529,
-   "line_movement": 0.0028,
+   "average_price": 1.384,
+   "expected_value_at_average_price": -0.053,
+   "line_movement": 0.0036,
    "historical_comparable_accuracy": 0.7018229166666667,
    "historical_comparable_n": 768,
    "risk_factors_increasing": [],
@@ -364,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401921888_IllinoisFightingIllini_PennStateNittanyLions",
@@ -376,28 +334,28 @@
    "original_pick": "Illinois Fighting Illini",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.966,
+    "home_win": 0.9401,
     "draw": 0.005,
-    "away_win": 0.029
+    "away_win": 0.0549
    },
-   "base_win_probability": 0.966,
-   "market_probability": 0.966,
+   "base_win_probability": 0.9401,
+   "market_probability": 0.9401,
    "model_only_probability": 0.9667,
-   "meta_failure_probability": 0.0228,
-   "meta_success_probability": 0.9772,
-   "probability_adjustment": 0.0112,
-   "uncertainty_low": 0.972,
-   "uncertainty_high": 0.9804,
+   "meta_failure_probability": 0.0441,
+   "meta_success_probability": 0.9559,
+   "probability_adjustment": 0.0158,
+   "uncertainty_low": 0.9487,
+   "uncertainty_high": 0.9608,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.011,
-   "expected_value_at_average_price": -0.0116,
-   "line_movement": 0.0864,
+   "expected_value_at_average_price": -0.0332,
+   "line_movement": 0.0605,
    "historical_comparable_accuracy": 0.924822695035461,
    "historical_comparable_n": 705,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 97% for the pick (the only input of the deployed platt policy)"
+    "published probability 94% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -406,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:20:08+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401924813_MichiganStateSpartans_MerrimackWarriors",
@@ -544,28 +502,28 @@
    "original_pick": "Northern Illinois Huskies",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3207,
+    "home_win": 0.32,
     "draw": 0.005,
-    "away_win": 0.6743
+    "away_win": 0.675
    },
-   "base_win_probability": 0.6743,
-   "market_probability": 0.6743,
+   "base_win_probability": 0.675,
+   "market_probability": 0.675,
    "model_only_probability": 0.6287,
-   "meta_failure_probability": 0.3218,
-   "meta_success_probability": 0.6782,
-   "probability_adjustment": 0.0039,
-   "uncertainty_low": 0.6729,
-   "uncertainty_high": 0.6888,
+   "meta_failure_probability": 0.321,
+   "meta_success_probability": 0.679,
+   "probability_adjustment": 0.004,
+   "uncertainty_low": 0.6737,
+   "uncertainty_high": 0.6895,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.397,
-   "expected_value_at_average_price": -0.0525,
-   "line_movement": 0.0143,
+   "average_price": 1.395,
+   "expected_value_at_average_price": -0.0528,
+   "line_movement": 0.015,
    "historical_comparable_accuracy": 0.7018229166666667,
    "historical_comparable_n": 768,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 67% for the pick (the only input of the deployed platt policy)"
+    "published probability 68% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -574,7 +532,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401911049_EasternMichiganEagles_CentralMichiganChippewas",
@@ -586,23 +544,23 @@
    "original_pick": "Eastern Michigan Eagles",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6885,
+    "home_win": 0.6863,
     "draw": 0.005,
-    "away_win": 0.3065
+    "away_win": 0.3087
    },
-   "base_win_probability": 0.6885,
-   "market_probability": 0.6885,
+   "base_win_probability": 0.6863,
+   "market_probability": 0.6863,
    "model_only_probability": 0.7229,
-   "meta_failure_probability": 0.3056,
-   "meta_success_probability": 0.6944,
-   "probability_adjustment": 0.0059,
-   "uncertainty_low": 0.6893,
-   "uncertainty_high": 0.7041,
+   "meta_failure_probability": 0.3081,
+   "meta_success_probability": 0.6919,
+   "probability_adjustment": 0.0056,
+   "uncertainty_low": 0.6868,
+   "uncertainty_high": 0.7016,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.369,
+   "average_price": 1.374,
    "expected_value_at_average_price": -0.0494,
-   "line_movement": 0.0026,
+   "line_movement": 0.0004,
    "historical_comparable_accuracy": 0.7018229166666667,
    "historical_comparable_n": 768,
    "risk_factors_increasing": [],
@@ -616,7 +574,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401911050_WesternMichiganBroncos_ToledoRockets",
@@ -628,28 +586,28 @@
    "original_pick": "Western Michigan Broncos",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5748,
+    "home_win": 0.5822,
     "draw": 0.005,
-    "away_win": 0.4202
+    "away_win": 0.4128
    },
-   "base_win_probability": 0.5748,
-   "market_probability": 0.5748,
+   "base_win_probability": 0.5822,
+   "market_probability": 0.5822,
    "model_only_probability": 0.7409,
-   "meta_failure_probability": 0.4365,
-   "meta_success_probability": 0.5635,
-   "probability_adjustment": -0.0113,
-   "uncertainty_low": 0.5528,
-   "uncertainty_high": 0.5828,
+   "meta_failure_probability": 0.428,
+   "meta_success_probability": 0.572,
+   "probability_adjustment": -0.0102,
+   "uncertainty_low": 0.5618,
+   "uncertainty_high": 0.5911,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.642,
-   "expected_value_at_average_price": -0.0746,
-   "line_movement": -0.0206,
+   "average_price": 1.624,
+   "expected_value_at_average_price": -0.071,
+   "line_movement": -0.0132,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 57% for the pick (the only input of the deployed platt policy)"
+    "published probability 58% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -658,7 +616,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401917908_VanderbiltCommodores_WestGeorgiaWolves",
@@ -754,23 +712,23 @@
    "original_pick": "VCU Rams",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.1761,
+    "home_win": 0.1755,
     "draw": 0.005,
-    "away_win": 0.8189
+    "away_win": 0.8195
    },
-   "base_win_probability": 0.8189,
-   "market_probability": 0.8189,
+   "base_win_probability": 0.8195,
+   "market_probability": 0.8195,
    "model_only_probability": 0.6994,
-   "meta_failure_probability": 0.1619,
-   "meta_success_probability": 0.8381,
+   "meta_failure_probability": 0.1613,
+   "meta_success_probability": 0.8387,
    "probability_adjustment": 0.0192,
-   "uncertainty_low": 0.8334,
-   "uncertainty_high": 0.8462,
+   "uncertainty_low": 0.834,
+   "uncertainty_high": 0.8468,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.152,
-   "expected_value_at_average_price": -0.0347,
-   "line_movement": 0.0066,
+   "average_price": 1.151,
+   "expected_value_at_average_price": -0.0346,
+   "line_movement": 0.0072,
    "historical_comparable_accuracy": 0.782608695652174,
    "historical_comparable_n": 736,
    "risk_factors_increasing": [],
@@ -784,7 +742,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401916321_NotreDameFightingIrish_OhioStateBuckeyes",
@@ -796,29 +754,29 @@
    "original_pick": "Notre Dame Fighting Irish",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.504,
+    "home_win": 0.4987,
     "draw": 0.005,
-    "away_win": 0.491
+    "away_win": 0.4963
    },
-   "base_win_probability": 0.504,
-   "market_probability": 0.504,
+   "base_win_probability": 0.4987,
+   "market_probability": 0.4987,
    "model_only_probability": 0.6615,
-   "meta_failure_probability": 0.5183,
-   "meta_success_probability": 0.4817,
-   "probability_adjustment": -0.0223,
-   "uncertainty_low": 0.4672,
-   "uncertainty_high": 0.5028,
+   "meta_failure_probability": 0.5244,
+   "meta_success_probability": 0.4756,
+   "probability_adjustment": -0.0231,
+   "uncertainty_low": 0.4609,
+   "uncertainty_high": 0.4968,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.867,
-   "expected_value_at_average_price": -0.1004,
-   "line_movement": -0.0132,
+   "average_price": 1.89,
+   "expected_value_at_average_price": -0.1009,
+   "line_movement": -0.0185,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
+   "risk_factors_increasing": [
     "published probability 50% for the pick (the only input of the deployed platt policy)"
    ],
+   "risk_factors_decreasing": [],
    "missing_information": [
     "injuries / lineups (not available to the model)"
    ],
@@ -826,7 +784,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401909746_ArizonaWildcats_TennesseeTechGoldenEagles",
@@ -838,23 +796,23 @@
    "original_pick": "Arizona Wildcats",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.9483,
+    "home_win": 0.9481,
     "draw": 0.005,
-    "away_win": 0.0467
+    "away_win": 0.0469
    },
-   "base_win_probability": 0.9483,
-   "market_probability": 0.9483,
+   "base_win_probability": 0.9481,
+   "market_probability": 0.9481,
    "model_only_probability": 0.8563,
-   "meta_failure_probability": 0.0372,
-   "meta_success_probability": 0.9628,
-   "probability_adjustment": 0.0145,
-   "uncertainty_low": 0.9561,
-   "uncertainty_high": 0.9673,
+   "meta_failure_probability": 0.0373,
+   "meta_success_probability": 0.9627,
+   "probability_adjustment": 0.0146,
+   "uncertainty_low": 0.9559,
+   "uncertainty_high": 0.9671,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.013,
-   "expected_value_at_average_price": -0.0245,
-   "line_movement": -0.0199,
+   "expected_value_at_average_price": -0.0247,
+   "line_movement": -0.0201,
    "historical_comparable_accuracy": 0.924822695035461,
    "historical_comparable_n": 705,
    "risk_factors_increasing": [],
@@ -868,7 +826,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401906811_OklahomaSooners_OklahomaStateCowboys",
@@ -880,23 +838,23 @@
    "original_pick": "Oklahoma State Cowboys",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3014,
+    "home_win": 0.3024,
     "draw": 0.005,
-    "away_win": 0.6936
+    "away_win": 0.6926
    },
-   "base_win_probability": 0.6936,
-   "market_probability": 0.6936,
+   "base_win_probability": 0.6926,
+   "market_probability": 0.6926,
    "model_only_probability": 0.7819,
-   "meta_failure_probability": 0.2998,
-   "meta_success_probability": 0.7002,
-   "probability_adjustment": 0.0066,
-   "uncertainty_low": 0.6952,
-   "uncertainty_high": 0.7099,
+   "meta_failure_probability": 0.3009,
+   "meta_success_probability": 0.6991,
+   "probability_adjustment": 0.0065,
+   "uncertainty_low": 0.6941,
+   "uncertainty_high": 0.7088,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.366,
-   "expected_value_at_average_price": -0.0438,
-   "line_movement": -0.0111,
+   "expected_value_at_average_price": -0.0453,
+   "line_movement": -0.0121,
    "historical_comparable_accuracy": 0.7018229166666667,
    "historical_comparable_n": 768,
    "risk_factors_increasing": [],
@@ -910,7 +868,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401925101_BoiseStateBroncos_TexasA&M-CorpusChristiIslanders",
@@ -1013,23 +971,23 @@
    "original_pick": "Texas A&M Aggies",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6907,
+    "home_win": 0.6908,
     "draw": 0.005,
-    "away_win": 0.3043
+    "away_win": 0.3042
    },
-   "base_win_probability": 0.6907,
-   "market_probability": 0.6907,
+   "base_win_probability": 0.6908,
+   "market_probability": 0.6908,
    "model_only_probability": 0.4913,
-   "meta_failure_probability": 0.3031,
-   "meta_success_probability": 0.6969,
+   "meta_failure_probability": 0.303,
+   "meta_success_probability": 0.697,
    "probability_adjustment": 0.0062,
-   "uncertainty_low": 0.6919,
-   "uncertainty_high": 0.7066,
+   "uncertainty_low": 0.692,
+   "uncertainty_high": 0.7067,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.371,
-   "expected_value_at_average_price": -0.0448,
-   "line_movement": 0.0775,
+   "average_price": 1.37,
+   "expected_value_at_average_price": -0.0451,
+   "line_movement": 0.0776,
    "historical_comparable_accuracy": 0.7018229166666667,
    "historical_comparable_n": 768,
    "risk_factors_increasing": [],
@@ -1043,7 +1001,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401918061_CaliforniaGoldenBears_UCRiversideHighlanders",
@@ -1211,7 +1169,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401929415_GeorgiaStatePanthers_TexasSouthernTigers",
@@ -1223,23 +1181,23 @@
    "original_pick": "Georgia State Panthers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.8806,
+    "home_win": 0.8809,
     "draw": 0.005,
-    "away_win": 0.1144
+    "away_win": 0.1141
    },
-   "base_win_probability": 0.8806,
-   "market_probability": 0.8806,
+   "base_win_probability": 0.8809,
+   "market_probability": 0.8809,
    "model_only_probability": 0.8761,
-   "meta_failure_probability": 0.0991,
-   "meta_success_probability": 0.9009,
+   "meta_failure_probability": 0.0988,
+   "meta_success_probability": 0.9012,
    "probability_adjustment": 0.0203,
-   "uncertainty_low": 0.8932,
-   "uncertainty_high": 0.9079,
+   "uncertainty_low": 0.8935,
+   "uncertainty_high": 0.9082,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.071,
-   "expected_value_at_average_price": -0.035,
-   "line_movement": 0.0041,
+   "expected_value_at_average_price": -0.0347,
+   "line_movement": 0.0044,
    "historical_comparable_accuracy": 0.924822695035461,
    "historical_comparable_n": 705,
    "risk_factors_increasing": [],
@@ -1253,7 +1211,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401929401_OralRobertsGoldenEagles_LouisianaRagin'Cajuns",
@@ -1354,23 +1312,23 @@
    "original_pick": "St. John's Red Storm",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4021,
+    "home_win": 0.402,
     "draw": 0.005,
-    "away_win": 0.5929
+    "away_win": 0.593
    },
-   "base_win_probability": 0.5929,
-   "market_probability": 0.5929,
+   "base_win_probability": 0.593,
+   "market_probability": 0.593,
    "model_only_probability": 0.7524,
-   "meta_failure_probability": 0.4156,
-   "meta_success_probability": 0.5844,
+   "meta_failure_probability": 0.4155,
+   "meta_success_probability": 0.5845,
    "probability_adjustment": -0.0085,
-   "uncertainty_low": 0.5749,
-   "uncertainty_high": 0.6031,
+   "uncertainty_low": 0.575,
+   "uncertainty_high": 0.6032,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.6,
-   "expected_value_at_average_price": -0.0652,
-   "line_movement": -0.0261,
+   "average_price": 1.599,
+   "expected_value_at_average_price": -0.0654,
+   "line_movement": -0.026,
    "historical_comparable_accuracy": 0.5982694684796044,
    "historical_comparable_n": 809,
    "risk_factors_increasing": [],
@@ -1384,7 +1342,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401924915_UNLVRebels_WashingtonStateCougars",
@@ -1396,23 +1354,23 @@
    "original_pick": "UNLV Rebels",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6512,
+    "home_win": 0.6529,
     "draw": 0.005,
-    "away_win": 0.3438
+    "away_win": 0.3421
    },
-   "base_win_probability": 0.6512,
-   "market_probability": 0.6512,
+   "base_win_probability": 0.6529,
+   "market_probability": 0.6529,
    "model_only_probability": 0.5916,
-   "meta_failure_probability": 0.3483,
-   "meta_success_probability": 0.6517,
-   "probability_adjustment": 0.0005,
-   "uncertainty_low": 0.6453,
-   "uncertainty_high": 0.6649,
+   "meta_failure_probability": 0.3463,
+   "meta_success_probability": 0.6537,
+   "probability_adjustment": 0.0008,
+   "uncertainty_low": 0.6474,
+   "uncertainty_high": 0.6666,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.452,
-   "expected_value_at_average_price": -0.0538,
-   "line_movement": 0.0041,
+   "average_price": 1.446,
+   "expected_value_at_average_price": -0.0549,
+   "line_movement": 0.0058,
    "historical_comparable_accuracy": 0.5982694684796044,
    "historical_comparable_n": 809,
    "risk_factors_increasing": [],
@@ -1426,7 +1384,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401922287_DavidsonWildcats_SouthCarolinaUpstateSpartans",
@@ -1480,23 +1438,23 @@
    "original_pick": "Louisville Cardinals",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4205,
+    "home_win": 0.4213,
     "draw": 0.005,
-    "away_win": 0.5745
+    "away_win": 0.5737
    },
-   "base_win_probability": 0.5745,
-   "market_probability": 0.5745,
+   "base_win_probability": 0.5737,
+   "market_probability": 0.5737,
    "model_only_probability": 0.3869,
-   "meta_failure_probability": 0.4369,
-   "meta_success_probability": 0.5631,
-   "probability_adjustment": -0.0114,
-   "uncertainty_low": 0.5525,
-   "uncertainty_high": 0.5825,
+   "meta_failure_probability": 0.4378,
+   "meta_success_probability": 0.5622,
+   "probability_adjustment": -0.0115,
+   "uncertainty_low": 0.5515,
+   "uncertainty_high": 0.5816,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.649,
-   "expected_value_at_average_price": -0.0717,
-   "line_movement": 0.0558,
+   "average_price": 1.651,
+   "expected_value_at_average_price": -0.072,
+   "line_movement": 0.055,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -1510,7 +1468,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401926074_OregonDucks_IndianaStateSycamores",
@@ -1522,28 +1480,28 @@
    "original_pick": "Oregon Ducks",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.9349,
+    "home_win": 0.9353,
     "draw": 0.005,
-    "away_win": 0.0601
+    "away_win": 0.0597
    },
-   "base_win_probability": 0.9349,
-   "market_probability": 0.9349,
+   "base_win_probability": 0.9353,
+   "market_probability": 0.9353,
    "model_only_probability": 0.9052,
-   "meta_failure_probability": 0.0486,
-   "meta_success_probability": 0.9514,
-   "probability_adjustment": 0.0165,
-   "uncertainty_low": 0.9439,
-   "uncertainty_high": 0.9565,
+   "meta_failure_probability": 0.0483,
+   "meta_success_probability": 0.9517,
+   "probability_adjustment": 0.0164,
+   "uncertainty_low": 0.9443,
+   "uncertainty_high": 0.9569,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.018,
-   "expected_value_at_average_price": -0.0311,
-   "line_movement": 0.0028,
+   "expected_value_at_average_price": -0.0308,
+   "line_movement": 0.0032,
    "historical_comparable_accuracy": 0.924822695035461,
    "historical_comparable_n": 705,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 93% for the pick (the only input of the deployed platt policy)"
+    "published probability 94% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -1552,7 +1510,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401921162_FurmanPaladins_NorthCarolinaA&TAggies",
@@ -1564,23 +1522,23 @@
    "original_pick": "Furman Paladins",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.8191,
+    "home_win": 0.8171,
     "draw": 0.005,
-    "away_win": 0.1759
+    "away_win": 0.1779
    },
-   "base_win_probability": 0.8191,
-   "market_probability": 0.8191,
+   "base_win_probability": 0.8171,
+   "market_probability": 0.8171,
    "model_only_probability": 0.7011,
-   "meta_failure_probability": 0.1617,
-   "meta_success_probability": 0.8383,
-   "probability_adjustment": 0.0192,
-   "uncertainty_low": 0.8336,
-   "uncertainty_high": 0.8464,
+   "meta_failure_probability": 0.1638,
+   "meta_success_probability": 0.8362,
+   "probability_adjustment": 0.0191,
+   "uncertainty_low": 0.8316,
+   "uncertainty_high": 0.8442,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.152,
-   "expected_value_at_average_price": -0.0345,
-   "line_movement": 0.0098,
+   "average_price": 1.155,
+   "expected_value_at_average_price": -0.0342,
+   "line_movement": 0.0078,
    "historical_comparable_accuracy": 0.782608695652174,
    "historical_comparable_n": 736,
    "risk_factors_increasing": [],
@@ -1594,7 +1552,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:20:08+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401925901_HamptonPirates_NorfolkStateSpartans",
@@ -1606,23 +1564,23 @@
    "original_pick": "Hampton Pirates",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6398,
+    "home_win": 0.6389,
     "draw": 0.005,
-    "away_win": 0.3552
+    "away_win": 0.3561
    },
-   "base_win_probability": 0.6398,
-   "market_probability": 0.6398,
+   "base_win_probability": 0.6389,
+   "market_probability": 0.6389,
    "model_only_probability": 0.6781,
-   "meta_failure_probability": 0.3614,
-   "meta_success_probability": 0.6386,
-   "probability_adjustment": -0.0012,
-   "uncertainty_low": 0.631,
-   "uncertainty_high": 0.653,
+   "meta_failure_probability": 0.3624,
+   "meta_success_probability": 0.6376,
+   "probability_adjustment": -0.0013,
+   "uncertainty_low": 0.6299,
+   "uncertainty_high": 0.6521,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.474,
-   "expected_value_at_average_price": -0.0585,
-   "line_movement": -0.0234,
+   "average_price": 1.476,
+   "expected_value_at_average_price": -0.059,
+   "line_movement": -0.0243,
    "historical_comparable_accuracy": 0.5982694684796044,
    "historical_comparable_n": 809,
    "risk_factors_increasing": [],
@@ -1636,7 +1594,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401920757_SouthCarolinaGamecocks_YoungstownStatePenguins",
@@ -1648,23 +1606,23 @@
    "original_pick": "South Carolina Gamecocks",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.9199,
+    "home_win": 0.9201,
     "draw": 0.005,
-    "away_win": 0.0751
+    "away_win": 0.0749
    },
-   "base_win_probability": 0.9199,
-   "market_probability": 0.9199,
+   "base_win_probability": 0.9201,
+   "market_probability": 0.9201,
    "model_only_probability": 0.8913,
-   "meta_failure_probability": 0.062,
-   "meta_success_probability": 0.938,
+   "meta_failure_probability": 0.0618,
+   "meta_success_probability": 0.9382,
    "probability_adjustment": 0.0181,
-   "uncertainty_low": 0.9301,
-   "uncertainty_high": 0.9439,
+   "uncertainty_low": 0.9303,
+   "uncertainty_high": 0.944,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.03,
-   "expected_value_at_average_price": -0.0339,
-   "line_movement": 0.0055,
+   "expected_value_at_average_price": -0.0337,
+   "line_movement": 0.0057,
    "historical_comparable_accuracy": 0.924822695035461,
    "historical_comparable_n": 705,
    "risk_factors_increasing": [],
@@ -1678,7 +1636,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:20:08+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401925091_LouisianaTechBulldogs_StephenF.AustinLumberjacks",
@@ -1690,23 +1648,23 @@
    "original_pick": "Louisiana Tech Bulldogs",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5087,
+    "home_win": 0.5057,
     "draw": 0.005,
-    "away_win": 0.4863
+    "away_win": 0.4893
    },
-   "base_win_probability": 0.5087,
-   "market_probability": 0.5087,
+   "base_win_probability": 0.5057,
+   "market_probability": 0.5057,
    "model_only_probability": 0.5801,
-   "meta_failure_probability": 0.5129,
-   "meta_success_probability": 0.4871,
-   "probability_adjustment": -0.0216,
-   "uncertainty_low": 0.4728,
-   "uncertainty_high": 0.5082,
+   "meta_failure_probability": 0.5163,
+   "meta_success_probability": 0.4837,
+   "probability_adjustment": -0.022,
+   "uncertainty_low": 0.4692,
+   "uncertainty_high": 0.5048,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.849,
-   "expected_value_at_average_price": -0.0993,
-   "line_movement": -0.0225,
+   "average_price": 1.857,
+   "expected_value_at_average_price": -0.1021,
+   "line_movement": -0.0255,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -1720,7 +1678,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401918079_TCUHornedFrogs_ClemsonTigers",
@@ -1816,23 +1774,23 @@
    "original_pick": "Rutgers Scarlet Knights",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5716,
+    "home_win": 0.5686,
     "draw": 0.005,
-    "away_win": 0.4234
+    "away_win": 0.4264
    },
-   "base_win_probability": 0.5716,
-   "market_probability": 0.5716,
+   "base_win_probability": 0.5686,
+   "market_probability": 0.5686,
    "model_only_probability": 0.6466,
-   "meta_failure_probability": 0.4403,
-   "meta_success_probability": 0.5597,
-   "probability_adjustment": -0.0119,
-   "uncertainty_low": 0.5489,
-   "uncertainty_high": 0.5792,
+   "meta_failure_probability": 0.4437,
+   "meta_success_probability": 0.5563,
+   "probability_adjustment": -0.0123,
+   "uncertainty_low": 0.5453,
+   "uncertainty_high": 0.5758,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.655,
-   "expected_value_at_average_price": -0.0736,
-   "line_movement": -0.0011,
+   "average_price": 1.664,
+   "expected_value_at_average_price": -0.0746,
+   "line_movement": -0.0041,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -1846,7 +1804,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401921889_MichiganWolverines_NorthwesternWildcats",
@@ -1858,23 +1816,23 @@
    "original_pick": "Michigan Wolverines",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.9146,
+    "home_win": 0.9148,
     "draw": 0.005,
-    "away_win": 0.0804
+    "away_win": 0.0802
    },
-   "base_win_probability": 0.9146,
-   "market_probability": 0.9146,
+   "base_win_probability": 0.9148,
+   "market_probability": 0.9148,
    "model_only_probability": 0.8808,
-   "meta_failure_probability": 0.0669,
-   "meta_success_probability": 0.9331,
+   "meta_failure_probability": 0.0667,
+   "meta_success_probability": 0.9333,
    "probability_adjustment": 0.0185,
-   "uncertainty_low": 0.9252,
-   "uncertainty_high": 0.9392,
+   "uncertainty_low": 0.9254,
+   "uncertainty_high": 0.9394,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.038,
-   "expected_value_at_average_price": -0.0314,
-   "line_movement": 0.041,
+   "expected_value_at_average_price": -0.0312,
+   "line_movement": 0.0412,
    "historical_comparable_accuracy": 0.924822695035461,
    "historical_comparable_n": 705,
    "risk_factors_increasing": [],
@@ -1888,7 +1846,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401921068_FresnoStateBulldogs_SanFranciscoDons",
@@ -2158,23 +2116,23 @@
    "original_pick": "Texas Longhorns",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5085,
+    "home_win": 0.5089,
     "draw": 0.005,
-    "away_win": 0.4865
+    "away_win": 0.4861
    },
-   "base_win_probability": 0.5085,
-   "market_probability": 0.5085,
+   "base_win_probability": 0.5089,
+   "market_probability": 0.5089,
    "model_only_probability": 0.4599,
-   "meta_failure_probability": 0.5131,
-   "meta_success_probability": 0.4869,
+   "meta_failure_probability": 0.5127,
+   "meta_success_probability": 0.4873,
    "probability_adjustment": -0.0216,
-   "uncertainty_low": 0.4726,
-   "uncertainty_high": 0.5079,
+   "uncertainty_low": 0.4731,
+   "uncertainty_high": 0.5084,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.857,
-   "expected_value_at_average_price": -0.0961,
-   "line_movement": 0.0227,
+   "average_price": 1.855,
+   "expected_value_at_average_price": -0.0959,
+   "line_movement": 0.0231,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -2188,7 +2146,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401922266_SouthDakotaStateJackrabbits_IdahoVandals",
@@ -2242,23 +2200,23 @@
    "original_pick": "Cal Poly Mustangs",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6457,
+    "home_win": 0.6456,
     "draw": 0.005,
-    "away_win": 0.3493
+    "away_win": 0.3494
    },
-   "base_win_probability": 0.6457,
-   "market_probability": 0.6457,
+   "base_win_probability": 0.6456,
+   "market_probability": 0.6456,
    "model_only_probability": 0.6767,
-   "meta_failure_probability": 0.3546,
-   "meta_success_probability": 0.6454,
+   "meta_failure_probability": 0.3547,
+   "meta_success_probability": 0.6453,
    "probability_adjustment": -0.0003,
-   "uncertainty_low": 0.6384,
-   "uncertainty_high": 0.6592,
+   "uncertainty_low": 0.6382,
+   "uncertainty_high": 0.6591,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 1.466,
-   "expected_value_at_average_price": -0.0537,
-   "line_movement": 0.0349,
+   "expected_value_at_average_price": -0.0542,
+   "line_movement": 0.0348,
    "historical_comparable_accuracy": 0.5982694684796044,
    "historical_comparable_n": 809,
    "risk_factors_increasing": [],
@@ -2272,7 +2230,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401911245_RichmondSpiders_ElonPhoenix",
@@ -2368,23 +2326,23 @@
    "original_pick": "Saint Louis Billikens",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5753,
+    "home_win": 0.5754,
     "draw": 0.005,
-    "away_win": 0.4197
+    "away_win": 0.4196
    },
-   "base_win_probability": 0.5753,
-   "market_probability": 0.5753,
+   "base_win_probability": 0.5754,
+   "market_probability": 0.5754,
    "model_only_probability": 0.5959,
-   "meta_failure_probability": 0.436,
-   "meta_success_probability": 0.564,
+   "meta_failure_probability": 0.4359,
+   "meta_success_probability": 0.5641,
    "probability_adjustment": -0.0113,
-   "uncertainty_low": 0.5534,
-   "uncertainty_high": 0.5834,
+   "uncertainty_low": 0.5536,
+   "uncertainty_high": 0.5835,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.644,
-   "expected_value_at_average_price": -0.0726,
-   "line_movement": 0.022,
+   "average_price": 1.645,
+   "expected_value_at_average_price": -0.072,
+   "line_movement": 0.0221,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -2398,7 +2356,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401906797_MarquetteGoldenEagles_MississippiStateBulldogs",
@@ -2410,23 +2368,23 @@
    "original_pick": "Marquette Golden Eagles",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7675,
+    "home_win": 0.7676,
     "draw": 0.005,
-    "away_win": 0.2275
+    "away_win": 0.2274
    },
-   "base_win_probability": 0.7675,
-   "market_probability": 0.7675,
+   "base_win_probability": 0.7676,
+   "market_probability": 0.7676,
    "model_only_probability": 0.7544,
-   "meta_failure_probability": 0.2172,
-   "meta_success_probability": 0.7828,
+   "meta_failure_probability": 0.2171,
+   "meta_success_probability": 0.7829,
    "probability_adjustment": 0.0153,
-   "uncertainty_low": 0.7792,
-   "uncertainty_high": 0.7923,
+   "uncertainty_low": 0.7793,
+   "uncertainty_high": 0.7924,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.235,
-   "expected_value_at_average_price": -0.0331,
-   "line_movement": 0.0012,
+   "expected_value_at_average_price": -0.033,
+   "line_movement": 0.0013,
    "historical_comparable_accuracy": 0.782608695652174,
    "historical_comparable_n": 736,
    "risk_factors_increasing": [],
@@ -2440,7 +2398,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401917568_NewMexicoLobos_SaintMary'sGaels",
@@ -2620,23 +2578,23 @@
    "original_pick": "Colgate Raiders",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4769,
+    "home_win": 0.4773,
     "draw": 0.005,
-    "away_win": 0.5181
+    "away_win": 0.5177
    },
-   "base_win_probability": 0.5181,
-   "market_probability": 0.5181,
+   "base_win_probability": 0.5177,
+   "market_probability": 0.5177,
    "model_only_probability": 0.5235,
-   "meta_failure_probability": 0.5021,
-   "meta_success_probability": 0.4979,
+   "meta_failure_probability": 0.5025,
+   "meta_success_probability": 0.4975,
    "probability_adjustment": -0.0202,
-   "uncertainty_low": 0.4841,
-   "uncertainty_high": 0.5188,
+   "uncertainty_low": 0.4837,
+   "uncertainty_high": 0.5183,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.813,
-   "expected_value_at_average_price": -0.0972,
-   "line_movement": -0.0396,
+   "average_price": 1.815,
+   "expected_value_at_average_price": -0.097,
+   "line_movement": -0.04,
    "historical_comparable_accuracy": 0.5212121212121212,
    "historical_comparable_n": 825,
    "risk_factors_increasing": [],
@@ -2650,7 +2608,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401911051_KentStateGoldenFlashes_MassachusettsMinutemen",
@@ -2840,23 +2798,23 @@
    "original_pick": "UConn Huskies",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6371,
+    "home_win": 0.6375,
     "draw": 0.005,
-    "away_win": 0.3579
+    "away_win": 0.3575
    },
-   "base_win_probability": 0.6371,
-   "market_probability": 0.6371,
+   "base_win_probability": 0.6375,
+   "market_probability": 0.6375,
    "model_only_probability": 0.4686,
-   "meta_failure_probability": 0.3645,
-   "meta_success_probability": 0.6355,
+   "meta_failure_probability": 0.3641,
+   "meta_success_probability": 0.6359,
    "probability_adjustment": -0.0016,
-   "uncertainty_low": 0.6276,
-   "uncertainty_high": 0.6502,
+   "uncertainty_low": 0.6281,
+   "uncertainty_high": 0.6506,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.488,
-   "expected_value_at_average_price": -0.0547,
-   "line_movement": 0.1266,
+   "average_price": 1.486,
+   "expected_value_at_average_price": -0.0553,
+   "line_movement": 0.127,
    "historical_comparable_accuracy": 0.5982694684796044,
    "historical_comparable_n": 809,
    "risk_factors_increasing": [],
@@ -2870,7 +2828,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T18:18:00+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401924747_UCSantaBarbaraGauchos_YaleBulldogs",
@@ -2882,23 +2840,23 @@
    "original_pick": "UC Santa Barbara Gauchos",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7359,
+    "home_win": 0.7358,
     "draw": 0.005,
-    "away_win": 0.2591
+    "away_win": 0.2592
    },
-   "base_win_probability": 0.7359,
-   "market_probability": 0.7359,
+   "base_win_probability": 0.7358,
+   "market_probability": 0.7358,
    "model_only_probability": 0.7982,
-   "meta_failure_probability": 0.2521,
-   "meta_success_probability": 0.7479,
-   "probability_adjustment": 0.012,
-   "uncertainty_low": 0.7442,
-   "uncertainty_high": 0.7578,
+   "meta_failure_probability": 0.2523,
+   "meta_success_probability": 0.7477,
+   "probability_adjustment": 0.0119,
+   "uncertainty_low": 0.7441,
+   "uncertainty_high": 0.7576,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.286,
-   "expected_value_at_average_price": -0.038,
-   "line_movement": -0.029,
+   "expected_value_at_average_price": -0.0382,
+   "line_movement": -0.0291,
    "historical_comparable_accuracy": 0.7018229166666667,
    "historical_comparable_n": 768,
    "risk_factors_increasing": [],
@@ -2912,7 +2870,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "bb4eafaa620a",
-   "last_updated": "2026-12-12T17:49:01+00:00"
+   "last_updated": "2026-12-12T18:47:16+00:00"
   },
   {
    "match_id": "NCAAB2627_W06_401921178_LoyolaChicagoRamblers_IUIndianapolisJaguars",
