@@ -1,6 +1,6 @@
 {
  "league": "ucl",
- "generated_at": "2026-12-12T06:00:02+00:00",
+ "generated_at": "2026-12-12T09:06:27+00:00",
  "policies": {
   "market": {
    "policy": "bucket",
@@ -54,8 +54,8 @@
    "uncertainty_high": 0.5551,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.941,
-   "expected_value_at_average_price": -0.0218,
+   "average_price": 1.94,
+   "expected_value_at_average_price": -0.0224,
    "line_movement": 0.0197,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -70,7 +70,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_038_Galatasaray_Feyenoord",
@@ -82,23 +82,23 @@
    "original_pick": "Galatasaray",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5796,
-    "draw": 0.2076,
-    "away_win": 0.2128
+    "home_win": 0.5838,
+    "draw": 0.2055,
+    "away_win": 0.2107
    },
-   "base_win_probability": 0.5796,
+   "base_win_probability": 0.5838,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.3745,
    "meta_success_probability": 0.6255,
-   "probability_adjustment": 0.0459,
+   "probability_adjustment": 0.0417,
    "uncertainty_low": 0.568,
    "uncertainty_high": 0.6821,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.612,
-   "expected_value_at_average_price": 0.008,
-   "line_movement": 0.0112,
+   "average_price": 1.611,
+   "expected_value_at_average_price": 0.0074,
+   "line_movement": 0.0154,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
    "risk_factors_increasing": [],
@@ -112,7 +112,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_039_RealMadrid_LASK",
@@ -139,7 +139,7 @@
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.095,
-   "expected_value_at_average_price": -0.0178,
+   "expected_value_at_average_price": -0.0172,
    "line_movement": 0.0,
    "historical_comparable_accuracy": 0.8461538461538461,
    "historical_comparable_n": 39,
@@ -154,7 +154,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_040_InterMilan_Liverpool",
@@ -196,7 +196,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_041_AstonVilla_BorussiaDortmund",
@@ -238,7 +238,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_042_Porto_SlaviaPraha",
@@ -250,28 +250,28 @@
    "original_pick": "Porto",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6168,
-    "draw": 0.206,
-    "away_win": 0.1772
+    "home_win": 0.5992,
+    "draw": 0.20890000000000003,
+    "away_win": 0.1919
    },
-   "base_win_probability": 0.6168,
+   "base_win_probability": 0.5992,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.3745,
    "meta_success_probability": 0.6255,
-   "probability_adjustment": 0.0087,
-   "uncertainty_low": 0.5656,
-   "uncertainty_high": 0.6632,
+   "probability_adjustment": 0.0263,
+   "uncertainty_low": 0.568,
+   "uncertainty_high": 0.6782,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.556,
-   "expected_value_at_average_price": -0.0268,
-   "line_movement": 0.0176,
+   "average_price": 1.551,
+   "expected_value_at_average_price": -0.0296,
+   "line_movement": 0.0,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 62% for the pick (the only input of the deployed bucket policy)"
+    "published probability 60% for the pick (the only input of the deployed bucket policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -280,7 +280,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_043_Lille_SlovanBratislava",
@@ -292,28 +292,28 @@
    "original_pick": "Lille",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.8427,
-    "draw": 0.1033,
-    "away_win": 0.054
+    "home_win": 0.8529,
+    "draw": 0.1012,
+    "away_win": 0.0459
    },
-   "base_win_probability": 0.8427,
+   "base_win_probability": 0.8529,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.1029,
    "meta_success_probability": 0.8971,
-   "probability_adjustment": 0.0544,
+   "probability_adjustment": 0.0442,
    "uncertainty_low": 0.8442,
    "uncertainty_high": 0.9255,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.129,
-   "expected_value_at_average_price": 0.0124,
-   "line_movement": 0.0598,
+   "expected_value_at_average_price": 0.013,
+   "line_movement": 0.07,
    "historical_comparable_accuracy": 0.8461538461538461,
    "historical_comparable_n": 39,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 84% for the pick (the only input of the deployed bucket policy)"
+    "published probability 85% for the pick (the only input of the deployed bucket policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -322,7 +322,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_044_VfBStuttgart_ClubBrugge",
@@ -334,23 +334,23 @@
    "original_pick": "VfB Stuttgart",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4834,
-    "draw": 0.23097690230976903,
-    "away_win": 0.2857
+    "home_win": 0.4845,
+    "draw": 0.2304230423042304,
+    "away_win": 0.285
    },
-   "base_win_probability": 0.4834,
+   "base_win_probability": 0.4845,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.4962,
    "meta_success_probability": 0.5038,
-   "probability_adjustment": 0.0205,
+   "probability_adjustment": 0.0193,
    "uncertainty_low": 0.442,
    "uncertainty_high": 0.5551,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 1.893,
-   "expected_value_at_average_price": -0.0462,
-   "line_movement": 0.0085,
+   "expected_value_at_average_price": -0.0464,
+   "line_movement": 0.0096,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
    "risk_factors_increasing": [
@@ -364,7 +364,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_045_AEKAthens_ASRoma",
@@ -391,7 +391,7 @@
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 1.751,
-   "expected_value_at_average_price": -0.1175,
+   "expected_value_at_average_price": -0.1178,
    "line_movement": -0.0001,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -406,7 +406,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_046_Fenerbahce_Villarreal",
@@ -432,7 +432,7 @@
    "uncertainty_high": 0.4995,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.253,
+   "average_price": 2.252,
    "expected_value_at_average_price": -0.0477,
    "line_movement": -0.0175,
    "historical_comparable_accuracy": 0.44594594594594594,
@@ -448,7 +448,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_047_SabahFK_Napoli",
@@ -490,7 +490,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_048_SportingCP_Barcelona",
@@ -532,7 +532,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_049_ManchesterUnited_BayernMunich",
@@ -558,8 +558,8 @@
    "uncertainty_high": 0.5197,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.971,
-   "expected_value_at_average_price": -0.0992,
+   "average_price": 1.969,
+   "expected_value_at_average_price": -0.0999,
    "line_movement": -0.004,
    "historical_comparable_accuracy": 0.44594594594594594,
    "historical_comparable_n": 74,
@@ -574,7 +574,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_050_RealBetis_Arsenal",
@@ -616,7 +616,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_051_RBLeipzig_ShakhtarDonetsk",
@@ -628,23 +628,23 @@
    "original_pick": "RB Leipzig",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5772,
-    "draw": 0.2213,
-    "away_win": 0.2015
+    "home_win": 0.5805,
+    "draw": 0.214,
+    "away_win": 0.2055
    },
-   "base_win_probability": 0.5772,
+   "base_win_probability": 0.5805,
    "market_probability": null,
    "model_only_probability": null,
    "meta_failure_probability": 0.3745,
    "meta_success_probability": 0.6255,
-   "probability_adjustment": 0.0483,
+   "probability_adjustment": 0.045,
    "uncertainty_low": 0.568,
-   "uncertainty_high": 0.6942,
+   "uncertainty_high": 0.6821,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.513,
-   "expected_value_at_average_price": -0.0535,
-   "line_movement": -0.0203,
+   "average_price": 1.51,
+   "expected_value_at_average_price": -0.0555,
+   "line_movement": -0.017,
    "historical_comparable_accuracy": 0.6842105263157895,
    "historical_comparable_n": 76,
    "risk_factors_increasing": [],
@@ -658,7 +658,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_052_Como_ParisSaint-Germain",
@@ -700,7 +700,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_053_RCLens_ManchesterCity",
@@ -742,7 +742,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW07_054_VikingFK_PSVEindhoven",
@@ -784,7 +784,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "42dafc0a4376",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_055_ParisSaint-Germain_Galatasaray",
@@ -827,7 +827,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_056_BayernMunich_RealBetis",
@@ -870,7 +870,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_057_Liverpool_RCLens",
@@ -913,7 +913,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_058_ManchesterCity_SportingCP",
@@ -956,7 +956,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_059_Arsenal_SabahFK",
@@ -999,7 +999,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_060_Barcelona_Como",
@@ -1042,7 +1042,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_061_Atl\u00e9ticoMadrid_Fenerbahce",
@@ -1085,7 +1085,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_062_BorussiaDortmund_AEKAthens",
@@ -1128,7 +1128,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_063_ASRoma_Lille",
@@ -1171,7 +1171,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_064_ClubBrugge_Bod\u00f8/Glimt",
@@ -1214,7 +1214,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_065_PSVEindhoven_VfBStuttgart",
@@ -1257,7 +1257,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_066_Feyenoord_RBLeipzig",
@@ -1300,7 +1300,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_067_Napoli_VikingFK",
@@ -1343,7 +1343,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_068_Villarreal_ManchesterUnited",
@@ -1386,7 +1386,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_069_ShakhtarDonetsk_RealMadrid",
@@ -1429,7 +1429,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_070_SlaviaPraha_AstonVilla",
@@ -1472,7 +1472,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_071_SlovanBratislava_InterMilan",
@@ -1515,7 +1515,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   },
   {
    "match_id": "UCL2627_MW08_072_LASK_Porto",
@@ -1558,7 +1558,7 @@
    "policy": "bucket",
    "meta_model_validated": false,
    "artifact_version": "33f54e69ecf4",
-   "last_updated": "2026-12-12T05:53:52+00:00"
+   "last_updated": "2026-12-12T09:00:47+00:00"
   }
  ],
  "prospective": {
