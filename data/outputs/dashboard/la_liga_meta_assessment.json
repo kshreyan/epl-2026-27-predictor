@@ -1,6 +1,6 @@
 {
  "league": "la_liga",
- "generated_at": "2026-12-13T15:08:01+00:00",
+ "generated_at": "2026-12-13T17:04:30+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "LALIGA2627_MW16_153_RCDeportivo_AthleticClub",
-   "kickoff_utc": "2026-12-13T15:15:00+00:00",
-   "league": "la_liga",
-   "home_team": "RC Deportivo",
-   "away_team": "Athletic Club",
-   "regime": "market",
-   "original_pick": "Athletic Club",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.2692,
-    "draw": 0.2851,
-    "away_win": 0.4457
-   },
-   "base_win_probability": 0.4457,
-   "market_probability": 0.4457,
-   "model_only_probability": 0.4808,
-   "meta_failure_probability": 0.5292,
-   "meta_success_probability": 0.4708,
-   "probability_adjustment": 0.0251,
-   "uncertainty_low": 0.4584,
-   "uncertainty_high": 0.4828,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.115,
-   "expected_value_at_average_price": -0.0045,
-   "line_movement": 0.0208,
-   "historical_comparable_accuracy": 0.4613686534216336,
-   "historical_comparable_n": 453,
-   "risk_factors_increasing": [
-    "published probability 45% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
-  },
-  {
    "match_id": "LALIGA2627_MW16_159_RealSociedad_GetafeCF",
    "kickoff_utc": "2026-12-13T17:30:00+00:00",
    "league": "la_liga",
@@ -82,28 +40,28 @@
    "original_pick": "Real Sociedad",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6221,
-    "draw": 0.2262,
-    "away_win": 0.1517
+    "home_win": 0.5912,
+    "draw": 0.2378,
+    "away_win": 0.171
    },
-   "base_win_probability": 0.6221,
-   "market_probability": 0.6221,
+   "base_win_probability": 0.5912,
+   "market_probability": 0.5912,
    "model_only_probability": 0.5091,
-   "meta_failure_probability": 0.3418,
-   "meta_success_probability": 0.6582,
-   "probability_adjustment": 0.0361,
-   "uncertainty_low": 0.6457,
-   "uncertainty_high": 0.671,
-   "risk_level": "Very Low Risk",
+   "meta_failure_probability": 0.3739,
+   "meta_success_probability": 0.6261,
+   "probability_adjustment": 0.0349,
+   "uncertainty_low": 0.6128,
+   "uncertainty_high": 0.6378,
+   "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.517,
-   "expected_value_at_average_price": -0.0018,
-   "line_movement": 0.0461,
-   "historical_comparable_accuracy": 0.7560975609756098,
-   "historical_comparable_n": 451,
+   "average_price": 1.594,
+   "expected_value_at_average_price": -0.0019,
+   "line_movement": 0.0152,
+   "historical_comparable_accuracy": 0.604494382022472,
+   "historical_comparable_n": 445,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 62% for the pick (the only input of the deployed platt policy)"
+    "published probability 59% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW16_158_RealMadrid_CAOsasuna",
@@ -125,8 +83,8 @@
    "original_outcome": "home_win",
    "original_probabilities": {
     "home_win": 0.853,
-    "draw": 0.0955,
-    "away_win": 0.0515
+    "draw": 0.0959,
+    "away_win": 0.0511
    },
    "base_win_probability": 0.853,
    "market_probability": 0.853,
@@ -138,8 +96,8 @@
    "uncertainty_high": 0.8932,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.112,
-   "expected_value_at_average_price": -0.0193,
+   "average_price": 1.111,
+   "expected_value_at_average_price": -0.0197,
    "line_movement": 0.0249,
    "historical_comparable_accuracy": 0.7560975609756098,
    "historical_comparable_n": 451,
@@ -154,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW16_155_RCDEspanyoldeBarcelona_CeltaVigo",
@@ -166,23 +124,23 @@
    "original_pick": "RCD Espanyol de Barcelona",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.3698,
-    "draw": 0.2984,
-    "away_win": 0.3318
+    "home_win": 0.3689,
+    "draw": 0.2988,
+    "away_win": 0.3323
    },
-   "base_win_probability": 0.3698,
-   "market_probability": 0.3698,
+   "base_win_probability": 0.3689,
+   "market_probability": 0.3689,
    "model_only_probability": 0.3678,
-   "meta_failure_probability": 0.6122,
-   "meta_success_probability": 0.3878,
-   "probability_adjustment": 0.018,
-   "uncertainty_low": 0.3743,
-   "uncertainty_high": 0.4033,
+   "meta_failure_probability": 0.6132,
+   "meta_success_probability": 0.3868,
+   "probability_adjustment": 0.0179,
+   "uncertainty_low": 0.3732,
+   "uncertainty_high": 0.4024,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.551,
-   "expected_value_at_average_price": -0.0106,
-   "line_movement": 0.0071,
+   "average_price": 2.556,
+   "expected_value_at_average_price": -0.0113,
+   "line_movement": 0.0062,
    "historical_comparable_accuracy": 0.38146551724137934,
    "historical_comparable_n": 464,
    "risk_factors_increasing": [
@@ -196,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_169_SevillaFC_R.RacingClub",
@@ -209,8 +167,8 @@
    "original_outcome": "home_win",
    "original_probabilities": {
     "home_win": 0.6256,
-    "draw": 0.205,
-    "away_win": 0.1694
+    "draw": 0.2049,
+    "away_win": 0.1695
    },
    "base_win_probability": 0.6256,
    "market_probability": 0.6256,
@@ -222,8 +180,8 @@
    "uncertainty_high": 0.6745,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.492,
-   "expected_value_at_average_price": -0.0126,
+   "average_price": 1.494,
+   "expected_value_at_average_price": -0.0115,
    "line_movement": -0.0056,
    "historical_comparable_accuracy": 0.7560975609756098,
    "historical_comparable_n": 451,
@@ -238,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_170_ValenciaCF_RCDEspanyoldeBarcelona",
@@ -250,23 +208,23 @@
    "original_pick": "Valencia CF",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4311,
-    "draw": 0.2861,
-    "away_win": 0.2828
+    "home_win": 0.4314,
+    "draw": 0.2863286328632863,
+    "away_win": 0.2822
    },
-   "base_win_probability": 0.4311,
-   "market_probability": 0.4311,
+   "base_win_probability": 0.4314,
+   "market_probability": 0.4314,
    "model_only_probability": 0.4092,
-   "meta_failure_probability": 0.5451,
-   "meta_success_probability": 0.4549,
+   "meta_failure_probability": 0.5448,
+   "meta_success_probability": 0.4552,
    "probability_adjustment": 0.0238,
-   "uncertainty_low": 0.4429,
-   "uncertainty_high": 0.4671,
+   "uncertainty_low": 0.4432,
+   "uncertainty_high": 0.4674,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.163,
-   "expected_value_at_average_price": -0.016,
-   "line_movement": -0.0042,
+   "average_price": 2.165,
+   "expected_value_at_average_price": -0.0146,
+   "line_movement": -0.0039,
    "historical_comparable_accuracy": 0.4613686534216336,
    "historical_comparable_n": 453,
    "risk_factors_increasing": [
@@ -280,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_167_CAOsasuna_VillarrealCF",
@@ -292,23 +250,23 @@
    "original_pick": "Villarreal CF",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3358,
-    "draw": 0.26442644264426446,
-    "away_win": 0.3997
+    "home_win": 0.3359,
+    "draw": 0.2646,
+    "away_win": 0.3995
    },
-   "base_win_probability": 0.3997,
-   "market_probability": 0.3997,
+   "base_win_probability": 0.3995,
+   "market_probability": 0.3995,
    "model_only_probability": 0.4814,
-   "meta_failure_probability": 0.5794,
-   "meta_success_probability": 0.4206,
+   "meta_failure_probability": 0.5796,
+   "meta_success_probability": 0.4204,
    "probability_adjustment": 0.0209,
-   "uncertainty_low": 0.41,
-   "uncertainty_high": 0.4355,
+   "uncertainty_low": 0.4097,
+   "uncertainty_high": 0.4352,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.332,
-   "expected_value_at_average_price": -0.0191,
-   "line_movement": 0.0163,
+   "average_price": 2.337,
+   "expected_value_at_average_price": -0.0174,
+   "line_movement": 0.0161,
    "historical_comparable_accuracy": 0.4613686534216336,
    "historical_comparable_n": 453,
    "risk_factors_increasing": [
@@ -322,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_165_FCBarcelona_RealSociedad",
@@ -334,23 +292,23 @@
    "original_pick": "FC Barcelona",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.8378,
-    "draw": 0.098,
-    "away_win": 0.0642
+    "home_win": 0.8392,
+    "draw": 0.0968,
+    "away_win": 0.064
    },
-   "base_win_probability": 0.8378,
-   "market_probability": 0.8378,
+   "base_win_probability": 0.8392,
+   "market_probability": 0.8392,
    "model_only_probability": 0.8745,
-   "meta_failure_probability": 0.1315,
-   "meta_success_probability": 0.8685,
-   "probability_adjustment": 0.0307,
-   "uncertainty_low": 0.8447,
-   "uncertainty_high": 0.8801,
+   "meta_failure_probability": 0.1303,
+   "meta_success_probability": 0.8697,
+   "probability_adjustment": 0.0305,
+   "uncertainty_low": 0.846,
+   "uncertainty_high": 0.8813,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.117,
-   "expected_value_at_average_price": -0.0299,
-   "line_movement": -0.0049,
+   "expected_value_at_average_price": -0.0285,
+   "line_movement": -0.0035,
    "historical_comparable_accuracy": 0.7560975609756098,
    "historical_comparable_n": 451,
    "risk_factors_increasing": [],
@@ -364,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_168_RayoVallecano_M\u00e1lagaCF",
@@ -376,23 +334,23 @@
    "original_pick": "Rayo Vallecano",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5762,
+    "home_win": 0.5758,
     "draw": 0.2348,
-    "away_win": 0.189
+    "away_win": 0.1894
    },
-   "base_win_probability": 0.5762,
-   "market_probability": 0.5762,
+   "base_win_probability": 0.5758,
+   "market_probability": 0.5758,
    "model_only_probability": 0.7467,
-   "meta_failure_probability": 0.3896,
-   "meta_success_probability": 0.6104,
+   "meta_failure_probability": 0.39,
+   "meta_success_probability": 0.61,
    "probability_adjustment": 0.0342,
-   "uncertainty_low": 0.596,
-   "uncertainty_high": 0.6222,
+   "uncertainty_low": 0.5955,
+   "uncertainty_high": 0.6217,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.619,
-   "expected_value_at_average_price": -0.0116,
-   "line_movement": -0.0042,
+   "average_price": 1.62,
+   "expected_value_at_average_price": -0.0118,
+   "line_movement": -0.0046,
    "historical_comparable_accuracy": 0.604494382022472,
    "historical_comparable_n": 445,
    "risk_factors_increasing": [],
@@ -406,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_163_CeltaVigo_Atl\u00e9ticodeMadrid",
@@ -418,23 +376,23 @@
    "original_pick": "Atl\u00e9tico de Madrid",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2363,
-    "draw": 0.2687,
-    "away_win": 0.495
+    "home_win": 0.2359,
+    "draw": 0.26847315268473154,
+    "away_win": 0.4957
    },
-   "base_win_probability": 0.495,
-   "market_probability": 0.495,
+   "base_win_probability": 0.4957,
+   "market_probability": 0.4957,
    "model_only_probability": 0.4613,
-   "meta_failure_probability": 0.4759,
-   "meta_success_probability": 0.5241,
+   "meta_failure_probability": 0.4752,
+   "meta_success_probability": 0.5248,
    "probability_adjustment": 0.0291,
-   "uncertainty_low": 0.5072,
-   "uncertainty_high": 0.537,
+   "uncertainty_low": 0.5078,
+   "uncertainty_high": 0.5377,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.887,
-   "expected_value_at_average_price": -0.011,
-   "line_movement": 0.0031,
+   "average_price": 1.886,
+   "expected_value_at_average_price": -0.0105,
+   "line_movement": 0.0038,
    "historical_comparable_accuracy": 0.5203426124197001,
    "historical_comparable_n": 467,
    "risk_factors_increasing": [
@@ -448,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_161_DeportivoAlav\u00e9s_ElcheCF",
@@ -460,23 +418,23 @@
    "original_pick": "Deportivo Alav\u00e9s",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5299,
-    "draw": 0.2577,
-    "away_win": 0.2124
+    "home_win": 0.5303,
+    "draw": 0.2572,
+    "away_win": 0.2125
    },
-   "base_win_probability": 0.5299,
-   "market_probability": 0.5299,
+   "base_win_probability": 0.5303,
+   "market_probability": 0.5303,
    "model_only_probability": 0.4764,
-   "meta_failure_probability": 0.4386,
-   "meta_success_probability": 0.5614,
+   "meta_failure_probability": 0.4382,
+   "meta_success_probability": 0.5618,
    "probability_adjustment": 0.0315,
-   "uncertainty_low": 0.5438,
-   "uncertainty_high": 0.5737,
+   "uncertainty_low": 0.5443,
+   "uncertainty_high": 0.5741,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.761,
-   "expected_value_at_average_price": -0.0112,
-   "line_movement": -0.006,
+   "expected_value_at_average_price": -0.0107,
+   "line_movement": -0.0056,
    "historical_comparable_accuracy": 0.604494382022472,
    "historical_comparable_n": 445,
    "risk_factors_increasing": [],
@@ -490,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_166_GetafeCF_LevanteUD",
@@ -503,8 +461,8 @@
    "original_outcome": "home_win",
    "original_probabilities": {
     "home_win": 0.4073,
-    "draw": 0.2895289528952895,
-    "away_win": 0.3031
+    "draw": 0.2897,
+    "away_win": 0.303
    },
    "base_win_probability": 0.4073,
    "market_probability": 0.4073,
@@ -512,12 +470,12 @@
    "meta_failure_probability": 0.5711,
    "meta_success_probability": 0.4289,
    "probability_adjustment": 0.0216,
-   "uncertainty_low": 0.4191,
+   "uncertainty_low": 0.419,
    "uncertainty_high": 0.4436,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 2.286,
-   "expected_value_at_average_price": -0.0194,
+   "expected_value_at_average_price": -0.0195,
    "line_movement": -0.0164,
    "historical_comparable_accuracy": 0.4613686534216336,
    "historical_comparable_n": 453,
@@ -532,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "e2ec605a44dd",
-   "last_updated": "2026-12-13T15:07:05+00:00"
+   "last_updated": "2026-12-13T17:03:45+00:00"
   },
   {
    "match_id": "LALIGA2627_MW17_164_RCDeportivo_RealMadrid",
