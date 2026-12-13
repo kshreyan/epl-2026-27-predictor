@@ -1,6 +1,6 @@
 {
  "league": "ligue_1",
- "generated_at": "2026-12-13T11:14:17+00:00",
+ "generated_at": "2026-12-13T13:11:29+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -40,65 +40,23 @@
    "original_pick": "LOSC Lille",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2944,
-    "draw": 0.3052,
-    "away_win": 0.4004
+    "home_win": 0.2907,
+    "draw": 0.3041,
+    "away_win": 0.4052
    },
-   "base_win_probability": 0.4004,
-   "market_probability": 0.4004,
+   "base_win_probability": 0.4052,
+   "market_probability": 0.4052,
    "model_only_probability": 0.3801,
-   "meta_failure_probability": 0.5936,
-   "meta_success_probability": 0.4064,
-   "probability_adjustment": 0.006,
-   "uncertainty_low": 0.3981,
-   "uncertainty_high": 0.4229,
-   "risk_level": "Very High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.352,
-   "expected_value_at_average_price": -0.0442,
-   "line_movement": -0.0095,
-   "historical_comparable_accuracy": 0.4054878048780488,
-   "historical_comparable_n": 328,
-   "risk_factors_increasing": [
-    "published probability 40% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
-  },
-  {
-   "match_id": "LIGUE12627_MW14_126_StadeRennaisFC_ASMonaco",
-   "kickoff_utc": "2026-12-13T16:15:00+00:00",
-   "league": "ligue_1",
-   "home_team": "Stade Rennais FC",
-   "away_team": "AS Monaco",
-   "regime": "market",
-   "original_pick": "Stade Rennais FC",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.4117,
-    "draw": 0.2611,
-    "away_win": 0.3272
-   },
-   "base_win_probability": 0.4117,
-   "market_probability": 0.4117,
-   "model_only_probability": 0.4101,
-   "meta_failure_probability": 0.5819,
-   "meta_success_probability": 0.4181,
-   "probability_adjustment": 0.0064,
-   "uncertainty_low": 0.4094,
-   "uncertainty_high": 0.4342,
+   "meta_failure_probability": 0.5886,
+   "meta_success_probability": 0.4114,
+   "probability_adjustment": 0.0062,
+   "uncertainty_low": 0.4029,
+   "uncertainty_high": 0.4277,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.288,
-   "expected_value_at_average_price": -0.0437,
-   "line_movement": 0.007,
+   "average_price": 2.324,
+   "expected_value_at_average_price": -0.044,
+   "line_movement": -0.0047,
    "historical_comparable_accuracy": 0.4367469879518072,
    "historical_comparable_n": 332,
    "risk_factors_increasing": [
@@ -112,7 +70,49 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T13:10:33+00:00"
+  },
+  {
+   "match_id": "LIGUE12627_MW14_126_StadeRennaisFC_ASMonaco",
+   "kickoff_utc": "2026-12-13T16:15:00+00:00",
+   "league": "ligue_1",
+   "home_team": "Stade Rennais FC",
+   "away_team": "AS Monaco",
+   "regime": "market",
+   "original_pick": "Stade Rennais FC",
+   "original_outcome": "home_win",
+   "original_probabilities": {
+    "home_win": 0.4121,
+    "draw": 0.260973902609739,
+    "away_win": 0.327
+   },
+   "base_win_probability": 0.4121,
+   "market_probability": 0.4121,
+   "model_only_probability": 0.4101,
+   "meta_failure_probability": 0.5816,
+   "meta_success_probability": 0.4184,
+   "probability_adjustment": 0.0064,
+   "uncertainty_low": 0.4098,
+   "uncertainty_high": 0.4346,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 2.285,
+   "expected_value_at_average_price": -0.0439,
+   "line_movement": 0.0074,
+   "historical_comparable_accuracy": 0.4367469879518072,
+   "historical_comparable_n": 332,
+   "risk_factors_increasing": [
+    "published probability 41% for the pick (the only input of the deployed platt policy)"
+   ],
+   "risk_factors_decreasing": [],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "fee3fd4a54aa",
+   "last_updated": "2026-12-13T13:10:33+00:00"
   },
   {
    "match_id": "LIGUE12627_MW14_123_OlympiqueLyonnais_OlympiquedeMarseille",
@@ -124,23 +124,23 @@
    "original_pick": "Olympique Lyonnais",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4352,
-    "draw": 0.2742,
-    "away_win": 0.2906
+    "home_win": 0.4351,
+    "draw": 0.2739,
+    "away_win": 0.291
    },
-   "base_win_probability": 0.4352,
-   "market_probability": 0.4352,
+   "base_win_probability": 0.4351,
+   "market_probability": 0.4351,
    "model_only_probability": 0.4244,
-   "meta_failure_probability": 0.5577,
-   "meta_success_probability": 0.4423,
+   "meta_failure_probability": 0.5578,
+   "meta_success_probability": 0.4422,
    "probability_adjustment": 0.0071,
-   "uncertainty_low": 0.4331,
+   "uncertainty_low": 0.433,
    "uncertainty_high": 0.4582,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.164,
-   "expected_value_at_average_price": -0.0431,
-   "line_movement": -0.0118,
+   "average_price": 2.166,
+   "expected_value_at_average_price": -0.0422,
+   "line_movement": -0.0119,
    "historical_comparable_accuracy": 0.4367469879518072,
    "historical_comparable_n": 332,
    "risk_factors_increasing": [
@@ -154,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T13:10:33+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_127_StadeBrestois29_OlympiquedeMarseille",

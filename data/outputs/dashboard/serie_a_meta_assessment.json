@@ -1,6 +1,6 @@
 {
  "league": "serie_a",
- "generated_at": "2026-12-13T11:14:18+00:00",
+ "generated_at": "2026-12-13T13:11:29+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "SERIEA2627_MW15_146_Lazio_Roma",
-   "kickoff_utc": "2026-12-13T11:30:00+00:00",
-   "league": "serie_a",
-   "home_team": "Lazio",
-   "away_team": "Roma",
-   "regime": "market",
-   "original_pick": "Roma",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.2978,
-    "draw": 0.2687,
-    "away_win": 0.4335
-   },
-   "base_win_probability": 0.4335,
-   "market_probability": 0.4335,
-   "model_only_probability": 0.453,
-   "meta_failure_probability": 0.5489,
-   "meta_success_probability": 0.4511,
-   "probability_adjustment": 0.0176,
-   "uncertainty_low": 0.4399,
-   "uncertainty_high": 0.4675,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.17,
-   "expected_value_at_average_price": -0.0212,
-   "line_movement": -0.0263,
-   "historical_comparable_accuracy": 0.4545454545454546,
-   "historical_comparable_n": 451,
-   "risk_factors_increasing": [
-    "published probability 43% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
-  },
-  {
    "match_id": "SERIEA2627_MW15_144_Internazionale_Torino",
    "kickoff_utc": "2026-12-13T14:00:00+00:00",
    "league": "serie_a",
@@ -82,28 +40,28 @@
    "original_pick": "Internazionale",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.74,
-    "draw": 0.1572,
-    "away_win": 0.1028
+    "home_win": 0.7317,
+    "draw": 0.162,
+    "away_win": 0.1063
    },
-   "base_win_probability": 0.74,
-   "market_probability": 0.74,
+   "base_win_probability": 0.7317,
+   "market_probability": 0.7317,
    "model_only_probability": 0.7771,
-   "meta_failure_probability": 0.2364,
-   "meta_success_probability": 0.7636,
-   "probability_adjustment": 0.0236,
-   "uncertainty_low": 0.7499,
-   "uncertainty_high": 0.7833,
+   "meta_failure_probability": 0.2445,
+   "meta_success_probability": 0.7555,
+   "probability_adjustment": 0.0238,
+   "uncertainty_low": 0.7425,
+   "uncertainty_high": 0.7749,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.273,
-   "expected_value_at_average_price": -0.0278,
-   "line_movement": -0.0031,
+   "average_price": 1.29,
+   "expected_value_at_average_price": -0.0257,
+   "line_movement": -0.0114,
    "historical_comparable_accuracy": 0.75,
    "historical_comparable_n": 456,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 74% for the pick (the only input of the deployed platt policy)"
+    "published probability 73% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW15_149_Parma_Fiorentina",
@@ -124,28 +82,28 @@
    "original_pick": "Fiorentina",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.1871,
-    "draw": 0.245,
-    "away_win": 0.5679
+    "home_win": 0.1896,
+    "draw": 0.2488,
+    "away_win": 0.5616
    },
-   "base_win_probability": 0.5679,
-   "market_probability": 0.5679,
+   "base_win_probability": 0.5616,
+   "market_probability": 0.5616,
    "model_only_probability": 0.4396,
-   "meta_failure_probability": 0.4091,
-   "meta_success_probability": 0.5909,
-   "probability_adjustment": 0.023,
-   "uncertainty_low": 0.5797,
-   "uncertainty_high": 0.6092,
+   "meta_failure_probability": 0.4156,
+   "meta_success_probability": 0.5844,
+   "probability_adjustment": 0.0228,
+   "uncertainty_low": 0.5732,
+   "uncertainty_high": 0.6023,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.66,
-   "expected_value_at_average_price": -0.019,
-   "line_movement": 0.0164,
+   "average_price": 1.68,
+   "expected_value_at_average_price": -0.0182,
+   "line_movement": 0.0101,
    "historical_comparable_accuracy": 0.5973741794310722,
    "historical_comparable_n": 457,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 57% for the pick (the only input of the deployed platt policy)"
+    "published probability 56% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -154,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW15_148_Napoli_Milan",
@@ -166,23 +124,23 @@
    "original_pick": "Napoli",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4306,
-    "draw": 0.2778,
-    "away_win": 0.2916
+    "home_win": 0.4324,
+    "draw": 0.2767,
+    "away_win": 0.2909
    },
-   "base_win_probability": 0.4306,
-   "market_probability": 0.4306,
+   "base_win_probability": 0.4324,
+   "market_probability": 0.4324,
    "model_only_probability": 0.3943,
-   "meta_failure_probability": 0.5519,
-   "meta_success_probability": 0.4481,
-   "probability_adjustment": 0.0175,
-   "uncertainty_low": 0.4368,
-   "uncertainty_high": 0.4646,
+   "meta_failure_probability": 0.55,
+   "meta_success_probability": 0.45,
+   "probability_adjustment": 0.0176,
+   "uncertainty_low": 0.4387,
+   "uncertainty_high": 0.4664,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.187,
-   "expected_value_at_average_price": -0.0201,
-   "line_movement": 0.0233,
+   "average_price": 2.177,
+   "expected_value_at_average_price": -0.0206,
+   "line_movement": 0.0251,
    "historical_comparable_accuracy": 0.4545454545454546,
    "historical_comparable_n": 451,
    "risk_factors_increasing": [
@@ -196,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW15_141_Atalanta_Genoa",
@@ -208,23 +166,23 @@
    "original_pick": "Atalanta",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5222,
+    "home_win": 0.5221,
     "draw": 0.2478,
-    "away_win": 0.23
+    "away_win": 0.2301
    },
-   "base_win_probability": 0.5222,
-   "market_probability": 0.5222,
+   "base_win_probability": 0.5221,
+   "market_probability": 0.5221,
    "model_only_probability": 0.5654,
-   "meta_failure_probability": 0.4563,
-   "meta_success_probability": 0.5437,
+   "meta_failure_probability": 0.4564,
+   "meta_success_probability": 0.5436,
    "probability_adjustment": 0.0215,
-   "uncertainty_low": 0.5325,
-   "uncertainty_high": 0.5591,
+   "uncertainty_low": 0.5324,
+   "uncertainty_high": 0.5589,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.8,
-   "expected_value_at_average_price": -0.0214,
-   "line_movement": 0.0017,
+   "expected_value_at_average_price": -0.0215,
+   "line_movement": 0.0016,
    "historical_comparable_accuracy": 0.54292343387471,
    "historical_comparable_n": 431,
    "risk_factors_increasing": [],
@@ -238,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW15_145_Juventus_Monza",
@@ -250,23 +208,23 @@
    "original_pick": "Juventus",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6772,
-    "draw": 0.1955,
-    "away_win": 0.1273
+    "home_win": 0.6784,
+    "draw": 0.1948,
+    "away_win": 0.1268
    },
-   "base_win_probability": 0.6772,
-   "market_probability": 0.6772,
+   "base_win_probability": 0.6784,
+   "market_probability": 0.6784,
    "model_only_probability": 0.7877,
-   "meta_failure_probability": 0.2984,
-   "meta_success_probability": 0.7016,
+   "meta_failure_probability": 0.2972,
+   "meta_success_probability": 0.7028,
    "probability_adjustment": 0.0244,
-   "uncertainty_low": 0.6905,
-   "uncertainty_high": 0.7193,
+   "uncertainty_low": 0.6917,
+   "uncertainty_high": 0.7205,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.39,
-   "expected_value_at_average_price": -0.0249,
-   "line_movement": -0.0232,
+   "average_price": 1.388,
+   "expected_value_at_average_price": -0.0248,
+   "line_movement": -0.022,
    "historical_comparable_accuracy": 0.75,
    "historical_comparable_n": 456,
    "risk_factors_increasing": [],
@@ -280,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW16_153_Frosinone_Lazio",
@@ -292,27 +250,27 @@
    "original_pick": "Lazio",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3522,
-    "draw": 0.2443,
-    "away_win": 0.4035
+    "home_win": 0.3467,
+    "draw": 0.245,
+    "away_win": 0.4083
    },
-   "base_win_probability": 0.4035,
-   "market_probability": 0.4035,
+   "base_win_probability": 0.4083,
+   "market_probability": 0.4083,
    "model_only_probability": 0.5285,
-   "meta_failure_probability": 0.5805,
-   "meta_success_probability": 0.4195,
-   "probability_adjustment": 0.016,
-   "uncertainty_low": 0.4073,
-   "uncertainty_high": 0.4375,
+   "meta_failure_probability": 0.5754,
+   "meta_success_probability": 0.4246,
+   "probability_adjustment": 0.0163,
+   "uncertainty_low": 0.4125,
+   "uncertainty_high": 0.442,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.306,
-   "expected_value_at_average_price": -0.0327,
-   "line_movement": -0.0222,
+   "average_price": 2.273,
+   "expected_value_at_average_price": -0.035,
+   "line_movement": -0.0174,
    "historical_comparable_accuracy": 0.3801652892561983,
    "historical_comparable_n": 484,
    "risk_factors_increasing": [
-    "published probability 40% for the pick (the only input of the deployed platt policy)"
+    "published probability 41% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -322,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW16_155_Lecce_Internazionale",
@@ -460,23 +418,23 @@
    "original_pick": "Roma",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.477,
-    "draw": 0.2674,
-    "away_win": 0.2556
+    "home_win": 0.4772,
+    "draw": 0.267,
+    "away_win": 0.2558
    },
-   "base_win_probability": 0.477,
-   "market_probability": 0.477,
+   "base_win_probability": 0.4772,
+   "market_probability": 0.4772,
    "model_only_probability": 0.5049,
-   "meta_failure_probability": 0.5033,
-   "meta_success_probability": 0.4967,
+   "meta_failure_probability": 0.5031,
+   "meta_success_probability": 0.4969,
    "probability_adjustment": 0.0197,
-   "uncertainty_low": 0.4858,
-   "uncertainty_high": 0.5133,
+   "uncertainty_low": 0.486,
+   "uncertainty_high": 0.5135,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.948,
-   "expected_value_at_average_price": -0.0326,
-   "line_movement": -0.0308,
+   "expected_value_at_average_price": -0.0322,
+   "line_movement": -0.0306,
    "historical_comparable_accuracy": 0.54292343387471,
    "historical_comparable_n": 431,
    "risk_factors_increasing": [
@@ -490,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T10:44:36+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW16_152_Fiorentina_Bologna",
@@ -502,23 +460,23 @@
    "original_pick": "Fiorentina",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4112,
-    "draw": 0.2809280928092809,
-    "away_win": 0.3078
+    "home_win": 0.4108,
+    "draw": 0.2808,
+    "away_win": 0.3084
    },
-   "base_win_probability": 0.4112,
-   "market_probability": 0.4112,
+   "base_win_probability": 0.4108,
+   "market_probability": 0.4108,
    "model_only_probability": 0.35,
-   "meta_failure_probability": 0.5723,
-   "meta_success_probability": 0.4277,
-   "probability_adjustment": 0.0165,
-   "uncertainty_low": 0.4157,
-   "uncertainty_high": 0.4448,
+   "meta_failure_probability": 0.5728,
+   "meta_success_probability": 0.4272,
+   "probability_adjustment": 0.0164,
+   "uncertainty_low": 0.4152,
+   "uncertainty_high": 0.4444,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.257,
-   "expected_value_at_average_price": -0.0348,
-   "line_movement": 0.0051,
+   "average_price": 2.264,
+   "expected_value_at_average_price": -0.0327,
+   "line_movement": 0.0047,
    "historical_comparable_accuracy": 0.3801652892561983,
    "historical_comparable_n": 484,
    "risk_factors_increasing": [
@@ -532,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW16_159_Torino_Cagliari",
@@ -544,23 +502,23 @@
    "original_pick": "Torino",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4496,
-    "draw": 0.293970602939706,
-    "away_win": 0.2565
+    "home_win": 0.4492,
+    "draw": 0.2939,
+    "away_win": 0.2569
    },
-   "base_win_probability": 0.4496,
-   "market_probability": 0.4496,
+   "base_win_probability": 0.4492,
+   "market_probability": 0.4492,
    "model_only_probability": 0.4461,
-   "meta_failure_probability": 0.532,
-   "meta_success_probability": 0.468,
+   "meta_failure_probability": 0.5324,
+   "meta_success_probability": 0.4676,
    "probability_adjustment": 0.0184,
-   "uncertainty_low": 0.4574,
-   "uncertainty_high": 0.4841,
+   "uncertainty_low": 0.457,
+   "uncertainty_high": 0.4837,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.063,
+   "average_price": 2.065,
    "expected_value_at_average_price": -0.0345,
-   "line_movement": 0.0028,
+   "line_movement": 0.0024,
    "historical_comparable_accuracy": 0.4545454545454546,
    "historical_comparable_n": 451,
    "risk_factors_increasing": [
@@ -574,7 +532,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW16_160_Venezia_Monza",
@@ -670,23 +628,23 @@
    "original_pick": "Napoli",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.319,
+    "home_win": 0.3191,
     "draw": 0.2495,
-    "away_win": 0.4315
+    "away_win": 0.4314
    },
-   "base_win_probability": 0.4315,
-   "market_probability": 0.4315,
+   "base_win_probability": 0.4314,
+   "market_probability": 0.4314,
    "model_only_probability": 0.3766,
-   "meta_failure_probability": 0.551,
-   "meta_success_probability": 0.449,
+   "meta_failure_probability": 0.5511,
+   "meta_success_probability": 0.4489,
    "probability_adjustment": 0.0175,
-   "uncertainty_low": 0.4377,
-   "uncertainty_high": 0.4655,
+   "uncertainty_low": 0.4376,
+   "uncertainty_high": 0.4654,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
    "average_price": 2.145,
-   "expected_value_at_average_price": -0.0368,
-   "line_movement": -0.0048,
+   "expected_value_at_average_price": -0.037,
+   "line_movement": -0.0049,
    "historical_comparable_accuracy": 0.4545454545454546,
    "historical_comparable_n": 451,
    "risk_factors_increasing": [
@@ -700,7 +658,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "5433caee7702",
-   "last_updated": "2026-12-13T11:13:45+00:00"
+   "last_updated": "2026-12-13T13:10:38+00:00"
   },
   {
    "match_id": "SERIEA2627_MW17_162_Cagliari_Genoa",
