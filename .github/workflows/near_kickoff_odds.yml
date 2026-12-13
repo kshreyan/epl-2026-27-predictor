@@ -91,6 +91,7 @@ jobs:
             esac
             if python -m src.data_collection.collect_odds --league "$league"; then
               python -m src.models.reblend_with_latest_odds --league "$league"
+              python -m src.improve.apply --league "$league" || echo "::warning::self-improvement correction not applied for $league"
             else
               failed="$failed $league"
             fi

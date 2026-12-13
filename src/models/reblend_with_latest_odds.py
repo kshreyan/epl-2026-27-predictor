@@ -148,7 +148,9 @@ def reblend_league(league_id: str, now: str | None = None) -> int:
         mkt = market.get(row["match_id"])
         if mkt is None or row["status"] != "scheduled" or has_kicked_off(row["kickoff_utc"], now):
             continue
-        new = guard_row(reblend_row(row.to_dict(), mkt, apply_blend, weight, league_id), two_way=False)
+        # two_way for the US sports (fixed 2026-12-13): the guard leaves their
+        # tie probability alone; two_way=False gave NBA/NCAAB games a 0.5% "draw".
+        new = guard_row(reblend_row(row.to_dict(), mkt, apply_blend, weight, league_id), two_way=league_id in TEAM_SPORTS)
         if all(_same(str(row.get(f, "")), str(new.get(f, ""))) for f in ODDS_FIELDS if f in df.columns):
             continue
         new.update(generated_at=now, run_id=meta.run_id, model_version=MODEL_VERSION, prediction_source=PRE_KICKOFF)
