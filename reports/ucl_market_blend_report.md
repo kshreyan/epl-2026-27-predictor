@@ -1,4 +1,4 @@
-# UCL Model+Market Blend Report
+# UEFA Champions League Model+Market Blend Report
 
 Real backtest on 646 real historical games with pre-match odds from The Odds API historical endpoint (bookmaker median, pre-match snapshot) (see src/data_collection/collect_historical_odds_api.py), each paired with the walk-forward model probability from ucl_backtest_match_results.csv.
 
