@@ -299,6 +299,15 @@ jobs:
             python -m src.simulation.simulate_team_sport_season --league "$league"
           done
 
+      # Self-improvement loop, daily half (src/improve/apply.py): applies
+      # each league's current champion correction to every not-yet-kicked-
+      # off prediction written above, then re-blends with the market. The
+      # weekly half (testing/promoting corrections) runs in
+      # team_sport_model_refresh.yml. Never blocks the predictions.
+      - name: Apply self-improvement corrections
+        continue-on-error: true
+        run: python -m src.improve.apply
+
       - name: Rebuild dashboard JSON
         run: python -m src.dashboard.build_dashboard_json
 

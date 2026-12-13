@@ -205,6 +205,18 @@ jobs:
       # Weekly walk-forward re-evaluation of the meta-prediction engine
       # (all ten leagues); the previous artifact stays in
       # model_registry/meta/history/ for rollback.
+      # Self-improvement loop, weekly half (src/improve/loop.py): post-
+      # mortem of every finished match, walk-forward test of every candidate
+      # correction, gated promotion/rollback, refit. Writes only its own
+      # files (model_registry/improve/, data/outputs/improve/*_walkforward
+      # and *_postmortem_matches, reports/improve/, the dashboard's
+      # model_review.json); the daily and near-kickoff runs apply the
+      # champions to predictions (src/improve/apply.py) -- doing it here
+      # would rewrite prediction files those runs commit meanwhile.
+      - name: Run self-improvement loop
+        continue-on-error: true
+        run: python -m src.improve.loop
+
       - name: Re-evaluate pick-reliability engine
         continue-on-error: true
         run: |

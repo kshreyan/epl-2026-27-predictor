@@ -207,6 +207,72 @@ historical odds) are backfilled once by
 `reports/{uel,uecl}_market_blend_report.md`,
 `reports/{uel,uecl}_xg_model_report.md`.
 
+## Weekly self-improvement loop (`src/improve/`)
+
+Added 2026-12-13. Every Sunday (`team_sport_model_refresh.yml`) and for
+every league:
+
+1. **Post-mortem** of each finished match's published pre-kickoff
+   prediction against the result, the market's price and the match's
+   own stats (PitchAPI xG/shots for soccer). Each miss is attributed:
+   *upset* (the market missed too), *model error* (the market was right),
+   *unlucky* (the result went against >= 0.5 xG). Per league: calibration,
+   home/draw/away bias, teams we keep over/under-rating, and a betting-
+   edge check (did betting where we disagree with the market make money,
+   with a bootstrap CI).
+2. **Candidate corrections** of the model's own output: confidence
+   scaling, home/draw/away bias, per-team misjudgment (recency-weighted,
+   ridge-shrunk), and combinations (`src/improve/corrections.py`; all
+   settings fixed before testing).
+3. **Walk-forward test** on matches each candidate never saw: past
+   seasons' out-of-sample model predictions (rebuilt by the
+   pick-reliability engine) plus this season's raw live predictions,
+   refit every 28 days.
+4. **Gate**: a candidate replaces the active correction only with a
+   significant gain (one-sided paired bootstrap, Bonferroni across
+   candidates), winning at least half the blocks, and not worse on this
+   season's live matches. An active correction that stops helping is
+   rolled back. The champion is refit on all data every week, so each
+   week's misses shape the next week's predictions.
+5. **Apply** (daily and near kickoff, `src/improve/apply.py`): the active
+   correction is applied to every upcoming prediction (the raw model
+   output is kept in `data/outputs/improve/{league}_prediction_log.csv`,
+   so corrections never stack and rollback restores it), then re-blended
+   with the market.
+
+Each league's **Review** tab on the site, `reports/improve/{league}.md`
+and `model_registry/improve/{league}.json` (promotion history) show the
+results.
+
+**On accuracy:** no model gets close to 99% on match results. Even the
+bookmakers' closing prices pick the right outcome about half the time in
+soccer and roughly 70% in US sports, which is the practical ceiling. The
+loop's job is to remove systematic error, never be worse than the market,
+and flag a betting edge only when one is statistically proven. First run
+(2026-12-13):
+
+| League | Matches scored | Our top pick right | Market's top pick right (matches) | Active correction | Proven betting edge |
+|---|---|---|---|---|---|
+| Premier League | 144 | 47.2% | 46.5% (144) | identity | no |
+| La Liga | 73 | 56.2% | 47.7% (44) | identity | no |
+| Serie A | 104 | 58.7% | 59.7% (72) | identity | no |
+| Bundesliga | 86 | 50.0% | 51.0% (51) | identity | no |
+| Ligue 1 | 86 | 57.0% | 57.0% (86) | identity | no |
+| Champions League | 18 | 33.3% | 33.3% (18) | identity | no |
+| Europa League | 72 | 47.2% | 59.7% (72) | identity | no |
+| Conference League | 72 | 48.6% | 58.1% (62) | identity | no |
+| NFL | 87 | 70.1% | 66.7% (15) | identity | no |
+| NBA | 308 | 67.2% | 56.9% (58) | identity | no |
+| NCAA Football | 327 | 60.9% | 80.0% (10) | full | no |
+| NCAA Basketball | 1557 | 72.5% | 71.8% (412) | identity | no |
+
+The one correction promoted: NCAA Football, where the model was
+under-confident (scaled by ~1.4) and misjudged specific teams; out-of-
+sample gain +0.0051 log loss, 95% CI [+0.0013, +0.0088], 14/21 blocks.
+Note on the Premier League's season numbers: one match published before
+the 0.5% floor existed (Nottingham Forest v Coventry, Coventry 0%) adds
+~0.19 to its season log loss on its own.
+
 ## Multi-sport expansion: NFL, NBA, NCAA Football, NCAA Basketball
 
 Beyond EPL and the other seven soccer competitions this repo covers

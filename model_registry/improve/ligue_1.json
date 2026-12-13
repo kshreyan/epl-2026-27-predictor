@@ -1,0 +1,146 @@
+{
+ "league": "ligue_1",
+ "champion": {
+  "spec": "identity",
+  "params": {
+   "spec": "identity",
+   "two_way": false,
+   "a": 1.0,
+   "b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "team": {},
+   "n_train": 1379
+  },
+  "since": null,
+  "evidence": null,
+  "refit_at": "2026-12-13T21:34:32+00:00",
+  "n_train": 1379
+ },
+ "history": [],
+ "last_run": {
+  "at": "2026-12-13T21:34:32+00:00",
+  "candidates": [
+   {
+    "spec": "bias",
+    "log_loss": 0.99786,
+    "n": 1002,
+    "live_log_loss": 0.95147
+   },
+   {
+    "spec": "full",
+    "log_loss": 1.01168,
+    "n": 1002,
+    "live_log_loss": 0.98976
+   },
+   {
+    "spec": "identity",
+    "log_loss": 0.99609,
+    "n": 1002,
+    "live_log_loss": 0.9527
+   },
+   {
+    "spec": "team",
+    "log_loss": 1.00698,
+    "n": 1002,
+    "live_log_loss": 0.98737
+   },
+   {
+    "spec": "temperature",
+    "log_loss": 0.9973,
+    "n": 1002,
+    "live_log_loss": 0.95219
+   },
+   {
+    "spec": "temperature_bias",
+    "log_loss": 0.99907,
+    "n": 1002,
+    "live_log_loss": 0.95262
+   }
+  ],
+  "tests": [
+   {
+    "challenger": "temperature",
+    "champion": "identity",
+    "n": 1002,
+    "mean_gain": -0.00121,
+    "ci95": [
+     -0.0035,
+     0.00109
+    ],
+    "p_one_sided": 0.85925,
+    "alpha_needed": 0.01,
+    "blocks_won": "19/37",
+    "n_live": 86,
+    "live_gain": 0.00051,
+    "passes": false
+   },
+   {
+    "challenger": "bias",
+    "champion": "identity",
+    "n": 1002,
+    "mean_gain": -0.00177,
+    "ci95": [
+     -0.00442,
+     0.00085
+    ],
+    "p_one_sided": 0.90975,
+    "alpha_needed": 0.01,
+    "blocks_won": "20/37",
+    "n_live": 86,
+    "live_gain": 0.00123,
+    "passes": false
+   },
+   {
+    "challenger": "temperature_bias",
+    "champion": "identity",
+    "n": 1002,
+    "mean_gain": -0.00298,
+    "ci95": [
+     -0.00685,
+     0.00078
+    ],
+    "p_one_sided": 0.93775,
+    "alpha_needed": 0.01,
+    "blocks_won": "15/37",
+    "n_live": 86,
+    "live_gain": 8e-05,
+    "passes": false
+   },
+   {
+    "challenger": "team",
+    "champion": "identity",
+    "n": 1002,
+    "mean_gain": -0.01089,
+    "ci95": [
+     -0.01989,
+     -0.00187
+    ],
+    "p_one_sided": 0.99075,
+    "alpha_needed": 0.01,
+    "blocks_won": "12/37",
+    "n_live": 86,
+    "live_gain": -0.03467,
+    "passes": false
+   },
+   {
+    "challenger": "full",
+    "champion": "identity",
+    "n": 1002,
+    "mean_gain": -0.01559,
+    "ci95": [
+     -0.02555,
+     -0.00562
+    ],
+    "p_one_sided": 0.9985,
+    "alpha_needed": 0.01,
+    "blocks_won": "11/37",
+    "n_live": 86,
+    "live_gain": -0.03706,
+    "passes": false
+   }
+  ]
+ }
+}
