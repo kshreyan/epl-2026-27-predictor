@@ -308,6 +308,12 @@ jobs:
         continue-on-error: true
         run: python -m src.improve.apply
 
+      # +EV leg finder (src/betting/ev_finder.py): publishes legs only for
+      # sources whose weekly backtest shows a proven edge.
+      - name: Find +EV legs
+        continue-on-error: true
+        run: python -m src.betting.ev_finder
+
       - name: Rebuild dashboard JSON
         run: python -m src.dashboard.build_dashboard_json
 

@@ -17,6 +17,7 @@ const SINGLE_TABLE_NAV = [
   { to: 'reliability', label: 'Reliability' },
   { to: 'review', label: 'Review' },
   { to: 'plus2', label: '+2 Board' },
+  { to: 'ev', label: 'EV board' },
 ]
 const SWISS_NAV = [
   { to: 'fixtures', label: 'Fixtures' },
@@ -25,6 +26,7 @@ const SWISS_NAV = [
   { to: 'reliability', label: 'Reliability' },
   { to: 'review', label: 'Review' },
   { to: 'plus2', label: '+2 Board' },
+  { to: 'ev', label: 'EV board' },
 ]
 const POINTS_NAV = [
   { to: 'fixtures', label: 'Fixtures' },
@@ -33,6 +35,7 @@ const POINTS_NAV = [
   { to: 'reliability', label: 'Reliability' },
   { to: 'review', label: 'Review' },
   { to: 'plus2', label: '+2 Board' },
+  { to: 'ev', label: 'EV board' },
 ]
 const NAV_BY_FORMAT: Record<LeagueEntry['format'], typeof SINGLE_TABLE_NAV> = {
   single_table: SINGLE_TABLE_NAV, swiss: SWISS_NAV, points: POINTS_NAV,
