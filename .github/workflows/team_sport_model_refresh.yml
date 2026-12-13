@@ -217,6 +217,13 @@ jobs:
         continue-on-error: true
         run: python -m src.improve.loop
 
+      # Weekly re-run of the +EV backtest on the growing odds history (git
+      # history, so this job's full checkout is needed); its per-league
+      # results decide which legs the daily ev_finder may publish.
+      - name: Re-run +EV backtest
+        continue-on-error: true
+        run: python -m src.betting.ev_backtest
+
       - name: Re-evaluate pick-reliability engine
         continue-on-error: true
         run: |

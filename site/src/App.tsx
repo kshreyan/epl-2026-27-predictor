@@ -15,6 +15,7 @@ const ModelPerformancePage = lazy(() =>
   import('./pages/ModelPerformancePage').then((m) => ({ default: m.ModelPerformancePage })),
 )
 const Plus2BoardPage = lazy(() => import('./pages/Plus2BoardPage').then((m) => ({ default: m.Plus2BoardPage })))
+const EvBoardPage = lazy(() => import('./pages/EvBoardPage').then((m) => ({ default: m.EvBoardPage })))
 const KnockoutPage = lazy(() => import('./pages/KnockoutPage').then((m) => ({ default: m.KnockoutPage })))
 const StandingsPage = lazy(() => import('./pages/StandingsPage').then((m) => ({ default: m.StandingsPage })))
 const ReliabilityPage = lazy(() => import('./pages/ReliabilityPage').then((m) => ({ default: m.ReliabilityPage })))
@@ -64,6 +65,7 @@ function LeagueRoutes() {
             {/* Cross-league: the +2 board spans every covered competition,
                 not just the current leagueId. */}
             <Route path="plus2" element={<Plus2BoardPage />} />
+            <Route path="ev" element={<EvBoardPage />} />
             {/* "swiss"-format leagues only (UCL, UEL, UECL) -- see
                 simulate_continental_cup_knockout.py. */}
             <Route path="knockout" element={<KnockoutPage leagueId={leagueId} />} />

@@ -108,6 +108,11 @@ jobs:
 
       # Only the refreshed leagues' JSON (plus the shared league manifest
       # and +2 boards that build_dashboard_json always rebuilds).
+      - name: Find +EV legs
+        if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
+        continue-on-error: true
+        run: python -m src.betting.ev_finder
+
       - name: Rebuild dashboard JSON
         if: steps.pick.outputs.leagues != '' && steps.credits.outputs.ok == 'true'
         run: |
