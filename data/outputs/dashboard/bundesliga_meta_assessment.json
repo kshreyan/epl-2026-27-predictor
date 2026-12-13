@@ -1,6 +1,6 @@
 {
  "league": "bundesliga",
- "generated_at": "2026-12-13T16:06:43+00:00",
+ "generated_at": "2026-12-13T18:03:00+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "BUNDESLIGA2627_MW13_115_TSGHoffenheim_FCBayernM\u00fcnchen",
-   "kickoff_utc": "2026-12-13T16:30:00+00:00",
-   "league": "bundesliga",
-   "home_team": "TSG Hoffenheim",
-   "away_team": "FC Bayern M\u00fcnchen",
-   "regime": "market",
-   "original_pick": "FC Bayern M\u00fcnchen",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.2807,
-    "draw": 0.2237,
-    "away_win": 0.4956
-   },
-   "base_win_probability": 0.4956,
-   "market_probability": 0.4956,
-   "model_only_probability": 0.7104,
-   "meta_failure_probability": 0.5052,
-   "meta_success_probability": 0.4948,
-   "probability_adjustment": -0.0008,
-   "uncertainty_low": 0.4777,
-   "uncertainty_high": 0.5089,
-   "risk_level": "Moderate Risk",
-   "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.893,
-   "expected_value_at_average_price": -0.0634,
-   "line_movement": -0.1457,
-   "historical_comparable_accuracy": 0.46923076923076923,
-   "historical_comparable_n": 390,
-   "risk_factors_increasing": [
-    "published probability 50% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
-  },
-  {
    "match_id": "BUNDESLIGA2627_MW13_110_SVWerderBremen_Bayer04Leverkusen",
    "kickoff_utc": "2026-12-13T18:30:00+00:00",
    "league": "bundesliga",
@@ -82,28 +40,28 @@
    "original_pick": "Bayer 04 Leverkusen",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2618,
-    "draw": 0.2342,
-    "away_win": 0.504
+    "home_win": 0.2454,
+    "draw": 0.2343,
+    "away_win": 0.5203
    },
-   "base_win_probability": 0.504,
-   "market_probability": 0.504,
+   "base_win_probability": 0.5203,
+   "market_probability": 0.5203,
    "model_only_probability": 0.4885,
-   "meta_failure_probability": 0.4967,
-   "meta_success_probability": 0.5033,
-   "probability_adjustment": -0.0007,
-   "uncertainty_low": 0.4876,
-   "uncertainty_high": 0.5182,
-   "risk_level": "Moderate Risk",
-   "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.867,
-   "expected_value_at_average_price": -0.0601,
-   "line_movement": 0.0275,
-   "historical_comparable_accuracy": 0.46923076923076923,
-   "historical_comparable_n": 390,
+   "meta_failure_probability": 0.4801,
+   "meta_success_probability": 0.5199,
+   "probability_adjustment": -0.0004,
+   "uncertainty_low": 0.5045,
+   "uncertainty_high": 0.5362,
+   "risk_level": "Low Risk",
+   "filter_status": "PASSES VALIDATED FILTER",
+   "average_price": 1.806,
+   "expected_value_at_average_price": -0.0609,
+   "line_movement": 0.0438,
+   "historical_comparable_accuracy": 0.6289473684210527,
+   "historical_comparable_n": 380,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 50% for the pick (the only input of the deployed platt policy)"
+    "published probability 52% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_126_FCBayernM\u00fcnchen_SVWerderBremen",
@@ -124,28 +82,28 @@
    "original_pick": "FC Bayern M\u00fcnchen",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7301,
-    "draw": 0.1499,
-    "away_win": 0.12
+    "home_win": 0.7125,
+    "draw": 0.1591,
+    "away_win": 0.1284
    },
-   "base_win_probability": 0.7301,
-   "market_probability": 0.7301,
+   "base_win_probability": 0.7125,
+   "market_probability": 0.7125,
    "model_only_probability": 0.848,
-   "meta_failure_probability": 0.2669,
-   "meta_success_probability": 0.7331,
-   "probability_adjustment": 0.003,
-   "uncertainty_low": 0.7105,
-   "uncertainty_high": 0.7636,
+   "meta_failure_probability": 0.2847,
+   "meta_success_probability": 0.7153,
+   "probability_adjustment": 0.0028,
+   "uncertainty_low": 0.6934,
+   "uncertainty_high": 0.7444,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.278,
-   "expected_value_at_average_price": -0.0632,
-   "line_movement": -0.0561,
+   "average_price": 1.311,
+   "expected_value_at_average_price": -0.0619,
+   "line_movement": -0.0737,
    "historical_comparable_accuracy": 0.7507163323782235,
    "historical_comparable_n": 349,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 73% for the pick (the only input of the deployed platt policy)"
+    "published probability 71% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -154,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_118_SVElversberg_HamburgerSV",
@@ -166,23 +124,23 @@
    "original_pick": "SV Elversberg",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5006,
-    "draw": 0.2425,
-    "away_win": 0.2569
+    "home_win": 0.5003,
+    "draw": 0.24250000000000002,
+    "away_win": 0.2572
    },
-   "base_win_probability": 0.5006,
-   "market_probability": 0.5006,
+   "base_win_probability": 0.5003,
+   "market_probability": 0.5003,
    "model_only_probability": 0.5972,
-   "meta_failure_probability": 0.5001,
-   "meta_success_probability": 0.4999,
+   "meta_failure_probability": 0.5004,
+   "meta_success_probability": 0.4996,
    "probability_adjustment": -0.0007,
-   "uncertainty_low": 0.4838,
-   "uncertainty_high": 0.5145,
+   "uncertainty_low": 0.4835,
+   "uncertainty_high": 0.5141,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.864,
-   "expected_value_at_average_price": -0.0681,
-   "line_movement": 0.0534,
+   "average_price": 1.866,
+   "expected_value_at_average_price": -0.0677,
+   "line_movement": 0.0531,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [],
@@ -196,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_121_1.FSVMainz05_1.FCK\u00f6ln",
@@ -208,23 +166,23 @@
    "original_pick": "1. FSV Mainz 05",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5313,
-    "draw": 0.235,
-    "away_win": 0.2337
+    "home_win": 0.5263,
+    "draw": 0.23650000000000002,
+    "away_win": 0.2372
    },
-   "base_win_probability": 0.5313,
-   "market_probability": 0.5313,
+   "base_win_probability": 0.5263,
+   "market_probability": 0.5263,
    "model_only_probability": 0.4952,
-   "meta_failure_probability": 0.4689,
-   "meta_success_probability": 0.5311,
-   "probability_adjustment": -0.0002,
-   "uncertainty_low": 0.5159,
-   "uncertainty_high": 0.5483,
+   "meta_failure_probability": 0.474,
+   "meta_success_probability": 0.526,
+   "probability_adjustment": -0.0003,
+   "uncertainty_low": 0.5107,
+   "uncertainty_high": 0.5428,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.756,
-   "expected_value_at_average_price": -0.0675,
-   "line_movement": -0.0187,
+   "average_price": 1.774,
+   "expected_value_at_average_price": -0.0666,
+   "line_movement": -0.0237,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
@@ -238,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_122_FCAugsburg_SCPaderborn07",
@@ -250,23 +208,23 @@
    "original_pick": "FC Augsburg",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5492,
-    "draw": 0.2206,
-    "away_win": 0.2302
+    "home_win": 0.5495,
+    "draw": 0.2205,
+    "away_win": 0.23
    },
-   "base_win_probability": 0.5492,
-   "market_probability": 0.5492,
+   "base_win_probability": 0.5495,
+   "market_probability": 0.5495,
    "model_only_probability": 0.5522,
-   "meta_failure_probability": 0.4507,
-   "meta_success_probability": 0.5493,
-   "probability_adjustment": 0.0001,
-   "uncertainty_low": 0.5346,
-   "uncertainty_high": 0.5676,
+   "meta_failure_probability": 0.4503,
+   "meta_success_probability": 0.5497,
+   "probability_adjustment": 0.0002,
+   "uncertainty_low": 0.5349,
+   "uncertainty_high": 0.5679,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.698,
-   "expected_value_at_average_price": -0.067,
-   "line_movement": 0.0278,
+   "average_price": 1.699,
+   "expected_value_at_average_price": -0.0663,
+   "line_movement": 0.0281,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
@@ -280,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_124_Bayer04Leverkusen_EintrachtFrankfurt",
@@ -292,23 +250,23 @@
    "original_pick": "Bayer 04 Leverkusen",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.613,
-    "draw": 0.1943,
-    "away_win": 0.1927
+    "home_win": 0.6126,
+    "draw": 0.194,
+    "away_win": 0.1934
    },
-   "base_win_probability": 0.613,
-   "market_probability": 0.613,
+   "base_win_probability": 0.6126,
+   "market_probability": 0.6126,
    "model_only_probability": 0.6554,
-   "meta_failure_probability": 0.3857,
-   "meta_success_probability": 0.6143,
+   "meta_failure_probability": 0.3861,
+   "meta_success_probability": 0.6139,
    "probability_adjustment": 0.0013,
-   "uncertainty_low": 0.5968,
-   "uncertainty_high": 0.6361,
+   "uncertainty_low": 0.5964,
+   "uncertainty_high": 0.6356,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.521,
-   "expected_value_at_average_price": -0.0655,
-   "line_movement": -0.0173,
+   "average_price": 1.523,
+   "expected_value_at_average_price": -0.0649,
+   "line_movement": -0.0177,
    "historical_comparable_accuracy": 0.6289473684210527,
    "historical_comparable_n": 380,
    "risk_factors_increasing": [],
@@ -322,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_125_RBLeipzig_BorussiaDortmund",
@@ -334,23 +292,23 @@
    "original_pick": "RB Leipzig",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.424,
-    "draw": 0.2363,
-    "away_win": 0.3397
+    "home_win": 0.4244,
+    "draw": 0.2364,
+    "away_win": 0.3392
    },
-   "base_win_probability": 0.424,
-   "market_probability": 0.424,
+   "base_win_probability": 0.4244,
+   "market_probability": 0.4244,
    "model_only_probability": 0.3712,
-   "meta_failure_probability": 0.5781,
-   "meta_success_probability": 0.4219,
+   "meta_failure_probability": 0.5777,
+   "meta_success_probability": 0.4223,
    "probability_adjustment": -0.0021,
-   "uncertainty_low": 0.3999,
-   "uncertainty_high": 0.4356,
+   "uncertainty_low": 0.4004,
+   "uncertainty_high": 0.436,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.201,
-   "expected_value_at_average_price": -0.0715,
-   "line_movement": -0.0015,
+   "average_price": 2.199,
+   "expected_value_at_average_price": -0.0714,
+   "line_movement": -0.0011,
    "historical_comparable_accuracy": 0.44266666666666665,
    "historical_comparable_n": 375,
    "risk_factors_increasing": [
@@ -364,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_123_Sport-ClubFreiburg_VfBStuttgart",
@@ -376,23 +334,23 @@
    "original_pick": "Sport-Club Freiburg",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.449,
-    "draw": 0.2478,
-    "away_win": 0.3032
+    "home_win": 0.4504,
+    "draw": 0.2479,
+    "away_win": 0.3017
    },
-   "base_win_probability": 0.449,
-   "market_probability": 0.449,
+   "base_win_probability": 0.4504,
+   "market_probability": 0.4504,
    "model_only_probability": 0.4262,
-   "meta_failure_probability": 0.5527,
-   "meta_success_probability": 0.4473,
-   "probability_adjustment": -0.0017,
-   "uncertainty_low": 0.4276,
-   "uncertainty_high": 0.46,
+   "meta_failure_probability": 0.5512,
+   "meta_success_probability": 0.4488,
+   "probability_adjustment": -0.0016,
+   "uncertainty_low": 0.429,
+   "uncertainty_high": 0.4614,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 2.075,
-   "expected_value_at_average_price": -0.0719,
-   "line_movement": -0.0015,
+   "average_price": 2.068,
+   "expected_value_at_average_price": -0.0722,
+   "line_movement": -0.0001,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [
@@ -406,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_120_1.FCUnionBerlin_TSGHoffenheim",
@@ -418,23 +376,23 @@
    "original_pick": "TSG Hoffenheim",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2626,
-    "draw": 0.2302,
-    "away_win": 0.5072
+    "home_win": 0.263,
+    "draw": 0.2304,
+    "away_win": 0.5066
    },
-   "base_win_probability": 0.5072,
-   "market_probability": 0.5072,
+   "base_win_probability": 0.5066,
+   "market_probability": 0.5066,
    "model_only_probability": 0.416,
-   "meta_failure_probability": 0.4934,
-   "meta_success_probability": 0.5066,
+   "meta_failure_probability": 0.494,
+   "meta_success_probability": 0.506,
    "probability_adjustment": -0.0006,
-   "uncertainty_low": 0.4909,
-   "uncertainty_high": 0.5218,
+   "uncertainty_low": 0.4903,
+   "uncertainty_high": 0.5211,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.833,
-   "expected_value_at_average_price": -0.0714,
-   "line_movement": 0.0101,
+   "average_price": 1.839,
+   "expected_value_at_average_price": -0.0697,
+   "line_movement": 0.0095,
    "historical_comparable_accuracy": 0.46923076923076923,
    "historical_comparable_n": 390,
    "risk_factors_increasing": [],
@@ -448,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW14_119_FCSchalke04_BorussiaM\u00f6nchengladbach",
@@ -460,27 +418,27 @@
    "original_pick": "FC Schalke 04",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4249,
-    "draw": 0.2548,
-    "away_win": 0.3203
+    "home_win": 0.4409,
+    "draw": 0.25092509250925094,
+    "away_win": 0.3081
    },
-   "base_win_probability": 0.4249,
-   "market_probability": 0.4249,
+   "base_win_probability": 0.4409,
+   "market_probability": 0.4409,
    "model_only_probability": 0.2483,
-   "meta_failure_probability": 0.5772,
-   "meta_success_probability": 0.4228,
-   "probability_adjustment": -0.0021,
-   "uncertainty_low": 0.401,
-   "uncertainty_high": 0.4365,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.19,
-   "expected_value_at_average_price": -0.074,
-   "line_movement": 0.0145,
-   "historical_comparable_accuracy": 0.44266666666666665,
-   "historical_comparable_n": 375,
+   "meta_failure_probability": 0.5609,
+   "meta_success_probability": 0.4391,
+   "probability_adjustment": -0.0018,
+   "uncertainty_low": 0.4193,
+   "uncertainty_high": 0.4524,
+   "risk_level": "Moderate Risk",
+   "filter_status": "REQUIRES REVIEW",
+   "average_price": 2.107,
+   "expected_value_at_average_price": -0.0749,
+   "line_movement": 0.0305,
+   "historical_comparable_accuracy": 0.46923076923076923,
+   "historical_comparable_n": 390,
    "risk_factors_increasing": [
-    "published probability 42% for the pick (the only input of the deployed platt policy)"
+    "published probability 44% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -490,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "df0c17812ef1",
-   "last_updated": "2026-12-13T16:05:20+00:00"
+   "last_updated": "2026-12-13T18:02:03+00:00"
   },
   {
    "match_id": "BUNDESLIGA2627_MW15_135_BorussiaDortmund_1.FSVMainz05",

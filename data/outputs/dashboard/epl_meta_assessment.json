@@ -1,6 +1,6 @@
 {
  "league": "epl",
- "generated_at": "2026-12-13T16:06:43+00:00",
+ "generated_at": "2026-12-13T18:03:00+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "EPL2627_MW15_143_CoventryCity_AstonVilla",
-   "kickoff_utc": "2026-12-13T16:30:00+00:00",
-   "league": "epl",
-   "home_team": "Coventry City",
-   "away_team": "Aston Villa",
-   "regime": "market",
-   "original_pick": "Aston Villa",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.2426,
-    "draw": 0.26407359264073593,
-    "away_win": 0.4934
-   },
-   "base_win_probability": 0.4934,
-   "market_probability": 0.4934,
-   "model_only_probability": 0.625,
-   "meta_failure_probability": 0.4951,
-   "meta_success_probability": 0.5049,
-   "probability_adjustment": 0.0115,
-   "uncertainty_low": 0.4891,
-   "uncertainty_high": 0.519,
-   "risk_level": "Moderate Risk",
-   "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.917,
-   "expected_value_at_average_price": -0.0322,
-   "line_movement": 0.0064,
-   "historical_comparable_accuracy": 0.5466101694915254,
-   "historical_comparable_n": 472,
-   "risk_factors_increasing": [
-    "published probability 49% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
-  },
-  {
    "match_id": "EPL2627_MW15_144_CrystalPalace_ManchesterUnited",
    "kickoff_utc": "2026-12-13T19:00:00+00:00",
    "league": "epl",
@@ -82,27 +40,27 @@
    "original_pick": "Manchester United",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2976,
-    "draw": 0.2544,
-    "away_win": 0.448
+    "home_win": 0.3138,
+    "draw": 0.2571,
+    "away_win": 0.4291
    },
-   "base_win_probability": 0.448,
-   "market_probability": 0.448,
+   "base_win_probability": 0.4291,
+   "market_probability": 0.4291,
    "model_only_probability": 0.4019,
-   "meta_failure_probability": 0.5396,
-   "meta_success_probability": 0.4604,
-   "probability_adjustment": 0.0124,
-   "uncertainty_low": 0.4433,
-   "uncertainty_high": 0.4704,
+   "meta_failure_probability": 0.5582,
+   "meta_success_probability": 0.4418,
+   "probability_adjustment": 0.0127,
+   "uncertainty_low": 0.4235,
+   "uncertainty_high": 0.4543,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.113,
-   "expected_value_at_average_price": -0.0272,
-   "line_movement": -0.0082,
+   "average_price": 2.206,
+   "expected_value_at_average_price": -0.0255,
+   "line_movement": -0.0271,
    "historical_comparable_accuracy": 0.4229166666666667,
    "historical_comparable_n": 480,
    "risk_factors_increasing": [
-    "published probability 45% for the pick (the only input of the deployed platt policy)"
+    "published probability 43% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW15_146_HullCity_TottenhamHotspur",
@@ -124,23 +82,23 @@
    "original_pick": "Tottenham Hotspur",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2135,
-    "draw": 0.261,
-    "away_win": 0.5255
+    "home_win": 0.2133,
+    "draw": 0.2607,
+    "away_win": 0.526
    },
-   "base_win_probability": 0.5255,
-   "market_probability": 0.5255,
+   "base_win_probability": 0.526,
+   "market_probability": 0.526,
    "model_only_probability": 0.2821,
-   "meta_failure_probability": 0.4637,
-   "meta_success_probability": 0.5363,
+   "meta_failure_probability": 0.4632,
+   "meta_success_probability": 0.5368,
    "probability_adjustment": 0.0108,
-   "uncertainty_low": 0.5238,
-   "uncertainty_high": 0.5532,
+   "uncertainty_low": 0.5242,
+   "uncertainty_high": 0.5537,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
    "average_price": 1.797,
-   "expected_value_at_average_price": -0.0364,
-   "line_movement": -0.0455,
+   "expected_value_at_average_price": -0.0355,
+   "line_movement": -0.045,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
    "risk_factors_increasing": [],
@@ -154,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T15:36:14+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_153_Brentford_NewcastleUnited",
@@ -166,23 +124,23 @@
    "original_pick": "Brentford",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5033,
-    "draw": 0.24,
-    "away_win": 0.2567
+    "home_win": 0.5028,
+    "draw": 0.2406,
+    "away_win": 0.2566
    },
-   "base_win_probability": 0.5033,
-   "market_probability": 0.5033,
+   "base_win_probability": 0.5028,
+   "market_probability": 0.5028,
    "model_only_probability": 0.5116,
-   "meta_failure_probability": 0.4854,
-   "meta_success_probability": 0.5146,
+   "meta_failure_probability": 0.4859,
+   "meta_success_probability": 0.5141,
    "probability_adjustment": 0.0113,
-   "uncertainty_low": 0.4999,
-   "uncertainty_high": 0.5296,
+   "uncertainty_low": 0.4994,
+   "uncertainty_high": 0.5291,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.865,
-   "expected_value_at_average_price": -0.0403,
-   "line_movement": -0.019,
+   "average_price": 1.868,
+   "expected_value_at_average_price": -0.0396,
+   "line_movement": -0.0195,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
    "risk_factors_increasing": [],
@@ -196,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_151_AFCBournemouth_CoventryCity",
@@ -208,28 +166,28 @@
    "original_pick": "AFC Bournemouth",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6564,
-    "draw": 0.1999,
-    "away_win": 0.1437
+    "home_win": 0.6675,
+    "draw": 0.1959,
+    "away_win": 0.1366
    },
-   "base_win_probability": 0.6564,
-   "market_probability": 0.6564,
+   "base_win_probability": 0.6675,
+   "market_probability": 0.6675,
    "model_only_probability": 0.7482,
-   "meta_failure_probability": 0.3365,
-   "meta_success_probability": 0.6635,
-   "probability_adjustment": 0.0071,
-   "uncertainty_low": 0.6423,
-   "uncertainty_high": 0.6774,
-   "risk_level": "Low Risk",
+   "meta_failure_probability": 0.3257,
+   "meta_success_probability": 0.6743,
+   "probability_adjustment": 0.0068,
+   "uncertainty_low": 0.6525,
+   "uncertainty_high": 0.6879,
+   "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.427,
-   "expected_value_at_average_price": -0.0533,
-   "line_movement": 0.0105,
-   "historical_comparable_accuracy": 0.6145610278372591,
-   "historical_comparable_n": 467,
+   "average_price": 1.405,
+   "expected_value_at_average_price": -0.0526,
+   "line_movement": 0.0216,
+   "historical_comparable_accuracy": 0.7540983606557377,
+   "historical_comparable_n": 427,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 66% for the pick (the only input of the deployed platt policy)"
+    "published probability 67% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -238,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_156_LeedsUnited_Fulham",
@@ -250,23 +208,23 @@
    "original_pick": "Leeds United",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5217,
-    "draw": 0.2586,
-    "away_win": 0.2197
+    "home_win": 0.5226,
+    "draw": 0.25880000000000003,
+    "away_win": 0.2186
    },
-   "base_win_probability": 0.5217,
-   "market_probability": 0.5217,
+   "base_win_probability": 0.5226,
+   "market_probability": 0.5226,
    "model_only_probability": 0.4634,
-   "meta_failure_probability": 0.4674,
-   "meta_success_probability": 0.5326,
+   "meta_failure_probability": 0.4665,
+   "meta_success_probability": 0.5335,
    "probability_adjustment": 0.0109,
-   "uncertainty_low": 0.5199,
-   "uncertainty_high": 0.5491,
+   "uncertainty_low": 0.5208,
+   "uncertainty_high": 0.5501,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.798,
-   "expected_value_at_average_price": -0.0426,
-   "line_movement": 0.0114,
+   "average_price": 1.795,
+   "expected_value_at_average_price": -0.0422,
+   "line_movement": 0.0123,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
    "risk_factors_increasing": [],
@@ -280,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_158_ManchesterCity_HullCity",
@@ -292,23 +250,23 @@
    "original_pick": "Manchester City",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7892,
-    "draw": 0.1307,
-    "away_win": 0.0801
+    "home_win": 0.7898,
+    "draw": 0.13030000000000003,
+    "away_win": 0.0799
    },
-   "base_win_probability": 0.7892,
-   "market_probability": 0.7892,
+   "base_win_probability": 0.7898,
+   "market_probability": 0.7898,
    "model_only_probability": 0.6074,
-   "meta_failure_probability": 0.2079,
-   "meta_success_probability": 0.7921,
-   "probability_adjustment": 0.0029,
-   "uncertainty_low": 0.7771,
-   "uncertainty_high": 0.8086,
+   "meta_failure_probability": 0.2074,
+   "meta_success_probability": 0.7926,
+   "probability_adjustment": 0.0028,
+   "uncertainty_low": 0.7777,
+   "uncertainty_high": 0.8092,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.191,
-   "expected_value_at_average_price": -0.0566,
-   "line_movement": 0.0178,
+   "expected_value_at_average_price": -0.056,
+   "line_movement": 0.0184,
    "historical_comparable_accuracy": 0.7540983606557377,
    "historical_comparable_n": 427,
    "risk_factors_increasing": [],
@@ -322,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_157_Liverpool_TottenhamHotspur",
@@ -334,23 +292,23 @@
    "original_pick": "Liverpool",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4957,
-    "draw": 0.2467,
-    "away_win": 0.2576
+    "home_win": 0.496,
+    "draw": 0.24682468246824682,
+    "away_win": 0.2571
    },
-   "base_win_probability": 0.4957,
-   "market_probability": 0.4957,
+   "base_win_probability": 0.496,
+   "market_probability": 0.496,
    "model_only_probability": 0.566,
-   "meta_failure_probability": 0.4928,
-   "meta_success_probability": 0.5072,
+   "meta_failure_probability": 0.4925,
+   "meta_success_probability": 0.5075,
    "probability_adjustment": 0.0115,
-   "uncertainty_low": 0.4916,
-   "uncertainty_high": 0.5215,
+   "uncertainty_low": 0.492,
+   "uncertainty_high": 0.5219,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.894,
-   "expected_value_at_average_price": -0.0396,
-   "line_movement": -0.0395,
+   "average_price": 1.893,
+   "expected_value_at_average_price": -0.0392,
+   "line_movement": -0.0392,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
    "risk_factors_increasing": [
@@ -364,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_154_Brighton&HoveAlbion_IpswichTown",
@@ -376,28 +334,28 @@
    "original_pick": "Brighton & Hove Albion",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6889,
-    "draw": 0.1845,
-    "away_win": 0.1266
+    "home_win": 0.6976,
+    "draw": 0.1805,
+    "away_win": 0.1219
    },
-   "base_win_probability": 0.6889,
-   "market_probability": 0.6889,
+   "base_win_probability": 0.6976,
+   "market_probability": 0.6976,
    "model_only_probability": 0.8363,
-   "meta_failure_probability": 0.305,
-   "meta_success_probability": 0.695,
-   "probability_adjustment": 0.0061,
-   "uncertainty_low": 0.6742,
-   "uncertainty_high": 0.7089,
+   "meta_failure_probability": 0.2966,
+   "meta_success_probability": 0.7034,
+   "probability_adjustment": 0.0058,
+   "uncertainty_low": 0.683,
+   "uncertainty_high": 0.7175,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.362,
-   "expected_value_at_average_price": -0.0537,
-   "line_movement": 0.0127,
+   "average_price": 1.346,
+   "expected_value_at_average_price": -0.0529,
+   "line_movement": 0.0214,
    "historical_comparable_accuracy": 0.7540983606557377,
    "historical_comparable_n": 427,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 69% for the pick (the only input of the deployed platt policy)"
+    "published probability 70% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -406,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_159_NottinghamForest_Everton",
@@ -418,23 +376,23 @@
    "original_pick": "Nottingham Forest",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4597,
-    "draw": 0.2806,
-    "away_win": 0.2597
+    "home_win": 0.4616,
+    "draw": 0.2795,
+    "away_win": 0.2589
    },
-   "base_win_probability": 0.4597,
-   "market_probability": 0.4597,
+   "base_win_probability": 0.4616,
+   "market_probability": 0.4616,
    "model_only_probability": 0.4176,
-   "meta_failure_probability": 0.5281,
-   "meta_success_probability": 0.4719,
-   "probability_adjustment": 0.0122,
-   "uncertainty_low": 0.4549,
-   "uncertainty_high": 0.483,
+   "meta_failure_probability": 0.5263,
+   "meta_success_probability": 0.4737,
+   "probability_adjustment": 0.0121,
+   "uncertainty_low": 0.4567,
+   "uncertainty_high": 0.4851,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.039,
-   "expected_value_at_average_price": -0.0378,
-   "line_movement": 0.0103,
+   "average_price": 2.031,
+   "expected_value_at_average_price": -0.0379,
+   "line_movement": 0.0122,
    "historical_comparable_accuracy": 0.4229166666666667,
    "historical_comparable_n": 480,
    "risk_factors_increasing": [
@@ -448,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_160_Sunderland_CrystalPalace",
@@ -460,27 +418,27 @@
    "original_pick": "Sunderland",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4456,
-    "draw": 0.2796720327967203,
-    "away_win": 0.2748
+    "home_win": 0.4387,
+    "draw": 0.2802,
+    "away_win": 0.2811
    },
-   "base_win_probability": 0.4456,
-   "market_probability": 0.4456,
+   "base_win_probability": 0.4387,
+   "market_probability": 0.4387,
    "model_only_probability": 0.4135,
-   "meta_failure_probability": 0.542,
-   "meta_success_probability": 0.458,
-   "probability_adjustment": 0.0124,
-   "uncertainty_low": 0.4409,
-   "uncertainty_high": 0.4684,
+   "meta_failure_probability": 0.5488,
+   "meta_success_probability": 0.4512,
+   "probability_adjustment": 0.0125,
+   "uncertainty_low": 0.4339,
+   "uncertainty_high": 0.4625,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.102,
-   "expected_value_at_average_price": -0.0373,
-   "line_movement": 0.0061,
+   "average_price": 2.138,
+   "expected_value_at_average_price": -0.0354,
+   "line_movement": -0.0008,
    "historical_comparable_accuracy": 0.4229166666666667,
    "historical_comparable_n": 480,
    "risk_factors_increasing": [
-    "published probability 45% for the pick (the only input of the deployed platt policy)"
+    "published probability 44% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -490,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_152_Arsenal_ManchesterUnited",
@@ -502,23 +460,23 @@
    "original_pick": "Arsenal",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6486,
-    "draw": 0.2006,
-    "away_win": 0.1508
+    "home_win": 0.6497,
+    "draw": 0.199,
+    "away_win": 0.1513
    },
-   "base_win_probability": 0.6486,
-   "market_probability": 0.6486,
+   "base_win_probability": 0.6497,
+   "market_probability": 0.6497,
    "model_only_probability": 0.6904,
-   "meta_failure_probability": 0.3441,
-   "meta_success_probability": 0.6559,
+   "meta_failure_probability": 0.343,
+   "meta_success_probability": 0.657,
    "probability_adjustment": 0.0073,
-   "uncertainty_low": 0.6357,
-   "uncertainty_high": 0.6703,
+   "uncertainty_low": 0.6366,
+   "uncertainty_high": 0.6713,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
    "average_price": 1.44,
-   "expected_value_at_average_price": -0.0551,
-   "line_movement": 0.0184,
+   "expected_value_at_average_price": -0.0538,
+   "line_movement": 0.0195,
    "historical_comparable_accuracy": 0.6145610278372591,
    "historical_comparable_n": 467,
    "risk_factors_increasing": [],
@@ -532,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW16_155_Chelsea_AstonVilla",
@@ -544,23 +502,23 @@
    "original_pick": "Chelsea",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4906,
-    "draw": 0.24442444244424444,
-    "away_win": 0.2649
+    "home_win": 0.4895,
+    "draw": 0.24462446244624464,
+    "away_win": 0.2658
    },
-   "base_win_probability": 0.4906,
-   "market_probability": 0.4906,
+   "base_win_probability": 0.4895,
+   "market_probability": 0.4895,
    "model_only_probability": 0.4749,
-   "meta_failure_probability": 0.4978,
-   "meta_success_probability": 0.5022,
+   "meta_failure_probability": 0.4989,
+   "meta_success_probability": 0.5011,
    "probability_adjustment": 0.0116,
-   "uncertainty_low": 0.4862,
-   "uncertainty_high": 0.5161,
+   "uncertainty_low": 0.485,
+   "uncertainty_high": 0.515,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.904,
-   "expected_value_at_average_price": -0.044,
-   "line_movement": -0.0102,
+   "average_price": 1.909,
+   "expected_value_at_average_price": -0.0434,
+   "line_movement": -0.0113,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
    "risk_factors_increasing": [
@@ -574,7 +532,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T15:36:14+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW17_161_AstonVilla_LeedsUnited",
@@ -586,23 +544,23 @@
    "original_pick": "Aston Villa",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.3836,
-    "draw": 0.2779,
-    "away_win": 0.3385
+    "home_win": 0.3832,
+    "draw": 0.27762776277627765,
+    "away_win": 0.3391
    },
-   "base_win_probability": 0.3836,
-   "market_probability": 0.3836,
+   "base_win_probability": 0.3832,
+   "market_probability": 0.3832,
    "model_only_probability": 0.4032,
-   "meta_failure_probability": 0.6032,
-   "meta_success_probability": 0.3968,
+   "meta_failure_probability": 0.6035,
+   "meta_success_probability": 0.3965,
    "probability_adjustment": 0.0132,
-   "uncertainty_low": 0.3744,
-   "uncertainty_high": 0.4096,
+   "uncertainty_low": 0.374,
+   "uncertainty_high": 0.4092,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.258,
-   "expected_value_at_average_price": -0.104,
-   "line_movement": 0.0004,
+   "average_price": 2.27,
+   "expected_value_at_average_price": -0.1,
+   "line_movement": 0.0,
    "historical_comparable_accuracy": 0.4377880184331797,
    "historical_comparable_n": 434,
    "risk_factors_increasing": [
@@ -616,7 +574,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW17_164_Everton_Sunderland",
@@ -628,23 +586,23 @@
    "original_pick": "Everton",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4458,
-    "draw": 0.2817,
-    "away_win": 0.2725
+    "home_win": 0.4457,
+    "draw": 0.28162816281628167,
+    "away_win": 0.2726
    },
-   "base_win_probability": 0.4458,
-   "market_probability": 0.4458,
+   "base_win_probability": 0.4457,
+   "market_probability": 0.4457,
    "model_only_probability": 0.4301,
    "meta_failure_probability": 0.5418,
    "meta_success_probability": 0.4582,
    "probability_adjustment": 0.0124,
-   "uncertainty_low": 0.4412,
-   "uncertainty_high": 0.4686,
+   "uncertainty_low": 0.4411,
+   "uncertainty_high": 0.4685,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.99,
-   "expected_value_at_average_price": -0.0884,
-   "line_movement": 0.0125,
+   "average_price": 1.996,
+   "expected_value_at_average_price": -0.0854,
+   "line_movement": 0.0124,
    "historical_comparable_accuracy": 0.4229166666666667,
    "historical_comparable_n": 480,
    "risk_factors_increasing": [
@@ -658,7 +616,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW17_165_Fulham_Brighton&HoveAlbion",
@@ -670,8 +628,8 @@
    "original_pick": "Brighton & Hove Albion",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2494,
-    "draw": 0.2657,
+    "home_win": 0.2496,
+    "draw": 0.2655,
     "away_win": 0.4849
    },
    "base_win_probability": 0.4849,
@@ -684,8 +642,8 @@
    "uncertainty_high": 0.51,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.837,
-   "expected_value_at_average_price": -0.088,
+   "average_price": 1.842,
+   "expected_value_at_average_price": -0.0852,
    "line_movement": -0.0074,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
@@ -700,7 +658,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW17_167_IpswichTown_Brentford",
@@ -712,23 +670,23 @@
    "original_pick": "Brentford",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2256,
+    "home_win": 0.2282,
     "draw": 0.2425,
-    "away_win": 0.5319
+    "away_win": 0.5293
    },
-   "base_win_probability": 0.5319,
-   "market_probability": 0.5319,
+   "base_win_probability": 0.5293,
+   "market_probability": 0.5293,
    "model_only_probability": 0.7481,
-   "meta_failure_probability": 0.4575,
-   "meta_success_probability": 0.5425,
-   "probability_adjustment": 0.0106,
-   "uncertainty_low": 0.5296,
-   "uncertainty_high": 0.5599,
+   "meta_failure_probability": 0.46,
+   "meta_success_probability": 0.54,
+   "probability_adjustment": 0.0107,
+   "uncertainty_low": 0.5272,
+   "uncertainty_high": 0.5572,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.728,
-   "expected_value_at_average_price": -0.0624,
-   "line_movement": -0.0032,
+   "average_price": 1.74,
+   "expected_value_at_average_price": -0.0606,
+   "line_movement": -0.0058,
    "historical_comparable_accuracy": 0.5466101694915254,
    "historical_comparable_n": 472,
    "risk_factors_increasing": [],
@@ -742,7 +700,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW17_170_TottenhamHotspur_AFCBournemouth",
@@ -754,23 +712,23 @@
    "original_pick": "Tottenham Hotspur",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4136,
-    "draw": 0.2771,
+    "home_win": 0.4134,
+    "draw": 0.2773722627737226,
     "away_win": 0.3093
    },
-   "base_win_probability": 0.4136,
-   "market_probability": 0.4136,
+   "base_win_probability": 0.4134,
+   "market_probability": 0.4134,
    "model_only_probability": 0.3605,
-   "meta_failure_probability": 0.5735,
-   "meta_success_probability": 0.4265,
+   "meta_failure_probability": 0.5737,
+   "meta_success_probability": 0.4263,
    "probability_adjustment": 0.0129,
-   "uncertainty_low": 0.4067,
-   "uncertainty_high": 0.4405,
+   "uncertainty_low": 0.4065,
+   "uncertainty_high": 0.4402,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.12,
-   "expected_value_at_average_price": -0.0957,
-   "line_movement": -0.0082,
+   "average_price": 2.128,
+   "expected_value_at_average_price": -0.093,
+   "line_movement": -0.0084,
    "historical_comparable_accuracy": 0.4229166666666667,
    "historical_comparable_n": 480,
    "risk_factors_increasing": [
@@ -784,7 +742,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "57b8c39ffa4b",
-   "last_updated": "2026-12-13T16:05:25+00:00"
+   "last_updated": "2026-12-13T18:02:08+00:00"
   },
   {
    "match_id": "EPL2627_MW17_166_HullCity_Liverpool",
