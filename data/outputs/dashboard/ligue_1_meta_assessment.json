@@ -1,6 +1,6 @@
 {
  "league": "ligue_1",
- "generated_at": "2026-12-13T13:40:23+00:00",
+ "generated_at": "2026-12-13T15:37:41+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "LIGUE12627_MW14_122_FCLorient_LOSCLille",
-   "kickoff_utc": "2026-12-13T14:00:00+00:00",
-   "league": "ligue_1",
-   "home_team": "FC Lorient",
-   "away_team": "LOSC Lille",
-   "regime": "market",
-   "original_pick": "LOSC Lille",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.289,
-    "draw": 0.3015698430156984,
-    "away_win": 0.4095
-   },
-   "base_win_probability": 0.4095,
-   "market_probability": 0.4095,
-   "model_only_probability": 0.3801,
-   "meta_failure_probability": 0.5843,
-   "meta_success_probability": 0.4157,
-   "probability_adjustment": 0.0063,
-   "uncertainty_low": 0.4072,
-   "uncertainty_high": 0.432,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.3,
-   "expected_value_at_average_price": -0.0438,
-   "line_movement": -0.0004,
-   "historical_comparable_accuracy": 0.4367469879518072,
-   "historical_comparable_n": 332,
-   "risk_factors_increasing": [
-    "published probability 41% for the pick (the only input of the deployed platt policy)"
-   ],
-   "risk_factors_decreasing": [],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T13:39:34+00:00"
-  },
-  {
    "match_id": "LIGUE12627_MW14_126_StadeRennaisFC_ASMonaco",
    "kickoff_utc": "2026-12-13T16:15:00+00:00",
    "league": "ligue_1",
@@ -82,23 +40,23 @@
    "original_pick": "Stade Rennais FC",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4113,
+    "home_win": 0.4058,
     "draw": 0.2613,
-    "away_win": 0.3274
+    "away_win": 0.3329
    },
-   "base_win_probability": 0.4113,
-   "market_probability": 0.4113,
+   "base_win_probability": 0.4058,
+   "market_probability": 0.4058,
    "model_only_probability": 0.4101,
-   "meta_failure_probability": 0.5824,
-   "meta_success_probability": 0.4176,
-   "probability_adjustment": 0.0063,
-   "uncertainty_low": 0.409,
-   "uncertainty_high": 0.4338,
+   "meta_failure_probability": 0.588,
+   "meta_success_probability": 0.412,
+   "probability_adjustment": 0.0062,
+   "uncertainty_low": 0.4035,
+   "uncertainty_high": 0.4283,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.289,
-   "expected_value_at_average_price": -0.0439,
-   "line_movement": 0.0066,
+   "average_price": 2.32,
+   "expected_value_at_average_price": -0.0441,
+   "line_movement": 0.0011,
    "historical_comparable_accuracy": 0.4367469879518072,
    "historical_comparable_n": 332,
    "risk_factors_increasing": [
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T13:39:34+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW14_123_OlympiqueLyonnais_OlympiquedeMarseille",
@@ -124,27 +82,27 @@
    "original_pick": "Olympique Lyonnais",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.435,
-    "draw": 0.2742,
-    "away_win": 0.2908
+    "home_win": 0.4345,
+    "draw": 0.27417258274172585,
+    "away_win": 0.2914
    },
-   "base_win_probability": 0.435,
-   "market_probability": 0.435,
+   "base_win_probability": 0.4345,
+   "market_probability": 0.4345,
    "model_only_probability": 0.4244,
-   "meta_failure_probability": 0.5579,
-   "meta_success_probability": 0.4421,
+   "meta_failure_probability": 0.5585,
+   "meta_success_probability": 0.4415,
    "probability_adjustment": 0.0071,
-   "uncertainty_low": 0.4329,
-   "uncertainty_high": 0.4581,
+   "uncertainty_low": 0.4323,
+   "uncertainty_high": 0.4576,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.166,
-   "expected_value_at_average_price": -0.0426,
-   "line_movement": -0.012,
+   "average_price": 2.169,
+   "expected_value_at_average_price": -0.0424,
+   "line_movement": -0.0125,
    "historical_comparable_accuracy": 0.4367469879518072,
    "historical_comparable_n": 332,
    "risk_factors_increasing": [
-    "published probability 44% for the pick (the only input of the deployed platt policy)"
+    "published probability 43% for the pick (the only input of the deployed platt policy)"
    ],
    "risk_factors_decreasing": [],
    "missing_information": [
@@ -154,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T13:39:34+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_127_StadeBrestois29_OlympiquedeMarseille",
@@ -166,23 +124,23 @@
    "original_pick": "Olympique de Marseille",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.36,
-    "draw": 0.2656,
-    "away_win": 0.3744
+    "home_win": 0.3602,
+    "draw": 0.2653,
+    "away_win": 0.3745
    },
-   "base_win_probability": 0.3744,
-   "market_probability": 0.3744,
+   "base_win_probability": 0.3745,
+   "market_probability": 0.3745,
    "model_only_probability": 0.4391,
-   "meta_failure_probability": 0.6204,
-   "meta_success_probability": 0.3796,
+   "meta_failure_probability": 0.6203,
+   "meta_success_probability": 0.3797,
    "probability_adjustment": 0.0052,
-   "uncertainty_low": 0.372,
-   "uncertainty_high": 0.3966,
+   "uncertainty_low": 0.3721,
+   "uncertainty_high": 0.3967,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.453,
-   "expected_value_at_average_price": -0.0689,
-   "line_movement": -0.0342,
+   "average_price": 2.463,
+   "expected_value_at_average_price": -0.0649,
+   "line_movement": -0.0341,
    "historical_comparable_accuracy": 0.4054878048780488,
    "historical_comparable_n": 328,
    "risk_factors_increasing": [
@@ -196,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_131_FCLorient_AJAuxerre",
@@ -208,23 +166,23 @@
    "original_pick": "FC Lorient",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5295,
-    "draw": 0.2584,
-    "away_win": 0.2121
+    "home_win": 0.5297,
+    "draw": 0.2586,
+    "away_win": 0.2117
    },
-   "base_win_probability": 0.5295,
-   "market_probability": 0.5295,
+   "base_win_probability": 0.5297,
+   "market_probability": 0.5297,
    "model_only_probability": 0.4952,
-   "meta_failure_probability": 0.4608,
-   "meta_success_probability": 0.5392,
+   "meta_failure_probability": 0.4606,
+   "meta_success_probability": 0.5394,
    "probability_adjustment": 0.0097,
-   "uncertainty_low": 0.5279,
-   "uncertainty_high": 0.5552,
+   "uncertainty_low": 0.5281,
+   "uncertainty_high": 0.5554,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.735,
-   "expected_value_at_average_price": -0.0648,
-   "line_movement": 0.0066,
+   "average_price": 1.742,
+   "expected_value_at_average_price": -0.0604,
+   "line_movement": 0.0068,
    "historical_comparable_accuracy": 0.48554913294797686,
    "historical_comparable_n": 346,
    "risk_factors_increasing": [],
@@ -238,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_132_ASMonaco_OGCNice",
@@ -250,23 +208,23 @@
    "original_pick": "AS Monaco",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.4869,
-    "draw": 0.2561,
-    "away_win": 0.257
+    "home_win": 0.4874,
+    "draw": 0.2557,
+    "away_win": 0.2569
    },
-   "base_win_probability": 0.4869,
-   "market_probability": 0.4869,
+   "base_win_probability": 0.4874,
+   "market_probability": 0.4874,
    "model_only_probability": 0.5361,
-   "meta_failure_probability": 0.5045,
-   "meta_success_probability": 0.4955,
+   "meta_failure_probability": 0.504,
+   "meta_success_probability": 0.496,
    "probability_adjustment": 0.0086,
-   "uncertainty_low": 0.4847,
-   "uncertainty_high": 0.51,
+   "uncertainty_low": 0.4851,
+   "uncertainty_high": 0.5105,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.887,
-   "expected_value_at_average_price": -0.065,
-   "line_movement": -0.0282,
+   "average_price": 1.894,
+   "expected_value_at_average_price": -0.0608,
+   "line_movement": -0.0277,
    "historical_comparable_accuracy": 0.48554913294797686,
    "historical_comparable_n": 346,
    "risk_factors_increasing": [
@@ -280,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_134_ToulouseFC_AngersSCO",
@@ -292,23 +250,23 @@
    "original_pick": "Toulouse FC",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6197,
-    "draw": 0.214,
-    "away_win": 0.1663
+    "home_win": 0.6207,
+    "draw": 0.2137,
+    "away_win": 0.1656
    },
-   "base_win_probability": 0.6197,
-   "market_probability": 0.6197,
+   "base_win_probability": 0.6207,
+   "market_probability": 0.6207,
    "model_only_probability": 0.6225,
-   "meta_failure_probability": 0.3689,
-   "meta_success_probability": 0.6311,
+   "meta_failure_probability": 0.3679,
+   "meta_success_probability": 0.6321,
    "probability_adjustment": 0.0114,
-   "uncertainty_low": 0.6179,
-   "uncertainty_high": 0.6504,
+   "uncertainty_low": 0.6189,
+   "uncertainty_high": 0.6515,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.482,
-   "expected_value_at_average_price": -0.0649,
-   "line_movement": 0.0145,
+   "average_price": 1.486,
+   "expected_value_at_average_price": -0.0604,
+   "line_movement": 0.0155,
    "historical_comparable_accuracy": 0.591044776119403,
    "historical_comparable_n": 335,
    "risk_factors_increasing": [],
@@ -322,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_135_EstacTroyes_StadeRennaisFC",
@@ -334,23 +292,23 @@
    "original_pick": "Stade Rennais FC",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2807,
-    "draw": 0.2611,
-    "away_win": 0.4582
+    "home_win": 0.2809,
+    "draw": 0.2608,
+    "away_win": 0.4583
    },
-   "base_win_probability": 0.4582,
-   "market_probability": 0.4582,
+   "base_win_probability": 0.4583,
+   "market_probability": 0.4583,
    "model_only_probability": 0.6137,
-   "meta_failure_probability": 0.534,
-   "meta_success_probability": 0.466,
+   "meta_failure_probability": 0.5339,
+   "meta_success_probability": 0.4661,
    "probability_adjustment": 0.0078,
-   "uncertainty_low": 0.4562,
-   "uncertainty_high": 0.4809,
+   "uncertainty_low": 0.4563,
+   "uncertainty_high": 0.481,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 2.005,
-   "expected_value_at_average_price": -0.0656,
-   "line_movement": -0.0542,
+   "average_price": 2.015,
+   "expected_value_at_average_price": -0.061,
+   "line_movement": -0.0541,
    "historical_comparable_accuracy": 0.4367469879518072,
    "historical_comparable_n": 332,
    "risk_factors_increasing": [
@@ -364,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_128_LeMansFC_OlympiqueLyonnais",
@@ -376,23 +334,23 @@
    "original_pick": "Olympique Lyonnais",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2407,
-    "draw": 0.2634,
-    "away_win": 0.4959
+    "home_win": 0.2405,
+    "draw": 0.2633,
+    "away_win": 0.4962
    },
-   "base_win_probability": 0.4959,
-   "market_probability": 0.4959,
+   "base_win_probability": 0.4962,
+   "market_probability": 0.4962,
    "model_only_probability": 0.5448,
-   "meta_failure_probability": 0.4953,
-   "meta_success_probability": 0.5047,
+   "meta_failure_probability": 0.495,
+   "meta_success_probability": 0.505,
    "probability_adjustment": 0.0088,
-   "uncertainty_low": 0.4935,
-   "uncertainty_high": 0.5198,
+   "uncertainty_low": 0.4938,
+   "uncertainty_high": 0.5201,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.855,
-   "expected_value_at_average_price": -0.064,
-   "line_movement": -0.019,
+   "average_price": 1.863,
+   "expected_value_at_average_price": -0.0592,
+   "line_movement": -0.0187,
    "historical_comparable_accuracy": 0.48554913294797686,
    "historical_comparable_n": 346,
    "risk_factors_increasing": [
@@ -406,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_130_LOSCLille_RCStrasbourgAlsace",
@@ -418,23 +376,23 @@
    "original_pick": "LOSC Lille",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5197,
-    "draw": 0.254,
-    "away_win": 0.2263
+    "home_win": 0.5203,
+    "draw": 0.2539,
+    "away_win": 0.2258
    },
-   "base_win_probability": 0.5197,
-   "market_probability": 0.5197,
+   "base_win_probability": 0.5203,
+   "market_probability": 0.5203,
    "model_only_probability": 0.5214,
-   "meta_failure_probability": 0.4709,
-   "meta_success_probability": 0.5291,
+   "meta_failure_probability": 0.4703,
+   "meta_success_probability": 0.5297,
    "probability_adjustment": 0.0094,
-   "uncertainty_low": 0.5181,
-   "uncertainty_high": 0.5455,
+   "uncertainty_low": 0.5187,
+   "uncertainty_high": 0.5461,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.769,
-   "expected_value_at_average_price": -0.0639,
-   "line_movement": -0.0063,
+   "average_price": 1.774,
+   "expected_value_at_average_price": -0.06,
+   "line_movement": -0.0057,
    "historical_comparable_accuracy": 0.48554913294797686,
    "historical_comparable_n": 346,
    "risk_factors_increasing": [],
@@ -448,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_133_ParisFC_HavreAthleticClub",
@@ -460,23 +418,23 @@
    "original_pick": "Paris FC",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6969,
-    "draw": 0.1842,
-    "away_win": 0.1189
+    "home_win": 0.6994,
+    "draw": 0.183,
+    "away_win": 0.1176
    },
-   "base_win_probability": 0.6969,
-   "market_probability": 0.6969,
+   "base_win_probability": 0.6994,
+   "market_probability": 0.6994,
    "model_only_probability": 0.6252,
-   "meta_failure_probability": 0.291,
-   "meta_success_probability": 0.709,
+   "meta_failure_probability": 0.2885,
+   "meta_success_probability": 0.7115,
    "probability_adjustment": 0.0121,
-   "uncertainty_low": 0.6908,
-   "uncertainty_high": 0.7316,
+   "uncertainty_low": 0.6931,
+   "uncertainty_high": 0.7342,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.32,
-   "expected_value_at_average_price": -0.0641,
-   "line_movement": 0.0127,
+   "average_price": 1.322,
+   "expected_value_at_average_price": -0.0594,
+   "line_movement": 0.0152,
    "historical_comparable_accuracy": 0.7210682492581602,
    "historical_comparable_n": 337,
    "risk_factors_increasing": [],
@@ -490,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW15_129_RCLens_ParisSaint-Germain",
@@ -502,23 +460,23 @@
    "original_pick": "Paris Saint-Germain",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2098,
-    "draw": 0.2147,
-    "away_win": 0.5755
+    "home_win": 0.2094,
+    "draw": 0.2142,
+    "away_win": 0.5764
    },
-   "base_win_probability": 0.5755,
-   "market_probability": 0.5755,
+   "base_win_probability": 0.5764,
+   "market_probability": 0.5764,
    "model_only_probability": 0.5064,
-   "meta_failure_probability": 0.4138,
-   "meta_success_probability": 0.5862,
+   "meta_failure_probability": 0.4129,
+   "meta_success_probability": 0.5871,
    "probability_adjustment": 0.0107,
-   "uncertainty_low": 0.5745,
-   "uncertainty_high": 0.6027,
+   "uncertainty_low": 0.5754,
+   "uncertainty_high": 0.6037,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.6,
-   "expected_value_at_average_price": -0.0621,
-   "line_movement": -0.0013,
+   "average_price": 1.605,
+   "expected_value_at_average_price": -0.0579,
+   "line_movement": -0.0004,
    "historical_comparable_accuracy": 0.591044776119403,
    "historical_comparable_n": 335,
    "risk_factors_increasing": [],
@@ -532,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "fee3fd4a54aa",
-   "last_updated": "2026-12-13T11:13:42+00:00"
+   "last_updated": "2026-12-13T15:36:20+00:00"
   },
   {
    "match_id": "LIGUE12627_MW16_139_OlympiquedeMarseille_LOSCLille",
