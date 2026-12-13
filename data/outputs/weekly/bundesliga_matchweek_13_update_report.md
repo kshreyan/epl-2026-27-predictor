@@ -1,46 +1,46 @@
 # BUNDESLIGA Matchweek 13 Update Report
 
-Generated: 2026-12-12T05:52:10+00:00
+Generated: 2026-12-13T06:04:50+00:00
 
-Locked 1 real result(s). 197 fixtures remain to be predicted/simulated.
+Locked 6 real result(s). 192 fixtures remain to be predicted/simulated.
 
 ## Biggest title-probability movers
 
 | team                     |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
 |:-------------------------|---------------------------:|---------------------------:|--------------------------------:|
-| Borussia Dortmund        |                    0.00091 |                   -0.0006  |                         0       |
-| Sport-Club Freiburg      |                    0.00031 |                    0.00516 |                         2e-05   |
-| RB Leipzig               |                    0.00022 |                    0.0002  |                         0       |
-| FC Augsburg              |                    4e-05   |                    0.00154 |                        -9e-05   |
-| 1. FC Union Berlin       |                    0       |                    1e-05   |                         0.0034  |
-| SV Werder Bremen         |                    0       |                   -0.00176 |                         0.00156 |
-| SC Paderborn 07          |                    0       |                   -0.00084 |                        -0.01235 |
-| Borussia Mönchengladbach |                    0       |                   -2e-05   |                         0.01053 |
-| FC Schalke 04            |                    0       |                    3e-05   |                        -0.09256 |
-| 1. FC Köln               |                    0       |                   -5e-05   |                         0.0059  |
+| Borussia Dortmund        |                    0.02066 |                    0.02732 |                         0       |
+| VfB Stuttgart            |                    6e-05   |                    0.02527 |                        -0.00207 |
+| 1. FSV Mainz 05          |                    1e-05   |                    0.00543 |                         0.00114 |
+| 1. FC Köln               |                    1e-05   |                    0.00844 |                        -0.09054 |
+| SC Paderborn 07          |                    0       |                   -0.00157 |                         0.09017 |
+| 1. FC Union Berlin       |                    0       |                   -1e-05   |                         0.02378 |
+| Hamburger SV             |                    0       |                    0.00031 |                         0.00737 |
+| Borussia Mönchengladbach |                    0       |                   -4e-05   |                         0.02872 |
+| FC Schalke 04            |                    0       |                    4e-05   |                         0.01012 |
+| SV Elversberg            |                   -1e-05   |                    0.00525 |                        -0.07539 |
 
 ## Scoring
 
 Two tracks, never pooled: **preseason** is the frozen `preseason-2026-27-v2` tag's forecast (no dc_raw baseline available for it -- that field didn't exist yet when v2 was tagged); **operational** is the model's latest pre-kickoff prediction at any point in the season.
 
-This matchweek (1 scored match(es)):
+This matchweek (6 scored match(es)):
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |           1 |     1.4571 |  0.9156 | 0.4252 |
-| operational | dc_raw     |           1 |     2.1777 |  1.2429 | 0.5863 |
-| operational | market     |           1 |     1.21   |  0.7528 | 0.3407 |
+| operational | production |           6 |     1.0208 |  0.6076 | 0.2339 |
+| operational | dc_raw     |           6 |     1.1849 |  0.6949 | 0.2784 |
+| operational | market     |           6 |     1.0015 |  0.5955 | 0.2271 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
 
-Cumulative, all 82 real match(es) scored so far this season:
+Cumulative, all 87 real match(es) scored so far this season:
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |          82 |     1.0142 |  0.6113 | 0.2148 |
-| operational | dc_raw     |          82 |     1.0329 |  0.6173 | 0.2174 |
-| operational | market     |          43 |     0.9945 |  0.5938 | 0.1982 |
+| operational | production |          87 |     1.0096 |  0.6076 | 0.2137 |
+| operational | dc_raw     |          87 |     1.0302 |  0.6155 | 0.2174 |
+| operational | market     |          48 |     0.9909 |  0.5907 | 0.1988 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
@@ -51,9 +51,14 @@ Cumulative, all 82 real match(es) scored so far this season:
 
 Matches where the actual outcome sat furthest into the model's predicted tail (lowest probability assigned to what actually happened):
 
-| home_team    | away_team     | actual_result   |   predicted_probability_of_actual_outcome |
-|:-------------|:--------------|:----------------|------------------------------------------:|
-| Hamburger SV | FC Schalke 04 | away_win        |                                    0.2329 |
+| home_team                | away_team           | actual_result   |   predicted_probability_of_actual_outcome |
+|:-------------------------|:--------------------|:----------------|------------------------------------------:|
+| Hamburger SV             | FC Schalke 04       | away_win        |                                    0.2329 |
+| Borussia Mönchengladbach | Eintracht Frankfurt | draw            |                                    0.2429 |
+| 1. FC Köln               | RB Leipzig          | home_win        |                                    0.2934 |
+| SC Paderborn 07          | SV Elversberg       | away_win        |                                    0.3499 |
+| Borussia Dortmund        | FC Augsburg         | home_win        |                                    0.5967 |
+| VfB Stuttgart            | 1. FC Union Berlin  | home_win        |                                    0.6314 |
 
 ## Recalibration gate
 

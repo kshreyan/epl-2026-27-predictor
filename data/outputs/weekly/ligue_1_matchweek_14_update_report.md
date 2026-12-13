@@ -1,46 +1,46 @@
 # LIGUE_1 Matchweek 14 Update Report
 
-Generated: 2026-12-12T05:52:58+00:00
+Generated: 2026-12-13T06:05:38+00:00
 
-Locked 1 real result(s). 188 fixtures remain to be predicted/simulated.
+Locked 6 real result(s). 183 fixtures remain to be predicted/simulated.
 
 ## Biggest title-probability movers
 
-| team                   |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
-|:-----------------------|---------------------------:|---------------------------:|--------------------------------:|
-| AS Monaco              |                    0.00071 |                    0.00186 |                        -2e-05   |
-| LOSC Lille             |                    0.00055 |                    0.00308 |                        -6e-05   |
-| Olympique de Marseille |                    0.0005  |                    0.00059 |                        -2e-05   |
-| RC Lens                |                    0.00019 |                    0.00023 |                         4e-05   |
-| Olympique Lyonnais     |                    0.00016 |                    0.00134 |                         5e-05   |
-| Stade Rennais FC       |                    5e-05   |                    0.00217 |                        -9e-05   |
-| Angers SCO             |                    0       |                    0       |                        -0.00185 |
-| Estac Troyes           |                    0       |                    5e-05   |                        -0.00079 |
-| Havre Athletic Club    |                    0       |                    0       |                        -0.00022 |
-| AJ Auxerre             |                    0       |                   -0.00028 |                         0.00306 |
+| team                 |   title_probability_change |   top_4_probability_change |   relegation_probability_change |
+|:---------------------|---------------------------:|---------------------------:|--------------------------------:|
+| Paris Saint-Germain  |                    0.02332 |                    0.00105 |                         0       |
+| AJ Auxerre           |                    0       |                    0.00015 |                         0.04343 |
+| Le Mans FC           |                    0       |                   -0.00117 |                         0.10284 |
+| Estac Troyes         |                    0       |                    0.00013 |                        -0.08893 |
+| Havre Athletic Club  |                    0       |                    1e-05   |                        -0.05255 |
+| Angers SCO           |                    0       |                    1e-05   |                        -0.06279 |
+| Toulouse FC          |                   -2e-05   |                    0.00335 |                         0.00354 |
+| RC Strasbourg Alsace |                   -3e-05   |                   -0.01277 |                         0.04025 |
+| FC Lorient           |                   -9e-05   |                    0.00355 |                         0.0033  |
+| RC Lens              |                   -9e-05   |                    0.07395 |                        -0.00128 |
 
 ## Scoring
 
 Two tracks, never pooled: **preseason** is the frozen `preseason-2026-27-v2` tag's forecast (no dc_raw baseline available for it -- that field didn't exist yet when v2 was tagged); **operational** is the model's latest pre-kickoff prediction at any point in the season.
 
-This matchweek (1 scored match(es)):
+This matchweek (6 scored match(es)):
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |           1 |     1.3337 |  0.8203 | 0.1389 |
-| operational | dc_raw     |           1 |     1.2957 |  0.7946 | 0.1335 |
-| operational | market     |           1 |     1.3398 |  0.8522 | 0.1537 |
+| operational | production |           6 |     1.1392 |  0.6943 | 0.2791 |
+| operational | dc_raw     |           6 |     1.2201 |  0.733  | 0.2997 |
+| operational | market     |           6 |     1.1517 |  0.7052 | 0.2793 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
 
-Cumulative, all 82 real match(es) scored so far this season:
+Cumulative, all 87 real match(es) scored so far this season:
 
 | track       | model      |   n_matches |   log_loss |   brier |    rps |
 |:------------|:-----------|------------:|-----------:|--------:|-------:|
-| operational | production |          82 |     0.9356 |  0.5529 | 0.2063 |
-| operational | dc_raw     |          82 |     0.9481 |  0.5614 | 0.2095 |
-| operational | market     |          73 |     0.9229 |  0.5449 | 0.1974 |
+| operational | production |          87 |     0.9451 |  0.5596 | 0.2121 |
+| operational | dc_raw     |          87 |     0.9629 |  0.5705 | 0.2166 |
+| operational | market     |          78 |     0.9352 |  0.5532 | 0.2043 |
 | preseason   | production |           0 |            |         |        |
 | preseason   | dc_raw     |           0 |            |         |        |
 | preseason   | market     |           0 |            |         |        |
@@ -51,9 +51,14 @@ Cumulative, all 82 real match(es) scored so far this season:
 
 Matches where the actual outcome sat furthest into the model's predicted tail (lowest probability assigned to what actually happened):
 
-| home_team   | away_team   | actual_result   |   predicted_probability_of_actual_outcome |
-|:------------|:------------|:----------------|------------------------------------------:|
-| AJ Auxerre  | Toulouse FC | draw            |                                    0.2635 |
+| home_team           | away_team            | actual_result   |   predicted_probability_of_actual_outcome |
+|:--------------------|:---------------------|:----------------|------------------------------------------:|
+| Stade Brestois 29   | Estac Troyes         | away_win        |                                    0.1826 |
+| Angers SCO          | RC Strasbourg Alsace | home_win        |                                    0.2624 |
+| AJ Auxerre          | Toulouse FC          | draw            |                                    0.2635 |
+| Havre Athletic Club | Le Mans FC           | home_win        |                                    0.3565 |
+| OGC Nice            | RC Lens              | away_win        |                                    0.4244 |
+| Paris Saint-Germain | Paris FC             | home_win        |                                    0.5628 |
 
 ## Recalibration gate
 
