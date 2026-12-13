@@ -5,7 +5,7 @@ phase; UEL's two oldest from ESPN); UECL back to its first season,
 2021-22 (5 cycles, the three oldest from ESPN -- see
 collect_continental_cup_historical.py).
 
-Pooled-UEFA-history candidates (UEL and UECL only, added 2026-12-10):
+Pooled-UEFA-history candidates (added 2026-12-10, UEL/UECL first):
 the same club moves between the three competitions from season to
 season -- 26 of UECL's 36 2026-27 clubs have UEFA history, but only 18
 in UECL itself. "Dixon-Coles, pooled UEFA history" and "Elo-only,
@@ -15,7 +15,9 @@ advantage), and score the same league-phase matches as every other
 candidate. The pooled Dixon-Coles uses dixon_coles_fast.py (same model,
 exact gradient -- ~225 clubs is too many parameters for the finite-
 difference fitter). Scored as candidates like everything else here,
-never assumed better. UCL's own backtest is left exactly as it was. Round 1 of each season after the first can be
+never assumed better. UCL got the same three candidates afterwards (same
+definitions, same bar): the 50/50 pool won there too, 0.9013 vs Dixon-
+Coles 0.9577, 9/9 seasons. Round 1 of each season after the first can be
 fit on every real prior season's full real history (league phase +
 knockout).
 
@@ -76,7 +78,9 @@ ELO_K_FACTOR = _MODEL_CFG["elo"]["k_factor"]
 ELO_HOME_ADVANTAGE = _MODEL_CFG["elo"]["home_advantage_elo_points"]
 
 UEFA_CLUB_COMPETITIONS = ("ucl", "uel", "uecl")
-POOLED_CANDIDATE_LEAGUES = ("uel", "uecl")
+# UCL added 2026-12-10, after the pooled candidates had been defined on
+# UEL/UECL: a genuine out-of-sample test of them, which they passed.
+POOLED_CANDIDATE_LEAGUES = ("ucl", "uel", "uecl")
 MODEL_NAMES = {
     "dc": "Dixon-Coles (main model)", "elo": "Elo-only, flat start",
     "eloseeded": "Elo-only, domestic-Elo-seeded", "simplepoisson": "Simple Poisson baseline",

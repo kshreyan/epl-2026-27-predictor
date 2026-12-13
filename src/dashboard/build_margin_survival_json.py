@@ -30,6 +30,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 from src.dashboard.build_dashboard_json import _to_records, _write_json  # noqa: E402
+from src.evaluation.backtest_continental_cup import POOLED_CANDIDATE_LEAGUES  # noqa: E402
 from src.leagues import load_league_config  # noqa: E402
 from src.models.compute_margin_survival import MARGIN_SURVIVAL_LEAGUE_IDS  # noqa: E402
 from src.models.compute_margin_survival_team_sport import MARGIN_THRESHOLD  # noqa: E402
@@ -253,7 +254,7 @@ def build_league_margin_survival_json(league_id: str) -> pd.DataFrame:
     df["pick_moneyline"] = _flag_pick_moneyline(df, _real_current_standings(live_preds, league_id), live_preds)
 
     tally = df["verdict"].value_counts().to_dict()
-    if league_id in ("uel", "uecl"):
+    if league_id in POOLED_CANDIDATE_LEAGUES:
         from src.models.predict_continental_cup_matches import select_primary_model
         engine_note = (
             "Every team in every match, every round: P_cover/P_push/P_fail read directly off a Dixon-Coles score "

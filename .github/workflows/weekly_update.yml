@@ -223,8 +223,9 @@ jobs:
       # league-phase results fixturedownload.com (+ ESPN fallback) has and
       # recomputes fresh; kicked-off matches stay frozen. A genuine no-op
       # on content on a day no real result changed. UEL and UECL re-added
-      # 2026-12-10 (after removals on 2026-11-26 and 2026-11-14); they also
-      # get a daily knockout-bracket simulation. Isolated per competition
+      # 2026-12-10 (after removals on 2026-11-26 and 2026-11-14). All three get a daily knockout-
+      # bracket simulation (UCL's since 2026-12-10, when its pooled model
+      # was selected). Isolated per competition
       # like the fixture refreshes above.
       - name: Refresh UEFA club competition predictions
         run: |
@@ -236,7 +237,7 @@ jobs:
               python -m src.models.compute_margin_survival_continental --league "$league"
             } || failed="$failed uefa:$league"
           done
-          for league in uel uecl; do
+          for league in ucl uel uecl; do
             python -m src.simulation.simulate_continental_cup_knockout --league "$league" || failed="$failed knockout:$league"
           done
           if [ -n "$failed" ]; then
