@@ -1,6 +1,6 @@
 {
  "league": "nba",
- "generated_at": "2026-12-13T22:25:07+00:00",
+ "generated_at": "2026-12-13T23:18:16+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,48 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "NBA2627_W08_401910101_ChicagoBulls_HoustonRockets",
-   "kickoff_utc": "2026-12-13T23:00:00+00:00",
-   "league": "nba",
-   "home_team": "Chicago Bulls",
-   "away_team": "Houston Rockets",
-   "regime": "market",
-   "original_pick": "Houston Rockets",
-   "original_outcome": "away_win",
-   "original_probabilities": {
-    "home_win": 0.2104,
-    "draw": 0.005,
-    "away_win": 0.7846
-   },
-   "base_win_probability": 0.7846,
-   "market_probability": 0.7846,
-   "model_only_probability": 0.7904,
-   "meta_failure_probability": 0.2221,
-   "meta_success_probability": 0.7779,
-   "probability_adjustment": -0.0067,
-   "uncertainty_low": 0.7569,
-   "uncertainty_high": 0.7935,
-   "risk_level": "Very Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.242,
-   "expected_value_at_average_price": -0.0342,
-   "line_movement": -0.025,
-   "historical_comparable_accuracy": 0.8848167539267016,
-   "historical_comparable_n": 191,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 78% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "49f81d1bb2a0",
-   "last_updated": "2026-12-13T22:24:26+00:00"
-  },
-  {
    "match_id": "NBA2627_W08_401910102_SanAntonioSpurs_LAClippers",
    "kickoff_utc": "2026-12-14T00:00:00+00:00",
    "league": "nba",
@@ -82,28 +40,28 @@
    "original_pick": "San Antonio Spurs",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.6895,
+    "home_win": 0.7575,
     "draw": 0.005,
-    "away_win": 0.3055
+    "away_win": 0.2375
    },
-   "base_win_probability": 0.6895,
-   "market_probability": 0.6895,
+   "base_win_probability": 0.7575,
+   "market_probability": 0.7575,
    "model_only_probability": 0.8179,
-   "meta_failure_probability": 0.3231,
-   "meta_success_probability": 0.6769,
-   "probability_adjustment": -0.0126,
-   "uncertainty_low": 0.6593,
-   "uncertainty_high": 0.6884,
-   "risk_level": "Low Risk",
+   "meta_failure_probability": 0.2509,
+   "meta_success_probability": 0.7491,
+   "probability_adjustment": -0.0084,
+   "uncertainty_low": 0.7305,
+   "uncertainty_high": 0.7616,
+   "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.402,
-   "expected_value_at_average_price": -0.0508,
-   "line_movement": 0.0075,
-   "historical_comparable_accuracy": 0.8252427184466019,
-   "historical_comparable_n": 103,
+   "average_price": 1.287,
+   "expected_value_at_average_price": -0.0357,
+   "line_movement": 0.0755,
+   "historical_comparable_accuracy": 0.8848167539267016,
+   "historical_comparable_n": 191,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 69% for the pick (the only input of the deployed platt policy)"
+    "published probability 76% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -112,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "49f81d1bb2a0",
-   "last_updated": "2026-12-13T22:24:26+00:00"
+   "last_updated": "2026-12-13T23:17:12+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910103_SacramentoKings_NewOrleansPelicans",
@@ -124,23 +82,23 @@
    "original_pick": "New Orleans Pelicans",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3623,
+    "home_win": 0.3645,
     "draw": 0.005,
-    "away_win": 0.6327
+    "away_win": 0.6305
    },
-   "base_win_probability": 0.6327,
-   "market_probability": 0.6327,
+   "base_win_probability": 0.6305,
+   "market_probability": 0.6305,
    "model_only_probability": 0.5687,
-   "meta_failure_probability": 0.3833,
-   "meta_success_probability": 0.6167,
-   "probability_adjustment": -0.016,
-   "uncertainty_low": 0.5943,
-   "uncertainty_high": 0.6286,
+   "meta_failure_probability": 0.3856,
+   "meta_success_probability": 0.6144,
+   "probability_adjustment": -0.0161,
+   "uncertainty_low": 0.5918,
+   "uncertainty_high": 0.6268,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.522,
-   "expected_value_at_average_price": -0.0613,
-   "line_movement": 0.028,
+   "average_price": 1.528,
+   "expected_value_at_average_price": -0.0614,
+   "line_movement": 0.0258,
    "historical_comparable_accuracy": 0.7830188679245282,
    "historical_comparable_n": 106,
    "risk_factors_increasing": [],
@@ -154,7 +112,49 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "49f81d1bb2a0",
-   "last_updated": "2026-12-13T22:24:26+00:00"
+   "last_updated": "2026-12-13T23:17:12+00:00"
+  },
+  {
+   "match_id": "NBA2627_W08_401910106_OrlandoMagic_Philadelphia76ers",
+   "kickoff_utc": "2026-12-15T00:00:00+00:00",
+   "league": "nba",
+   "home_team": "Orlando Magic",
+   "away_team": "Philadelphia 76ers",
+   "regime": "market",
+   "original_pick": "Philadelphia 76ers",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.4296,
+    "draw": 0.0,
+    "away_win": 0.5704
+   },
+   "base_win_probability": 0.5704,
+   "market_probability": 0.5704,
+   "model_only_probability": 0.4589,
+   "meta_failure_probability": 0.4489,
+   "meta_success_probability": 0.5511,
+   "probability_adjustment": -0.0193,
+   "uncertainty_low": 0.5242,
+   "uncertainty_high": 0.5651,
+   "risk_level": "High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 1.68,
+   "expected_value_at_average_price": -0.0741,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.6296296296296297,
+   "historical_comparable_n": 108,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 57% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "49f81d1bb2a0",
+   "last_updated": "2026-12-13T23:17:12+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910105_DetroitPistons_BrooklynNets",
@@ -231,49 +231,6 @@
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 62% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
-   ],
-   "data_quality": "model only (no market price)",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "f9e6c8668f23",
-   "last_updated": "2026-12-13T07:10:01+00:00"
-  },
-  {
-   "match_id": "NBA2627_W08_401910106_OrlandoMagic_Philadelphia76ers",
-   "kickoff_utc": "2026-12-15T00:00:00+00:00",
-   "league": "nba",
-   "home_team": "Orlando Magic",
-   "away_team": "Philadelphia 76ers",
-   "regime": "model",
-   "original_pick": "Orlando Magic",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.5411,
-    "draw": 0.0,
-    "away_win": 0.4589
-   },
-   "base_win_probability": 0.5411,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.4558,
-   "meta_success_probability": 0.5442,
-   "probability_adjustment": 0.0031,
-   "uncertainty_low": 0.5325,
-   "uncertainty_high": 0.5538,
-   "risk_level": "Very High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.5342995169082125,
-   "historical_comparable_n": 1035,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 54% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)",
