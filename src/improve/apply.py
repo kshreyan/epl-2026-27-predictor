@@ -55,7 +55,9 @@ def champion(league_id: str) -> tuple[Correction, str]:
 
 
 def _close(a: np.ndarray, b: np.ndarray) -> bool:
-    return bool(np.all(np.abs(a - b) < 6e-5))
+    """Equal up to publishing precision: the probability guard re-normalizes
+    the 4-decimal values, which can move one of them by 0.0001."""
+    return bool(np.all(np.abs(a - b) < 1.5e-4))
 
 
 def apply_league(league_id: str, now: str | None = None) -> int:
@@ -83,13 +85,34 @@ def apply_league(league_id: str, now: str | None = None) -> int:
             last_written = np.array([float(prev[c]) for c in CORR_COLS])
             if _close(current[j], last_written):
                 raw[j] = [float(prev[c]) for c in RAW_COLS]
-    new = corr.apply(_normalize(raw.copy(), two_way), df.loc[todo, "home_team"].to_numpy(), df.loc[todo, "away_team"].to_numpy())
+    # Uncertainty-aware simulations (src/uncertainty/run.py): for a league
+    # whose backtest adopted them, each raw probability is first moved by
+    # that match's 100,000-simulation shift (log simulated - log point),
+    # then the champion correction applies. The log keeps the unshifted raw
+    # output, so the shift is recomputed from it every run, never stacked.
+    from src.uncertainty.run import simulation_shift
+    from src.uncertainty.simulate import N_SIMULATIONS
+    shifts = simulation_shift(league_id)
+    base = _normalize(raw.copy(), two_way)
+    simulated = np.zeros(len(todo), dtype=bool)
+    for j, i in enumerate(todo):
+        sh = shifts.get(df.at[i, "match_id"])
+        if sh is not None and not two_way:
+            z = np.log(np.clip(base[j], 1e-9, 1)) + sh
+            base[j] = np.exp(z - z.max()) / np.exp(z - z.max()).sum()
+            simulated[j] = True
+    if simulated.any() and "n_simulations" not in df.columns:
+        df["n_simulations"] = ""
+    new = corr.apply(base, df.loc[todo, "home_team"].to_numpy(), df.loc[todo, "away_team"].to_numpy())
     new = np.round(new, 4)
 
     changed = 0
     for j, i in enumerate(todo):
         row = df.loc[i].to_dict()
         mid = row["match_id"]
+        if "n_simulations" in df.columns:
+            df.at[i, "n_simulations"] = str(N_SIMULATIONS) if simulated[j] else ""
+            row["n_simulations"] = df.at[i, "n_simulations"]
         if not _close(current[j], new[j]):
             for c, v in zip(MODEL_COLS, new[j]):
                 row[c] = str(v)
