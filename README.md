@@ -273,6 +273,25 @@ Note on the Premier League's season numbers: one match published before
 the 0.5% floor existed (Nottingham Forest v Coventry, Coventry 0%) adds
 ~0.19 to its season log loss on its own.
 
+## 100,000-simulation match predictions (`src/uncertainty/`)
+
+Added 2026-12-14. Before each daily prediction run, every upcoming soccer
+match is simulated 100,000 times with each team's strength drawn from its
+own uncertainty (Dixon-Coles Laplace standard errors, capped at the spread
+of well-observed teams), then played out exactly. Simulating a model's
+own probabilities 100,000 times would only reproduce them with noise; this
+version adds what a single fit leaves out -- that team strengths are
+estimates.
+
+It changes published probabilities only for a league where it improves
+**the model that league actually publishes**, judged walk-forward
+(Bonferroni across the 8 soccer leagues, better in most seasons;
+re-tested weekly). First result (2026-12-14): it improves a plain
+Dixon-Coles fit in the UEFA competitions (UECL +0.015 log loss), but the
+published UEFA models already absorb that uncertainty and get worse with
+it (UECL -0.017, UCL -0.008); domestic gains are tiny and not significant.
+So no league uses it yet. See `reports/uncertainty_simulation_report.md`.
+
 ## Multi-sport expansion: NFL, NBA, NCAA Football, NCAA Basketball
 
 Beyond EPL and the other seven soccer competitions this repo covers

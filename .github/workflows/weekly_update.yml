@@ -304,6 +304,13 @@ jobs:
       # off prediction written above, then re-blends with the market. The
       # weekly half (testing/promoting corrections) runs in
       # team_sport_model_refresh.yml. Never blocks the predictions.
+      # 100,000 uncertainty-aware simulations per upcoming soccer match
+      # (src/uncertainty/). They change published probabilities only for a
+      # league whose weekly backtest adopted them -- applied in the next step.
+      - name: Run 100,000-simulation match predictions
+        continue-on-error: true
+        run: python -m src.uncertainty.run --live
+
       - name: Apply self-improvement corrections
         continue-on-error: true
         run: python -m src.improve.apply

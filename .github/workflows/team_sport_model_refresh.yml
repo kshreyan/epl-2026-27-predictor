@@ -224,6 +224,12 @@ jobs:
         continue-on-error: true
         run: python -m src.betting.ev_backtest
 
+      # Uncertainty-aware simulations: re-test weekly whether they improve
+      # each soccer league's published model (adoption.csv).
+      - name: Re-run 100,000-simulation backtest
+        continue-on-error: true
+        run: python -m src.uncertainty.run --backtest
+
       - name: Re-evaluate pick-reliability engine
         continue-on-error: true
         run: |
