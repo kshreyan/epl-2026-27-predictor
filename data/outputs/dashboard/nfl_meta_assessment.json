@@ -1,6 +1,6 @@
 {
  "league": "nfl",
- "generated_at": "2026-12-13T20:58:03+00:00",
+ "generated_at": "2026-12-13T22:48:15+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -31,132 +31,6 @@
  },
  "rows": [
   {
-   "match_id": "NFL2627_W14_2026_14_LAC_LV",
-   "kickoff_utc": "2026-12-13T21:05:00+00:00",
-   "league": "nfl",
-   "home_team": "Las Vegas Raiders",
-   "away_team": "Los Angeles Chargers",
-   "regime": "market",
-   "original_pick": "Las Vegas Raiders",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.606,
-    "draw": 0.005,
-    "away_win": 0.389
-   },
-   "base_win_probability": 0.606,
-   "market_probability": 0.606,
-   "model_only_probability": 0.5888,
-   "meta_failure_probability": 0.407,
-   "meta_success_probability": 0.593,
-   "probability_adjustment": -0.013,
-   "uncertainty_low": 0.5812,
-   "uncertainty_high": 0.6027,
-   "risk_level": "High Risk",
-   "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.59,
-   "expected_value_at_average_price": -0.0575,
-   "line_movement": -0.0134,
-   "historical_comparable_accuracy": 0.5950054288816504,
-   "historical_comparable_n": 921,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 61% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T20:57:10+00:00"
-  },
-  {
-   "match_id": "NFL2627_W14_2026_14_NYG_SEA",
-   "kickoff_utc": "2026-12-13T21:25:00+00:00",
-   "league": "nfl",
-   "home_team": "Seattle Seahawks",
-   "away_team": "New York Giants",
-   "regime": "market",
-   "original_pick": "Seattle Seahawks",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.8065,
-    "draw": 0.005,
-    "away_win": 0.1885
-   },
-   "base_win_probability": 0.8065,
-   "market_probability": 0.8065,
-   "model_only_probability": 0.7357,
-   "meta_failure_probability": 0.196,
-   "meta_success_probability": 0.804,
-   "probability_adjustment": -0.0025,
-   "uncertainty_low": 0.7919,
-   "uncertainty_high": 0.8108,
-   "risk_level": "Very Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.21,
-   "expected_value_at_average_price": -0.0272,
-   "line_movement": 0.0501,
-   "historical_comparable_accuracy": 0.8267800212539851,
-   "historical_comparable_n": 941,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 81% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T20:57:10+00:00"
-  },
-  {
-   "match_id": "NFL2627_W14_2026_14_LA_SF",
-   "kickoff_utc": "2026-12-13T21:25:00+00:00",
-   "league": "nfl",
-   "home_team": "San Francisco 49ers",
-   "away_team": "Los Angeles Rams",
-   "regime": "market",
-   "original_pick": "San Francisco 49ers",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.6899,
-    "draw": 0.005,
-    "away_win": 0.3051
-   },
-   "base_win_probability": 0.6899,
-   "market_probability": 0.6899,
-   "model_only_probability": 0.6534,
-   "meta_failure_probability": 0.3187,
-   "meta_success_probability": 0.6813,
-   "probability_adjustment": -0.0086,
-   "uncertainty_low": 0.6703,
-   "uncertainty_high": 0.69,
-   "risk_level": "Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.405,
-   "expected_value_at_average_price": -0.043,
-   "line_movement": 0.0505,
-   "historical_comparable_accuracy": 0.7345814977973568,
-   "historical_comparable_n": 908,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 69% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)"
-   ],
-   "data_quality": "market price + model",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T20:57:10+00:00"
-  },
-  {
    "match_id": "NFL2627_W14_2026_14_BUF_GB",
    "kickoff_utc": "2026-12-14T01:20:00+00:00",
    "league": "nfl",
@@ -166,23 +40,23 @@
    "original_pick": "Buffalo Bills",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4182,
+    "home_win": 0.4161,
     "draw": 0.005,
-    "away_win": 0.5768
+    "away_win": 0.5789
    },
-   "base_win_probability": 0.5768,
-   "market_probability": 0.5768,
+   "base_win_probability": 0.5789,
+   "market_probability": 0.5789,
    "model_only_probability": 0.6737,
-   "meta_failure_probability": 0.4377,
-   "meta_success_probability": 0.5623,
-   "probability_adjustment": -0.0145,
-   "uncertainty_low": 0.5499,
-   "uncertainty_high": 0.573,
+   "meta_failure_probability": 0.4355,
+   "meta_success_probability": 0.5645,
+   "probability_adjustment": -0.0144,
+   "uncertainty_low": 0.5521,
+   "uncertainty_high": 0.5752,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.668,
-   "expected_value_at_average_price": -0.0623,
-   "line_movement": -0.0128,
+   "average_price": 1.661,
+   "expected_value_at_average_price": -0.0621,
+   "line_movement": -0.0107,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -196,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T20:57:10+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W14_2026_14_PIT_JAX",
@@ -208,23 +82,23 @@
    "original_pick": "Jacksonville Jaguars",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7262,
+    "home_win": 0.7271,
     "draw": 0.005,
-    "away_win": 0.2688
+    "away_win": 0.2679
    },
-   "base_win_probability": 0.7262,
-   "market_probability": 0.7262,
+   "base_win_probability": 0.7271,
+   "market_probability": 0.7271,
    "model_only_probability": 0.5517,
-   "meta_failure_probability": 0.2805,
-   "meta_success_probability": 0.7195,
-   "probability_adjustment": -0.0067,
-   "uncertainty_low": 0.7089,
-   "uncertainty_high": 0.73,
+   "meta_failure_probability": 0.2795,
+   "meta_success_probability": 0.7205,
+   "probability_adjustment": -0.0066,
+   "uncertainty_low": 0.7098,
+   "uncertainty_high": 0.7308,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": 1.338,
-   "expected_value_at_average_price": -0.0376,
-   "line_movement": -0.0125,
+   "average_price": 1.336,
+   "expected_value_at_average_price": -0.0373,
+   "line_movement": -0.0116,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
@@ -238,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T20:28:05+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_SF_LAC",
@@ -250,23 +124,23 @@
    "original_pick": "San Francisco 49ers",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.0944,
+    "home_win": 0.0994,
     "draw": 0.005,
-    "away_win": 0.9006
+    "away_win": 0.8956
    },
-   "base_win_probability": 0.9006,
-   "market_probability": 0.9006,
+   "base_win_probability": 0.8956,
+   "market_probability": 0.8956,
    "model_only_probability": 0.8566,
-   "meta_failure_probability": 0.0982,
-   "meta_success_probability": 0.9018,
-   "probability_adjustment": 0.0012,
-   "uncertainty_low": 0.8899,
-   "uncertainty_high": 0.9078,
+   "meta_failure_probability": 0.1033,
+   "meta_success_probability": 0.8967,
+   "probability_adjustment": 0.0011,
+   "uncertainty_low": 0.8847,
+   "uncertainty_high": 0.9028,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": -0.0062,
+   "average_price": 1.095,
+   "expected_value_at_average_price": -0.0185,
+   "line_movement": -0.0112,
    "historical_comparable_accuracy": 0.8267800212539851,
    "historical_comparable_n": 941,
    "risk_factors_increasing": [],
@@ -280,7 +154,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T15:07:11+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_SEA_PHI",
@@ -292,23 +166,23 @@
    "original_pick": "Seattle Seahawks",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.2085,
+    "home_win": 0.2056,
     "draw": 0.005,
-    "away_win": 0.7865
+    "away_win": 0.7894
    },
-   "base_win_probability": 0.7865,
-   "market_probability": 0.7865,
+   "base_win_probability": 0.7894,
+   "market_probability": 0.7894,
    "model_only_probability": 0.735,
-   "meta_failure_probability": 0.217,
-   "meta_success_probability": 0.783,
-   "probability_adjustment": -0.0035,
-   "uncertainty_low": 0.7704,
-   "uncertainty_high": 0.7897,
+   "meta_failure_probability": 0.214,
+   "meta_success_probability": 0.786,
+   "probability_adjustment": -0.0034,
+   "uncertainty_low": 0.7735,
+   "uncertainty_high": 0.7927,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": -0.0135,
+   "average_price": 1.233,
+   "expected_value_at_average_price": -0.0308,
+   "line_movement": -0.0106,
    "historical_comparable_accuracy": 0.8267800212539851,
    "historical_comparable_n": 941,
    "risk_factors_increasing": [],
@@ -322,7 +196,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:33:04+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_CHI_BUF",
@@ -334,28 +208,28 @@
    "original_pick": "Buffalo Bills",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5315,
+    "home_win": 0.5543,
     "draw": 0.005,
-    "away_win": 0.4635
+    "away_win": 0.4407
    },
-   "base_win_probability": 0.5315,
-   "market_probability": 0.5315,
+   "base_win_probability": 0.5543,
+   "market_probability": 0.5543,
    "model_only_probability": 0.5823,
-   "meta_failure_probability": 0.485,
-   "meta_success_probability": 0.515,
-   "probability_adjustment": -0.0165,
-   "uncertainty_low": 0.5017,
-   "uncertainty_high": 0.529,
+   "meta_failure_probability": 0.4612,
+   "meta_success_probability": 0.5388,
+   "probability_adjustment": -0.0155,
+   "uncertainty_low": 0.5259,
+   "uncertainty_high": 0.5509,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": -0.0083,
+   "average_price": 1.723,
+   "expected_value_at_average_price": -0.0718,
+   "line_movement": 0.0145,
    "historical_comparable_accuracy": 0.5337016574585636,
    "historical_comparable_n": 905,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 53% for the pick (the only input of the deployed platt policy)"
+    "published probability 55% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -364,7 +238,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:03:52+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_CIN_CAR",
@@ -376,23 +250,23 @@
    "original_pick": "Cincinnati Bengals",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3622,
+    "home_win": 0.3642,
     "draw": 0.005,
-    "away_win": 0.6328
+    "away_win": 0.6308
    },
-   "base_win_probability": 0.6328,
-   "market_probability": 0.6328,
+   "base_win_probability": 0.6308,
+   "market_probability": 0.6308,
    "model_only_probability": 0.6079,
-   "meta_failure_probability": 0.3789,
-   "meta_success_probability": 0.6211,
-   "probability_adjustment": -0.0117,
-   "uncertainty_low": 0.6102,
-   "uncertainty_high": 0.6299,
+   "meta_failure_probability": 0.381,
+   "meta_success_probability": 0.619,
+   "probability_adjustment": -0.0118,
+   "uncertainty_low": 0.608,
+   "uncertainty_high": 0.6278,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": 0.0004,
+   "average_price": 1.529,
+   "expected_value_at_average_price": -0.0537,
+   "line_movement": -0.0016,
    "historical_comparable_accuracy": 0.643640350877193,
    "historical_comparable_n": 912,
    "risk_factors_increasing": [],
@@ -406,7 +280,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:03:52+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_MIA_GB",
@@ -418,28 +292,28 @@
    "original_pick": "Green Bay Packers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.9153,
+    "home_win": 0.9091,
     "draw": 0.005,
-    "away_win": 0.0797
+    "away_win": 0.0859
    },
-   "base_win_probability": 0.9153,
-   "market_probability": 0.9153,
+   "base_win_probability": 0.9091,
+   "market_probability": 0.9091,
    "model_only_probability": 0.8159,
-   "meta_failure_probability": 0.0831,
-   "meta_success_probability": 0.9169,
-   "probability_adjustment": 0.0016,
-   "uncertainty_low": 0.9053,
-   "uncertainty_high": 0.9225,
+   "meta_failure_probability": 0.0894,
+   "meta_success_probability": 0.9106,
+   "probability_adjustment": 0.0015,
+   "uncertainty_low": 0.8987,
+   "uncertainty_high": 0.9163,
    "risk_level": "Very Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": 0.005,
+   "average_price": 1.082,
+   "expected_value_at_average_price": -0.0151,
+   "line_movement": -0.0012,
    "historical_comparable_accuracy": 0.8267800212539851,
    "historical_comparable_n": 941,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 92% for the pick (the only input of the deployed platt policy)"
+    "published probability 91% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -448,7 +322,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:03:52+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_JAX_HOU",
@@ -460,23 +334,23 @@
    "original_pick": "Jacksonville Jaguars",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4773,
+    "home_win": 0.47,
     "draw": 0.005,
-    "away_win": 0.5177
+    "away_win": 0.525
    },
-   "base_win_probability": 0.5177,
-   "market_probability": 0.5177,
+   "base_win_probability": 0.525,
+   "market_probability": 0.525,
    "model_only_probability": 0.5465,
-   "meta_failure_probability": 0.4993,
-   "meta_success_probability": 0.5007,
-   "probability_adjustment": -0.017,
-   "uncertainty_low": 0.4875,
-   "uncertainty_high": 0.5155,
+   "meta_failure_probability": 0.4917,
+   "meta_success_probability": 0.5083,
+   "probability_adjustment": -0.0167,
+   "uncertainty_low": 0.495,
+   "uncertainty_high": 0.5228,
    "risk_level": "Very High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": -0.0028,
+   "average_price": 1.817,
+   "expected_value_at_average_price": -0.0767,
+   "line_movement": 0.0045,
    "historical_comparable_accuracy": 0.5337016574585636,
    "historical_comparable_n": 905,
    "risk_factors_increasing": [],
@@ -490,7 +364,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:03:52+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_CLE_NYG",
@@ -502,23 +376,23 @@
    "original_pick": "New York Giants",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5743,
+    "home_win": 0.5716,
     "draw": 0.005,
-    "away_win": 0.4207
+    "away_win": 0.4234
    },
-   "base_win_probability": 0.5743,
-   "market_probability": 0.5743,
+   "base_win_probability": 0.5716,
+   "market_probability": 0.5716,
    "model_only_probability": 0.5602,
-   "meta_failure_probability": 0.4403,
-   "meta_success_probability": 0.5597,
-   "probability_adjustment": -0.0146,
-   "uncertainty_low": 0.5472,
-   "uncertainty_high": 0.5705,
+   "meta_failure_probability": 0.4431,
+   "meta_success_probability": 0.5569,
+   "probability_adjustment": -0.0147,
+   "uncertainty_low": 0.5443,
+   "uncertainty_high": 0.5678,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": 0.002,
+   "average_price": 1.678,
+   "expected_value_at_average_price": -0.0655,
+   "line_movement": -0.0007,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -532,7 +406,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:03:52+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_BAL_PIT",
@@ -544,23 +418,23 @@
    "original_pick": "Pittsburgh Steelers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.5763,
+    "home_win": 0.5784,
     "draw": 0.005,
-    "away_win": 0.4187
+    "away_win": 0.4166
    },
-   "base_win_probability": 0.5763,
-   "market_probability": 0.5763,
+   "base_win_probability": 0.5784,
+   "market_probability": 0.5784,
    "model_only_probability": 0.7279,
-   "meta_failure_probability": 0.4382,
-   "meta_success_probability": 0.5618,
-   "probability_adjustment": -0.0145,
-   "uncertainty_low": 0.5493,
-   "uncertainty_high": 0.5725,
+   "meta_failure_probability": 0.436,
+   "meta_success_probability": 0.564,
+   "probability_adjustment": -0.0144,
+   "uncertainty_low": 0.5516,
+   "uncertainty_high": 0.5746,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": -0.0048,
+   "average_price": 1.66,
+   "expected_value_at_average_price": -0.0637,
+   "line_movement": -0.0027,
    "historical_comparable_accuracy": 0.5950054288816504,
    "historical_comparable_n": 921,
    "risk_factors_increasing": [],
@@ -574,7 +448,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:33:04+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_NO_TB",
@@ -586,28 +460,28 @@
    "original_pick": "Tampa Bay Buccaneers",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.696,
+    "home_win": 0.7354,
     "draw": 0.005,
-    "away_win": 0.299
+    "away_win": 0.2596
    },
-   "base_win_probability": 0.696,
-   "market_probability": 0.696,
+   "base_win_probability": 0.7354,
+   "market_probability": 0.7354,
    "model_only_probability": 0.6661,
-   "meta_failure_probability": 0.3123,
-   "meta_success_probability": 0.6877,
-   "probability_adjustment": -0.0083,
-   "uncertainty_low": 0.6763,
-   "uncertainty_high": 0.6969,
+   "meta_failure_probability": 0.2708,
+   "meta_success_probability": 0.7292,
+   "probability_adjustment": -0.0062,
+   "uncertainty_low": 0.7182,
+   "uncertainty_high": 0.7388,
    "risk_level": "Low Risk",
    "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": -0.0017,
+   "average_price": 1.322,
+   "expected_value_at_average_price": -0.0362,
+   "line_movement": 0.0377,
    "historical_comparable_accuracy": 0.7345814977973568,
    "historical_comparable_n": 908,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 70% for the pick (the only input of the deployed platt policy)"
+    "published probability 74% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -616,7 +490,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "091774931ce8",
-   "last_updated": "2026-12-13T17:33:04+00:00"
+   "last_updated": "2026-12-13T22:47:55+00:00"
   },
   {
    "match_id": "NFL2627_W15_2026_15_IND_TEN",
