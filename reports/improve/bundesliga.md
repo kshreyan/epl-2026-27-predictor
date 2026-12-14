@@ -1,6 +1,6 @@
 # Bundesliga -- model review
 
-Generated 2026-12-13T21:34:30+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:12+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -59,9 +59,7 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 |---|---|---|---|---|---|---|---|
 | 2026-12-12 | Borussia Mönchengladbach v Eintracht Frankfurt | 2-2 | draw | away_win | 0.237 | 0.237 | upset |
 | 2026-12-12 | 1. FC Köln v RB Leipzig | 4-1 | home_win | away_win | 0.2486 | 0.2486 | upset |
-| 2026-12-06 | SV Elversberg v VfB Stuttgart | 5-2 | home_win | away_win | 0.2668 | 0.2668 | upset |
 | 2026-12-11 | Hamburger SV v FC Schalke 04 | 1-3 | away_win | home_win | 0.2982 | 0.2982 | upset |
 | 2026-12-12 | SC Paderborn 07 v SV Elversberg | 1-4 | away_win | home_win | 0.3633 | 0.3633 | upset |
-| 2026-12-06 | FC Schalke 04 v Borussia Dortmund | 0-1 | away_win | away_win | 0.5829 | 0.5829 | correct |
 | 2026-12-12 | Borussia Dortmund v FC Augsburg | 4-2 | home_win | home_win | 0.6094 | 0.6094 | correct |
 | 2026-12-12 | VfB Stuttgart v 1. FC Union Berlin | 2-1 | home_win | home_win | 0.6315 | 0.6315 | correct |

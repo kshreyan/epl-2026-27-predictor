@@ -1,6 +1,6 @@
 # NFL -- model review
 
-Generated 2026-12-13T21:34:36+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:21+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -53,17 +53,5 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 
 | Date | Match | Score | Result | Our pick | Our p(result) | Market p(result) | Attribution |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | New England Patriots v Buffalo Bills | 26-24 | home_win | away_win | 0.1817 | 0.2046 | upset |
-| 2026-12-06 | Cleveland Browns v Cincinnati Bengals | 27-10 | home_win | away_win | 0.2338 | 0.2527 | upset |
-| 2026-12-06 | Tennessee Titans v Washington Commanders | 27-20 | home_win | away_win | 0.3406 | 0.3521 | upset |
-| 2026-12-06 | Arizona Cardinals v Philadelphia Eagles | 39-38 | home_win | away_win | 0.3425 | 0.3541 | upset |
-| 2026-12-06 | Pittsburgh Steelers v Houston Texans | 13-10 | home_win | away_win | 0.4548 | 0.4599 | upset |
-| 2026-12-06 | Chicago Bears v Jacksonville Jaguars | 27-9 | home_win | home_win | 0.6056 | 0.6007 | correct |
 | 2026-12-10 | New England Patriots v Minnesota Vikings | 9-10 | away_win | away_win | 0.6865 | 0.677 | correct |
 | 2026-12-07 | Seattle Seahawks v Dallas Cowboys | 36-10 | home_win | home_win | 0.7086 | 0.6964 | correct |
-| 2026-12-06 | New Orleans Saints v Green Bay Packers | 20-33 | away_win | away_win | 0.7173 | 0.7035 | correct |
-| 2026-12-06 | Tampa Bay Buccaneers v Los Angeles Chargers | 20-12 | home_win | home_win | 0.7263 | 0.7121 | correct |
-| 2026-12-06 | New York Giants v San Francisco 49ers | 23-33 | away_win | away_win | 0.732 | 0.7178 | correct |
-| 2026-12-06 | Atlanta Falcons v Detroit Lions | 12-20 | away_win | away_win | 0.7434 | 0.7285 | correct |
-| 2026-12-06 | Minnesota Vikings v Carolina Panthers | 30-17 | home_win | home_win | 0.7496 | 0.7339 | correct |
-| 2026-12-06 | Denver Broncos v Miami Dolphins | 41-10 | home_win | home_win | 0.9369 | 0.9093 | correct |

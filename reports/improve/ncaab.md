@@ -1,6 +1,6 @@
 # NCAA Basketball -- model review
 
-Generated 2026-12-13T21:34:40+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:27+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -54,13 +54,8 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 | Date | Match | Score | Result | Our pick | Our p(result) | Market p(result) | Attribution |
 |---|---|---|---|---|---|---|---|
 | 2026-12-09 | Utah Utes v California Baptist Lancers | 77-80 | away_win | home_win | 0.1233 | 0.1237 | upset |
-| 2026-12-06 | Washington State Cougars v North Dakota State Bison | 86-95 | away_win | home_win | 0.1323 |  | missed_no_market |
 | 2026-12-12 | Colorado Buffaloes v Central Arkansas Bears | 70-72 | away_win | home_win | 0.1537 | 0.154 | upset |
-| 2026-12-06 | James Madison Dukes v Longwood Lancers | 79-81 | away_win | home_win | 0.1579 |  | missed_no_market |
-| 2026-12-06 | Ohio State Buckeyes v Maryland Terrapins | 65-66 | away_win | home_win | 0.1618 |  | missed_no_market |
-| 2026-12-06 | Tulane Green Wave v Louisiana Ragin' Cajuns | 73-78 | away_win | home_win | 0.1662 |  | missed_no_market |
 | 2026-12-12 | UMass Lowell River Hawks v Stonehill Skyhawks | 66-72 | away_win | home_win | 0.2005 | 0.2012 | upset |
-| 2026-12-06 | Indiana State Sycamores v Southern Indiana Screaming Eagles | 64-65 | away_win | home_win | 0.2088 |  | missed_no_market |
 | 2026-12-09 | Weber State Wildcats v Washington State Cougars | 76-75 | home_win | away_win | 0.2313 | 0.2323 | upset |
 | 2026-12-12 | South Dakota Coyotes v North Florida Ospreys | 82-89 | away_win | home_win | 0.2679 | 0.2691 | upset |
 | 2026-12-08 | UAB Blazers v Belmont Bruins | 62-68 | away_win | home_win | 0.2727 | 0.274 | upset |
@@ -73,3 +68,8 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 | 2026-12-09 | East Carolina Pirates v Coastal Carolina Chanticleers | 53-59 | away_win | home_win | 0.3213 | 0.3228 | upset |
 | 2026-12-09 | Wofford Terriers v Georgia Southern Eagles | 71-76 | away_win | home_win | 0.3305 | 0.3321 | upset |
 | 2026-12-08 | Columbia Lions v Hofstra Pride | 59-69 | away_win | home_win | 0.331 | 0.3326 | upset |
+| 2026-12-08 | Montana Grizzlies v South Dakota Coyotes | 58-65 | away_win | home_win | 0.3342 | 0.3358 | upset |
+| 2026-12-12 | UNLV Rebels v Washington State Cougars | 66-72 | away_win | home_win | 0.3418 | 0.3435 | upset |
+| 2026-12-12 | Cal Poly Mustangs v Montana Grizzlies | 60-61 | away_win | home_win | 0.3469 | 0.3487 | upset |
+| 2026-12-10 | Merrimack Warriors v Vermont Catamounts | 74-84 | away_win | home_win | 0.3577 | 0.3594 | upset |
+| 2026-12-09 | BYU Cougars v Utah State Aggies | 82-95 | away_win | home_win | 0.3634 | 0.3653 | upset |

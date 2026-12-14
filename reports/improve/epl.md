@@ -1,6 +1,6 @@
 # Premier League -- model review
 
-Generated 2026-12-13T21:34:21+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:38:59+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -56,10 +56,7 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 
 | Date | Match | Score | Result | Our pick | Our p(result) | Market p(result) | Attribution |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | Newcastle United v Sunderland | 0-1 | away_win | home_win | 0.2136 | 0.2136 | upset |
 | 2026-12-12 | Manchester City v Chelsea | 3-3 | draw | home_win | 0.2193 | 0.2193 | upset |
 | 2026-12-12 | Liverpool v Leeds United | 0-0 | draw | home_win | 0.2569 | 0.2569 | upset |
-| 2026-12-06 | Tottenham Hotspur v Arsenal | 1-1 | draw | away_win | 0.2713 | 0.2713 | upset |
-| 2026-12-06 | Everton v Fulham | 2-2 | draw | home_win | 0.2803 | 0.2803 | upset |
 | 2026-12-12 | Fulham v Brentford | 0-2 | away_win | away_win | 0.4144 | 0.4144 | correct |
 | 2026-12-12 | Ipswich Town v Newcastle United | 0-3 | away_win | away_win | 0.4763 | 0.4763 | correct |

@@ -1,6 +1,6 @@
 # NCAA Football -- model review
 
-Generated 2026-12-13T21:34:39+00:00. Active correction: **full**.
+Generated 2026-12-14T01:39:26+00:00. Active correction: **full**.
 
 ## Season scorecard (published pre-kickoff predictions)
 

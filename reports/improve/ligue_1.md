@@ -1,6 +1,6 @@
 # Ligue 1 -- model review
 
-Generated 2026-12-13T21:34:32+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:15+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -61,7 +61,4 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 | 2026-12-11 | AJ Auxerre v Toulouse FC | 1-1 | draw | away_win | 0.2619 | 0.2619 | upset |
 | 2026-12-12 | OGC Nice v RC Lens | 1-2 | away_win | home_win | 0.3373 | 0.3373 | upset |
 | 2026-12-12 | Havre Athletic Club v Le Mans FC | 2-0 | home_win | away_win | 0.3437 | 0.3437 | upset |
-| 2026-12-06 | Stade Rennais FC v Stade Brestois 29 | 4-3 | home_win | home_win | 0.4687 | 0.4687 | correct |
-| 2026-12-06 | Olympique de Marseille v OGC Nice | 1-0 | home_win | home_win | 0.4809 | 0.4809 | correct |
-| 2026-12-06 | Estac Troyes v Olympique Lyonnais | 1-2 | away_win | away_win | 0.4837 | 0.4837 | correct |
 | 2026-12-12 | Paris Saint-Germain v Paris FC | 2-0 | home_win | home_win | 0.6017 | 0.6017 | correct |

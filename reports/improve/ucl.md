@@ -1,6 +1,6 @@
 # UEFA Champions League -- model review
 
-Generated 2026-12-13T21:34:35+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:19+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -33,22 +33,22 @@ Bets: 0, ROI None, 95% CI None. **No proven edge** -- do not bet on these disagr
 
 | Candidate | Matches | Log loss | This season |
 |---|---|---|---|
-| bias | 377 | 0.9445 | 1.3921 |
-| full | 377 | 0.9692 | 1.446 |
-| identity | 377 | 0.9402 | 1.3219 |
-| team | 377 | 0.9472 | 1.407 |
-| temperature | 377 | 0.9468 | 1.3534 |
-| temperature_bias | 377 | 0.9485 | 1.3772 |
+| bias | 402 | 0.9206 | 1.3863 |
+| full | 402 | 0.9407 | 1.4965 |
+| identity | 402 | 0.9176 | 1.3219 |
+| team | 402 | 0.9232 | 1.412 |
+| temperature | 402 | 0.9164 | 1.428 |
+| temperature_bias | 402 | 0.9226 | 1.4328 |
 
 Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5 challengers, >= half the blocks, not worse on this season's matches.
 
 | Challenger | Gain | 95% CI | p | needed | Blocks won | Season gain | Passes |
 |---|---|---|---|---|---|---|---|
-| temperature | -0.0067 | [-0.01391, 8e-05] | 0.97225 | 0.01 | 8/17 | -0.03152 | no |
-| bias | -0.0044 | [-0.01794, 0.00847] | 0.74925 | 0.01 | 9/17 | -0.07022 | no |
-| temperature_bias | -0.0083 | [-0.02293, 0.00528] | 0.879 | 0.01 | 7/17 | -0.05532 | no |
-| team | -0.0070 | [-0.0164, 0.00191] | 0.94025 | 0.01 | 9/17 | -0.0851 | no |
-| full | -0.0290 | [-0.05246, -0.00643] | 0.996 | 0.01 | 6/17 | -0.12409 | no |
+| temperature | +0.0012 | [-0.01395, 0.01564] | 0.43875 | 0.01 | 11/17 | -0.10605 | no |
+| bias | -0.0031 | [-0.01289, 0.00605] | 0.732 | 0.01 | 10/17 | -0.06438 | no |
+| temperature_bias | -0.0051 | [-0.02192, 0.01054] | 0.7265 | 0.01 | 10/17 | -0.11089 | no |
+| team | -0.0056 | [-0.01458, 0.00311] | 0.888 | 0.01 | 5/17 | -0.0901 | no |
+| full | -0.0231 | [-0.04911, 0.00047] | 0.97175 | 0.01 | 9/17 | -0.17454 | no |
 
 ## Last 7 days, biggest misses first
 

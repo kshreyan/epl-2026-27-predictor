@@ -1,6 +1,6 @@
 # Serie A -- model review
 
-Generated 2026-12-13T21:34:27+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:08+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -56,13 +56,9 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 
 | Date | Match | Score | Result | Our pick | Our p(result) | Market p(result) | Attribution |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | Lazio v Atalanta | 2-2 | draw | home_win | 0.244 | 0.244 | upset |
-| 2026-12-06 | Genoa v Torino | 2-2 | draw | home_win | 0.3008 | 0.3008 | upset |
 | 2026-12-12 | Cagliari v Venezia | 0-0 | draw | away_win | 0.3015 | 0.3015 | upset |
 | 2026-12-12 | Lecce v Sassuolo | 0-1 | away_win | away_win | 0.3661 | 0.3661 | correct |
 | 2026-12-11 | Udinese v Frosinone | 2-3 | away_win | away_win | 0.4018 | 0.4018 | correct |
 | 2026-12-07 | Venezia v Sassuolo | 2-1 | home_win | home_win | 0.4185 | 0.4185 | correct |
 | 2026-12-07 | Fiorentina v Cagliari | 3-1 | home_win | home_win | 0.5597 | 0.5597 | correct |
 | 2026-12-12 | Como v Bologna | 2-1 | home_win | home_win | 0.5868 | 0.5869 | correct |
-| 2026-12-06 | Juventus v Udinese | 4-0 | home_win | home_win | 0.6631 | 0.6631 | correct |
-| 2026-12-06 | Milan v Parma | 1-0 | home_win | home_win | 0.778 | 0.778 | correct |

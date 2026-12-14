@@ -1,6 +1,6 @@
 # Meta-prediction engine: research report
 
-Generated 2026-12-13T09:52:48+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
+Generated 2026-12-14T01:41:47+00:00 by `python -m src.meta.report` from `data/outputs/meta/`. Historical figures are walk-forward backtests (every prediction made only from earlier games); prospective figures are this season's frozen pre-kickoff picks.
 
 ## Bottom line
 
@@ -25,11 +25,11 @@ Original accuracy = every published pick in the walk-forward test periods; Filte
 | Serie A | market | 54.3% | 67.4% | 40% | 71.4% | platt (best meta: logit_conf) | 2279 | Meta-model NOT validated; calibrated-probability filter validated |
 | Serie A | model | 52.9% | 63.1% | 41% | 67.7% | platt (best meta: family_logit) | 1136 | Meta-model NOT validated; calibrated-probability filter validated |
 | Bundesliga | market | 53.6% | 68.7% | 40% | 73.2% | platt (best meta: family_logit) | 1836 | Meta-model NOT validated; calibrated-probability filter validated |
-| Bundesliga | model | 52.4% | 65.9% | 37% | 73.6% | platt (best meta: family_logit) | 913 | Meta-model NOT validated; calibrated-probability filter validated |
+| Bundesliga | model | 52.4% | 65.9% | 37% | 73.6% | platt (best meta: hybrid) | 913 | Meta-model NOT validated; calibrated-probability filter validated |
 | Ligue 1 | market | 52.9% | 65.6% | 40% | 70.8% | platt (best meta: family_logit) | 1678 | Meta-model NOT validated; calibrated-probability filter validated |
 | Ligue 1 | model | 52.2% | 61.5% | 41% | 66.7% | platt (best meta: family_logit) | 916 | Meta-model NOT validated; calibrated-probability filter validated |
-| Champions League | market | 62.4% | 80.5% | 29% | 84.8% | bucket (best meta: hybrid) | 279 | Meta-model NOT validated; calibrated-probability filter validated |
-| Champions League | model | 62.3% | 76.0% | 36% | 76.9% | bucket (best meta: hybrid) | 138 | Meta-model NOT validated; calibrated-probability filter NOT validated |
+| Champions League | market | 61.3% | 81.2% | 36% | 82.4% | platt (best meta: logit_conf) | 279 | Meta-model NOT validated; calibrated-probability filter validated |
+| Champions League | model | 60.4% | 75.9% | 40% | 75.4% | platt (best meta: logit_full) | 144 | Meta-model NOT validated; calibrated-probability filter validated |
 | Europa League | market | 60.1% | 74.7% | 41% | 73.7% | platt (best meta: hybrid) | 381 | Meta-model NOT validated; calibrated-probability filter validated |
 | Europa League | model | 59.7% | 74.1% | 40% | 74.1% | platt (best meta: hybrid) | 144 | Meta-model NOT validated; calibrated-probability filter NOT validated |
 | Conference League | market | n/a | n/a | n/a | n/a | n/a | 0 | UNVALIDATED |
@@ -91,9 +91,9 @@ Original accuracy = every published pick in the walk-forward test periods; Filte
 | raw | 0.6556 | 0.2323 | 0.637 | 0.541 | 0.020 | 0.96 | 0.6691 |
 | platt | 0.6563 | 0.2326 | 0.636 | 0.541 | 0.020 | 0.95 | 0.6713 |
 | logit_conf | 0.6578 | 0.2332 | 0.634 | 0.541 | 0.023 | 0.92 | 0.6732 |
-| hybrid | 0.6583 | 0.2335 | 0.633 | 0.546 | 0.014 | 0.92 | 0.6750 |
 | logit_conf_ctx | 0.6584 | 0.2335 | 0.633 | 0.540 | 0.030 | 0.91 | 0.6762 |
-| family_logit | 0.6584 | 0.2336 | 0.633 | 0.547 | 0.019 | 0.88 | 0.6751 |
+| hybrid | 0.6584 | 0.2336 | 0.633 | 0.545 | 0.014 | 0.92 | 0.6752 |
+| family_logit | 0.6586 | 0.2337 | 0.633 | 0.546 | 0.020 | 0.87 | 0.6754 |
 | logit_conf_dis | 0.6597 | 0.2341 | 0.631 | 0.542 | 0.026 | 0.86 | 0.6727 |
 | logit_signals | 0.6599 | 0.2341 | 0.632 | 0.546 | 0.025 | 0.85 | 0.6739 |
 | logit_matchup | 0.6605 | 0.2345 | 0.631 | 0.547 | 0.030 | 0.86 | 0.6780 |
@@ -147,9 +147,9 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6578, logit_co
 |---|---|---|---|---|---|---|---|
 | raw | 0.6588 | 0.2338 | 0.632 | 0.540 | 0.028 | 1.05 | 0.6828 |
 | platt | 0.6597 | 0.2342 | 0.630 | 0.538 | 0.030 | 0.94 | 0.6844 |
+| family_logit | 0.6622 | 0.2355 | 0.626 | 0.557 | 0.022 | 0.85 | 0.6824 |
 | bucket | 0.6623 | 0.2351 | 0.629 | 0.564 | 0.017 | 1.02 | 0.6874 |
-| family_logit | 0.6624 | 0.2355 | 0.627 | 0.557 | 0.020 | 0.86 | 0.6820 |
-| hybrid | 0.6628 | 0.2357 | 0.627 | 0.557 | 0.021 | 0.83 | 0.6820 |
+| hybrid | 0.6624 | 0.2356 | 0.626 | 0.555 | 0.023 | 0.84 | 0.6821 |
 | logit_conf | 0.6628 | 0.2356 | 0.627 | 0.543 | 0.033 | 0.88 | 0.6868 |
 | logit_conf_ctx | 0.6650 | 0.2366 | 0.622 | 0.540 | 0.024 | 0.84 | 0.6885 |
 | logit_matchup | 0.6664 | 0.2373 | 0.623 | 0.546 | 0.019 | 0.78 | 0.6849 |
@@ -194,8 +194,8 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6628, logit_co
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| family_logit | 0.6523 | 0.2305 | 0.652 | 0.584 | 0.014 | 1.06 | 0.6451 |
-| hybrid | 0.6524 | 0.2305 | 0.652 | 0.582 | 0.013 | 1.10 | 0.6450 |
+| family_logit | 0.6523 | 0.2305 | 0.652 | 0.584 | 0.011 | 1.06 | 0.6453 |
+| hybrid | 0.6524 | 0.2305 | 0.652 | 0.583 | 0.011 | 1.10 | 0.6451 |
 | platt | 0.6543 | 0.2313 | 0.649 | 0.573 | 0.022 | 1.09 | 0.6429 |
 | raw | 0.6561 | 0.2321 | 0.650 | 0.575 | 0.033 | 1.09 | 0.6467 |
 | logit_matchup | 0.6562 | 0.2320 | 0.646 | 0.568 | 0.022 | 1.01 | 0.6453 |
@@ -207,14 +207,14 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6628, logit_co
 | logit_full | 0.6621 | 0.2343 | 0.638 | 0.558 | 0.026 | 0.85 | 0.6589 |
 | hgb_full | 0.6748 | 0.2403 | 0.623 | 0.555 | 0.055 | 0.60 | 0.6548 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **platt**. Meta gain in log loss over all 6 test periods: +0.0020 (95% CI -0.0000 to +0.0039), periods won 5/6, holdout (2025-26) gain -0.0023 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **family_logit**, strongest baseline = **platt**. Meta gain in log loss over all 6 test periods: +0.0020 (95% CI -0.0000 to +0.0039), periods won 5/6, holdout (2025-26) gain -0.0024 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
 | 10% | 90% | 56.4% | 56.3% | +0.1 pts (-0.6, +0.9) | 14.0% | 64.0% |
-| 20% | 80% | 58.5% | 58.4% | -0.2 pts (-1.1, +0.7) | 27.3% | 62.3% |
-| 30% | 70% | 60.0% | 59.8% | +0.5 pts (-0.4, +1.4) | 38.6% | 58.8% |
-| 50% | 50% | 64.6% | 64.8% | +0.5 pts (-0.9, +1.9) | 61.2% | 55.9% |
+| 20% | 80% | 58.5% | 58.4% | -0.2 pts (-1.0, +0.7) | 27.3% | 62.3% |
+| 30% | 70% | 60.0% | 59.8% | +0.6 pts (-0.3, +1.4) | 38.6% | 58.8% |
+| 50% | 50% | 64.6% | 64.8% | +0.5 pts (-0.8, +1.8) | 61.2% | 55.9% |
 
 Validated filter (PASS = Very Low + Low risk): 39% of picks pass, accuracy 68.1% vs 54.3% for all picks (gain CI +10.0 to +17.3 pts; holdout 72.1% vs 54.5%) -> filter **validated**.
 
@@ -242,7 +242,7 @@ Strategies on identical dates at the recorded price (2280 priced picks; bookmake
 | all picks | 2280 | 54.3% | 0 | 1.97 | +0.013 (-0.028, +0.055) | 28.9% / +0.01 | 15.4% / +0.03 | 3.1% / -0.19 |
 | highest probability (same coverage) | 896 | 67.9% | 753 | 1.51 | +0.010 (-0.037, +0.055) | 45.1% / +0.00 | 29.2% / -0.03 | 12.3% / -0.09 |
 | risk filter: pass only | 896 | 68.1% | 755 | 1.51 | +0.014 (-0.034, +0.061) | 45.3% / +0.00 | 29.5% / -0.00 | 14.5% / +0.08 |
-| best meta-model (family_logit, same coverage) | 896 | 68.9% | 762 | 1.52 | +0.031 (-0.015, +0.077) | 46.0% / +0.03 | 30.9% / +0.04 | 11.7% / -0.11 |
+| best meta-model (family_logit, same coverage) | 896 | 68.8% | 761 | 1.52 | +0.029 (-0.019, +0.074) | 45.5% / +0.02 | 30.9% / +0.04 | 11.7% / -0.10 |
 | positive expected value (deployed probability x price) | 730 | 43.0% | 625 | 2.33 | -0.013 (-0.097, +0.067) | 16.7% / -0.13 | 6.2% / -0.31 | 0.0% / -1.00 |
 
 Feature-family ablation (log loss, lower is better): logit_matchup 0.6562, logit_conf 0.6563, logit_conf_dis 0.6567, logit_conf_ctx 0.6583, logit_signals 0.6601, logit_full 0.6621.
@@ -252,9 +252,9 @@ Feature-family ablation (log loss, lower is better): logit_matchup 0.6562, logit
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
 | platt | 0.6438 | 0.2267 | 0.670 | 0.610 | 0.028 | 1.34 | 0.6397 |
-| family_logit | 0.6448 | 0.2270 | 0.671 | 0.597 | 0.032 | 1.30 | 0.6440 |
+| family_logit | 0.6451 | 0.2273 | 0.669 | 0.594 | 0.028 | 1.28 | 0.6435 |
 | raw | 0.6453 | 0.2271 | 0.674 | 0.614 | 0.040 | 1.50 | 0.6436 |
-| hybrid | 0.6454 | 0.2274 | 0.669 | 0.598 | 0.030 | 1.24 | 0.6426 |
+| hybrid | 0.6458 | 0.2276 | 0.667 | 0.596 | 0.032 | 1.23 | 0.6422 |
 | logit_conf | 0.6461 | 0.2279 | 0.663 | 0.589 | 0.034 | 1.27 | 0.6435 |
 | logit_conf_ctx | 0.6463 | 0.2280 | 0.662 | 0.584 | 0.039 | 1.22 | 0.6487 |
 | bucket | 0.6529 | 0.2310 | 0.651 | 0.582 | 0.027 | 1.35 | 0.6458 |
@@ -301,8 +301,8 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6461, logit_co
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
 | logit_conf | 0.6548 | 0.2315 | 0.649 | 0.579 | 0.011 | 1.02 | 0.6632 |
-| family_logit | 0.6552 | 0.2317 | 0.647 | 0.572 | 0.009 | 1.00 | 0.6647 |
-| hybrid | 0.6555 | 0.2318 | 0.647 | 0.571 | 0.008 | 1.00 | 0.6648 |
+| family_logit | 0.6552 | 0.2317 | 0.647 | 0.572 | 0.009 | 0.99 | 0.6642 |
+| hybrid | 0.6555 | 0.2318 | 0.647 | 0.573 | 0.008 | 1.01 | 0.6643 |
 | logit_conf_dis | 0.6555 | 0.2319 | 0.647 | 0.578 | 0.014 | 1.00 | 0.6628 |
 | platt | 0.6556 | 0.2319 | 0.647 | 0.581 | 0.010 | 1.03 | 0.6657 |
 | raw | 0.6557 | 0.2319 | 0.649 | 0.582 | 0.025 | 1.07 | 0.6662 |
@@ -357,8 +357,8 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6548, logit_co
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| family_logit | 0.6652 | 0.2362 | 0.636 | 0.599 | 0.029 | 0.97 | 0.6777 |
-| hybrid | 0.6657 | 0.2365 | 0.634 | 0.592 | 0.025 | 1.06 | 0.6774 |
+| family_logit | 0.6659 | 0.2365 | 0.635 | 0.593 | 0.029 | 0.95 | 0.6775 |
+| hybrid | 0.6663 | 0.2368 | 0.633 | 0.589 | 0.024 | 1.06 | 0.6768 |
 | platt | 0.6672 | 0.2372 | 0.632 | 0.601 | 0.038 | 1.08 | 0.6739 |
 | raw | 0.6674 | 0.2373 | 0.633 | 0.604 | 0.041 | 1.04 | 0.6749 |
 | logit_full | 0.6676 | 0.2374 | 0.626 | 0.582 | 0.014 | 0.91 | 0.6819 |
@@ -368,14 +368,14 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6548, logit_co
 | bucket | 0.6721 | 0.2397 | 0.605 | 0.556 | 0.022 | 0.96 | 0.6760 |
 | hgb_full | 0.6897 | 0.2471 | 0.599 | 0.557 | 0.064 | 0.50 | 0.6867 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: +0.0023 (95% CI -0.0016 to +0.0063), periods won 2/3, holdout (2025-26) gain -0.0028 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: +0.0015 (95% CI -0.0026 to +0.0055), periods won 1/3, holdout (2025-26) gain -0.0026 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 55.8% | 55.4% | -0.2 pts (-1.2, +0.8) | 15.5% | 72.8% |
-| 20% | 80% | 57.2% | 57.4% | +0.1 pts (-1.2, +1.5) | 27.3% | 64.3% |
-| 30% | 70% | 58.7% | 59.4% | +0.4 pts (-1.4, +2.2) | 38.7% | 60.7% |
-| 50% | 50% | 62.0% | 61.8% | +0.5 pts (-1.8, +2.8) | 59.6% | 56.2% |
+| 10% | 90% | 55.8% | 55.4% | -0.4 pts (-1.4, +0.6) | 15.5% | 72.8% |
+| 20% | 80% | 57.2% | 57.4% | +0.0 pts (-1.4, +1.4) | 27.3% | 64.3% |
+| 30% | 70% | 58.7% | 59.4% | +0.3 pts (-1.6, +2.0) | 38.7% | 60.7% |
+| 50% | 50% | 62.0% | 61.8% | +0.5 pts (-2.0, +3.0) | 59.6% | 56.2% |
 
 Validated filter (PASS = Very Low + Low risk): 41% of picks pass, accuracy 63.1% vs 52.9% for all picks (gain CI +5.2 to +14.8 pts; holdout 59.6% vs 53.6%) -> filter **validated**.
 
@@ -407,9 +407,9 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6676, logit_ma
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
 | raw | 0.6535 | 0.2311 | 0.648 | 0.576 | 0.022 | 1.01 | 0.6517 |
-| family_logit | 0.6543 | 0.2314 | 0.650 | 0.577 | 0.025 | 1.00 | 0.6513 |
-| hybrid | 0.6549 | 0.2316 | 0.651 | 0.578 | 0.028 | 0.91 | 0.6513 |
+| family_logit | 0.6546 | 0.2315 | 0.649 | 0.576 | 0.027 | 0.98 | 0.6515 |
 | platt | 0.6550 | 0.2317 | 0.650 | 0.577 | 0.033 | 0.94 | 0.6537 |
+| hybrid | 0.6551 | 0.2317 | 0.650 | 0.578 | 0.028 | 0.90 | 0.6516 |
 | logit_matchup | 0.6581 | 0.2332 | 0.641 | 0.566 | 0.028 | 0.90 | 0.6541 |
 | logit_conf | 0.6586 | 0.2334 | 0.641 | 0.566 | 0.032 | 0.88 | 0.6534 |
 | bucket | 0.6591 | 0.2335 | 0.640 | 0.563 | 0.026 | 0.94 | 0.6507 |
@@ -419,13 +419,13 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6676, logit_ma
 | logit_full | 0.6653 | 0.2363 | 0.634 | 0.570 | 0.029 | 0.75 | 0.6570 |
 | hgb_full | 0.6813 | 0.2428 | 0.622 | 0.552 | 0.055 | 0.56 | 0.6758 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 6 test periods: -0.0008 (95% CI -0.0040 to +0.0024), periods won 4/6, holdout (2025-26) gain +0.0003 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 6 test periods: -0.0011 (95% CI -0.0044 to +0.0021), periods won 3/6, holdout (2025-26) gain +0.0002 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 55.4% | 55.1% | +0.3 pts (-0.7, +1.3) | 13.4% | 62.0% |
-| 20% | 80% | 57.0% | 57.3% | -0.1 pts (-1.3, +1.1) | 25.7% | 59.7% |
-| 30% | 70% | 59.4% | 59.0% | -0.1 pts (-1.4, +1.3) | 38.7% | 59.7% |
+| 10% | 90% | 55.4% | 55.1% | +0.2 pts (-0.7, +1.2) | 13.4% | 62.0% |
+| 20% | 80% | 57.0% | 57.3% | -0.4 pts (-1.5, +0.7) | 25.7% | 59.7% |
+| 30% | 70% | 59.4% | 59.0% | -0.2 pts (-1.4, +1.1) | 38.7% | 59.7% |
 | 50% | 50% | 65.1% | 64.9% | +0.2 pts (-1.2, +1.7) | 62.4% | 57.8% |
 
 Validated filter (PASS = Very Low + Low risk): 40% of picks pass, accuracy 68.7% vs 53.6% for all picks (gain CI +10.9 to +19.1 pts; holdout 72.6% vs 56.5%) -> filter **validated**.
@@ -454,7 +454,7 @@ Strategies on identical dates at the recorded price (1836 priced picks; bookmake
 | all picks | 1836 | 53.6% | 0 | 1.90 | -0.036 (-0.080, +0.009) | 29.8% / -0.03 | 16.8% / -0.03 | 4.4% / -0.26 |
 | highest probability (same coverage) | 729 | 68.6% | 622 | 1.46 | -0.016 (-0.068, +0.039) | 49.5% / +0.02 | 32.1% / -0.06 | 17.9% / +0.13 |
 | risk filter: pass only | 729 | 68.7% | 623 | 1.46 | -0.014 (-0.068, +0.035) | 47.3% / -0.03 | 32.9% / -0.03 | 17.2% / -0.00 |
-| best meta-model (family_logit, same coverage) | 729 | 68.9% | 624 | 1.46 | -0.008 (-0.061, +0.044) | 48.4% / -0.00 | 32.5% / -0.04 | 17.9% / +0.10 |
+| best meta-model (family_logit, same coverage) | 729 | 69.0% | 625 | 1.46 | -0.006 (-0.062, +0.047) | 48.4% / +0.01 | 34.6% / +0.02 | 15.9% / +0.00 |
 | positive expected value (deployed probability x price) | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 Feature-family ablation (log loss, lower is better): logit_matchup 0.6581, logit_conf 0.6586, logit_conf_dis 0.6606, logit_conf_ctx 0.6606, logit_signals 0.6639, logit_full 0.6653.
@@ -463,8 +463,8 @@ Feature-family ablation (log loss, lower is better): logit_matchup 0.6581, logit
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| hybrid | 0.6564 | 0.2322 | 0.646 | 0.587 | 0.041 | 1.02 | 0.6562 |
-| family_logit | 0.6564 | 0.2321 | 0.647 | 0.588 | 0.034 | 0.94 | 0.6563 |
+| hybrid | 0.6559 | 0.2319 | 0.648 | 0.594 | 0.033 | 1.04 | 0.6564 |
+| family_logit | 0.6559 | 0.2318 | 0.649 | 0.598 | 0.034 | 0.93 | 0.6565 |
 | raw | 0.6588 | 0.2330 | 0.647 | 0.591 | 0.024 | 1.06 | 0.6582 |
 | platt | 0.6598 | 0.2335 | 0.645 | 0.591 | 0.029 | 1.12 | 0.6605 |
 | logit_conf | 0.6628 | 0.2350 | 0.635 | 0.587 | 0.036 | 1.05 | 0.6624 |
@@ -474,14 +474,14 @@ Feature-family ablation (log loss, lower is better): logit_matchup 0.6581, logit
 | logit_full | 0.6704 | 0.2360 | 0.637 | 0.579 | 0.031 | 0.74 | 0.6627 |
 | hgb_full | 0.6960 | 0.2506 | 0.581 | 0.533 | 0.081 | 0.45 | 0.6701 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: +0.0024 (95% CI -0.0023 to +0.0070), periods won 2/3, holdout (2025-26) gain +0.0019 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **hybrid**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: +0.0030 (95% CI -0.0009 to +0.0070), periods won 3/3, holdout (2025-26) gain +0.0017 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 54.1% | 54.4% | +0.1 pts (-1.1, +1.4) | 13.3% | 63.7% |
-| 20% | 80% | 56.2% | 56.2% | +0.1 pts (-1.4, +1.7) | 26.4% | 62.8% |
-| 30% | 70% | 57.4% | 57.7% | +0.0 pts (-1.7, +1.8) | 37.5% | 59.5% |
-| 50% | 50% | 62.4% | 62.6% | -1.1 pts (-3.4, +1.1) | 60.5% | 57.7% |
+| 10% | 90% | 54.1% | 54.4% | +0.0 pts (-1.3, +1.4) | 13.3% | 63.7% |
+| 20% | 80% | 56.2% | 56.2% | +0.1 pts (-1.5, +1.9) | 26.4% | 62.8% |
+| 30% | 70% | 57.4% | 57.7% | +0.0 pts (-1.8, +1.8) | 37.5% | 59.5% |
+| 50% | 50% | 62.4% | 62.6% | -1.5 pts (-3.9, +0.7) | 60.5% | 57.7% |
 
 Validated filter (PASS = Very Low + Low risk): 37% of picks pass, accuracy 65.9% vs 52.4% for all picks (gain CI +7.6 to +19.6 pts; holdout 71.3% vs 55.1%) -> filter **validated**.
 
@@ -514,8 +514,8 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6628, logit_co
 |---|---|---|---|---|---|---|---|
 | raw | 0.6611 | 0.2347 | 0.633 | 0.575 | 0.007 | 1.02 | 0.6629 |
 | platt | 0.6616 | 0.2350 | 0.631 | 0.569 | 0.010 | 0.96 | 0.6628 |
-| family_logit | 0.6619 | 0.2351 | 0.632 | 0.567 | 0.023 | 0.96 | 0.6613 |
-| hybrid | 0.6624 | 0.2353 | 0.632 | 0.566 | 0.028 | 0.92 | 0.6612 |
+| family_logit | 0.6621 | 0.2352 | 0.632 | 0.566 | 0.023 | 0.94 | 0.6616 |
+| hybrid | 0.6624 | 0.2353 | 0.632 | 0.565 | 0.027 | 0.92 | 0.6615 |
 | logit_matchup | 0.6636 | 0.2359 | 0.630 | 0.564 | 0.021 | 0.91 | 0.6638 |
 | logit_conf | 0.6637 | 0.2360 | 0.628 | 0.559 | 0.022 | 0.91 | 0.6636 |
 | logit_signals | 0.6647 | 0.2364 | 0.625 | 0.555 | 0.023 | 0.88 | 0.6611 |
@@ -525,14 +525,14 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6628, logit_co
 | logit_full | 0.6663 | 0.2371 | 0.624 | 0.560 | 0.036 | 0.85 | 0.6630 |
 | hgb_full | 0.6807 | 0.2431 | 0.607 | 0.557 | 0.052 | 0.60 | 0.6716 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 5 test periods: -0.0009 (95% CI -0.0038 to +0.0022), periods won 3/5, holdout (2025-26) gain +0.0017 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 5 test periods: -0.0010 (95% CI -0.0039 to +0.0020), periods won 3/5, holdout (2025-26) gain +0.0013 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 54.2% | 54.4% | +0.0 pts (-0.8, +0.9) | 12.5% | 58.9% |
-| 20% | 80% | 56.1% | 56.1% | +0.0 pts (-1.1, +1.1) | 25.5% | 60.1% |
-| 30% | 70% | 57.4% | 57.5% | +0.1 pts (-1.0, +1.2) | 36.7% | 57.7% |
-| 50% | 50% | 62.6% | 62.5% | +0.7 pts (-0.6, +2.0) | 60.3% | 56.9% |
+| 10% | 90% | 54.2% | 54.4% | +0.2 pts (-0.7, +1.1) | 12.5% | 58.9% |
+| 20% | 80% | 56.1% | 56.1% | +0.1 pts (-0.9, +1.2) | 25.5% | 60.1% |
+| 30% | 70% | 57.4% | 57.5% | +0.0 pts (-1.1, +1.2) | 36.7% | 57.7% |
+| 50% | 50% | 62.6% | 62.5% | +0.7 pts (-0.7, +2.1) | 60.3% | 56.9% |
 
 Validated filter (PASS = Very Low + Low risk): 40% of picks pass, accuracy 65.6% vs 52.9% for all picks (gain CI +8.1 to +17.1 pts; holdout 64.2% vs 53.6%) -> filter **validated**.
 
@@ -560,7 +560,7 @@ Strategies on identical dates at the recorded price (1678 priced picks; bookmake
 | all picks | 1678 | 52.9% | 0 | 1.92 | -0.034 (-0.082, +0.015) | 27.9% / -0.06 | 15.0% / -0.07 | 4.5% / -0.08 |
 | highest probability (same coverage) | 672 | 65.8% | 561 | 1.50 | -0.028 (-0.082, +0.024) | 44.0% / -0.03 | 29.0% / -0.07 | 13.4% / -0.05 |
 | risk filter: pass only | 672 | 65.6% | 560 | 1.50 | -0.031 (-0.085, +0.022) | 42.6% / -0.07 | 29.5% / -0.06 | 11.2% / -0.28 |
-| best meta-model (family_logit, same coverage) | 672 | 65.5% | 559 | 1.50 | -0.031 (-0.088, +0.023) | 42.9% / -0.06 | 29.5% / -0.06 | 11.9% / -0.17 |
+| best meta-model (family_logit, same coverage) | 672 | 65.5% | 559 | 1.50 | -0.031 (-0.086, +0.024) | 43.8% / -0.05 | 26.3% / -0.16 | 13.4% / -0.15 |
 | positive expected value (deployed probability x price) | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 Feature-family ablation (log loss, lower is better): logit_matchup 0.6636, logit_conf 0.6637, logit_signals 0.6647, logit_conf_dis 0.6649, logit_conf_ctx 0.6652, logit_full 0.6663.
@@ -569,9 +569,9 @@ Feature-family ablation (log loss, lower is better): logit_matchup 0.6636, logit
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| family_logit | 0.6749 | 0.2411 | 0.604 | 0.552 | 0.034 | 0.79 | 0.6768 |
 | raw | 0.6750 | 0.2412 | 0.601 | 0.557 | 0.022 | 0.88 | 0.6752 |
-| hybrid | 0.6755 | 0.2413 | 0.604 | 0.549 | 0.030 | 0.77 | 0.6752 |
+| family_logit | 0.6751 | 0.2412 | 0.604 | 0.552 | 0.035 | 0.78 | 0.6770 |
+| hybrid | 0.6756 | 0.2413 | 0.604 | 0.550 | 0.039 | 0.76 | 0.6754 |
 | platt | 0.6768 | 0.2420 | 0.600 | 0.554 | 0.026 | 0.75 | 0.6761 |
 | logit_conf | 0.6794 | 0.2430 | 0.595 | 0.551 | 0.028 | 0.68 | 0.6772 |
 | bucket | 0.6798 | 0.2433 | 0.593 | 0.544 | 0.014 | 0.77 | 0.6767 |
@@ -580,14 +580,14 @@ Feature-family ablation (log loss, lower is better): logit_matchup 0.6636, logit
 | logit_full | 0.6855 | 0.2455 | 0.589 | 0.538 | 0.031 | 0.57 | 0.6907 |
 | hgb_full | 0.7113 | 0.2576 | 0.553 | 0.516 | 0.120 | 0.32 | 0.7117 |
 
-Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: +0.0001 (95% CI -0.0046 to +0.0050), periods won 2/3, holdout (2025-26) gain -0.0015 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **family_logit**, strongest baseline = **raw**. Meta gain in log loss over all 3 test periods: -0.0001 (95% CI -0.0050 to +0.0050), periods won 2/3, holdout (2025-26) gain -0.0018 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 53.5% | 53.8% | -0.6 pts (-2.1, +0.8) | 12.6% | 59.8% |
-| 20% | 80% | 54.3% | 54.0% | -0.5 pts (-2.4, +1.2) | 23.5% | 56.3% |
-| 30% | 70% | 55.4% | 55.4% | +0.5 pts (-1.7, +2.6) | 34.7% | 55.3% |
-| 50% | 50% | 59.4% | 59.4% | +0.9 pts (-1.6, +3.5) | 57.5% | 55.0% |
+| 10% | 90% | 53.5% | 53.8% | -0.4 pts (-1.9, +1.0) | 12.6% | 59.8% |
+| 20% | 80% | 54.3% | 54.0% | -0.5 pts (-2.5, +1.4) | 23.5% | 56.3% |
+| 30% | 70% | 55.4% | 55.4% | +0.5 pts (-1.8, +2.7) | 34.7% | 55.3% |
+| 50% | 50% | 59.4% | 59.4% | +1.7 pts (-0.7, +4.3) | 57.5% | 55.0% |
 
 Validated filter (PASS = Very Low + Low risk): 41% of picks pass, accuracy 61.5% vs 52.2% for all picks (gain CI +3.5 to +14.8 pts; holdout 60.7% vs 52.8%) -> filter **validated**.
 
@@ -614,104 +614,104 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6794, logit_ma
 
 *Prospective 2026-27 (frozen pre-kickoff picks):* 18 scored games, accuracy 33.3% (with a market price 33.3% on 18; model only n/a on 0).
 
-**Games with a market price (published = de-vigged market)** -- 646 historical games, seasons 2020-21..2025-26; source: the-odds-api/espn pre-match + Dixon-Coles (0.90/0.10 pool).
+**Games with a market price (published = de-vigged market)** -- 646 historical games, seasons 2020-21..2025-26; source: the-odds-api/espn pre-match + selected model (0.50/0.50 pool).
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| bucket | 0.6079 | 0.2109 | 0.688 | 0.528 | 0.024 | 1.17 | 0.6401 |
-| logit_conf | 0.6185 | 0.2173 | 0.655 | 0.465 | 0.036 | 0.86 | 0.6528 |
-| platt | 0.6191 | 0.2176 | 0.658 | 0.468 | 0.052 | 0.85 | 0.6549 |
-| raw | 0.6212 | 0.2179 | 0.657 | 0.468 | 0.047 | 0.98 | 0.6527 |
-| family_logit | 0.6215 | 0.2180 | 0.655 | 0.470 | 0.053 | 0.93 | 0.6588 |
-| hybrid | 0.6227 | 0.2187 | 0.656 | 0.471 | 0.054 | 0.83 | 0.6625 |
-| logit_conf_ctx | 0.6232 | 0.2194 | 0.649 | 0.464 | 0.050 | 0.80 | 0.6581 |
-| logit_matchup | 0.6331 | 0.2229 | 0.640 | 0.466 | 0.056 | 0.72 | 0.6731 |
-| logit_full | 0.6399 | 0.2258 | 0.634 | 0.459 | 0.067 | 0.65 | 0.6796 |
-| hgb_full | 0.6639 | 0.2341 | 0.627 | 0.471 | 0.115 | 0.49 | 0.6955 |
+| platt | 0.6162 | 0.2152 | 0.681 | 0.507 | 0.074 | 0.79 | 0.6468 |
+| family_logit | 0.6168 | 0.2150 | 0.679 | 0.512 | 0.026 | 1.13 | 0.6469 |
+| logit_conf | 0.6171 | 0.2157 | 0.682 | 0.515 | 0.064 | 0.79 | 0.6515 |
+| logit_conf_ctx | 0.6190 | 0.2165 | 0.682 | 0.516 | 0.055 | 0.77 | 0.6527 |
+| hybrid | 0.6199 | 0.2164 | 0.680 | 0.512 | 0.066 | 0.76 | 0.6554 |
+| raw | 0.6209 | 0.2165 | 0.680 | 0.508 | 0.078 | 1.27 | 0.6432 |
+| logit_matchup | 0.6274 | 0.2194 | 0.672 | 0.509 | 0.055 | 0.72 | 0.6604 |
+| logit_full | 0.6303 | 0.2207 | 0.669 | 0.507 | 0.069 | 0.70 | 0.6611 |
+| bucket | 0.6335 | 0.2221 | 0.650 | 0.489 | 0.046 | 0.77 | 0.6533 |
+| hgb_full | 0.6757 | 0.2376 | 0.633 | 0.508 | 0.119 | 0.45 | 0.6886 |
 
-Chosen on validation periods: meta = **hybrid**, strongest baseline = **bucket**. Meta gain in log loss over all 2 test periods: -0.0148 (95% CI -0.0288 to -0.0019), periods won 0/2, holdout (2025-26) gain -0.0224 -> **not validated**. Deployed policy: **bucket**.
+Chosen on validation periods: meta = **logit_conf**, strongest baseline = **platt**. Meta gain in log loss over all 2 test periods: -0.0009 (95% CI -0.0099 to +0.0077), periods won 1/2, holdout (2025-26) gain -0.0047 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 65.3% | 62.2% | +0.0 pts (-2.1, +1.7) | 17.1% | 64.3% |
-| 20% | 80% | 67.7% | 64.1% | +1.3 pts (-0.5, +3.2) | 31.4% | 58.9% |
-| 30% | 70% | 70.3% | 68.2% | -0.5 pts (-2.9, +1.6) | 44.8% | 56.0% |
-| 50% | 50% | 76.3% | 74.1% | +0.0 pts (-3.6, +3.6) | 68.6% | 51.4% |
+| 10% | 90% | 62.5% | 62.5% | -0.4 pts (-2.7, +2.0) | 13.0% | 50.0% |
+| 20% | 80% | 64.6% | 65.0% | +0.0 pts (-3.2, +2.9) | 26.9% | 51.8% |
+| 30% | 70% | 68.2% | 68.7% | +0.5 pts (-1.6, +2.8) | 42.6% | 54.8% |
+| 50% | 50% | 74.8% | 74.8% | -0.7 pts (-4.5, +2.8) | 67.6% | 52.1% |
 
-Validated filter (PASS = Very Low + Low risk): 29% of picks pass, accuracy 80.5% vs 62.4% for all picks (gain CI +1.4 to +34.2 pts; holdout 69.7% vs 60.3%) -> filter **validated**.
+Validated filter (PASS = Very Low + Low risk): 36% of picks pass, accuracy 81.2% vs 61.3% for all picks (gain CI +5.8 to +33.9 pts; holdout 79.5% vs 58.8%) -> filter **validated**.
 
 | Risk level | Historical n | Success rate (95% CI) | Holdout n | Holdout success |
 |---|---|---|---|---|
-| Very Low Risk | 39 | 84.6% (70.3%-92.8%) | 21 | 76.2% |
-| Low Risk | 43 | 76.7% (62.3%-86.8%) | 12 | 58.3% |
-| Moderate Risk | 76 | 68.4% (57.3%-77.8%) | 42 | 71.4% |
-| High Risk | 47 | 48.9% (35.3%-62.8%) | 28 | 53.6% |
-| Very High Risk | 74 | 44.6% (33.8%-55.9%) | 33 | 42.4% |
+| Very Low Risk | 53 | 84.9% (72.9%-92.1%) | 24 | 75.0% |
+| Low Risk | 48 | 77.1% (63.5%-86.7%) | 20 | 85.0% |
+| Moderate Risk | 69 | 62.3% (50.5%-72.8%) | 40 | 57.5% |
+| High Risk | 58 | 37.9% (26.6%-50.8%) | 30 | 36.7% |
+| Very High Risk | 51 | 47.1% (34.1%-60.5%) | 22 | 50.0% |
 
 | Group size | Groups (all) | All correct: observed / predicted | Groups (PASS only) | Observed / predicted |
 |---|---|---|---|---|
-| 2 | 139 | 38.1% / 39.3%  | 41 | 63.4% / 64.2% |
-| 3 | 93 | 20.4% / 24.8%  | 27 | 51.9% / 51.3% |
-| 5 | 55 | 7.3% / 9.8%  | 16 | 37.5% / 32.7% |
-| 10 | 27 | 0.0% / 0.9% (unreliable: <30 groups) | 8 | 25.0% / 10.7% |
+| 2 | 139 | 34.5% / 36.9%  | 50 | 64.0% / 67.0% |
+| 3 | 93 | 19.4% / 22.9%  | 33 | 48.5% / 54.5% |
+| 5 | 55 | 7.3% / 8.4%  | 20 | 20.0% / 36.4% |
+| 10 | 27 | 0.0% / 0.6% (unreliable: <30 groups) | 10 | 0.0% / 13.3% |
 
-Same-day error correlation (0 = independent): -0.0176.
+Same-day error correlation (0 = independent): -0.0348.
 
 Strategies on identical dates at the recorded price (279 priced picks; bookmaker margin included):
 
 | Strategy | Picks | Win rate | Losers removed | Avg price | Return per unit, singles (95% CI) | 2-leg hit / return | 3-leg hit / return | 5-leg hit / return |
 |---|---|---|---|---|---|---|---|---|
-| all picks | 279 | 62.4% | 0 | 1.77 | +0.048 (-0.037, +0.138) | 38.1% / +0.08 | 20.4% / -0.17 | 7.3% / -0.36 |
-| highest probability (same coverage) | 82 | 80.5% | 89 | 1.26 | -0.001 (-0.111, +0.101) | 63.4% / -0.04 | 51.9% / -0.01 (few) | 37.5% / +0.07 (few) |
-| risk filter: pass only | 82 | 80.5% | 89 | 1.26 | -0.000 (-0.115, +0.102) | 63.4% / -0.03 | 51.9% / -0.02 (few) | 37.5% / +0.08 (few) |
-| best meta-model (hybrid, same coverage) | 82 | 80.5% | 89 | 1.26 | +0.001 (-0.116, +0.103) | 65.9% / +0.01 | 51.9% / -0.01 (few) | 37.5% / +0.11 (few) |
-| positive expected value (deployed probability x price) | 162 | 61.1% | 42 | 1.86 | +0.097 (-0.019, +0.222) | 37.0% / +0.07 | 20.4% / -0.06 | 9.4% / +0.39 |
+| all picks | 279 | 61.3% | 0 | 1.79 | +0.033 (-0.051, +0.126) | 34.5% / -0.05 | 19.4% / -0.19 | 7.3% / -0.36 |
+| highest probability (same coverage) | 101 | 81.2% | 89 | 1.32 | +0.058 (-0.026, +0.136) | 64.0% / +0.07 | 48.5% / +0.08 | 20.0% / -0.25 (few) |
+| risk filter: pass only | 101 | 81.2% | 89 | 1.32 | +0.058 (-0.026, +0.136) | 64.0% / +0.07 | 48.5% / +0.08 | 20.0% / -0.25 (few) |
+| best meta-model (logit_conf, same coverage) | 101 | 79.2% | 87 | 1.31 | +0.020 (-0.077, +0.110) | 60.0% / +0.00 | 48.5% / +0.09 | 25.0% / -0.12 (few) |
+| positive expected value (deployed probability x price) | 156 | 66.0% | 55 | 1.70 | +0.040 (-0.066, +0.153) | 39.7% / -0.03 | 28.8% / +0.25 | 9.7% / +0.64 |
 
-Feature-family ablation (log loss, lower is better): logit_conf 0.6185, logit_conf_ctx 0.6232, logit_matchup 0.6331, logit_full 0.6399.
+Feature-family ablation (log loss, lower is better): logit_conf 0.6171, logit_conf_ctx 0.6190, logit_matchup 0.6274, logit_full 0.6303.
 
-**Games without a price (published = rating model)** -- 445 historical games, seasons 2022-23..2025-26; source: walk-forward Dixon-Coles + xG ratings pool (uncalibrated).
+**Games without a price (published = rating model)** -- 480 historical games, seasons 2022-23..2025-26; source: walk-forward selected model (xG not adopted; uncalibrated).
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| hybrid | 0.6420 | 0.2262 | 0.618 | 0.518 | 0.067 | 0.82 | 0.6420 |
-| logit_full | 0.6426 | 0.2265 | 0.637 | 0.495 | 0.070 | 0.78 | 0.6426 |
-| family_logit | 0.6432 | 0.2269 | 0.618 | 0.518 | 0.068 | 0.76 | 0.6432 |
-| logit_matchup | 0.6440 | 0.2272 | 0.629 | 0.504 | 0.072 | 0.80 | 0.6440 |
-| bucket | 0.6462 | 0.2276 | 0.623 | 0.451 | 0.054 | 0.88 | 0.6462 |
-| platt | 0.6478 | 0.2283 | 0.612 | 0.458 | 0.064 | 0.74 | 0.6478 |
-| logit_conf | 0.6500 | 0.2293 | 0.616 | 0.465 | 0.058 | 0.72 | 0.6500 |
-| logit_conf_ctx | 0.6515 | 0.2299 | 0.621 | 0.463 | 0.054 | 0.67 | 0.6515 |
-| raw | 0.6529 | 0.2308 | 0.612 | 0.458 | 0.079 | 0.73 | 0.6529 |
-| hgb_full | 0.6920 | 0.2441 | 0.590 | 0.451 | 0.098 | 0.33 | 0.6920 |
+| logit_full | 0.6274 | 0.2186 | 0.673 | 0.572 | 0.108 | 0.89 | 0.6274 |
+| hgb_full | 0.6280 | 0.2178 | 0.668 | 0.646 | 0.112 | 0.70 | 0.6280 |
+| logit_matchup | 0.6327 | 0.2212 | 0.666 | 0.579 | 0.083 | 0.85 | 0.6327 |
+| family_logit | 0.6329 | 0.2219 | 0.663 | 0.571 | 0.067 | 1.00 | 0.6329 |
+| hybrid | 0.6332 | 0.2220 | 0.663 | 0.571 | 0.047 | 0.91 | 0.6332 |
+| platt | 0.6334 | 0.2220 | 0.660 | 0.560 | 0.035 | 0.83 | 0.6334 |
+| logit_conf | 0.6377 | 0.2236 | 0.652 | 0.546 | 0.085 | 0.80 | 0.6377 |
+| logit_conf_ctx | 0.6390 | 0.2239 | 0.654 | 0.549 | 0.058 | 0.77 | 0.6390 |
+| raw | 0.6403 | 0.2254 | 0.660 | 0.560 | 0.067 | 1.20 | 0.6403 |
+| bucket | 0.6418 | 0.2256 | 0.626 | 0.478 | 0.027 | 0.88 | 0.6418 |
 
-Chosen on validation periods: meta = **hybrid**, strongest baseline = **bucket**. Meta gain in log loss over all 1 test periods: +0.0042 (95% CI -0.0254 to +0.0325), periods won 1/1, holdout (2025-26) gain +0.0042 -> **not validated**. Deployed policy: **bucket**.
+Chosen on validation periods: meta = **logit_full**, strongest baseline = **platt**. Meta gain in log loss over all 1 test periods: +0.0059 (95% CI -0.0092 to +0.0227), periods won 1/1, holdout (2025-26) gain +0.0059 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 62.9% | 62.1% | +3.2 pts (-0.7, +7.1) | 11.5% | 42.9% |
-| 20% | 80% | 64.5% | 64.5% | +0.0 pts (-6.6, +6.0) | 25.0% | 46.4% |
-| 30% | 70% | 67.0% | 66.0% | +0.0 pts (-5.9, +5.4) | 38.5% | 48.8% |
-| 50% | 50% | 71.0% | 71.0% | -2.9 pts (-13.1, +7.2) | 61.5% | 46.4% |
+| 10% | 90% | 63.8% | 63.8% | +0.0 pts (-3.0, +3.2) | 17.5% | 71.4% |
+| 20% | 80% | 65.2% | 65.2% | +0.9 pts (-5.3, +9.0) | 29.8% | 58.6% |
+| 30% | 70% | 66.3% | 66.3% | +4.0 pts (-2.7, +12.7) | 40.4% | 53.5% |
+| 50% | 50% | 72.2% | 72.2% | -1.4 pts (-9.4, +7.1) | 64.9% | 51.4% |
 
-Validated filter (PASS = Very Low + Low risk): 36% of picks pass, accuracy 76.0% vs 62.3% for all picks (gain CI -1.3 to +28.2 pts; holdout 76.0% vs 62.3%) -> filter **not validated**.
+Validated filter (PASS = Very Low + Low risk): 40% of picks pass, accuracy 75.9% vs 60.4% for all picks (gain CI +5.3 to +25.7 pts; holdout 75.9% vs 60.4%) -> filter **validated**.
 
 | Risk level | Historical n | Success rate (95% CI) | Holdout n | Holdout success |
 |---|---|---|---|---|
-| Very Low Risk | 25 | 84.0% (65.3%-93.6%) | 25 | 84.0% |
-| Low Risk | 25 | 68.0% (48.4%-82.8%) | 25 | 68.0% |
-| Moderate Risk | 13 | 61.5% (35.5%-82.3%) | 13 | 61.5% |
-| High Risk | 40 | 55.0% (39.8%-69.3%) | 40 | 55.0% |
-| Very High Risk | 35 | 51.4% (35.6%-67.0%) | 35 | 51.4% |
+| Very Low Risk | 29 | 75.9% (57.9%-87.8%) | 29 | 75.9% |
+| Low Risk | 29 | 75.9% (57.9%-87.8%) | 29 | 75.9% |
+| Moderate Risk | 28 | 53.6% (35.8%-70.5%) | 28 | 53.6% |
+| High Risk | 29 | 55.2% (37.5%-71.6%) | 29 | 55.2% |
+| Very High Risk | 29 | 41.4% (25.5%-59.3%) | 29 | 41.4% |
 
 | Group size | Groups (all) | All correct: observed / predicted | Groups (PASS only) | Observed / predicted |
 |---|---|---|---|---|
-| 2 | 69 | 40.6% / 35.0%  | 25 | 60.0% / 51.0% |
-| 3 | 46 | 19.6% / 20.8%  | 16 | 31.2% / 36.4% |
-| 5 | 27 | 3.7% / 7.2% (unreliable: <30 groups) | 10 | 20.0% / 18.6% |
-| 10 | 13 | 0.0% / 0.5% (unreliable: <30 groups) | 5 | 0.0% / 3.4% |
+| 2 | 72 | 37.5% / 35.9%  | 29 | 58.6% / 58.0% |
+| 3 | 48 | 16.7% / 22.0%  | 19 | 47.4% / 44.0% |
+| 5 | 28 | 3.6% / 7.6% (unreliable: <30 groups) | 11 | 18.2% / 24.6% |
+| 10 | 14 | 0.0% / 0.5% (unreliable: <30 groups) | 5 | 0.0% / 5.7% |
 
-Same-day error correlation (0 = independent): -0.0081.
-Feature-family ablation (log loss, lower is better): logit_full 0.6426, logit_matchup 0.6440, logit_conf 0.6500, logit_conf_ctx 0.6515.
+Same-day error correlation (0 = independent): -0.0076.
+Feature-family ablation (log loss, lower is better): logit_full 0.6274, logit_matchup 0.6327, logit_conf 0.6377, logit_conf_ctx 0.6390.
 
 ### Europa League
 
@@ -722,8 +722,8 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6426, logit_ma
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
 | platt | 0.6289 | 0.2202 | 0.668 | 0.532 | 0.019 | 1.10 | 0.6295 |
-| hybrid | 0.6313 | 0.2215 | 0.661 | 0.526 | 0.023 | 1.09 | 0.6283 |
-| family_logit | 0.6316 | 0.2214 | 0.661 | 0.526 | 0.028 | 1.14 | 0.6285 |
+| hybrid | 0.6314 | 0.2214 | 0.661 | 0.524 | 0.030 | 1.08 | 0.6282 |
+| family_logit | 0.6315 | 0.2214 | 0.661 | 0.526 | 0.025 | 1.11 | 0.6283 |
 | logit_conf | 0.6343 | 0.2228 | 0.656 | 0.537 | 0.021 | 1.00 | 0.6305 |
 | raw | 0.6368 | 0.2235 | 0.669 | 0.534 | 0.058 | 1.24 | 0.6435 |
 | logit_conf_ctx | 0.6387 | 0.2245 | 0.651 | 0.503 | 0.028 | 0.90 | 0.6322 |
@@ -732,13 +732,13 @@ Feature-family ablation (log loss, lower is better): logit_full 0.6426, logit_ma
 | logit_full | 0.6513 | 0.2297 | 0.631 | 0.490 | 0.037 | 0.71 | 0.6441 |
 | hgb_full | 0.6825 | 0.2423 | 0.606 | 0.476 | 0.094 | 0.42 | 0.6624 |
 
-Chosen on validation periods: meta = **hybrid**, strongest baseline = **platt**. Meta gain in log loss over all 2 test periods: -0.0025 (95% CI -0.0092 to +0.0035), periods won 1/2, holdout (2025-26) gain +0.0012 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **hybrid**, strongest baseline = **platt**. Meta gain in log loss over all 2 test periods: -0.0025 (95% CI -0.0089 to +0.0030), periods won 1/2, holdout (2025-26) gain +0.0013 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
-| 10% | 90% | 61.8% | 62.1% | +0.3 pts (-1.6, +2.2) | 13.8% | 55.3% |
+| 10% | 90% | 61.8% | 62.1% | +0.0 pts (-1.8, +1.9) | 13.8% | 55.3% |
 | 20% | 80% | 64.6% | 64.6% | +0.7 pts (-1.1, +2.6) | 28.9% | 57.9% |
-| 30% | 70% | 66.7% | 66.7% | -0.4 pts (-2.9, +1.9) | 41.4% | 55.3% |
+| 30% | 70% | 66.7% | 66.7% | -0.4 pts (-2.3, +1.5) | 41.4% | 55.3% |
 | 50% | 50% | 71.7% | 71.7% | +0.0 pts (-1.9, +2.1) | 64.5% | 51.6% |
 
 Validated filter (PASS = Very Low + Low risk): 41% of picks pass, accuracy 74.7% vs 60.1% for all picks (gain CI +4.9 to +25.3 pts; holdout 71.4% vs 63.2%) -> filter **validated**.
@@ -767,7 +767,7 @@ Strategies on identical dates at the recorded price (381 priced picks; bookmaker
 | all picks | 381 | 60.1% | 0 | 1.86 | +0.061 (-0.011, +0.125) | 35.8% / +0.13 | 20.5% / +0.12 | 9.2% / +0.45 |
 | highest probability (same coverage) | 158 | 74.7% | 112 | 1.46 | +0.080 (+0.020, +0.136) | 50.6% / +0.02 | 38.5% / +0.12 | 6.5% / -0.70 |
 | risk filter: pass only | 158 | 74.7% | 112 | 1.46 | +0.080 (+0.019, +0.138) | 55.7% / +0.17 | 32.7% / -0.02 | 6.5% / -0.71 |
-| best meta-model (hybrid, same coverage) | 158 | 72.8% | 109 | 1.47 | +0.052 (-0.028, +0.117) | 50.6% / +0.06 | 26.9% / -0.19 | 9.7% / -0.44 |
+| best meta-model (hybrid, same coverage) | 158 | 73.4% | 110 | 1.47 | +0.061 (-0.017, +0.130) | 49.4% / +0.00 | 32.7% / -0.00 | 6.5% / -0.61 |
 | positive expected value (deployed probability x price) | 379 | 59.9% | 0 | 1.86 | +0.057 (-0.014, +0.121) | 37.0% / +0.20 | 20.6% / +0.19 | 2.7% / -0.55 |
 
 Feature-family ablation (log loss, lower is better): logit_conf 0.6343, logit_conf_ctx 0.6387, logit_matchup 0.6495, logit_full 0.6513.
@@ -776,8 +776,8 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6343, logit_co
 
 | Candidate | Log loss | Brier | AUROC | AUPRC | ECE | Calib. slope | Holdout log loss |
 |---|---|---|---|---|---|---|---|
-| hybrid | 0.6179 | 0.2155 | 0.699 | 0.602 | 0.082 | 1.26 | 0.6179 |
-| family_logit | 0.6207 | 0.2163 | 0.699 | 0.602 | 0.084 | 1.49 | 0.6207 |
+| hybrid | 0.6173 | 0.2153 | 0.699 | 0.605 | 0.082 | 1.33 | 0.6173 |
+| family_logit | 0.6196 | 0.2159 | 0.699 | 0.605 | 0.086 | 1.50 | 0.6196 |
 | logit_full | 0.6243 | 0.2173 | 0.697 | 0.621 | 0.107 | 1.01 | 0.6243 |
 | platt | 0.6271 | 0.2189 | 0.697 | 0.615 | 0.084 | 1.87 | 0.6271 |
 | logit_matchup | 0.6286 | 0.2183 | 0.702 | 0.600 | 0.088 | 1.01 | 0.6286 |
@@ -787,14 +787,14 @@ Feature-family ablation (log loss, lower is better): logit_conf 0.6343, logit_co
 | logit_conf | 0.6366 | 0.2227 | 0.679 | 0.563 | 0.064 | 1.08 | 0.6366 |
 | hgb_full | 0.6651 | 0.2351 | 0.656 | 0.557 | 0.089 | 0.65 | 0.6651 |
 
-Chosen on validation periods: meta = **hybrid**, strongest baseline = **platt**. Meta gain in log loss over all 1 test periods: +0.0093 (95% CI -0.0068 to +0.0263), periods won 1/1, holdout (2025-26) gain +0.0093 -> **not validated**. Deployed policy: **platt**.
+Chosen on validation periods: meta = **hybrid**, strongest baseline = **platt**. Meta gain in log loss over all 1 test periods: +0.0098 (95% CI -0.0061 to +0.0262), periods won 1/1, holdout (2025-26) gain +0.0098 -> **not validated**. Deployed policy: **platt**.
 
 | Rejected | Coverage | Retained acc. (policy) | Retained acc. (raw prob.) | Best meta vs raw (95% CI) | Error capture | Rejection precision |
 |---|---|---|---|---|---|---|
 | 10% | 90% | 63.1% | 63.1% | +0.8 pts (-1.6, +3.3) | 17.2% | 71.4% |
-| 20% | 80% | 63.5% | 63.5% | +3.5 pts (+0.0, +8.0) | 27.6% | 55.2% |
-| 30% | 70% | 68.3% | 68.3% | +2.0 pts (-4.7, +8.4) | 44.8% | 60.5% |
-| 50% | 50% | 73.6% | 73.6% | -1.4 pts (-11.8, +8.3) | 67.2% | 54.2% |
+| 20% | 80% | 63.5% | 63.5% | +3.5 pts (-0.9, +8.3) | 27.6% | 55.2% |
+| 30% | 70% | 68.3% | 68.3% | +1.0 pts (-4.5, +6.5) | 44.8% | 60.5% |
+| 50% | 50% | 73.6% | 73.6% | -1.4 pts (-11.9, +8.6) | 67.2% | 54.2% |
 
 Validated filter (PASS = Very Low + Low risk): 40% of picks pass, accuracy 74.1% vs 59.7% for all picks (gain CI -0.7 to +29.6 pts; holdout 74.1% vs 59.7%) -> filter **not validated**.
 

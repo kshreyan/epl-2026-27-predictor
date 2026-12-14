@@ -1,6 +1,6 @@
 # UEFA Conference League -- model review
 
-Generated 2026-12-13T21:34:35+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:20+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 

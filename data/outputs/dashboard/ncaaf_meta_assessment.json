@@ -1,12 +1,12 @@
 {
  "league": "ncaaf",
- "generated_at": "2026-12-13T09:52:51+00:00",
+ "generated_at": "2026-12-14T01:41:50+00:00",
  "policies": {
   "market": {
    "policy": "platt",
    "meta_validated": false,
    "filter_validated": true,
-   "version": "de61f3147b1c",
+   "version": "8468f48ff627",
    "trained_through": "2025-12-13",
    "thresholds": [
     0.09223933595565113,
@@ -19,7 +19,7 @@
    "policy": "platt",
    "meta_validated": false,
    "filter_validated": true,
-   "version": "07efcd2c98db",
+   "version": "00b4cc68f30c",
    "trained_through": "2025-12-13",
    "thresholds": [
     0.237276861584903,
@@ -46,7 +46,7 @@
    },
    "base_win_probability": 0.6848,
    "market_probability": 0.6848,
-   "model_only_probability": 0.6032,
+   "model_only_probability": 0.5545,
    "meta_failure_probability": 0.3102,
    "meta_success_probability": 0.6898,
    "probability_adjustment": 0.005,
@@ -70,8 +70,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W16_401874404_NorthTexasMeanGreen_BuffaloBulls",
@@ -83,18 +83,18 @@
    "original_pick": "North Texas Mean Green",
    "original_outcome": "home_win",
    "original_probabilities": {
-    "home_win": 0.7085,
+    "home_win": 0.6914,
     "draw": 0.0,
-    "away_win": 0.2915
+    "away_win": 0.3086
    },
-   "base_win_probability": 0.7085,
+   "base_win_probability": 0.6914,
    "market_probability": null,
    "model_only_probability": null,
-   "meta_failure_probability": 0.2733,
-   "meta_success_probability": 0.7267,
-   "probability_adjustment": 0.0182,
-   "uncertainty_low": 0.7153,
-   "uncertainty_high": 0.7329,
+   "meta_failure_probability": 0.2908,
+   "meta_success_probability": 0.7092,
+   "probability_adjustment": 0.0178,
+   "uncertainty_low": 0.6975,
+   "uncertainty_high": 0.7157,
    "risk_level": "Low Risk",
    "filter_status": "MODEL NOT VALIDATED",
    "average_price": null,
@@ -104,7 +104,7 @@
    "historical_comparable_n": 606,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 71% for the pick (the only input of the deployed platt policy)"
+    "published probability 69% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)",
@@ -114,8 +114,8 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "07efcd2c98db",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "00b4cc68f30c",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W16_401932016_FresnoStateBulldogs_SouthAlabamaJaguars",
@@ -133,7 +133,7 @@
    },
    "base_win_probability": 0.6335,
    "market_probability": 0.6335,
-   "model_only_probability": 0.6073,
+   "model_only_probability": 0.568,
    "meta_failure_probability": 0.3758,
    "meta_success_probability": 0.6242,
    "probability_adjustment": -0.0093,
@@ -157,8 +157,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W16_401874405_FloridaAtlanticOwls_UConnHuskies",
@@ -176,7 +176,7 @@
    },
    "base_win_probability": 0.5704,
    "market_probability": 0.5704,
-   "model_only_probability": 0.4785,
+   "model_only_probability": 0.4194,
    "meta_failure_probability": 0.4573,
    "meta_success_probability": 0.5427,
    "probability_adjustment": -0.0277,
@@ -200,8 +200,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W16_401874406_AlabamaCrimsonTide_CincinnatiBearcats",
@@ -219,7 +219,7 @@
    },
    "base_win_probability": 0.8075,
    "market_probability": 0.8075,
-   "model_only_probability": 0.8486,
+   "model_only_probability": 0.9187,
    "meta_failure_probability": 0.1628,
    "meta_success_probability": 0.8372,
    "probability_adjustment": 0.0297,
@@ -243,8 +243,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W16_401874295_BYUCougars_IndianaHoosiers",
@@ -262,7 +262,7 @@
    },
    "base_win_probability": 0.5291,
    "market_probability": 0.5291,
-   "model_only_probability": 0.4539,
+   "model_only_probability": 0.419,
    "meta_failure_probability": 0.5104,
    "meta_success_probability": 0.4896,
    "probability_adjustment": -0.0395,
@@ -286,8 +286,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874296_TennesseeVolunteers_IowaHawkeyes",
@@ -305,7 +305,7 @@
    },
    "base_win_probability": 0.6409,
    "market_probability": 0.6409,
-   "model_only_probability": 0.5994,
+   "model_only_probability": 0.5691,
    "meta_failure_probability": 0.3662,
    "meta_success_probability": 0.6338,
    "probability_adjustment": -0.0071,
@@ -329,8 +329,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874297_TexasLonghorns_BoiseStateBroncos",
@@ -348,7 +348,7 @@
    },
    "base_win_probability": 0.8966,
    "market_probability": 0.8966,
-   "model_only_probability": 0.7329,
+   "model_only_probability": 0.7946,
    "meta_failure_probability": 0.0715,
    "meta_success_probability": 0.9285,
    "probability_adjustment": 0.0319,
@@ -372,8 +372,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874298_MiamiHurricanes_TexasTechRedRaiders",
@@ -391,7 +391,7 @@
    },
    "base_win_probability": 0.6999,
    "market_probability": 0.6999,
-   "model_only_probability": 0.6123,
+   "model_only_probability": 0.5784,
    "meta_failure_probability": 0.2912,
    "meta_success_probability": 0.7088,
    "probability_adjustment": 0.0089,
@@ -415,8 +415,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874407_MiddleTennesseeBlueRaiders_AppStateMountaineers",
@@ -428,18 +428,18 @@
    "original_pick": "App State Mountaineers",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.485,
+    "home_win": 0.4847,
     "draw": 0.0,
-    "away_win": 0.515
+    "away_win": 0.5153
    },
-   "base_win_probability": 0.515,
+   "base_win_probability": 0.5153,
    "market_probability": null,
    "model_only_probability": null,
-   "meta_failure_probability": 0.4753,
-   "meta_success_probability": 0.5247,
+   "meta_failure_probability": 0.475,
+   "meta_success_probability": 0.525,
    "probability_adjustment": 0.0097,
-   "uncertainty_low": 0.5098,
-   "uncertainty_high": 0.534,
+   "uncertainty_low": 0.5102,
+   "uncertainty_high": 0.5343,
    "risk_level": "Very High Risk",
    "filter_status": "MODEL NOT VALIDATED",
    "average_price": null,
@@ -459,8 +459,8 @@
    "data_quality": "model only (no market price)",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "07efcd2c98db",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "00b4cc68f30c",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874408_TexasStateBobcats_WesternMichiganBroncos",
@@ -478,7 +478,7 @@
    },
    "base_win_probability": 0.7772,
    "market_probability": 0.7772,
-   "model_only_probability": 0.6118,
+   "model_only_probability": 0.5928,
    "meta_failure_probability": 0.1974,
    "meta_success_probability": 0.8026,
    "probability_adjustment": 0.0254,
@@ -502,8 +502,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874409_Miami(OH)RedHawks_DelawareBlueHens",
@@ -521,7 +521,7 @@
    },
    "base_win_probability": 0.5639,
    "market_probability": 0.5639,
-   "model_only_probability": 0.4718,
+   "model_only_probability": 0.4535,
    "meta_failure_probability": 0.4656,
    "meta_success_probability": 0.5344,
    "probability_adjustment": -0.0295,
@@ -545,8 +545,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874410_GeorgiaSouthernEagles_ToledoRockets",
@@ -564,7 +564,7 @@
    },
    "base_win_probability": 0.7153,
    "market_probability": 0.7153,
-   "model_only_probability": 0.6043,
+   "model_only_probability": 0.6257,
    "meta_failure_probability": 0.272,
    "meta_success_probability": 0.728,
    "probability_adjustment": 0.0127,
@@ -588,8 +588,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874411_WashingtonHuskies_ArizonaStateSunDevils",
@@ -607,7 +607,7 @@
    },
    "base_win_probability": 0.6486,
    "market_probability": 0.6486,
-   "model_only_probability": 0.6445,
+   "model_only_probability": 0.7234,
    "meta_failure_probability": 0.3563,
    "meta_success_probability": 0.6437,
    "probability_adjustment": -0.0049,
@@ -631,8 +631,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874412_JacksonvilleStateGamecocks_LouisianaRagin'Cajuns",
@@ -650,7 +650,7 @@
    },
    "base_win_probability": 0.5419,
    "market_probability": 0.5419,
-   "model_only_probability": 0.4715,
+   "model_only_probability": 0.5177,
    "meta_failure_probability": 0.494,
    "meta_success_probability": 0.506,
    "probability_adjustment": -0.0359,
@@ -674,8 +674,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874413_AirForceFalcons_UTSARoadrunners",
@@ -693,7 +693,7 @@
    },
    "base_win_probability": 0.7191,
    "market_probability": 0.7191,
-   "model_only_probability": 0.4887,
+   "model_only_probability": 0.4234,
    "meta_failure_probability": 0.2673,
    "meta_success_probability": 0.7327,
    "probability_adjustment": 0.0136,
@@ -717,8 +717,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401915245_OregonStateBeavers_StanfordCardinal",
@@ -736,7 +736,7 @@
    },
    "base_win_probability": 0.5419,
    "market_probability": 0.5419,
-   "model_only_probability": 0.6698,
+   "model_only_probability": 0.6378,
    "meta_failure_probability": 0.494,
    "meta_success_probability": 0.506,
    "probability_adjustment": -0.0359,
@@ -760,8 +760,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874414_NewMexicoLobos_LibertyFlames",
@@ -779,7 +779,7 @@
    },
    "base_win_probability": 0.5817,
    "market_probability": 0.5817,
-   "model_only_probability": 0.4875,
+   "model_only_probability": 0.4497,
    "meta_failure_probability": 0.4427,
    "meta_success_probability": 0.5573,
    "probability_adjustment": -0.0244,
@@ -803,8 +803,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874415_TulaneGreenWave_WyomingCowboys",
@@ -822,7 +822,7 @@
    },
    "base_win_probability": 0.5502,
    "market_probability": 0.5502,
-   "model_only_probability": 0.4476,
+   "model_only_probability": 0.4524,
    "meta_failure_probability": 0.4833,
    "meta_success_probability": 0.5167,
    "probability_adjustment": -0.0335,
@@ -846,8 +846,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W17_401874416_UNLVRebels_SanDiegoStateAztecs",
@@ -865,7 +865,7 @@
    },
    "base_win_probability": 0.5437,
    "market_probability": 0.5437,
-   "model_only_probability": 0.5959,
+   "model_only_probability": 0.6044,
    "meta_failure_probability": 0.4916,
    "meta_success_probability": 0.5084,
    "probability_adjustment": -0.0353,
@@ -889,8 +889,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874417_NorthwesternWildcats_VirginiaCavaliers",
@@ -908,7 +908,7 @@
    },
    "base_win_probability": 0.5179,
    "market_probability": 0.5179,
-   "model_only_probability": 0.6238,
+   "model_only_probability": 0.5338,
    "meta_failure_probability": 0.5246,
    "meta_success_probability": 0.4754,
    "probability_adjustment": -0.0425,
@@ -932,8 +932,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874418_PittsburghPanthers_JamesMadisonDukes",
@@ -951,7 +951,7 @@
    },
    "base_win_probability": 0.6078,
    "market_probability": 0.6078,
-   "model_only_probability": 0.7238,
+   "model_only_probability": 0.8468,
    "meta_failure_probability": 0.4089,
    "meta_success_probability": 0.5911,
    "probability_adjustment": -0.0167,
@@ -975,8 +975,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874419_NorthCarolinaTarHeels_IllinoisFightingIllini",
@@ -994,7 +994,7 @@
    },
    "base_win_probability": 0.6725,
    "market_probability": 0.6725,
-   "model_only_probability": 0.4939,
+   "model_only_probability": 0.4708,
    "meta_failure_probability": 0.3258,
    "meta_success_probability": 0.6742,
    "probability_adjustment": 0.0017,
@@ -1018,8 +1018,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874420_CentralMichiganChippewas_MarshallThunderingHerd",
@@ -1037,7 +1037,7 @@
    },
    "base_win_probability": 0.5723,
    "market_probability": 0.5723,
-   "model_only_probability": 0.4851,
+   "model_only_probability": 0.4859,
    "meta_failure_probability": 0.4548,
    "meta_success_probability": 0.5452,
    "probability_adjustment": -0.0271,
@@ -1061,8 +1061,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874422_UCFKnights_MinnesotaGoldenGophers",
@@ -1080,7 +1080,7 @@
    },
    "base_win_probability": 0.5967,
    "market_probability": 0.5967,
-   "model_only_probability": 0.5305,
+   "model_only_probability": 0.5055,
    "meta_failure_probability": 0.4233,
    "meta_success_probability": 0.5767,
    "probability_adjustment": -0.02,
@@ -1104,8 +1104,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874423_VirginiaTechHokies_ArmyBlackKnights",
@@ -1123,7 +1123,7 @@
    },
    "base_win_probability": 0.5839,
    "market_probability": 0.5839,
-   "model_only_probability": 0.3961,
+   "model_only_probability": 0.2653,
    "meta_failure_probability": 0.4398,
    "meta_success_probability": 0.5602,
    "probability_adjustment": -0.0237,
@@ -1147,8 +1147,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401915453_ArizonaWildcats_DukeBlueDevils",
@@ -1166,7 +1166,7 @@
    },
    "base_win_probability": 0.6412,
    "market_probability": 0.6412,
-   "model_only_probability": 0.5968,
+   "model_only_probability": 0.6237,
    "meta_failure_probability": 0.3658,
    "meta_success_probability": 0.6342,
    "probability_adjustment": -0.007,
@@ -1190,8 +1190,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874424_SouthCarolinaGamecocks_EastCarolinaPirates",
@@ -1209,7 +1209,7 @@
    },
    "base_win_probability": 0.8014,
    "market_probability": 0.8014,
-   "model_only_probability": 0.6714,
+   "model_only_probability": 0.6105,
    "meta_failure_probability": 0.1696,
    "meta_success_probability": 0.8304,
    "probability_adjustment": 0.029,
@@ -1233,8 +1233,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874425_ClemsonTigers_OklahomaStateCowboys",
@@ -1252,7 +1252,7 @@
    },
    "base_win_probability": 0.5386,
    "market_probability": 0.5386,
-   "model_only_probability": 0.4754,
+   "model_only_probability": 0.4667,
    "meta_failure_probability": 0.4982,
    "meta_success_probability": 0.5018,
    "probability_adjustment": -0.0368,
@@ -1276,8 +1276,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874426_OregonDucks_HoustonCougars",
@@ -1295,7 +1295,7 @@
    },
    "base_win_probability": 0.6218,
    "market_probability": 0.6218,
-   "model_only_probability": 0.6895,
+   "model_only_probability": 0.7264,
    "meta_failure_probability": 0.3908,
    "meta_success_probability": 0.6092,
    "probability_adjustment": -0.0126,
@@ -1319,8 +1319,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874427_AuburnTigers_LouisvilleCardinals",
@@ -1338,7 +1338,7 @@
    },
    "base_win_probability": 0.699,
    "market_probability": 0.699,
-   "model_only_probability": 0.4438,
+   "model_only_probability": 0.3922,
    "meta_failure_probability": 0.2924,
    "meta_success_probability": 0.7076,
    "probability_adjustment": 0.0086,
@@ -1362,8 +1362,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874428_KentuckyWildcats_PennStateNittanyLions",
@@ -1381,7 +1381,7 @@
    },
    "base_win_probability": 0.5773,
    "market_probability": 0.5773,
-   "model_only_probability": 0.398,
+   "model_only_probability": 0.2593,
    "meta_failure_probability": 0.4483,
    "meta_success_probability": 0.5517,
    "probability_adjustment": -0.0256,
@@ -1405,8 +1405,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874429_NebraskaCornhuskers_FloridaGators",
@@ -1424,7 +1424,7 @@
    },
    "base_win_probability": 0.5668,
    "market_probability": 0.5668,
-   "model_only_probability": 0.4606,
+   "model_only_probability": 0.516,
    "meta_failure_probability": 0.4619,
    "meta_success_probability": 0.5381,
    "probability_adjustment": -0.0287,
@@ -1448,8 +1448,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874396_UCLABruins_SMUMustangs",
@@ -1467,7 +1467,7 @@
    },
    "base_win_probability": 0.6405,
    "market_probability": 0.6405,
-   "model_only_probability": 0.5304,
+   "model_only_probability": 0.5168,
    "meta_failure_probability": 0.3667,
    "meta_success_probability": 0.6333,
    "probability_adjustment": -0.0072,
@@ -1491,8 +1491,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874430_OleMissRebels_USCTrojans",
@@ -1510,7 +1510,7 @@
    },
    "base_win_probability": 0.5104,
    "market_probability": 0.5104,
-   "model_only_probability": 0.4823,
+   "model_only_probability": 0.5694,
    "meta_failure_probability": 0.5342,
    "meta_success_probability": 0.4658,
    "probability_adjustment": -0.0446,
@@ -1534,8 +1534,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W18_401874431_MissouriTigers_BaylorBears",
@@ -1553,7 +1553,7 @@
    },
    "base_win_probability": 0.5897,
    "market_probability": 0.5897,
-   "model_only_probability": 0.5295,
+   "model_only_probability": 0.5076,
    "meta_failure_probability": 0.4323,
    "meta_success_probability": 0.5677,
    "probability_adjustment": -0.022,
@@ -1577,8 +1577,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W19_401874432_WisconsinBadgers_OklahomaSooners",
@@ -1596,7 +1596,7 @@
    },
    "base_win_probability": 0.6328,
    "market_probability": 0.6328,
-   "model_only_probability": 0.5621,
+   "model_only_probability": 0.6682,
    "meta_failure_probability": 0.3767,
    "meta_success_probability": 0.6233,
    "probability_adjustment": -0.0095,
@@ -1620,8 +1620,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W19_401874433_LouisianaTechBulldogs_MemphisTigers",
@@ -1639,7 +1639,7 @@
    },
    "base_win_probability": 0.5993,
    "market_probability": 0.5993,
-   "model_only_probability": 0.5809,
+   "model_only_probability": 0.6187,
    "meta_failure_probability": 0.4199,
    "meta_success_probability": 0.5801,
    "probability_adjustment": -0.0192,
@@ -1663,8 +1663,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W19_401923399_NorthDakotaStateBison_OhioBobcats",
@@ -1682,7 +1682,7 @@
    },
    "base_win_probability": 0.7643,
    "market_probability": 0.7643,
-   "model_only_probability": 0.6724,
+   "model_only_probability": 0.7367,
    "meta_failure_probability": 0.2126,
    "meta_success_probability": 0.7874,
    "probability_adjustment": 0.0231,
@@ -1706,8 +1706,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   },
   {
    "match_id": "NCAAF2627_W19_401874395_LSUTigers_IowaStateCyclones",
@@ -1725,7 +1725,7 @@
    },
    "base_win_probability": 0.6716,
    "market_probability": 0.6716,
-   "model_only_probability": 0.7098,
+   "model_only_probability": 0.7159,
    "meta_failure_probability": 0.327,
    "meta_success_probability": 0.673,
    "probability_adjustment": 0.0014,
@@ -1749,8 +1749,8 @@
    "data_quality": "market price + model",
    "policy": "platt",
    "meta_model_validated": false,
-   "artifact_version": "de61f3147b1c",
-   "last_updated": "2026-12-13T07:10:12+00:00"
+   "artifact_version": "8468f48ff627",
+   "last_updated": "2026-12-13T21:33:07+00:00"
   }
  ],
  "prospective": {

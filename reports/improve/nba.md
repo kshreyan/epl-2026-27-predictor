@@ -1,6 +1,6 @@
 # NBA -- model review
 
-Generated 2026-12-13T21:34:38+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:24+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -54,7 +54,6 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 | Date | Match | Score | Result | Our pick | Our p(result) | Market p(result) | Attribution |
 |---|---|---|---|---|---|---|---|
 | 2026-12-10 | Sacramento Kings v Minnesota Timberwolves | 109-106 | home_win | away_win | 0.1949 | 0.2184 | upset |
-| 2026-12-06 | New York Knicks v Washington Wizards | 112-115 | away_win | home_win | 0.2191 | 0.2406 | upset |
 | 2026-12-10 | Orlando Magic v Chicago Bulls | 101-106 | away_win | home_win | 0.2352 | 0.2548 | upset |
 | 2026-12-10 | Los Angeles Lakers v Utah Jazz | 119-120 | away_win | home_win | 0.3132 | 0.3275 | upset |
 | 2026-12-10 | Washington Wizards v Indiana Pacers | 106-105 | home_win | away_win | 0.3424 | 0.3548 | upset |
@@ -63,13 +62,14 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 | 2026-12-11 | Boston Celtics v San Antonio Spurs | 94-84 | home_win | away_win | 0.4309 | 0.4375 | upset |
 | 2026-12-10 | Golden State Warriors v Denver Nuggets | 142-117 | home_win | away_win | 0.4565 | 0.4616 | upset |
 | 2026-12-12 | Philadelphia 76ers v Orlando Magic | 100-118 | away_win | home_win | 0.4573 | 0.4623 | upset |
-| 2026-12-06 | Cleveland Cavaliers v Orlando Magic | 105-118 | away_win | home_win | 0.4714 | 0.4755 | upset |
 | 2026-12-12 | Portland Trail Blazers v Atlanta Hawks | 114-121 | away_win | home_win | 0.4729 | 0.477 | upset |
 | 2026-12-07 | Chicago Bulls v Brooklyn Nets | 91-118 | away_win | home_win | 0.4738 | 0.4757 | upset |
 | 2026-12-10 | Brooklyn Nets v New Orleans Pelicans | 121-116 | home_win | away_win | 0.4747 | 0.4787 | upset |
-| 2026-12-06 | Oklahoma City Thunder v Los Angeles Lakers | 113-117 | away_win | home_win | 0.4753 | 0.477 | upset |
 | 2026-12-12 | Phoenix Suns v Minnesota Timberwolves | 119-131 | away_win | away_win | 0.5135 | 0.5148 | correct |
 | 2026-12-12 | Washington Wizards v Charlotte Hornets | 90-96 | away_win | away_win | 0.5168 | 0.5182 | correct |
 | 2026-12-12 | Miami Heat v New York Knicks | 104-98 | home_win | home_win | 0.5323 | 0.5326 | correct |
 | 2026-12-10 | Dallas Mavericks v Portland Trail Blazers | 129-95 | home_win | home_win | 0.5356 | 0.5356 | correct |
 | 2026-12-07 | Indiana Pacers v Miami Heat | 138-110 | home_win | home_win | 0.5399 | 0.5373 | correct |
+| 2026-12-10 | Miami Heat v Cleveland Cavaliers | 139-89 | home_win | home_win | 0.5556 | 0.5543 | correct |
+| 2026-12-07 | New Orleans Pelicans v Golden State Warriors | 119-120 | away_win | away_win | 0.5685 | 0.5639 | correct |
+| 2026-12-10 | Phoenix Suns v Oklahoma City Thunder | 104-123 | away_win | away_win | 0.6014 | 0.5973 | correct |

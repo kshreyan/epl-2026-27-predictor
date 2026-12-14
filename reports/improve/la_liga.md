@@ -1,6 +1,6 @@
 # La Liga -- model review
 
-Generated 2026-12-13T21:34:24+00:00. Active correction: **identity**.
+Generated 2026-12-14T01:39:03+00:00. Active correction: **identity**.
 
 ## Season scorecard (published pre-kickoff predictions)
 
@@ -57,13 +57,9 @@ Gate vs the champion (identity): one-sided paired bootstrap, Bonferroni across 5
 | Date | Match | Score | Result | Our pick | Our p(result) | Market p(result) | Attribution |
 |---|---|---|---|---|---|---|---|
 | 2026-12-12 | Real Betis v R. Racing Club | 1-1 | draw | home_win | 0.1818 | 0.1818 | upset |
-| 2026-12-06 | Atlético de Madrid v Real Betis | 5-6 | away_win | home_win | 0.1917 | 0.1917 | upset |
-| 2026-12-06 | Athletic Club v Real Madrid | 1-1 | draw | away_win | 0.2034 | 0.2034 | upset |
 | 2026-12-11 | Elche CF v Sevilla FC | 0-0 | draw | away_win | 0.2707 | 0.2707 | upset |
 | 2026-12-12 | Levante UD v Deportivo Alavés | 3-3 | draw | home_win | 0.2799 | 0.2799 | upset |
-| 2026-12-06 | Getafe CF v Valencia CF | 0-3 | away_win | home_win | 0.3119 | 0.3119 | upset |
 | 2026-12-09 | Rayo Vallecano v Athletic Club | 0-5 | away_win | home_win | 0.3462 | 0.4072 | model_error |
-| 2026-12-06 | CA Osasuna v Elche CF | 2-0 | home_win | home_win | 0.4738 | 0.4738 | correct |
 | 2026-12-12 | Villarreal CF v Rayo Vallecano | 2-0 | home_win | home_win | 0.5706 | 0.5705 | correct |
 | 2026-12-07 | Sevilla FC v Málaga CF | 6-1 | home_win | home_win | 0.6716 | 0.6716 | correct |
 | 2026-12-12 | Málaga CF v FC Barcelona | 0-6 | away_win | away_win | 0.8476 | 0.8476 | correct |
