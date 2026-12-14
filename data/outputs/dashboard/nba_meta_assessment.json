@@ -1,6 +1,6 @@
 {
  "league": "nba",
- "generated_at": "2026-12-14T01:41:50+00:00",
+ "generated_at": "2026-12-14T01:43:19+00:00",
  "policies": {
   "market": {
    "policy": "platt",
@@ -40,28 +40,28 @@
    "original_pick": "New Orleans Pelicans",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.3626,
+    "home_win": 0.3553,
     "draw": 0.005,
-    "away_win": 0.6324
+    "away_win": 0.6397
    },
-   "base_win_probability": 0.6324,
-   "market_probability": 0.6324,
+   "base_win_probability": 0.6397,
+   "market_probability": 0.6397,
    "model_only_probability": 0.5687,
-   "meta_failure_probability": 0.3836,
-   "meta_success_probability": 0.6164,
-   "probability_adjustment": -0.016,
-   "uncertainty_low": 0.594,
-   "uncertainty_high": 0.6284,
+   "meta_failure_probability": 0.3759,
+   "meta_success_probability": 0.6241,
+   "probability_adjustment": -0.0156,
+   "uncertainty_low": 0.6023,
+   "uncertainty_high": 0.6344,
    "risk_level": "Moderate Risk",
    "filter_status": "REQUIRES REVIEW",
-   "average_price": 1.523,
-   "expected_value_at_average_price": -0.061,
-   "line_movement": 0.0277,
+   "average_price": 1.508,
+   "expected_value_at_average_price": -0.0586,
+   "line_movement": 0.035,
    "historical_comparable_accuracy": 0.7830188679245282,
    "historical_comparable_n": 106,
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
-    "published probability 63% for the pick (the only input of the deployed platt policy)"
+    "published probability 64% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)"
@@ -70,7 +70,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "0311f7bf4427",
-   "last_updated": "2026-12-13T23:46:18+00:00"
+   "last_updated": "2026-12-14T01:43:00+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910106_OrlandoMagic_Philadelphia76ers",
@@ -82,23 +82,23 @@
    "original_pick": "Philadelphia 76ers",
    "original_outcome": "away_win",
    "original_probabilities": {
-    "home_win": 0.4326,
+    "home_win": 0.4336,
     "draw": 0.0,
-    "away_win": 0.5674
+    "away_win": 0.5664
    },
-   "base_win_probability": 0.5674,
-   "market_probability": 0.5674,
+   "base_win_probability": 0.5664,
+   "market_probability": 0.5664,
    "model_only_probability": 0.4589,
-   "meta_failure_probability": 0.452,
-   "meta_success_probability": 0.548,
-   "probability_adjustment": -0.0194,
-   "uncertainty_low": 0.5208,
-   "uncertainty_high": 0.5619,
+   "meta_failure_probability": 0.4531,
+   "meta_success_probability": 0.5469,
+   "probability_adjustment": -0.0195,
+   "uncertainty_low": 0.5197,
+   "uncertainty_high": 0.5608,
    "risk_level": "High Risk",
    "filter_status": "FAILS VALIDATED FILTER",
-   "average_price": 1.67,
-   "expected_value_at_average_price": -0.0851,
-   "line_movement": -0.003,
+   "average_price": 1.689,
+   "expected_value_at_average_price": -0.0764,
+   "line_movement": -0.004,
    "historical_comparable_accuracy": 0.6296296296296297,
    "historical_comparable_n": 108,
    "risk_factors_increasing": [],
@@ -112,7 +112,7 @@
    "policy": "platt",
    "meta_model_validated": false,
    "artifact_version": "0311f7bf4427",
-   "last_updated": "2026-12-13T23:46:18+00:00"
+   "last_updated": "2026-12-14T01:43:00+00:00"
   },
   {
    "match_id": "NBA2627_W08_401910105_DetroitPistons_BrooklynNets",
@@ -244,6 +244,48 @@
    "last_updated": "2026-12-13T07:10:01+00:00"
   },
   {
+   "match_id": "NBA2627_W08_401910110_MemphisGrizzlies_GoldenStateWarriors",
+   "kickoff_utc": "2026-12-15T01:00:00+00:00",
+   "league": "nba",
+   "home_team": "Memphis Grizzlies",
+   "away_team": "Golden State Warriors",
+   "regime": "market",
+   "original_pick": "Golden State Warriors",
+   "original_outcome": "away_win",
+   "original_probabilities": {
+    "home_win": 0.4614,
+    "draw": 0.0,
+    "away_win": 0.5386
+   },
+   "base_win_probability": 0.5386,
+   "market_probability": 0.5386,
+   "model_only_probability": 0.3528,
+   "meta_failure_probability": 0.4822,
+   "meta_success_probability": 0.5178,
+   "probability_adjustment": -0.0208,
+   "uncertainty_low": 0.4885,
+   "uncertainty_high": 0.537,
+   "risk_level": "Very High Risk",
+   "filter_status": "FAILS VALIDATED FILTER",
+   "average_price": 1.769,
+   "expected_value_at_average_price": -0.084,
+   "line_movement": 0.0,
+   "historical_comparable_accuracy": 0.4495412844036697,
+   "historical_comparable_n": 109,
+   "risk_factors_increasing": [],
+   "risk_factors_decreasing": [
+    "published probability 54% for the pick (the only input of the deployed platt policy)"
+   ],
+   "missing_information": [
+    "injuries / lineups (not available to the model)"
+   ],
+   "data_quality": "market price + model",
+   "policy": "platt",
+   "meta_model_validated": false,
+   "artifact_version": "0311f7bf4427",
+   "last_updated": "2026-12-14T01:43:00+00:00"
+  },
+  {
    "match_id": "NBA2627_W08_401910108_ChicagoBulls_MiamiHeat",
    "kickoff_utc": "2026-12-15T01:00:00+00:00",
    "league": "nba",
@@ -318,49 +360,6 @@
    "risk_factors_increasing": [],
    "risk_factors_decreasing": [
     "published probability 77% for the pick (the only input of the deployed platt policy)"
-   ],
-   "missing_information": [
-    "injuries / lineups (not available to the model)",
-    "no bookmaker price yet -- rating model only"
-   ],
-   "data_quality": "model only (no market price)",
-   "policy": "platt",
-   "meta_model_validated": false,
-   "artifact_version": "2271af7aee6f",
-   "last_updated": "2026-12-13T07:10:01+00:00"
-  },
-  {
-   "match_id": "NBA2627_W08_401910110_MemphisGrizzlies_GoldenStateWarriors",
-   "kickoff_utc": "2026-12-15T01:00:00+00:00",
-   "league": "nba",
-   "home_team": "Memphis Grizzlies",
-   "away_team": "Golden State Warriors",
-   "regime": "model",
-   "original_pick": "Memphis Grizzlies",
-   "original_outcome": "home_win",
-   "original_probabilities": {
-    "home_win": 0.6472,
-    "draw": 0.0,
-    "away_win": 0.3528
-   },
-   "base_win_probability": 0.6472,
-   "market_probability": null,
-   "model_only_probability": null,
-   "meta_failure_probability": 0.3423,
-   "meta_success_probability": 0.6577,
-   "probability_adjustment": 0.0105,
-   "uncertainty_low": 0.6517,
-   "uncertainty_high": 0.662,
-   "risk_level": "Low Risk",
-   "filter_status": "PASSES VALIDATED FILTER",
-   "average_price": null,
-   "expected_value_at_average_price": null,
-   "line_movement": null,
-   "historical_comparable_accuracy": 0.7135250266240681,
-   "historical_comparable_n": 939,
-   "risk_factors_increasing": [],
-   "risk_factors_decreasing": [
-    "published probability 65% for the pick (the only input of the deployed platt policy)"
    ],
    "missing_information": [
     "injuries / lineups (not available to the model)",
